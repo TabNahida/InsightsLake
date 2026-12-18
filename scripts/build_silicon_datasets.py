@@ -7,6 +7,13 @@ import csv
 import json
 import shutil
 from pathlib import Path
+from batch3_audited_data import (
+    BATCH3_DIESHOTS,
+    BATCH3_NEW_CPU_PPA,
+    BATCH3_REJECTED,
+    EXISTING_PPA_SPEC_UPGRADES,
+    NODE_META_MAP,
+)
 
 ROOT = Path(r"D:\Project\Web\InsightsLake")
 IMG_DIR = ROOT / "docs" / "assets" / "img" / "dieshots"
@@ -42,6 +49,27 @@ for slug, item in staging_by_slug.items():
     src = Path(item["file"])
     if src.exists():
         shutil.copy2(src, IMG_DIR / src.name)
+
+# Copy 92 visually-audited Batch 3 images (explicitly skipping 3 rejected Commons files)
+batch3_manifest = json.loads((SCRATCH / "batch3_manifest.json").read_text(encoding="utf-8"))
+batch3_by_slug = {item["slug"]: item for item in batch3_manifest if item["slug"] not in BATCH3_REJECTED}
+for slug, item in batch3_by_slug.items():
+    src = Path(item["file"])
+    if src.exists():
+        shutil.copy2(src, IMG_DIR / src.name)
+
+def batch3_meta(slug):
+    s = batch3_by_slug[slug]
+    art = s["artist"]
+    if "kurnal" in art.lower():
+        ag, art_clean, plat = "Kurnal", "Kurnal (Kurnal Insights)", "Kurnal Insights"
+    elif "rautakorpi" in art.lower():
+        ag, art_clean, plat = "Pauli Rautakorpi", "Pauli Rautakorpi", "Wikimedia Commons"
+    elif "lhf" in art.lower():
+        ag, art_clean, plat = "Wikimedia Commons", "lhf (Wikimedia Commons)", "Wikimedia Commons"
+    else:
+        ag, art_clean, plat = art, art, "Wikimedia Commons"
+    return art_clean, ag, s["license"], plat, s["source_url"]
 
 orig_manifest = json.loads((SCRATCH / "dieshots_downloaded.json").read_text(encoding="utf-8"))
 orig_by_slug = {item["slug"]: item for item in orig_manifest}
@@ -655,6 +683,11 @@ kurnal_defs = [
 for row in kurnal_defs:
     slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, sEn, sZh, feat = row
     art, ag, lic, plat, surl = stage_meta(slug)
+    DIESHOTS.append(mk_shot(slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, art, ag, lic, plat, surl, sEn, sZh, [], feat))
+
+for row in BATCH3_DIESHOTS:
+    slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, sEn, sZh, feat = row
+    art, ag, lic, plat, surl = batch3_meta(slug)
     DIESHOTS.append(mk_shot(slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, art, ag, lic, plat, surl, sEn, sZh, [], feat))
 
 # ==============================================================================
@@ -1381,6 +1414,23 @@ CPU_PPA = [
     },
 ]
 
+# Apply Batch 3 multi-SPEC (2006/2017/2026) upgrades, insert new flagship/classic cores, and attach SRAM macro density + process jump links
+for row in CPU_PPA:
+    if row["core_id"] == "apple_m5_s":
+        row["is_best_for_vendor"] = False
+    upg = EXISTING_PPA_SPEC_UPGRADES.get(row["core_id"], {})
+    for k, v in upg.items():
+        row[k] = v
+
+# Insert new cores (Apple M6, XRING O3, XRING O1 Peak, Tensor G4, Golden Cove, Skylake/Haswell/Sandy Bridge, Zen 1)
+CPU_PPA = BATCH3_NEW_CPU_PPA[:2] + CPU_PPA + BATCH3_NEW_CPU_PPA[2:]
+
+for row in CPU_PPA:
+    sram_den, proc_q = NODE_META_MAP.get(row["process_node"], (28.0, row["process_node"]))
+    row["node_sram_density"] = sram_den
+    row["process_link_query"] = proc_q
+    row.setdefault("spec2026_source", row["spec_source"])
+
 # Reuse the verified 35 GPU & Silicon IP rows from existing CSV
 old_ip_csv = DATA_DIR / "silicon_ip_gpu_v0_5_0.csv"
 SILICON_IP = []
@@ -1425,13 +1475,14 @@ write_csv(
     DATA_DIR / "cpu_ppa_v0_5_0.csv",
     CPU_PPA,
     ["core_id", "vendor", "arch_group", "implementer", "microarch", "core_type", "reference_chip", "isa", "foundry",
-     "process_node", "node_logic_density", "year", "clock_ghz", "specint2017_1t", "specfp2017_1t", "core_power_w",
+     "process_node", "node_logic_density", "node_sram_density", "process_link_query", "year", "clock_ghz",
+     "specint2017_1t", "specfp2017_1t", "spec2026_int", "spec2026_fp", "spec2006_int", "core_power_w",
      "area_only_l1_mm2", "area_with_l2_mm2", "area_with_l3_mm2", "cache_config", "is_best_for_arch", "is_best_for_vendor",
-     "area_source", "spec_source", "notes_en", "notes_zh"],
+     "area_source", "spec_source", "spec2026_source", "notes_en", "notes_zh"],
 )
 
 bundle = {
-    "version": "v0.5.1",
+    "version": "v0.6.0",
     "dieshots": DIESHOTS,
     "cpuPpa": CPU_PPA,
     "siliconIp": SILICON_IP,

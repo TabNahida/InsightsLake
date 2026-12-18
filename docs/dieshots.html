@@ -63,40 +63,48 @@
           <span class="eyebrow" data-i18n="dieshots.eyebrow">OPEN-LICENSE SILICON ARCHIVE</span>
           <h1 data-i18n="dieshots.title">Curated Die Shot Gallery & Floorplan Ruler</h1>
           <p data-i18n="dieshots.lead">
-            32 verified real silicon die photographs (CC0 / CC BY) with full photographer attribution. Click any die shot to open the interactive zoom, floorplan overlay, and pixel-to-mm2 area ruler.
+            174 visually audited top-down silicon die photographs from 10 creators (Kurnal Insights, Fritzchens Fritz, Pauli Rautakorpi, Siliconpr0n, ZeptoBars, and more). Browse by vendor logo on the left, or click any die to launch the interactive zoom, multi-source switcher, and pixel-to-mm2 ruler.
           </p>
         </div>
         <div class="btn-group">
-          <a class="btn btn-sm" data-download="dieshots" download>Download Die Shots CSV</a>
+          <a class="btn btn-sm" data-download="dieshots" download data-i18n="dieshots.downloadCsv">Download Die Shots CSV</a>
           <a class="btn btn-sm btn-primary" href="ppa.html" data-i18n="nav.ppa">CPU PPA</a>
         </div>
       </div>
 
-      <section class="filter-bar">
-        <label class="field">
-          <span data-i18n="dieshots.vendor">Vendor</span>
-          <select id="dieVendorFilter"></select>
-        </label>
-        <label class="field">
-          <span data-i18n="dieshots.category">Category</span>
-          <select id="dieCategoryFilter"></select>
-        </label>
-        <label class="field">
-          <span data-i18n="dieshots.artist">Source / Creator</span>
-          <select id="dieArtistFilter"></select>
-        </label>
-        <label class="field">
-          <span data-i18n="dieshots.search">Search</span>
-          <input id="dieSearchInput" type="search" placeholder="Search chip, process, arch, artist..." />
-        </label>
-      </section>
+      <div class="dieshot-layout">
+        <aside class="vendor-sidebar" aria-label="Vendor directory">
+          <div class="vendor-sidebar-head">
+            <span data-i18n="dieshots.vendor">Vendors</span>
+            <span class="badge mono" id="vendorTotalBadge">174</span>
+          </div>
+          <div class="vendor-nav-list" id="dieVendorSidebar" role="tablist" aria-label="Filter die shots by vendor"></div>
+        </aside>
 
-      <div class="section-head">
-        <h2 data-i18n="dieshots.sectionTitle">Visually Audited Multi-Source Silicon Captures</h2>
-        <p id="dieshotCount" class="mono">82 audited shots</p>
+        <div class="dieshot-main">
+          <section class="filter-bar dieshot-toolbar">
+            <label class="field">
+              <span data-i18n="dieshots.category">Category</span>
+              <select id="dieCategoryFilter"></select>
+            </label>
+            <label class="field">
+              <span data-i18n="dieshots.artist">Source / Creator</span>
+              <select id="dieArtistFilter"></select>
+            </label>
+            <label class="field dieshot-search-field">
+              <span data-i18n="dieshots.search">Search</span>
+              <input id="dieSearchInput" type="search" placeholder="Search chip, process, arch, artist..." />
+            </label>
+          </section>
+
+          <div class="section-head">
+            <h2 data-i18n="dieshots.sectionTitle">Visually Audited Multi-Source Silicon Captures</h2>
+            <p id="dieshotCount" class="mono">174 audited shots</p>
+          </div>
+
+          <section class="dieshot-grid" id="dieshotGrid"></section>
+        </div>
       </div>
-
-      <section class="dieshot-grid" id="dieshotGrid"></section>
     </main>
 
     <div class="modal-backdrop" id="dieInspectorModal" role="dialog" aria-modal="true" aria-labelledby="dieInspectorTitle">

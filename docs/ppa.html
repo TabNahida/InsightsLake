@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CPU Single-Core Area & SPEC2017 PPA Lab | InsightsLake</title>
+    <title>CPU Single-Core Area & Multi-SPEC (2006/2017/2026) PPA Lab | InsightsLake</title>
     <script>
       (function () {
         var t = localStorage.getItem("insightslake-theme");
@@ -61,9 +61,9 @@
       <div class="page-header">
         <div>
           <span class="eyebrow" data-i18n="ppa.eyebrow">CPU MICROARCHITECTURE BENCHMARK LAB</span>
-          <h1 data-i18n="ppa.title">CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC2017 PPA</h1>
+          <h1 data-i18n="ppa.title">CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC 2006 / 2017 / 2026 PPA</h1>
           <p data-i18n="ppa.lead">
-            Compare 26 modern CPU cores across three standardized physical area definitions, paired with David Huang's public-domain GCC 12 SPEC CPU 2017 1T scores and live iso-node normalization.
+            Compare 65 CPU backend & cache variants across SPEC CPU 2006, 2017, and 2026 (David Huang benchview.hjc.im, Geekerwan, AnandTech), with process node filtering, direct density jumps, and dual Logic+SRAM Iso-Node balancing.
           </p>
         </div>
         <div class="btn-group">
@@ -74,6 +74,15 @@
 
       <section class="panel" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between">
         <div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.specSuite">SPEC Benchmark Suite</div>
+          <div class="segmented" role="group" aria-label="SPEC suite">
+            <button type="button" class="active" data-ppa-suite="spec2017">SPEC 2017</button>
+            <button type="button" data-ppa-suite="spec2026">SPEC 2026</button>
+            <button type="button" data-ppa-suite="spec2006">SPEC 2006</button>
+          </div>
+        </div>
+
+        <div>
           <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.boundary">Core Area Definition</div>
           <div class="segmented" role="group" aria-label="Area definition">
             <button type="button" class="active" data-ppa-boundary="onlyL1">Only L1</button>
@@ -83,10 +92,11 @@
         </div>
 
         <div>
-          <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.norm">Process Scaling Mode</div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.norm">Density & Process Balancing</div>
           <div class="segmented" role="group" aria-label="Scaling mode">
             <button type="button" class="active" data-ppa-norm="raw" data-i18n="ppa.raw">Raw Silicon</button>
-            <button type="button" data-ppa-norm="iso" data-i18n="ppa.iso">Iso-Node</button>
+            <button type="button" data-ppa-norm="iso" data-i18n="ppa.iso">Iso-Node (Logic+SRAM)</button>
+            <button type="button" data-ppa-norm="isoPpa" data-i18n="ppa.isoPpa">Iso-Node PPA</button>
           </div>
         </div>
 
@@ -99,22 +109,23 @@
           </div>
         </div>
 
-        <label class="field" style="min-width: 175px">
-          <span data-i18n="ppa.targetNode">Target Node</span>
+        <label class="field" style="min-width: 200px">
+          <span data-i18n="ppa.targetNode">Reference Node (Logic / SRAM)</span>
           <select id="ppaTargetNode" disabled>
-            <option value="215.6" selected>TSMC N3E (215.6 MTr/mm2)</option>
-            <option value="255.0">TSMC N2 (255.0 MTr/mm2)</option>
-            <option value="184.2">Intel 18A (184.2 MTr/mm2)</option>
-            <option value="137.6">TSMC N5 (137.6 MTr/mm2)</option>
+            <option value="TSMC N3E" selected>TSMC N3E (215.6 MTr | 31.8 Mb)</option>
+            <option value="TSMC N2">TSMC N2 (236.2 MTr | 38.1 Mb)</option>
+            <option value="Intel 18A">Intel 18A (184.2 MTr | 34.3 Mb)</option>
+            <option value="Samsung SF2">Samsung SF2 (231.0 MTr | 33.5 Mb)</option>
+            <option value="TSMC N5">TSMC N5 (137.6 MTr | 31.8 Mb)</option>
           </select>
         </label>
 
         <label class="field" style="min-width: 155px">
-          <span data-i18n="ppa.benchmark">Benchmark</span>
+          <span data-i18n="ppa.benchmark">Metric</span>
           <select id="ppaMetricSelect">
-            <option value="specInt2017" selected>SPECint2017 1T</option>
-            <option value="specFp2017">SPECfp2017 1T</option>
-            <option value="ipcInt">SPECint / GHz (IPC)</option>
+            <option value="int" selected>Integer 1T</option>
+            <option value="fp">Floating-Point 1T</option>
+            <option value="ipc">IPC (Int / GHz)</option>
           </select>
         </label>
 
@@ -127,15 +138,19 @@
           </select>
         </label>
 
-        <label class="field" style="min-width: 130px">
-          <span data-i18n="ppa.vendor">Vendor</span>
-          <select id="ppaVendorFilter"></select>
+        <label class="field" style="min-width: 165px">
+          <span data-i18n="ppa.nodeFilter">Process Node</span>
+          <select id="ppaNodeFilter"></select>
         </label>
 
-        <label class="field" style="min-width: 150px">
+        <label class="field" style="min-width: 145px">
           <span data-i18n="ppa.coreType">Core Type</span>
           <select id="ppaTypeFilter"></select>
         </label>
+
+        <div class="ppa-vendor-bar" id="ppaVendorPills" role="group" aria-label="Filter by vendor"></div>
+
+        <div class="ppa-balance-banner" id="ppaBalanceBanner"></div>
       </section>
 
       <section class="kpi-grid">
@@ -170,6 +185,7 @@
             <span class="legend-item"><span class="swatch" style="background: #60a5fa"></span>Intel</span>
             <span class="legend-item"><span class="swatch" style="background: #a78bfa"></span>Qualcomm</span>
             <span class="legend-item"><span class="swatch" style="background: #2dd4bf"></span>ARM</span>
+            <span class="legend-item"><span class="swatch" style="background: #f43f5e"></span>Huawei</span>
             <span class="legend-item"><span class="swatch" style="background: #fbbf24"></span>Loongson</span>
           </div>
         </div>
@@ -246,12 +262,12 @@
                 <th class="sortable numeric" data-ppa-sort="areaWithL2Mm2">With L2 (mm2)</th>
                 <th class="sortable numeric" data-ppa-sort="areaWithL3Mm2">With L3 (mm2)</th>
                 <th class="sortable numeric" data-ppa-sort="effArea">Active Area</th>
-                <th class="sortable numeric" data-ppa-sort="specInt2017">SPECint17</th>
+                <th class="sortable numeric" data-ppa-sort="activeIntScore" id="ppaColScore">SPECint17</th>
                 <th class="sortable numeric" data-ppa-sort="ipcInt">Perf/GHz</th>
-                <th class="sortable numeric" data-ppa-sort="corePowerW">Power (W)</th>
+                <th class="sortable numeric" data-ppa-sort="effPowerW">Power (W)</th>
                 <th class="sortable numeric" data-ppa-sort="perfPerMm2">Perf / mm2</th>
-                <th class="sortable numeric" data-ppa-sort="perfPerW">SPECint / W</th>
-                <th>Backend & Cache Notes</th>
+                <th class="sortable numeric" data-ppa-sort="perfPerW">Perf / W</th>
+                <th>Backend, Cache & Source</th>
               </tr>
             </thead>
             <tbody id="ppaTableBody"></tbody>

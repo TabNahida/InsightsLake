@@ -62,24 +62,24 @@ const I18N = {
     "home.eyebrow": "SILICON PROCESS, DIE SHOTS & PPA LAB",
     "home.title": "Semiconductor Process, Die Shots, and PPA Intelligence",
     "home.lead":
-      "Public foundry node analytics updated to v0.5.0 (N2, A16, A14, 18A, 14A, SF2), paired with 82 visually audited multi-source die shots (Kurnal, Fritzchens Fritz, Siliconpr0n, ZeptoBars), 54 CPU single-core PPA variants, GPU/PCIe/DDR/HBM IP sizing, and original deep dives.",
+      "Public foundry node analytics updated to v0.5.0 (N2, A16, A14, 18A, 14A, SF2), paired with 174 visually audited multi-source die shots (incl. Xiaomi XRING O3, 47 Intel classics-to-modern, Apple A20 Pro, Kurnal, Fritzchens Fritz), 65 CPU variants across SPEC 2006/2017/2026 with Logic+SRAM Iso-Node balancing, GPU/IP sizing, and essays.",
     "home.viewRanking": "Explore process ranking",
-    "home.viewDieshots": "Browse 82 die shots",
+    "home.viewDieshots": "Browse 174 die shots",
     "home.viewPpa": "Open CPU PPA lab",
     "home.modulesTitle": "Research Modules",
     "home.modulesLead": "Jump directly into interactive calculators, floorplan inspection, or analytical write-ups.",
     "home.modProcessMeta": "v0.5.0 | 62 NODES",
-    "home.modDieshotsMeta": "10 SOURCES | 82 AUDITED SHOTS",
-    "home.modPpaMeta": "54 VARIANTS | BEST / ARCH",
+    "home.modDieshotsMeta": "10 SOURCES | 174 AUDITED SHOTS",
+    "home.modPpaMeta": "65 VARIANTS | SPEC 06/17/26",
     "home.modSiliconMeta": "35 BLOCKS | GPU / PCIe / HBM",
     "home.modYieldMeta": "300MM WAFER & 3D STACK",
     "home.modArticlesMeta": "5 BILINGUAL ESSAYS",
     "home.modProcessTitle": "Process & SRAM Ranking",
     "home.modProcessDesc": "Compare 62 foundry nodes across logic density, comparable macro SRAM density, CPP/CGP, and source confidence.",
     "home.modDieshotsTitle": "Multi-Source Die Shot Gallery",
-    "home.modDieshotsDesc": "82 visually audited top-down silicon captures across 10 creators with same-chip source switching, floorplan overlays, and mm2 ruler.",
+    "home.modDieshotsDesc": "174 visually audited top-down silicon captures across 26 vendors with Kurnal-style logo sidebar, 13 same-chip multi-source pairs, and mm2 ruler.",
     "home.modPpaTitle": "CPU Single-Core PPA Lab",
-    "home.modPpaDesc": "54 real backend & cache variants across Only L1, With L2, and With L3 areas, best-per-arch scatter mode, and iso-node normalization.",
+    "home.modPpaDesc": "65 real backend & cache variants across SPEC 2006 / 2017 / 2026, process node filter, clickable density jumps, and dual Logic+SRAM Iso-Node balancing.",
     "home.modSiliconTitle": "GPU & Silicon IP Sizing",
     "home.modSiliconDesc": "35 measured blocks covering GPU compute units (SM/WGP/Xe2/AGX), PCIe 4.0/5.0, DDR5/LPDDR5X/GDDR7/HBM3, and UCIe/UltraFusion.",
     "home.modYieldTitle": "Wafer & 3D LogicFolding Yield",
@@ -220,8 +220,8 @@ const I18N = {
     "dieshots.eyebrow": "OPEN-LICENSE SILICON ARCHIVE",
     "dieshots.title": "Curated Die Shot Gallery & Floorplan Ruler",
     "dieshots.lead":
-      "82 visually audited, true top-down silicon die photographs from 10 creators (Kurnal Insights, Fritzchens Fritz, Siliconpr0n, ZeptoBars, Pauli Rautakorpi, and more). Click any shot to compare same-chip sources, inspect floorplans, or measure real mm2 area.",
-    "dieshots.vendor": "Vendor",
+      "174 visually audited top-down silicon die photographs across 26 vendors and 10 creators (incl. Xiaomi XRING O3, 47 Intel classics-to-modern, Apple A6-A20 Pro, Kurnal Insights, Fritzchens Fritz, Pauli Rautakorpi). Browse by vendor logo on the left or click any die to launch the interactive mm2 ruler.",
+    "dieshots.vendor": "Vendors",
     "dieshots.category": "Category",
     "dieshots.artist": "Source / Creator",
     "dieshots.search": "Search",
@@ -229,26 +229,30 @@ const I18N = {
     "dieshots.modeMeasure": "Measure mm2",
     "dieshots.modePan": "Pan View",
     "dieshots.overlay": "Floorplan Overlay",
+    "dieshots.downloadCsv": "Download Die Shots CSV",
     "ppa.eyebrow": "CPU MICROARCHITECTURE BENCHMARK LAB",
-    "ppa.title": "CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC2017 PPA",
+    "ppa.title": "CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC 2006 / 2017 / 2026 PPA",
     "ppa.lead":
-      "All 54 measured backend & cache variants (across 27 microarchitectures) computed in full below. Scatter plot defaults to the strongest representative per microarchitecture to avoid backend distortion, with one-click switching to all variants.",
+      "65 backend & cache variants computed across SPEC CPU 2006, 2017, and 2026 (David Huang benchview.hjc.im, Geekerwan, AnandTech). Filter by vendor logo or process node, click any node to inspect CPP/SRAM density, or balance node density via Dual Logic+SRAM Iso-Node modes.",
+    "ppa.specSuite": "SPEC Benchmark Suite",
     "ppa.boundary": "Core Area Definition",
-    "ppa.norm": "Process Scaling Mode",
+    "ppa.norm": "Density & Process Balancing",
     "ppa.raw": "Raw Silicon",
-    "ppa.iso": "Iso-Node",
+    "ppa.iso": "Iso-Node (Logic+SRAM)",
+    "ppa.isoPpa": "Iso-Node PPA",
     "ppa.chartScope": "Chart Scope",
     "ppa.scopeBestArch": "Best / Arch",
     "ppa.scopeBestVendor": "Best / Vendor",
     "ppa.scopeAll": "All Variants",
-    "ppa.targetNode": "Target Node",
-    "ppa.benchmark": "Benchmark",
+    "ppa.targetNode": "Reference Node (Logic / SRAM)",
+    "ppa.benchmark": "Metric",
     "ppa.chartAxes": "Chart Axes",
+    "ppa.nodeFilter": "Process Node",
     "ppa.vendor": "Vendor",
     "ppa.coreType": "Core Type",
     "ppa.kpiTopScore": "Peak Score",
     "ppa.kpiAreaEff": "Best Area Efficiency (Perf / mm2)",
-    "ppa.kpiPowerEff": "Best Power Efficiency (SPECint / W)",
+    "ppa.kpiPowerEff": "Best Power Efficiency (Perf / W)",
     "ppa.kpiSmallest": "Smallest Effective Area",
     "silicon.eyebrow": "GPU, PCIe, DDR & HBM SILICON SIZING",
     "silicon.title": "GPU Compute Units & High-Speed Silicon IP Measurements",
@@ -267,8 +271,8 @@ const I18N = {
     "reports.metricsDesc": "Derived density and SRAM calculations with formula inputs and assumptions.",
     "reports.observationsDesc": "Normalized process observations (82 rows) before derived metrics are attached.",
     "reports.sourcesDesc": "Raw public source index (69 entries) citing IEDM, VLSI, foundry disclosures, and analyses.",
-    "reports.dieshotsDesc": "Complete catalog of 32 verified open-license die shots with area dimensions, photographer credits, and source URLs.",
-    "reports.cpuPpaDesc": "26 CPU microarchitectures with Only L1 / With L2 / With L3 area measurements, SPEC CPU 2017 1T scores, power, and node density.",
+    "reports.dieshotsDesc": "Complete catalog of 174 visually audited die shots across 26 vendors & 10 creators with area dimensions, credits, and source URLs.",
+    "reports.cpuPpaDesc": "65 CPU backend & cache variants with Only L1 / With L2 / With L3 areas, SPEC 2006 / 2017 / 2026 scores, power, Logic & SRAM node densities.",
     "reports.siliconIpDesc": "35 GPU compute unit, AI NPU, PCIe 4.0/5.0 PHY, DDR/LPDDR/GDDR/HBM3 PHY, and D2D interconnect measurements.",
     "reports.updateEyebrow": "RELEASE NOTES v0.5.0",
     "reports.updateTitle": "What changed in v0.5.0",
@@ -305,24 +309,24 @@ const I18N = {
     "home.eyebrow": "半导体工艺 · DIE SHOT · PPA 研究平台",
     "home.title": "先进制程、真实 Die Shot 与芯片 PPA 分析台",
     "home.lead":
-      "聚合 v0.5.0 最新公开制程数据（涵盖 N2、A16、A14、Intel 18A/14A、Samsung SF2），收录 82 张经逐张视觉审核的多源顶视 Die Shot（涵盖 Kurnal、Fritzchens Fritz、Siliconpr0n、ZeptoBars 等），以及 54 款多后端/多缓存 CPU PPA、GPU/PCIe/DDR/HBM IP 实测与原创专栏。",
+      "聚合 v0.5.0 最新公开制程数据（涵盖 N2、A16、A14、Intel 18A/14A、Samsung SF2），收录 174 张经逐张视觉审核的多源顶视 Die Shot（含小米玄戒 O3、47 颗 Intel 经典至现代芯片、Apple A20 Pro 等），以及 65 款横跨 SPEC 2006/2017/2026 的 CPU PPA 与 Logic+SRAM 同工艺平衡分析。",
     "home.viewRanking": "浏览工艺天梯榜",
-    "home.viewDieshots": "查看 82 张 Die Shot",
+    "home.viewDieshots": "查看 174 张 Die Shot",
     "home.viewPpa": "打开 CPU PPA 实验室",
     "home.modulesTitle": "核心研究模块",
     "home.modulesLead": "直达交互式仿真工具、硅片显微测绘与深度技术对比专栏。",
     "home.modProcessMeta": "v0.5.0 | 62 个节点",
-    "home.modDieshotsMeta": "10 大图源 | 82 张实拍",
-    "home.modPpaMeta": "54 款变体 | 各微架构最优",
+    "home.modDieshotsMeta": "26 家厂商 | 174 张实拍",
+    "home.modPpaMeta": "65 款变体 | SPEC 06/17/26",
     "home.modSiliconMeta": "35 项 | GPU / PCIe / HBM",
     "home.modYieldMeta": "300mm 晶圆与 3D 堆叠",
     "home.modArticlesMeta": "5 篇双语深度专栏",
     "home.modProcessTitle": "制程逻辑与 SRAM 天梯榜",
     "home.modProcessDesc": "对比 62 个公开工艺节点的逻辑密度、可比 SRAM 宏密度、CPP/CGP 几何参数与资料置信度。",
     "home.modDieshotsTitle": "多源精选 Die Shot 图库",
-    "home.modDieshotsDesc": "收录 82 张经人工复核的纯正顶视 Die Shot（含 Kurnal、Fritzchens Fritz 等），支持同芯片多源切换、区划标注与交互 mm2 标尺。",
+    "home.modDieshotsDesc": "收录 174 张经人工复核的纯正顶视 Die Shot，采用 Kurnal 风格左侧厂商 Logo 目录，支持 13 组同芯多源切换与交互 mm2 标尺。",
     "home.modPpaTitle": "CPU 单核面积与 PPA 实验室",
-    "home.modPpaDesc": "全量计算 54 款多后端/多缓存芯片变体的 Only L1 / With L2 / With L3 面积与 SPEC2017 PPA，散点图默认展示各微架构最优代表。",
+    "home.modPpaDesc": "全量计算 65 款芯片变体在 SPEC 2006/2017/2026 下的三口径 PPA，支持工艺筛选、点击直达密度计算器与 Logic+SRAM 双分量同工艺平衡。",
     "home.modSiliconTitle": "GPU 与高速 IP 面积测绘",
     "home.modSiliconDesc": "实测 35 项芯片核心模块：GPU SM/WGP/Xe2/AGX、AI NPU、PCIe 4.0/5.0、DDR5/LPDDR5X/GDDR7/HBM3 与 UCIe。",
     "home.modYieldTitle": "晶圆切割与 3D LogicFolding 良率",
@@ -458,8 +462,8 @@ const I18N = {
     "lf.bondLabel": "键合界面 {n} 良率 %",
     "dieshots.eyebrow": "开源硅片实拍图鉴",
     "dieshots.title": "精选 Die Shot 展馆与交互面积标尺",
-    "dieshots.lead": "收录 82 张经逐张视觉审核的纯正顶视芯片 Die Shot，涵盖 Kurnal Insights、Fritzchens Fritz、Siliconpr0n、ZeptoBars、Pauli Rautakorpi 等 10 个图源并完整标明出处。点击原图即可对比同芯片多源视角、叠加区划并拉框测量真实 mm2 面积。",
-    "dieshots.vendor": "芯片厂商",
+    "dieshots.lead": "收录 174 张经逐张视觉审核的纯正顶视芯片 Die Shot，涵盖 26 家厂商与 10 大图源（含小米玄戒 O3、47 颗 Intel 经典至现代芯片、Apple A6-A20 Pro、Kurnal Insights、Fritzchens Fritz、Pauli Rautakorpi 等）。点击左侧厂商 Logo 目录极速筛选，点击原图开启交互 mm2 标尺与多源对比。",
+    "dieshots.vendor": "厂商目录",
     "dieshots.category": "芯片分类",
     "dieshots.artist": "图源 / 摄影师",
     "dieshots.search": "关键词检索",
@@ -467,25 +471,29 @@ const I18N = {
     "dieshots.modeMeasure": "面积标尺 (mm2)",
     "dieshots.modePan": "拖动视图",
     "dieshots.overlay": "叠加功能区划",
+    "dieshots.downloadCsv": "下载 Die Shot 索引 CSV",
     "ppa.eyebrow": "CPU 微架构 PPA 基准实验室",
-    "ppa.title": "CPU 单核三口径面积 (Only L1 / With L2 / With L3) 与 SPEC2017 PPA",
-    "ppa.lead": "下表全量计算 54 款不同物理后端与缓存配置的 CPU 实现（涵盖 27 种微架构）；散点图默认仅展示各微架构最优代表以避免弱后端扭曲真实能力，支持一键切换查看全部变体，并采用零遮挡画布外悬停详情栏。",
+    "ppa.title": "CPU 单核三口径面积 (Only L1 / With L2 / With L3) 与 SPEC 2006 / 2017 / 2026 PPA",
+    "ppa.lead": "下表全量计算 65 款芯片变体在 SPEC 2006 / 2017 / 2026 下的单核 PPA（涵盖玄戒 O3 / O1、Apple M6、AMD Zen 1-5、Intel Sandy Bridge 至 Panther Lake）。支持厂商 Logo 与制程工艺筛选、点击工艺直达密度计算器，以及 Logic+SRAM 双分量同工艺平衡。",
+    "ppa.specSuite": "SPEC 测试套件",
     "ppa.boundary": "单核面积统计口径",
-    "ppa.norm": "工艺归一化模式",
+    "ppa.norm": "工艺与密度平衡模式",
     "ppa.raw": "原始硅片面积",
-    "ppa.iso": "同工艺归一化",
+    "ppa.iso": "双分量同工艺 (Logic+SRAM)",
+    "ppa.isoPpa": "全维度同工艺 PPA",
     "ppa.chartScope": "图表展示范围",
     "ppa.scopeBestArch": "各微架构最优",
     "ppa.scopeBestVendor": "各厂商最优",
     "ppa.scopeAll": "全部变体",
-    "ppa.targetNode": "归一化基准节点",
-    "ppa.benchmark": "性能基准指标",
+    "ppa.targetNode": "折算基准工艺 (Logic / SRAM)",
+    "ppa.benchmark": "性能指标",
     "ppa.chartAxes": "散点图表维度",
+    "ppa.nodeFilter": "制程工艺筛选",
     "ppa.vendor": "芯片厂商",
     "ppa.coreType": "核心类型",
     "ppa.kpiTopScore": "最高单核性能",
     "ppa.kpiAreaEff": "最高面积效率 (Perf / mm2)",
-    "ppa.kpiPowerEff": "最高每瓦能效 (SPECint / W)",
+    "ppa.kpiPowerEff": "最高每瓦能效 (Perf / W)",
     "ppa.kpiSmallest": "最小有效单核面积",
     "silicon.eyebrow": "GPU 与高速接口硅片测绘",
     "silicon.title": "GPU 计算单元与 PCIe / DDR / HBM / UCIe IP 实测",
@@ -502,8 +510,8 @@ const I18N = {
     "reports.metricsDesc": "派生密度与 SRAM 计算明细表，含公式输入与假设说明。",
     "reports.observationsDesc": "规范化原始工艺观察记录（82 行）。",
     "reports.sourcesDesc": "公开文献与披露来源索引（69 条），涵盖 IEDM、VLSI 与代工厂官方数据。",
-    "reports.dieshotsDesc": "32 张开源实拍 Die Shot 完整索引，含芯片尺寸、工艺、摄影师署名、协议与原图链接。",
-    "reports.cpuPpaDesc": "26 款主流 CPU 核心的 Only L1 / With L2 / With L3 面积、SPEC2017 成绩、功耗与制程密度表。",
+    "reports.dieshotsDesc": "174 张经视觉审核的多源实拍 Die Shot 完整索引（26 家厂商 / 10 图源），含芯片尺寸、工艺、摄影师署名与原图链接。",
+    "reports.cpuPpaDesc": "65 款 CPU 变体的三口径面积、SPEC 2006 / 2017 / 2026 成绩、功耗以及 Logic / SRAM 制程密度全表。",
     "reports.siliconIpDesc": "35 项 GPU 计算单元、NPU、PCIe 4.0/5.0、DDR/LPDDR/GDDR/HBM3 与 D2D 互连实测表。",
     "reports.updateEyebrow": "v0.5.0 版本更新日志",
     "reports.updateTitle": "v0.5.0 核心升级内容",
@@ -789,6 +797,7 @@ function showDataLoadError() {
 function initPageControls() {
   if (els.metricSelect) {
     refreshRankingControls();
+    applyNodeQueryToRanking();
     ["metricSelect", "foundryFilter", "processFilter", "libraryFilter", "confidenceFilter", "rankingSearch", "rowLimit"].forEach((id) => {
       els[id]?.addEventListener("input", renderRankingArea);
     });
@@ -808,6 +817,7 @@ function initPageControls() {
 
   if (els.presetSelect) {
     refreshDensityPresets();
+    applyNodeQueryToDensity();
     [
       "presetSelect",
       "cppInput",
@@ -1012,13 +1022,79 @@ function renderHome() {
   renderHomeFeaturedArticles();
 }
 
+function getQueryNodeParam() {
+  if (typeof location === "undefined" || !location.search || typeof URLSearchParams === "undefined") {
+    return "";
+  }
+  return (new URLSearchParams(location.search).get("node") || "").trim();
+}
+
+function applyNodeQueryToRanking() {
+  const q = getQueryNodeParam();
+  if (!q || !els.rankingSearch) return;
+  els.rankingSearch.value = q;
+}
+
+function applyNodeQueryToDensity() {
+  const q = getQueryNodeParam();
+  if (!q || !els.presetSelect) return;
+  const presets = getDensityPresets();
+  let matchQuery = q;
+  const ql = q.toLowerCase();
+  if (ql.includes("n3p") || ql.includes("n3b")) matchQuery = "TSMC N3E";
+  else if (ql.includes("sf2") || ql.includes("sf3")) matchQuery = "Samsung 4LPE";
+  else if (ql.includes("22nm") || ql.includes("32nm")) matchQuery = "Intel 14nm";
+
+  const tokens = matchQuery.toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim().split(/\s+/).filter(Boolean);
+  let bestIdx = -1;
+  let bestScore = -1;
+  presets.forEach((row, idx) => {
+    const hay = `${row.foundry} ${row.process} ${row.variant} ${row.libraryClass}`.toLowerCase();
+    let score = 0;
+    for (const tok of tokens) {
+      if (hay.includes(tok)) score += 3;
+    }
+    if (row.variant.toLowerCase().includes(matchQuery.toLowerCase())) score += 5;
+    if (hay.includes("hd") || hay.includes("uhd")) score += 0.5;
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  });
+  if (bestIdx >= 0 && bestScore >= 3) {
+    els.presetSelect.value = String(bestIdx);
+  }
+  const main = document.querySelector("main.shell");
+  if (main && !document.getElementById("nodeJumpBanner")) {
+    const isZh = state.lang === "zh";
+    const banner = document.createElement("div");
+    banner.id = "nodeJumpBanner";
+    banner.className = "ppa-balance-banner";
+    banner.style.marginBottom = "16px";
+    const presetRow = presets[bestIdx];
+    const presetName = presetRow ? `${displayFoundry(presetRow.foundry)} ${presetRow.variant}` : matchQuery;
+    banner.innerHTML = `
+      <span>${isZh ? `已从工艺链接跳转：<strong>${escapeHtml(q)}</strong> -> 载入几何预设 <code>${escapeHtml(presetName)}</code>` : `Loaded from node link: <strong>${escapeHtml(q)}</strong> -> geometry preset <code>${escapeHtml(presetName)}</code>`}</span>
+      <span style="display:inline-flex;gap:6px">
+        <a class="node-jump-link" href="ranking.html?node=${encodeURIComponent(q)}">${isZh ? "在工艺天梯查看原节点" : "View exact node in Ranking"} ↗</a>
+        <a class="node-jump-link" href="ppa.html">${isZh ? "返回 CPU PPA" : "Back to CPU PPA"}</a>
+      </span>
+    `;
+    const header = main.querySelector(".page-header");
+    if (header && header.nextSibling) {
+      main.insertBefore(banner, header.nextSibling);
+    }
+  }
+}
+
 function renderHeroShowcase() {
   if (!els.heroShowcaseImg || !window.INSIGHTS_SILICON?.dieshots?.length) {
     return;
   }
   const preferredSlugs = [
+    ["kurnal_xiaomi_xring_o3", "XRING O3"],
     ["apple_m1_poly", "Apple M1"],
-    ["intel_lunar_lake_poly", "Lunar Lake"],
+    ["kurnal_apple_a20pro", "A20 Pro 2nm"],
     ["amd_zen5_ccd_poly_ff", "AMD Zen 5"],
     ["kurnal_nvidia_gb202", "RTX 5090"],
   ];
