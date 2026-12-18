@@ -1,116 +1,164 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Density Calculator | InsightsLake</title>
-    <meta name="description" content="Logic and SRAM density calculator for semiconductor process planning." />
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body data-page="density">
-    <a class="skip-link" href="#mainContent">Skip to content</a>
-    <div class="shell-grid" aria-hidden="true"></div>
-
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="InsightsLake">
-        <span class="brand-mark">IL</span>
-        <span>
-          <strong>InsightsLake</strong>
-          <small data-i18n="brand.subtitle">Process Intelligence</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a data-nav="home" data-i18n="nav.home" href="index.html">Overview</a>
-        <a data-nav="ranking" data-i18n="nav.ranking" href="ranking.html">Ranking</a>
-        <a data-nav="density" data-i18n="nav.density" href="density.html">Density</a>
-        <a data-nav="yield" data-i18n="nav.yield" href="yield.html">Yield</a>
-        <a data-nav="reports" data-i18n="nav.reports" href="reports.html">Reports</a>
-      </nav>
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="zh">中文</button>
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="mainContent" tabindex="-1">
-      <section class="page-hero">
-        <p class="eyebrow" data-i18n="density.eyebrow">DENSITY CALCULATOR</p>
-        <h1 data-i18n="density.title">Estimate logic and SRAM density</h1>
-        <p class="lead" data-i18n="density.lead">
-          Start from a public sample or enter CPP/CGP and cell height directly to compare estimated density with a target.
-        </p>
-      </section>
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="density.eyebrow">DENSITY CALCULATOR</span>
+          <h1 data-i18n="density.title">Estimate Logic & SRAM Macro Density</h1>
+          <p data-i18n="density.lead">
+            Start from any v0.5.0 public sample or enter CPP/CGP, cell height, and 6T SRAM bitcell area to model both theoretical bitcell ceiling and realistic macro density.
+          </p>
+        </div>
+        <a class="btn btn-sm" href="ranking.html" data-i18n="home.viewRanking">Explore process ranking</a>
+      </div>
 
-      <section class="tool-band page-section">
-        <div class="tool-grid">
-          <form id="densityForm" class="tool-panel">
-            <label class="wide">
-              <span data-i18n="density.reference">Reference sample</span>
-              <select id="presetSelect"></select>
-            </label>
-            <label>
-              <span>CPP/CGP nm</span>
-              <input id="cppInput" type="number" min="1" step="0.1" value="51" />
-            </label>
-            <label>
-              <span>Cell height nm</span>
-              <input id="heightInput" type="number" min="1" step="0.1" value="210" />
-            </label>
-            <label>
-              <span>Diffusion break</span>
-              <select id="breakModel">
-                <option value="sdb">SDB / CPODE</option>
-                <option value="ddb">DDB</option>
-              </select>
-            </label>
-            <label>
-              <span data-i18n="density.scale">Library scale factor</span>
-              <input id="libraryScale" type="number" min="0.2" max="2" step="0.01" value="1" />
-            </label>
-            <label>
-              <span>SRAM bitcell um2</span>
-              <input id="sramCellInput" type="number" min="0.001" step="0.001" value="0.021" />
-            </label>
-            <label>
-              <span data-i18n="density.target">Target logic density</span>
-              <input id="targetDensity" type="number" min="1" step="1" value="140" />
-            </label>
-          </form>
+      <section class="lab-grid">
+        <form class="panel form-grid" onsubmit="return false;">
+          <label class="full-span">
+            <span data-i18n="density.reference">Reference sample</span>
+            <select id="presetSelect"></select>
+          </label>
+          <label>
+            <span>CPP / CGP (nm)</span>
+            <input id="cppInput" type="number" min="10" step="0.5" value="45" />
+          </label>
+          <label>
+            <span>Cell height (nm)</span>
+            <input id="heightInput" type="number" min="40" step="1" value="138" />
+          </label>
+          <label>
+            <span>Diffusion break</span>
+            <select id="breakModel">
+              <option value="sdb">SDB (0 extra CPP)</option>
+              <option value="ddb">DDB (+1 extra CPP)</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="density.scale">Library scale factor</span>
+            <input id="libraryScale" type="number" min="0.2" max="2" step="0.01" value="1.00" />
+          </label>
+          <label>
+            <span data-i18n="density.sramCell">6T SRAM bitcell area (um2)</span>
+            <input id="sramCellInput" type="number" min="0.005" max="1" step="0.0005" value="0.0175" />
+          </label>
+          <label>
+            <span data-i18n="density.sramEff">SRAM macro array efficiency (%)</span>
+            <input id="sramEfficiency" type="number" min="25" max="100" step="1" value="75" />
+          </label>
+          <label class="full-span">
+            <span data-i18n="density.target">Target logic density (MTr/mm2)</span>
+            <input id="targetDensity" type="number" min="1" step="1" value="250" />
+          </label>
+        </form>
 
-          <div class="result-panel density-results">
-            <article>
-              <small data-i18n="density.estimatedLogic">Estimated logic density</small>
-              <strong id="calcLogicDensity">--</strong>
-              <span>MTr/mm2</span>
-            </article>
-            <article>
-              <small data-i18n="density.idealSram">Ideal SRAM density</small>
-              <strong id="calcSramDensity">--</strong>
-              <span>Mb/mm2</span>
-            </article>
-            <article>
-              <small data-i18n="density.targetGap">Target gap</small>
-              <strong id="calcGap">--</strong>
-              <span>vs target</span>
-            </article>
-            <div class="formula-box">
-              <span id="formulaLabel">SDB_FACTOR / (CPP x Height)</span>
-              <div class="scale-track">
-                <span id="densityNeedle"></span>
-              </div>
+        <div class="panel">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="density.estimatedLogic">Estimated logic density</span>
+              <span class="kpi-value" id="calcLogicDensity">--</span>
+              <small>MTr/mm2</small>
             </div>
-            <div id="nearestMatch" class="nearest-match"></div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="density.macroSram">Estimated macro SRAM</span>
+              <span class="kpi-value" id="calcSramMacro">--</span>
+              <small>Mb/mm2 (array eff.)</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="density.idealSram">Ideal bitcell SRAM</span>
+              <span class="kpi-value" id="calcSramDensity">--</span>
+              <small>Mb/mm2 (1 / bitcell)</small>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="density.targetGap">Target gap</span>
+              <span class="kpi-value" id="calcGap">--</span>
+              <small>vs target</small>
+            </div>
           </div>
+
+          <p class="muted-note mono" id="formulaLabel"></p>
+          <div class="meter-track" aria-label="Logic density meter (0 to 320 MTr/mm2)">
+            <div class="meter-fill" id="densityNeedle" style="width: 0%"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 16px" class="mono">
+            <span>0 MTr/mm2</span>
+            <span>160 MTr/mm2</span>
+            <span>320 MTr/mm2</span>
+          </div>
+
+          <div class="nearest-box" id="nearestMatch"></div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>InsightsLake</span>
-      <span data-i18n="footer.note">Public-source estimates for process comparison and early planning.</span>
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
     </footer>
 
     <script src="assets/js/process-data.js"></script>
-    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/app.js"></script>
   </body>
 </html>

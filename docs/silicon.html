@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPU Compute Units & High-Speed Silicon IP | InsightsLake</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="silicon">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="silicon.eyebrow">GPU, PCIe, DDR & HBM SILICON SIZING</span>
+          <h1 data-i18n="silicon.title">GPU Compute Units & High-Speed Silicon IP Measurements</h1>
+          <p data-i18n="silicon.lead">
+            35 measured die blocks comparing GPU compute tiles (SM/WGP/Xe2/AGX), AI NPUs, PCIe 4.0/5.0 SerDes, DDR4/DDR5/LPDDR/GDDR/HBM3 PHYs, and D2D interconnects.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-sm" data-download="siliconIp" download>Download GPU & IP CSV</a>
+          <a class="btn btn-sm btn-primary" href="articles.html#analog-area-black-hole-pcie-ddr-hbm">Read Analog I/O Essay</a>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">HBM3 Bit Density (NVIDIA GH100)</span>
+          <span class="kpi-value">0.012 mm2/bit</span>
+          <small>~10x denser per bit than DDR5 / GDDR6X</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">LPDDR4X -> LPDDR5 Tax (M1 to M2)</span>
+          <span class="kpi-value">+73% area</span>
+          <small>8.1 to 14.0 mm2 on the same 5nm family</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">PCIe 4.0 -> 5.0 Tax (Intel 7)</span>
+          <span class="kpi-value">+36% / lane</span>
+          <small>0.21 to 0.30 mm2/lane PHY on same die</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">UCIe Adv. Pkg vs Organic GMI3</span>
+          <span class="kpi-value">0.85 vs 7.42</span>
+          <small>mm2/Tbps (~8.7x interposer efficiency edge)</small>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+        <div class="segmented" role="tablist" aria-label="Silicon IP category">
+          <button type="button" class="active" data-ip-cat="all">All (35)</button>
+          <button type="button" data-ip-cat="gpu_unit">GPU Units (10)</button>
+          <button type="button" data-ip-cat="pcie_phy">PCIe 4.0 / 5.0 (7)</button>
+          <button type="button" data-ip-cat="memory_phy">DDR / LPDDR / GDDR / HBM (12)</button>
+          <button type="button" data-ip-cat="d2d_ai">D2D & AI/NPU (6)</button>
+        </div>
+        <label class="field" style="min-width: 240px">
+          <input id="siliconSearch" type="search" placeholder="Filter chip, protocol, node..." />
+        </label>
+      </section>
+
+      <section class="page-section panel">
+        <div class="section-head">
+          <h2 id="siliconChartTitle">Memory & VRAM PHY Area per Data Bit</h2>
+        </div>
+        <div class="ranking-list" id="siliconChartList"></div>
+      </section>
+
+      <section class="page-section panel">
+        <div class="section-head">
+          <h2>Measured Silicon IP & GPU Blocks</h2>
+          <p id="siliconCount" class="mono">35 measured blocks</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Chip / Node</th>
+                <th>Functional Block</th>
+                <th class="numeric">Area (mm2)</th>
+                <th class="numeric">Normalized Metric</th>
+                <th>Scale / Bandwidth</th>
+                <th>Engineering Notes & Source</th>
+              </tr>
+            </thead>
+            <tbody id="siliconTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/process-data.js"></script>
+    <script src="assets/js/silicon-data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/silicon-pages.js"></script>
+  </body>
+</html>

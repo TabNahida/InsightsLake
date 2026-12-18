@@ -1,120 +1,174 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ranking | InsightsLake</title>
-    <meta name="description" content="Semiconductor process and library density ranking." />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process & SRAM Ranking | InsightsLake</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body data-page="ranking">
-    <a class="skip-link" href="#mainContent">Skip to content</a>
-    <div class="shell-grid" aria-hidden="true"></div>
-
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="InsightsLake">
-        <span class="brand-mark">IL</span>
-        <span>
-          <strong>InsightsLake</strong>
-          <small data-i18n="brand.subtitle">Process Intelligence</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a data-nav="home" data-i18n="nav.home" href="index.html">Overview</a>
-        <a data-nav="ranking" data-i18n="nav.ranking" href="ranking.html">Ranking</a>
-        <a data-nav="density" data-i18n="nav.density" href="density.html">Density</a>
-        <a data-nav="yield" data-i18n="nav.yield" href="yield.html">Yield</a>
-        <a data-nav="reports" data-i18n="nav.reports" href="reports.html">Reports</a>
-      </nav>
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="zh">中文</button>
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="mainContent" tabindex="-1">
-      <section class="page-hero">
-        <p class="eyebrow" data-i18n="ranking.eyebrow">PROCESS AND LIBRARY RANKING</p>
-        <h1 data-i18n="ranking.title">Density ranking</h1>
-        <p class="lead" data-i18n="ranking.lead">
-          Default ranking shows every row with available density data and automatically skips missing density values.
-        </p>
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="ranking.eyebrow">PROCESS AND LIBRARY RANKING</span>
+          <h1 data-i18n="ranking.title">Foundry Logic & SRAM Density Ranking</h1>
+          <p data-i18n="ranking.lead">
+            Click any bar or table row to inspect full CPP/CGP geometry, ideal vs macro SRAM density, review flags, and original public sources.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-sm" data-download="compare" download data-i18n="common.downloadCsv">Download v0.5.0 CSV</a>
+          <a class="btn btn-sm" href="density.html" data-i18n="nav.density">Density</a>
+        </div>
+      </div>
+
+      <section class="filter-bar">
+        <label class="field">
+          <span data-i18n="ranking.metric">Metric</span>
+          <select id="metricSelect">
+            <option value="logic">Logic density MTr/mm2</option>
+            <option value="sram">Comparable macro SRAM density Mb/mm2</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="ranking.foundry">Foundry</span>
+          <select id="foundryFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="ranking.process">Process family</span>
+          <select id="processFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="ranking.library">Library bucket</span>
+          <select id="libraryFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="ranking.confidence">Confidence</span>
+          <select id="confidenceFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="ranking.rows">Rows</span>
+          <select id="rowLimit">
+            <option value="all" data-i18n="ranking.allRows">All rows</option>
+            <option value="15">Top 15</option>
+            <option value="25">Top 25</option>
+            <option value="40">Top 40</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="ranking.search">Search</span>
+          <input id="rankingSearch" type="search" data-i18n-placeholder="common.searchPlaceholder" placeholder="Search node, foundry, library..." />
+        </label>
       </section>
 
-      <section class="workbench-band page-section">
-        <div class="control-rail ranking-controls">
-          <label>
-            <span data-i18n="ranking.metric">Metric</span>
-            <select id="metricSelect"></select>
-          </label>
-          <label>
-            <span data-i18n="ranking.foundry">Foundry</span>
-            <select id="foundryFilter"></select>
-          </label>
-          <label>
-            <span data-i18n="ranking.process">Process family</span>
-            <select id="processFilter"></select>
-          </label>
-          <label>
-            <span data-i18n="ranking.library">Library class</span>
-            <select id="libraryFilter"></select>
-          </label>
-          <label>
-            <span data-i18n="ranking.confidence">Confidence</span>
-            <select id="confidenceFilter"></select>
-          </label>
-          <label>
-            <span data-i18n="ranking.rows">Rows</span>
-            <select id="rowLimit">
-              <option value="all" data-i18n="ranking.allRows">All rows</option>
-              <option value="10">Top 10</option>
-              <option value="20">Top 20</option>
-              <option value="30">Top 30</option>
-            </select>
-          </label>
+      <section class="page-section panel">
+        <div class="section-head">
+          <h2 id="rankingTitle">Logic density ranking</h2>
+          <p id="rankingCount" class="mono">--</p>
         </div>
+        <p class="muted-note" style="margin-bottom: 12px" data-i18n="ranking.detailClickHint">
+          Click any row for full geometry, bitcell SRAM & source details
+        </p>
+        <div class="ranking-list" id="rankingList"></div>
+      </section>
 
-        <div class="ranking-layout">
-          <div class="rank-panel">
-            <div class="panel-head">
-              <h3 id="rankingTitle">Logic density ranking</h3>
-              <span id="rankingCount">--</span>
-            </div>
-            <div id="rankingList" class="ranking-list"></div>
-          </div>
-          <div class="table-panel">
-            <div class="panel-head">
-              <h3 data-i18n="ranking.tableTitle">Dataset rows</h3>
-              <span id="tableCount">--</span>
-            </div>
-            <div class="data-table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Foundry</th>
-                    <th>Node</th>
-                    <th>Library</th>
-                    <th>CPP</th>
-                    <th>Height</th>
-                    <th>Logic</th>
-                    <th>SRAM</th>
-                    <th>Confidence</th>
-                  </tr>
-                </thead>
-                <tbody id="dataTable"></tbody>
-              </table>
-            </div>
-          </div>
+      <section class="page-section panel">
+        <div class="section-head">
+          <h2 data-i18n="ranking.tableTitle">Full dataset table (click column headers to sort)</h2>
+          <p id="tableCount" class="mono">--</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort-key="foundry" data-i18n="ranking.thFoundry">Foundry</th>
+                <th class="sortable" data-sort-key="variant" data-i18n="ranking.thNode">Variant / Node</th>
+                <th class="sortable" data-sort-key="libraryClass" data-i18n="ranking.thLibrary">Library</th>
+                <th class="sortable numeric" data-sort-key="cpp" data-i18n="ranking.thCpp">CPP (nm)</th>
+                <th class="sortable numeric" data-sort-key="height" data-i18n="ranking.thHeight">Height (nm)</th>
+                <th class="sortable numeric" data-sort-key="logic" data-i18n="ranking.thLogic">Logic (MTr/mm2)</th>
+                <th class="sortable numeric" data-sort-key="sram" data-i18n="ranking.thSram">Macro SRAM (Mb/mm2)</th>
+                <th data-i18n="ranking.thConfidence">Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="dataTable"></tbody>
+          </table>
         </div>
       </section>
     </main>
 
+    <div class="modal-backdrop" id="processDetailModal" role="dialog" aria-modal="true" aria-labelledby="processDetailTitle">
+      <div class="modal-dialog modal-dialog-narrow">
+        <div class="modal-header">
+          <h2 id="processDetailTitle">Node details</h2>
+          <button type="button" class="btn btn-sm" data-modal-close data-i18n="common.close">Close</button>
+        </div>
+        <div class="modal-body" id="processDetailBody"></div>
+      </div>
+    </div>
+
     <footer class="site-footer">
-      <span>InsightsLake</span>
-      <span data-i18n="footer.note">Public-source estimates for process comparison and early planning.</span>
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
     </footer>
 
     <script src="assets/js/process-data.js"></script>
-    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/app.js"></script>
   </body>
 </html>

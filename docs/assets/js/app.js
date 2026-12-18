@@ -1,12 +1,15 @@
 const SITE_CONFIG = Object.freeze({
-  currentVersion: "v0.4.2",
-  dataUrl: "assets/data/cgp_ch_density_sram_compare_v0_4_2.csv",
+  currentVersion: "v0.5.0",
+  dataUrl: "assets/data/cgp_ch_density_sram_compare_v0_5_0.csv",
   downloads: Object.freeze({
-    compare: "assets/data/cgp_ch_density_sram_compare_v0_4_2.csv",
-    quality: "assets/data/data_quality_report_v0_4_2.csv",
-    metrics: "assets/data/derived_metrics_v0_4_2.csv",
-    observations: "assets/data/process_observations_v0_4_2.csv",
-    sources: "assets/data/raw_sources_v0_4_2.csv",
+    compare: "assets/data/cgp_ch_density_sram_compare_v0_5_0.csv",
+    quality: "assets/data/data_quality_report_v0_5_0.csv",
+    metrics: "assets/data/derived_metrics_v0_5_0.csv",
+    observations: "assets/data/process_observations_v0_5_0.csv",
+    sources: "assets/data/raw_sources_v0_5_0.csv",
+    dieshots: "assets/data/dieshots_v0_5_0.csv",
+    cpuPpa: "assets/data/cpu_ppa_v0_5_0.csv",
+    siliconIp: "assets/data/silicon_ip_gpu_v0_5_0.csv",
     legacyWorkbook: "assets/data/foundry_process_density_public_v0_3.xlsx",
   }),
   githubUrl: "https://github.com/TabNahida",
@@ -35,203 +38,495 @@ const LOGICFOLDING_MAX_RENDERED_FULL_DIES = 2500;
 
 const I18N = {
   en: {
-    "brand.subtitle": "Process Intelligence",
+    "brand.subtitle": "Silicon & Process Lab",
     "nav.home": "Overview",
-    "nav.ranking": "Ranking",
+    "nav.ranking": "Process",
     "nav.density": "Density",
     "nav.yield": "Yield",
-    "nav.reports": "Reports",
+    "nav.dieshots": "Die Shots",
+    "nav.ppa": "CPU PPA",
+    "nav.silicon": "GPU & IP",
+    "nav.articles": "Articles",
+    "nav.reports": "Data",
     "common.downloadXlsx": "Download XLSX",
-    "common.downloadCsv": "Download v0.4.2 CSV",
-    "common.dataQualityCsv": "Data quality v0.4.2 CSV",
+    "common.downloadCsv": "Download v0.5.0 CSV",
+    "common.dataQualityCsv": "Data quality v0.5.0 CSV",
     "common.records": "{count} records",
     "common.rows": "{count} rows",
     "common.unlabeled": "Unlabeled",
     "common.noMatches": "No matching data",
     "common.dataLoadError": "Data could not be loaded. Check that the CSV asset exists.",
-    "home.eyebrow": "PUBLIC FOUNDRY DATASET",
-    "home.title": "Process Density and Library Analytics",
+    "common.close": "Close",
+    "common.openSource": "Open original source",
+    "common.searchPlaceholder": "Search node, foundry, library...",
+    "home.eyebrow": "SILICON PROCESS, DIE SHOTS & PPA LAB",
+    "home.title": "Semiconductor Process, Die Shots, and PPA Intelligence",
     "home.lead":
-      "A static analysis console for the v0.4.2 public semiconductor process dataset, combining logic density, SRAM bitcell, CPP/CGP, cell height, and source confidence.",
-    "home.viewRanking": "Open ranking",
-    "home.snapshotEyebrow": "FOUNDRY SNAPSHOT",
-    "home.snapshotTitle": "Public sample coverage",
-    "home.viewReports": "View source reports",
+      "Public foundry node analytics updated to v0.5.0 (N2, A16, A14, 18A, 14A, SF2), paired with 82 visually audited multi-source die shots (Kurnal, Fritzchens Fritz, Siliconpr0n, ZeptoBars), 54 CPU single-core PPA variants, GPU/PCIe/DDR/HBM IP sizing, and original deep dives.",
+    "home.viewRanking": "Explore process ranking",
+    "home.viewDieshots": "Browse 82 die shots",
+    "home.viewPpa": "Open CPU PPA lab",
+    "home.modulesTitle": "Research Modules",
+    "home.modulesLead": "Jump directly into interactive calculators, floorplan inspection, or analytical write-ups.",
+    "home.modProcessMeta": "v0.5.0 | 62 NODES",
+    "home.modDieshotsMeta": "10 SOURCES | 82 AUDITED SHOTS",
+    "home.modPpaMeta": "54 VARIANTS | BEST / ARCH",
+    "home.modSiliconMeta": "35 BLOCKS | GPU / PCIe / HBM",
+    "home.modYieldMeta": "300MM WAFER & 3D STACK",
+    "home.modArticlesMeta": "5 BILINGUAL ESSAYS",
+    "home.modProcessTitle": "Process & SRAM Ranking",
+    "home.modProcessDesc": "Compare 62 foundry nodes across logic density, comparable macro SRAM density, CPP/CGP, and source confidence.",
+    "home.modDieshotsTitle": "Multi-Source Die Shot Gallery",
+    "home.modDieshotsDesc": "82 visually audited top-down silicon captures across 10 creators with same-chip source switching, floorplan overlays, and mm2 ruler.",
+    "home.modPpaTitle": "CPU Single-Core PPA Lab",
+    "home.modPpaDesc": "54 real backend & cache variants across Only L1, With L2, and With L3 areas, best-per-arch scatter mode, and iso-node normalization.",
+    "home.modSiliconTitle": "GPU & Silicon IP Sizing",
+    "home.modSiliconDesc": "35 measured blocks covering GPU compute units (SM/WGP/Xe2/AGX), PCIe 4.0/5.0, DDR5/LPDDR5X/GDDR7/HBM3, and UCIe/UltraFusion.",
+    "home.modYieldTitle": "Wafer & 3D LogicFolding Yield",
+    "home.modYieldDesc": "300mm wafer cut maps, stepper reticle packing, Negative Binomial defect clustering, and multi-layer 3D hybrid bonding economics.",
+    "home.modArticlesTitle": "Research Notes & Essays",
+    "home.modArticlesDesc": "Original bilingual technical articles explaining core boundary inversions, the analog I/O area cliff, and the 2nm SRAM breakthrough.",
+    "home.openModule": "Open module",
+    "home.snapshotTitle": "Public foundry coverage (v0.5.0)",
+    "home.viewReports": "View all CSV exports",
     "home.foundryCard": "{count} records | best {density} MTr/mm2 | review {review}",
-    "kpi.records": "records",
+    "home.featuredArticlesTitle": "Featured Research Notes",
+    "home.viewAllArticles": "Read all 5 articles",
+    "kpi.records": "process nodes",
     "kpi.foundries": "foundries",
-    "kpi.bestLogic": "best logic MTr/mm2",
-    "kpi.bestSram": "best SRAM Mb/mm2",
+    "kpi.bestLogic": "peak logic MTr/mm2",
+    "kpi.bestSram": "peak SRAM Mb/mm2",
+    "kpi.dieshots": "verified die shots",
+    "kpi.cpuCores": "CPU cores measured",
     "ranking.eyebrow": "PROCESS AND LIBRARY RANKING",
-    "ranking.title": "Density ranking",
+    "ranking.title": "Foundry Logic & SRAM Density Ranking",
     "ranking.lead":
-      "Default ranking shows every row with available density data and automatically skips missing density values.",
+      "Click any bar or table row to inspect full CPP/CGP geometry, ideal vs macro SRAM density, review flags, and original public sources.",
     "ranking.metric": "Metric",
     "ranking.foundry": "Foundry",
     "ranking.process": "Process family",
     "ranking.library": "Library bucket",
     "ranking.confidence": "Confidence",
     "ranking.rows": "Rows",
+    "ranking.search": "Search",
     "ranking.allRows": "All rows",
     "ranking.allFoundries": "All foundries",
     "ranking.allProcesses": "All process families",
     "ranking.allLibraries": "All library buckets",
     "ranking.allConfidence": "All confidence levels",
-    "ranking.tableTitle": "Dataset rows",
+    "ranking.tableTitle": "Full dataset table (click column headers to sort)",
     "ranking.count": "{shown} shown / {total} available",
-    "metric.logic": "Logic density MTr/mm2",
-    "metric.sram": "Ideal SRAM density Mb/mm2",
+    "ranking.thFoundry": "Foundry",
+    "ranking.thNode": "Variant / Node",
+    "ranking.thLibrary": "Library",
+    "ranking.thCpp": "CPP (nm)",
+    "ranking.thHeight": "Height (nm)",
+    "ranking.thLogic": "Logic (MTr/mm2)",
+    "ranking.thSram": "Macro SRAM (Mb/mm2)",
+    "ranking.thConfidence": "Confidence",
+    "ranking.detailClickHint": "Click any row for full geometry, bitcell SRAM & source details",
+    "metric.logic": "Logic (MTr/mm2)",
+    "metric.sram": "Macro SRAM (Mb/mm2)",
     "metricTitle.logic": "Logic density ranking",
-    "metricTitle.sram": "Ideal SRAM density ranking",
+    "metricTitle.sram": "Comparable macro SRAM density ranking",
     "quality.review": "Review",
     "density.eyebrow": "DENSITY CALCULATOR",
-    "density.title": "Estimate logic and SRAM density",
+    "density.title": "Estimate Logic & SRAM Macro Density",
     "density.lead":
-      "Start from a public sample or enter CPP/CGP and cell height directly to compare estimated density with a target.",
+      "Start from any v0.5.0 public sample or enter CPP/CGP, cell height, and 6T SRAM bitcell area to model both theoretical bitcell ceiling and realistic macro density.",
     "density.reference": "Reference sample",
     "density.scale": "Library scale factor",
-    "density.target": "Target logic density",
+    "density.target": "Target logic density (MTr/mm2)",
+    "density.sramCell": "6T SRAM bitcell area (um2)",
+    "density.sramEff": "SRAM macro array efficiency (%)",
     "density.estimatedLogic": "Estimated logic density",
-    "density.idealSram": "Ideal SRAM density",
+    "density.idealSram": "Ideal bitcell SRAM",
+    "density.macroSram": "Estimated macro SRAM",
     "density.targetGap": "Target gap",
-    "density.formulaSdb": "Bohr NAND2/SFF mix, break extra 0 CPP x library scale",
-    "density.formulaDdb": "Bohr NAND2/SFF mix, break extra 1 CPP x library scale",
-    "density.nearest": "Nearest sample: {foundry} {node}",
-    "density.nearestDetail": "{density} MTr/mm2, delta {diff} MTr/mm2",
-    "density.waiting": "Waiting for valid parameters",
-    "yield.eyebrow": "YIELD ANALYZER",
-    "yield.title": "Model die yield and wafer output",
+    "density.formulaSdb": "Bohr NAND2/SFF mix (SDB: 0 extra CPP) x library scale",
+    "density.formulaDdb": "Bohr NAND2/SFF mix (DDB: +1 extra CPP) x library scale",
+    "density.nearest": "Nearest public node: {foundry} {node}",
+    "density.nearestDetail": "{density} MTr/mm2 | delta {diff} MTr/mm2",
+    "density.waiting": "Enter valid CPP and cell height to calculate",
+    "yield.eyebrow": "WAFER & RETICLE YIELD ANALYZER",
+    "yield.title": "300mm Wafer Yield & Reticle Packing Simulator",
     "yield.lead":
-      "Compare common yield models and inspect a wafer cut map that shows gross dies, good dies, and defect losses.",
-    "yield.dieWidth": "Die width mm",
-    "yield.dieHeight": "Die height mm",
+      "Model die yield with Poisson, Murphy, or Negative Binomial clustering, inspect reticle exposure packing, and estimate cost per good die.",
+    "yield.logicFoldingCta": "Open 3D LogicFolding Yield Simulator",
+    "yield.secDie": "Die & Scribe Geometry",
+    "yield.secDefect": "Defect & Yield Model",
+    "yield.secWafer": "Wafer & Cost",
+    "yield.secReticle": "Lithography Reticle",
+    "yield.dieWidth": "Die width (mm)",
+    "yield.dieHeight": "Die height (mm)",
+    "yield.scribeX": "Scribe X (mm)",
+    "yield.scribeY": "Scribe Y (mm)",
+    "yield.defectDensity": "Defect density D0 (/cm2)",
+    "yield.model": "Yield model",
     "yield.alpha": "Clustering alpha",
+    "yield.waferDiameter": "Wafer diameter (mm)",
+    "yield.edgeLoss": "Edge exclusion (mm)",
+    "yield.notchKeepOut": "Notch keep-out (mm)",
+    "yield.substrateCost": "Wafer cost (USD)",
     "yield.wafersPerMonth": "Wafers per month",
+    "yield.reticleWidth": "Reticle width (mm)",
+    "yield.reticleHeight": "Reticle height (mm)",
+    "yield.halfField": "Half-field High-NA exposure (halves longer side)",
+    "yield.autoReticle": "Auto-center reticle offset",
+    "yield.offsetX": "Reticle offset X (mm)",
+    "yield.offsetY": "Reticle offset Y (mm)",
+    "yield.showGrid": "Show reticle shot grid on wafer",
+    "yield.showBg": "Show reticle field backdrop",
+    "yield.kpiYield": "Die yield",
+    "yield.kpiGross": "Gross printable dies",
+    "yield.kpiGood": "Good dies / wafer",
+    "yield.kpiMonthly": "Monthly good dies",
+    "yield.statFull": "Full printable",
+    "yield.statDefect": "Defective",
+    "yield.statPartial": "Edge / partial",
+    "yield.statExcluded": "No-print shot",
+    "yield.statCost": "Cost / good die",
+    "yield.statWaferArea": "Wafer area",
+    "yield.statDieArea": "Printable die area",
+    "yield.statWaste": "Unusable area",
     "yield.waferTitle": "Wafer cut map",
+    "yield.reticleTitle": "Reticle Exposure Packing",
+    "yield.reticleLead": "Automatically tests 0 deg and 90 deg die orientation inside the scanner exposure field.",
+    "yield.reticleDies": "Dies per reticle shot",
+    "yield.reticleUtil": "Reticle utilization",
     "yield.goodLegend": "good die",
     "yield.badLegend": "defect loss",
     "yield.edgeLegend": "wafer edge",
     "yield.noPrintLegend": "no-print shot",
     "yield.mapStats": "die {width} x {height} mm | area {area} mm2 | gross {gross} | good {good} | defect {bad} | edge {edge} | no-print {noPrint}",
-    "reports.eyebrow": "SOURCE REPORTS",
-    "reports.title": "Reports and data exports",
-    "reports.lead": "Download the v0.4.2 normalized CSV exports used by the interactive pages.",
+    "lf.eyebrow": "3D HYBRID BONDING YIELD",
+    "lf.title": "3D LogicFolding Stack Yield Simulator",
+    "lf.lead":
+      "Evaluate multi-layer 3D vertical stacking where per-layer silicon yields and hybrid-bonding interface yields multiply across the stack.",
+    "lf.backYield": "Back to 2D Wafer Yield",
+    "lf.layerCount": "Stacked layers (2 - 8)",
+    "lf.layerSettings": "Per-Layer Silicon Defect Parameters",
+    "lf.bondSettings": "Inter-Layer Hybrid Bonding Yield",
+    "lf.kpiStackYield": "Composite stack yield",
+    "lf.kpiStackGood": "Good stacks / wafer set",
+    "lf.kpiBondYield": "Combined bonding yield",
+    "lf.kpiStackCost": "Silicon cost / good stack",
+    "lf.stackCanvasTitle": "3D Stacked Wafer Cut Map",
+    "lf.viewStack3d": "3D Multi-Wafer Stack",
+    "lf.viewComposite": "Composite Defect Map",
+    "lf.tiltLabel": "3D Tilt",
+    "lf.layerLabel": "Layer {n}",
+    "lf.bondLabel": "Bond {n} yield %",
+    "dieshots.eyebrow": "OPEN-LICENSE SILICON ARCHIVE",
+    "dieshots.title": "Curated Die Shot Gallery & Floorplan Ruler",
+    "dieshots.lead":
+      "82 visually audited, true top-down silicon die photographs from 10 creators (Kurnal Insights, Fritzchens Fritz, Siliconpr0n, ZeptoBars, Pauli Rautakorpi, and more). Click any shot to compare same-chip sources, inspect floorplans, or measure real mm2 area.",
+    "dieshots.vendor": "Vendor",
+    "dieshots.category": "Category",
+    "dieshots.artist": "Source / Creator",
+    "dieshots.search": "Search",
+    "dieshots.sectionTitle": "Visually Audited Multi-Source Silicon Captures",
+    "dieshots.modeMeasure": "Measure mm2",
+    "dieshots.modePan": "Pan View",
+    "dieshots.overlay": "Floorplan Overlay",
+    "ppa.eyebrow": "CPU MICROARCHITECTURE BENCHMARK LAB",
+    "ppa.title": "CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC2017 PPA",
+    "ppa.lead":
+      "All 54 measured backend & cache variants (across 27 microarchitectures) computed in full below. Scatter plot defaults to the strongest representative per microarchitecture to avoid backend distortion, with one-click switching to all variants.",
+    "ppa.boundary": "Core Area Definition",
+    "ppa.norm": "Process Scaling Mode",
+    "ppa.raw": "Raw Silicon",
+    "ppa.iso": "Iso-Node",
+    "ppa.chartScope": "Chart Scope",
+    "ppa.scopeBestArch": "Best / Arch",
+    "ppa.scopeBestVendor": "Best / Vendor",
+    "ppa.scopeAll": "All Variants",
+    "ppa.targetNode": "Target Node",
+    "ppa.benchmark": "Benchmark",
+    "ppa.chartAxes": "Chart Axes",
+    "ppa.vendor": "Vendor",
+    "ppa.coreType": "Core Type",
+    "ppa.kpiTopScore": "Peak Score",
+    "ppa.kpiAreaEff": "Best Area Efficiency (Perf / mm2)",
+    "ppa.kpiPowerEff": "Best Power Efficiency (SPECint / W)",
+    "ppa.kpiSmallest": "Smallest Effective Area",
+    "silicon.eyebrow": "GPU, PCIe, DDR & HBM SILICON SIZING",
+    "silicon.title": "GPU Compute Units & High-Speed Silicon IP Measurements",
+    "silicon.lead":
+      "35 measured die blocks comparing GPU compute tiles (SM/WGP/Xe2/AGX), AI NPUs, PCIe 4.0/5.0 SerDes, DDR4/DDR5/LPDDR/GDDR/HBM3 PHYs, and D2D interconnects.",
+    "articles.eyebrow": "TECHNICAL RESEARCH NOTES",
+    "articles.title": "Silicon Measurements & Architecture Deep Dives",
+    "articles.lead":
+      "Original technical essays unpacking surprising die-shot measurements, core boundary inversions, the analog I/O scaling wall, and 2nm process physics.",
+    "reports.eyebrow": "SOURCE REPORTS & OPEN EXPORTS",
+    "reports.title": "v0.5.0 Datasets, Attribution & Downloads",
+    "reports.lead": "Download every normalized CSV file powering InsightsLake v0.5.0 across process nodes, die shots, CPU PPA, and silicon IP.",
     "reports.xlsxDesc": "Legacy v0.3 workbook with foundry sheets, comparison views, source index, and dashboard.",
-    "reports.csvDesc": "Primary v0.4.2 CGP / cell-height / density / SRAM dataset.",
-    "reports.qualityDesc": "Data quality summary with coverage counts and records marked for review.",
+    "reports.csvDesc": "Primary v0.5.0 CGP / cell-height / logic density / comparable macro SRAM dataset (62 rows).",
+    "reports.qualityDesc": "Data quality summary with coverage counts and records flagged for review.",
     "reports.metricsDesc": "Derived density and SRAM calculations with formula inputs and assumptions.",
-    "reports.observationsDesc": "Normalized process observations before derived metrics are attached.",
-    "reports.sourcesDesc": "Raw public source index used by the v0.4.2 report.",
-    "reports.updateEyebrow": "LATEST UPDATE",
-    "reports.updateTitle": "release summary",
-    "reports.updateLead": "Short release notes for the current public dataset refresh.",
-    "reports.updateItem1": "Main dataset coverage increases from 72 to 75 rows.",
-    "reports.updateItem2": "Raw source coverage expands from 60 to 64 entries.",
-    "reports.updateItem3": "N2 is split into official generic and leaked HD comparison rows, and the Intel 18A HD comparison density is corrected.",
-    "reports.updateItem4": "Rapidus 2HP official and leaked comparison rows are added to the compact public dataset.",
+    "reports.observationsDesc": "Normalized process observations (82 rows) before derived metrics are attached.",
+    "reports.sourcesDesc": "Raw public source index (69 entries) citing IEDM, VLSI, foundry disclosures, and analyses.",
+    "reports.dieshotsDesc": "Complete catalog of 32 verified open-license die shots with area dimensions, photographer credits, and source URLs.",
+    "reports.cpuPpaDesc": "26 CPU microarchitectures with Only L1 / With L2 / With L3 area measurements, SPEC CPU 2017 1T scores, power, and node density.",
+    "reports.siliconIpDesc": "35 GPU compute unit, AI NPU, PCIe 4.0/5.0 PHY, DDR/LPDDR/GDDR/HBM3 PHY, and D2D interconnect measurements.",
+    "reports.updateEyebrow": "RELEASE NOTES v0.5.0",
+    "reports.updateTitle": "What changed in v0.5.0",
+    "reports.updateLead": "Major 2026 platform refresh spanning updated 2nm/1.4nm process nodes, verified die photography, CPU PPA, and silicon IP sizing.",
+    "reports.updateItem1": "Added 2025-2026 foundry roadmap updates: TSMC A14 (0.017 um2 SRAM / ~48 Mb/mm2), TSMC A16 SPR, TSMC N2P, Intel 18A-P (backside NBL SRAM shrink), Intel 14A PowerDirect, Samsung SF2P, and SMIC N+2/N+3 entries.",
+    "reports.updateItem2": "Fixed SRAM ranking methodology to rank strictly on comparable macro density (sram_density_compare_mb_mm2) while preserving bitcell area and ideal ceiling in the node detail inspector.",
+    "reports.updateItem3": "Launched 4 new research modules: 32-image Curated Die Shot Gallery with interactive mm2 ruler, 26-core CPU PPA Lab (Only L1 / With L2 / With L3 + iso-node scaling), 35-block GPU & IP Analyzer, and 5 bilingual technical essays.",
+    "reports.updateItem4": "Rebuilt the UI with a unified Dark + Light theme system, fixed density/yield/LogicFolding calculator edge cases, and completed full EN/ZH localization.",
     "reports.githubCta": "Visit GitHub profile",
-    "footer.note": "Public-source estimates for process comparison and early planning.",
+    "footer.note": "Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.",
   },
   zh: {
-    "brand.subtitle": "工艺情报",
+    "brand.subtitle": "硅片与工艺实验室",
     "nav.home": "概览",
-    "nav.ranking": "排行",
+    "nav.ranking": "工艺排行",
     "nav.density": "密度计算",
     "nav.yield": "良率分析",
-    "nav.reports": "报告",
-    "common.downloadXlsx": "下载 XLSX",
-    "common.downloadCsv": "下载 v0.4.2 CSV",
-    "common.dataQualityCsv": "下载 v0.4.2 数据质量 CSV",
+    "nav.dieshots": "Die Shot",
+    "nav.ppa": "CPU PPA",
+    "nav.silicon": "GPU与IP",
+    "nav.articles": "专栏文章",
+    "nav.reports": "数据导出",
+    "common.downloadXlsx": "下载旧版 XLSX",
+    "common.downloadCsv": "下载 v0.5.0 主表 CSV",
+    "common.dataQualityCsv": "下载 v0.5.0 质量报告 CSV",
     "common.records": "{count} 条记录",
     "common.rows": "{count} 行",
     "common.unlabeled": "未标注",
-    "common.noMatches": "没有匹配数据",
+    "common.noMatches": "没有匹配的数据",
     "common.dataLoadError": "数据加载失败，请确认 CSV 资产存在。",
-    "home.eyebrow": "PUBLIC FOUNDRY DATASET",
-    "home.title": "工艺密度与库选型分析台",
-    "home.lead": "面向 v0.4.2 公开工艺数据的静态分析网站，聚合逻辑密度、SRAM bitcell、CPP/CGP、cell height 与资料置信度。",
-    "home.viewRanking": "查看排行",
-    "home.snapshotEyebrow": "FOUNDRY SNAPSHOT",
-    "home.snapshotTitle": "公开样本覆盖",
-    "home.viewReports": "查看来源报告",
+    "common.close": "关闭",
+    "common.openSource": "查看原始出处",
+    "common.searchPlaceholder": "搜索节点、代工厂、单元库...",
+    "home.eyebrow": "半导体工艺 · DIE SHOT · PPA 研究平台",
+    "home.title": "先进制程、真实 Die Shot 与芯片 PPA 分析台",
+    "home.lead":
+      "聚合 v0.5.0 最新公开制程数据（涵盖 N2、A16、A14、Intel 18A/14A、Samsung SF2），收录 82 张经逐张视觉审核的多源顶视 Die Shot（涵盖 Kurnal、Fritzchens Fritz、Siliconpr0n、ZeptoBars 等），以及 54 款多后端/多缓存 CPU PPA、GPU/PCIe/DDR/HBM IP 实测与原创专栏。",
+    "home.viewRanking": "浏览工艺天梯榜",
+    "home.viewDieshots": "查看 82 张 Die Shot",
+    "home.viewPpa": "打开 CPU PPA 实验室",
+    "home.modulesTitle": "核心研究模块",
+    "home.modulesLead": "直达交互式仿真工具、硅片显微测绘与深度技术对比专栏。",
+    "home.modProcessMeta": "v0.5.0 | 62 个节点",
+    "home.modDieshotsMeta": "10 大图源 | 82 张实拍",
+    "home.modPpaMeta": "54 款变体 | 各微架构最优",
+    "home.modSiliconMeta": "35 项 | GPU / PCIe / HBM",
+    "home.modYieldMeta": "300mm 晶圆与 3D 堆叠",
+    "home.modArticlesMeta": "5 篇双语深度专栏",
+    "home.modProcessTitle": "制程逻辑与 SRAM 天梯榜",
+    "home.modProcessDesc": "对比 62 个公开工艺节点的逻辑密度、可比 SRAM 宏密度、CPP/CGP 几何参数与资料置信度。",
+    "home.modDieshotsTitle": "多源精选 Die Shot 图库",
+    "home.modDieshotsDesc": "收录 82 张经人工复核的纯正顶视 Die Shot（含 Kurnal、Fritzchens Fritz 等），支持同芯片多源切换、区划标注与交互 mm2 标尺。",
+    "home.modPpaTitle": "CPU 单核面积与 PPA 实验室",
+    "home.modPpaDesc": "全量计算 54 款多后端/多缓存芯片变体的 Only L1 / With L2 / With L3 面积与 SPEC2017 PPA，散点图默认展示各微架构最优代表。",
+    "home.modSiliconTitle": "GPU 与高速 IP 面积测绘",
+    "home.modSiliconDesc": "实测 35 项芯片核心模块：GPU SM/WGP/Xe2/AGX、AI NPU、PCIe 4.0/5.0、DDR5/LPDDR5X/GDDR7/HBM3 与 UCIe。",
+    "home.modYieldTitle": "晶圆切割与 3D LogicFolding 良率",
+    "home.modYieldDesc": "300mm 晶圆良率仿真、光罩曝光步进排布、负二项缺陷聚类及多层 3D 混合键合良率经济学建模。",
+    "home.modArticlesTitle": "深度测绘与对比专栏",
+    "home.modArticlesDesc": "5 篇原创双语技术长文，深度解析单核口径反转、高速模拟面积黑洞、2nm SRAM 破壁与 GPU 架构演进。",
+    "home.openModule": "进入模块",
+    "home.snapshotTitle": "各代工厂公开样本覆盖 (v0.5.0)",
+    "home.viewReports": "查看全部数据导出",
     "home.foundryCard": "{count} 条记录 | 最高 {density} MTr/mm2 | 复核 {review}",
-    "kpi.records": "记录",
-    "kpi.foundries": "厂商",
-    "kpi.bestLogic": "最高逻辑 MTr/mm2",
-    "kpi.bestSram": "最高 SRAM Mb/mm2",
-    "ranking.eyebrow": "PROCESS AND LIBRARY RANKING",
-    "ranking.title": "密度排行",
-    "ranking.lead": "默认展示所有有密度数据的行，并自动忽略缺失密度的样本。",
-    "ranking.metric": "指标",
-    "ranking.foundry": "厂商",
+    "home.featuredArticlesTitle": "精选深度专栏",
+    "home.viewAllArticles": "阅读全部 5 篇文章",
+    "kpi.records": "制程节点",
+    "kpi.foundries": "晶圆代工厂",
+    "kpi.bestLogic": "峰值逻辑 MTr/mm2",
+    "kpi.bestSram": "峰值 SRAM Mb/mm2",
+    "kpi.dieshots": "实拍 Die Shot",
+    "kpi.cpuCores": "实测 CPU 核心",
+    "ranking.eyebrow": "制程与单元库天梯榜",
+    "ranking.title": "代工厂逻辑密度与 SRAM 宏密度排行",
+    "ranking.lead": "点击任意柱状图或数据行，即可展开该节点的完整 CPP/CGP 几何参数、位单元与可比宏 SRAM 密度、复核说明及公开来源链接。",
+    "ranking.metric": "排序指标",
+    "ranking.foundry": "代工厂",
     "ranking.process": "工艺族",
-    "ranking.library": "库类型归类",
+    "ranking.library": "单元库归类",
     "ranking.confidence": "置信度",
-    "ranking.rows": "行数",
+    "ranking.rows": "显示行数",
+    "ranking.search": "关键词检索",
     "ranking.allRows": "全部显示",
     "ranking.allFoundries": "全部厂商",
     "ranking.allProcesses": "全部工艺族",
-    "ranking.allLibraries": "全部库类型归类",
+    "ranking.allLibraries": "全部库类型",
     "ranking.allConfidence": "全部置信度",
-    "ranking.tableTitle": "样本明细",
+    "ranking.tableTitle": "完整样本明细（点击表头可排序）",
     "ranking.count": "显示 {shown} / 可用 {total}",
-    "metric.logic": "逻辑密度 MTr/mm2",
-    "metric.sram": "SRAM 理想密度 Mb/mm2",
+    "ranking.thFoundry": "厂商",
+    "ranking.thNode": "节点 / 变体",
+    "ranking.thLibrary": "库类型",
+    "ranking.thCpp": "CPP (nm)",
+    "ranking.thHeight": "单元高度 (nm)",
+    "ranking.thLogic": "逻辑密度 (MTr/mm2)",
+    "ranking.thSram": "可比宏 SRAM (Mb/mm2)",
+    "ranking.thConfidence": "置信度",
+    "ranking.detailClickHint": "点击任意行查看完整工艺参数、SRAM 口径与来源链接",
+    "metric.logic": "逻辑密度 (MTr/mm2)",
+    "metric.sram": "可比宏 SRAM (Mb/mm2)",
     "metricTitle.logic": "逻辑密度排行",
-    "metricTitle.sram": "SRAM 理想密度排行",
+    "metricTitle.sram": "可比 SRAM 宏密度排行",
     "quality.review": "需复核",
-    "density.eyebrow": "DENSITY CALCULATOR",
-    "density.title": "估算逻辑与 SRAM 密度",
-    "density.lead": "从公开样本开始，或直接输入 CPP/CGP 与 cell height，将估算密度与目标值对比。",
-    "density.reference": "参考样本",
+    "density.eyebrow": "工艺密度计算器",
+    "density.title": "逻辑密度与 SRAM 宏密度估算",
+    "density.lead": "选择任意 v0.5.0 公开样本，或直接输入 CPP/CGP、单元高度与 6T SRAM 位单元面积，同时估算理论位单元极限与实际阵列宏密度。",
+    "density.reference": "参考样本预设",
     "density.scale": "库缩放系数",
-    "density.target": "目标逻辑密度",
+    "density.target": "目标逻辑密度 (MTr/mm2)",
+    "density.sramCell": "6T SRAM 位单元面积 (um2)",
+    "density.sramEff": "SRAM 宏阵列效率 (%)",
     "density.estimatedLogic": "估算逻辑密度",
-    "density.idealSram": "SRAM 理想密度",
+    "density.idealSram": "理想位单元 SRAM",
+    "density.macroSram": "估算实际宏 SRAM",
     "density.targetGap": "目标差距",
-    "density.formulaSdb": "Bohr NAND2/SFF 混合公式，break extra 0 CPP x 库缩放系数",
-    "density.formulaDdb": "Bohr NAND2/SFF 混合公式，break extra 1 CPP x 库缩放系数",
-    "density.nearest": "接近样本：{foundry} {node}",
-    "density.nearestDetail": "{density} MTr/mm2，差值 {diff} MTr/mm2",
-    "density.waiting": "等待有效参数",
-    "yield.eyebrow": "YIELD ANALYZER",
-    "yield.title": "良率与晶圆产出建模",
-    "yield.lead": "对比常见良率模型，并通过晶圆切割示意图查看 gross die、good die 与 defect loss。",
-    "yield.dieWidth": "芯片宽度 mm",
-    "yield.dieHeight": "芯片高度 mm",
+    "density.formulaSdb": "Bohr NAND2/SFF 混合公式（单扩散断点 SDB：0 额外 CPP）x 库缩放系数",
+    "density.formulaDdb": "Bohr NAND2/SFF 混合公式（双扩散断点 DDB：+1 额外 CPP）x 库缩放系数",
+    "density.nearest": "最接近的公开节点：{foundry} {node}",
+    "density.nearestDetail": "{density} MTr/mm2 | 差值 {diff} MTr/mm2",
+    "density.waiting": "请输入有效的 CPP 与单元高度",
+    "yield.eyebrow": "晶圆良率与光罩排布仿真",
+    "yield.title": "300mm 晶圆良率与光罩步进分析器",
+    "yield.lead": "支持泊松、Murphy 与负二项聚类良率模型，实时计算光罩单次曝光排布、晶圆有效切割数及单颗良品成本。",
+    "yield.logicFoldingCta": "打开 3D LogicFolding 堆叠良率模拟器",
+    "yield.secDie": "芯片尺寸与切割道",
+    "yield.secDefect": "缺陷密度与良率模型",
+    "yield.secWafer": "晶圆规格与成本",
+    "yield.secReticle": "光刻光罩参数",
+    "yield.dieWidth": "芯片宽度 (mm)",
+    "yield.dieHeight": "芯片高度 (mm)",
+    "yield.scribeX": "X 切割道 (mm)",
+    "yield.scribeY": "Y 切割道 (mm)",
+    "yield.defectDensity": "缺陷密度 D0 (/cm2)",
+    "yield.model": "良率模型",
     "yield.alpha": "聚集参数 alpha",
-    "yield.wafersPerMonth": "月投片",
-    "yield.waferTitle": "晶圆切割示意图",
+    "yield.waferDiameter": "晶圆直径 (mm)",
+    "yield.edgeLoss": "边缘去除宽度 (mm)",
+    "yield.notchKeepOut": "定位槽禁区 (mm)",
+    "yield.substrateCost": "单片晶圆成本 (USD)",
+    "yield.wafersPerMonth": "月投片量 (片)",
+    "yield.reticleWidth": "光罩宽度 (mm)",
+    "yield.reticleHeight": "光罩高度 (mm)",
+    "yield.halfField": "High-NA 半视场曝光（长边减半）",
+    "yield.autoReticle": "自动居中光罩偏移",
+    "yield.offsetX": "光罩偏移 X (mm)",
+    "yield.offsetY": "光罩偏移 Y (mm)",
+    "yield.showGrid": "在晶圆图上叠加光罩网格",
+    "yield.showBg": "显示光罩曝光底框",
+    "yield.kpiYield": "单芯片良率",
+    "yield.kpiGross": "有效毛芯片数",
+    "yield.kpiGood": "单片良品芯片",
+    "yield.kpiMonthly": "月度良品产出",
+    "yield.statFull": "完整可印刷",
+    "yield.statDefect": "缺陷损失",
+    "yield.statPartial": "边缘残片",
+    "yield.statExcluded": "未曝光区域",
+    "yield.statCost": "单颗良品成本",
+    "yield.statWaferArea": "晶圆总面积",
+    "yield.statDieArea": "有效芯片总面积",
+    "yield.statWaste": "不可用面积",
+    "yield.waferTitle": "晶圆切割与缺陷分布图",
+    "yield.reticleTitle": "光罩曝光视场排布",
+    "yield.reticleLead": "自动测试 0 度与 90 度旋转排布，在步进光刻机光罩视场内寻求最高利用率。",
+    "yield.reticleDies": "单次曝光芯片数",
+    "yield.reticleUtil": "光罩面积利用率",
     "yield.goodLegend": "良品 die",
     "yield.badLegend": "缺陷损失",
     "yield.edgeLegend": "晶圆边界",
     "yield.noPrintLegend": "未曝光 shot",
-    "yield.mapStats": "die {width} x {height} mm | 面积 {area} mm2 | gross {gross} | 良品 {good} | 缺陷 {bad} | 边缘 {edge} | 未曝光 {noPrint}",
-    "reports.eyebrow": "SOURCE REPORTS",
-    "reports.title": "报告与数据导出",
-    "reports.lead": "下载交互页面使用的 v0.4.2 规范化 CSV 导出。",
-    "reports.xlsxDesc": "v0.3 旧版 workbook，包含厂商分表、对比视图、来源索引和 dashboard。",
-    "reports.csvDesc": "v0.4.2 主数据表：CGP / cell height / density / SRAM 对比。",
-    "reports.qualityDesc": "数据质量摘要，包含覆盖率计数与需要复核的记录。",
-    "reports.metricsDesc": "派生密度与 SRAM 计算，包含公式输入和假设说明。",
-    "reports.observationsDesc": "挂接派生指标前的规范化工艺观察记录。",
-    "reports.sourcesDesc": "v0.4.2 报告使用的公开来源索引。",
-    "reports.updateEyebrow": "LATEST UPDATE",
-    "reports.updateTitle": "更新摘要",
-    "reports.updateLead": "当前公开数据集刷新所对应的简短发布说明。",
-    "reports.updateItem1": "主数据集覆盖从 72 条记录增加到 75 条。",
-    "reports.updateItem2": "公开来源索引从 60 条扩展到 64 条。",
-    "reports.updateItem3": "N2 被拆分为官方通用行和泄露 HD 对比行，同时修正了 Intel 18A HD 对比密度。",
-    "reports.updateItem4": "紧凑公开数据集中新增了 Rapidus 2HP 的官方行和泄露对比行。",
+    "yield.mapStats": "芯片 {width} x {height} mm | 面积 {area} mm2 | 毛芯片 {gross} | 良品 {good} | 缺陷 {bad} | 边缘 {edge} | 未曝光 {noPrint}",
+    "lf.eyebrow": "3D 混合键合堆叠良率",
+    "lf.title": "3D LogicFolding 多层堆叠良率模拟器",
+    "lf.lead": "量化垂直折叠 3D 芯片的综合良率：评估每层硅片缺陷密度与层间混合键合良率连乘后的最终良品产出与成本。",
+    "lf.backYield": "返回 2D 晶圆良率分析",
+    "lf.layerCount": "堆叠层数 (2 - 8)",
+    "lf.layerSettings": "各层硅片缺陷参数",
+    "lf.bondSettings": "层间混合键合良率",
+    "lf.kpiStackYield": "综合堆叠良率",
+    "lf.kpiStackGood": "每套晶圆良品数",
+    "lf.kpiBondYield": "总键合良率",
+    "lf.kpiStackCost": "单颗良品堆叠成本",
+    "lf.stackCanvasTitle": "3D 分层晶圆透视切割图",
+    "lf.viewStack3d": "3D 多层晶圆视图",
+    "lf.viewComposite": "叠层合成缺陷图",
+    "lf.tiltLabel": "3D 倾角",
+    "lf.layerLabel": "第 {n} 层",
+    "lf.bondLabel": "键合界面 {n} 良率 %",
+    "dieshots.eyebrow": "开源硅片实拍图鉴",
+    "dieshots.title": "精选 Die Shot 展馆与交互面积标尺",
+    "dieshots.lead": "收录 82 张经逐张视觉审核的纯正顶视芯片 Die Shot，涵盖 Kurnal Insights、Fritzchens Fritz、Siliconpr0n、ZeptoBars、Pauli Rautakorpi 等 10 个图源并完整标明出处。点击原图即可对比同芯片多源视角、叠加区划并拉框测量真实 mm2 面积。",
+    "dieshots.vendor": "芯片厂商",
+    "dieshots.category": "芯片分类",
+    "dieshots.artist": "图源 / 摄影师",
+    "dieshots.search": "关键词检索",
+    "dieshots.sectionTitle": "经人工复核的多源真实硅片实拍",
+    "dieshots.modeMeasure": "面积标尺 (mm2)",
+    "dieshots.modePan": "拖动视图",
+    "dieshots.overlay": "叠加功能区划",
+    "ppa.eyebrow": "CPU 微架构 PPA 基准实验室",
+    "ppa.title": "CPU 单核三口径面积 (Only L1 / With L2 / With L3) 与 SPEC2017 PPA",
+    "ppa.lead": "下表全量计算 54 款不同物理后端与缓存配置的 CPU 实现（涵盖 27 种微架构）；散点图默认仅展示各微架构最优代表以避免弱后端扭曲真实能力，支持一键切换查看全部变体，并采用零遮挡画布外悬停详情栏。",
+    "ppa.boundary": "单核面积统计口径",
+    "ppa.norm": "工艺归一化模式",
+    "ppa.raw": "原始硅片面积",
+    "ppa.iso": "同工艺归一化",
+    "ppa.chartScope": "图表展示范围",
+    "ppa.scopeBestArch": "各微架构最优",
+    "ppa.scopeBestVendor": "各厂商最优",
+    "ppa.scopeAll": "全部变体",
+    "ppa.targetNode": "归一化基准节点",
+    "ppa.benchmark": "性能基准指标",
+    "ppa.chartAxes": "散点图表维度",
+    "ppa.vendor": "芯片厂商",
+    "ppa.coreType": "核心类型",
+    "ppa.kpiTopScore": "最高单核性能",
+    "ppa.kpiAreaEff": "最高面积效率 (Perf / mm2)",
+    "ppa.kpiPowerEff": "最高每瓦能效 (SPECint / W)",
+    "ppa.kpiSmallest": "最小有效单核面积",
+    "silicon.eyebrow": "GPU 与高速接口硅片测绘",
+    "silicon.title": "GPU 计算单元与 PCIe / DDR / HBM / UCIe IP 实测",
+    "silicon.lead": "收录 35 项芯片功能区块实测，揭示 GPU SM/WGP/Xe2/AGX、AI NPU 与 PCIe 5.0、DDR5、LPDDR5X、GDDR7、HBM3 及 D2D 互连的真实面积代价。",
+    "articles.eyebrow": "原创深度测绘专栏",
+    "articles.title": "硅片测绘与芯片架构深度解读",
+    "articles.lead": "围绕真实 Die Shot 与实测数据撰写的原创双语长文，拆解 CPU 单核口径陷阱、高速模拟面积黑洞、2nm SRAM 破壁与 GPU/Chiplet 演化逻辑。",
+    "reports.eyebrow": "开源数据集与下载中心",
+    "reports.title": "v0.5.0 数据报告、来源归属与 CSV 下载",
+    "reports.lead": "一站式下载 InsightsLake v0.5.0 全部规范化开源 CSV 数据集，覆盖制程工艺、Die Shot 索引、CPU PPA 与硅片 IP 实测。",
+    "reports.xlsxDesc": "v0.3 历史工作簿，保留厂商分表、对比视图与来源索引。",
+    "reports.csvDesc": "v0.5.0 工艺主表：CGP / 单元高度 / 逻辑密度 / 可比宏 SRAM 密度对比（62 行）。",
+    "reports.qualityDesc": "数据质量与复核报告，汇总字段覆盖率与需复核条目。",
+    "reports.metricsDesc": "派生密度与 SRAM 计算明细表，含公式输入与假设说明。",
+    "reports.observationsDesc": "规范化原始工艺观察记录（82 行）。",
+    "reports.sourcesDesc": "公开文献与披露来源索引（69 条），涵盖 IEDM、VLSI 与代工厂官方数据。",
+    "reports.dieshotsDesc": "32 张开源实拍 Die Shot 完整索引，含芯片尺寸、工艺、摄影师署名、协议与原图链接。",
+    "reports.cpuPpaDesc": "26 款主流 CPU 核心的 Only L1 / With L2 / With L3 面积、SPEC2017 成绩、功耗与制程密度表。",
+    "reports.siliconIpDesc": "35 项 GPU 计算单元、NPU、PCIe 4.0/5.0、DDR/LPDDR/GDDR/HBM3 与 D2D 互连实测表。",
+    "reports.updateEyebrow": "v0.5.0 版本更新日志",
+    "reports.updateTitle": "v0.5.0 核心升级内容",
+    "reports.updateLead": "全面刷新 2025-2026 先进制程参数、UI 设计系统与四大硅片测绘新板块。",
+    "reports.updateItem1": "更新 2025-2026 制程节点：新增 TSMC A14（0.017 um2 SRAM / 约 48 Mb/mm2）、TSMC A16 SPR、TSMC N2P、Intel 18A-P、Intel 14A PowerDirect、Samsung SF2P 与 SMIC N+2/N+3。",
+    "reports.updateItem2": "修复旧版 SRAM 排行混用理论密度与非可比样本的缺陷：现严格按可比宏密度（sram_density_compare_mb_mm2）排序，并在节点详情弹窗中同步呈现位单元与理想极限。",
+    "reports.updateItem3": "上线四大全新模块：32 张开源 Die Shot 展馆（附交互 mm2 标尺）、26 核 CPU 三口径 PPA 实验室、35 项 GPU 与高速 IP 测绘页，以及 5 篇双语深度专栏文章。",
+    "reports.updateItem4": "重写整站 UI 样式，支持深色/浅色双主题切换，修复密度计算器、晶圆良率与 LogicFolding 交互缺陷，补齐全站中英双语本地化。",
     "reports.githubCta": "访问 GitHub 主页",
-    "footer.note": "公开资料口径，计算结果用于工艺对比与早期方案预估。",
+    "footer.note": "基于公开技术资料与开源实拍图整理，供工艺对比、芯片架构学习与早期估算参考。所有 Die Shot 均保留原摄影师署名与协议。",
   },
 };
 
 const state = {
   records: [],
   lang: "en",
+  theme: "dark",
   rankRecords: [],
+  tableSortKey: "logic",
+  tableSortAsc: false,
+  heroShotIndex: 0,
+  logicFoldingView: "stack3d",
+  logicFoldingTiltDeg: 33,
   waferAnimationStarted: false,
 };
 
@@ -240,8 +535,11 @@ const els = {};
 document.addEventListener("DOMContentLoaded", () => {
   cacheElements();
   applySiteConfig();
+  initTheme();
+  initNavToggle();
   initLanguage();
   activateCurrentNav();
+  initProcessModal();
   loadData();
 });
 
@@ -251,27 +549,42 @@ function cacheElements() {
     "kpiFoundries",
     "kpiBestLogic",
     "kpiBestSram",
+    "kpiDieshots",
+    "kpiCpuCores",
     "foundryGrid",
+    "heroShowcaseImg",
+    "heroShowcaseTitle",
+    "heroShowcaseMeta",
+    "heroShowcaseCredit",
+    "heroShowcaseLink",
+    "heroSwitcher",
+    "homeFeaturedArticles",
     "metricSelect",
     "foundryFilter",
     "processFilter",
     "libraryFilter",
     "confidenceFilter",
+    "rankingSearch",
     "rowLimit",
     "rankingTitle",
     "rankingCount",
     "rankingList",
     "tableCount",
     "dataTable",
+    "processDetailModal",
+    "processDetailTitle",
+    "processDetailBody",
     "presetSelect",
     "cppInput",
     "heightInput",
     "breakModel",
     "libraryScale",
     "sramCellInput",
+    "sramEfficiency",
     "targetDensity",
     "calcLogicDensity",
     "calcSramDensity",
+    "calcSramMacro",
     "calcGap",
     "formulaLabel",
     "densityNeedle",
@@ -352,6 +665,44 @@ function applySiteConfig() {
   });
 }
 
+function initTheme() {
+  const saved = localStorage.getItem("insightslake-theme");
+  const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  state.theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+  applyTheme();
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("insightslake-theme", state.theme);
+      applyTheme();
+      window.dispatchEvent(new CustomEvent("insightslake:themechange", { detail: { theme: state.theme } }));
+    });
+  });
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    const isDark = state.theme === "dark";
+    btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    btn.title = isDark ? "Light mode" : "Dark mode";
+    btn.innerHTML = isDark
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+}
+
+function initNavToggle() {
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector(".nav-links");
+  if (!toggle || !nav) return;
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+}
+
 function initLanguage() {
   state.lang = localStorage.getItem("insightslake-language") || "en";
   if (!I18N[state.lang]) {
@@ -374,12 +725,16 @@ function setLanguage(lang) {
   applyTranslations();
   refreshControlLabels();
   renderCurrentPage();
+  window.dispatchEvent(new CustomEvent("insightslake:langchange", { detail: { lang } }));
 }
 
 function applyTranslations() {
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     node.textContent = t(node.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    node.placeholder = t(node.dataset.i18nPlaceholder);
   });
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.classList.toggle("active", button.dataset.lang === state.lang);
@@ -434,8 +789,20 @@ function showDataLoadError() {
 function initPageControls() {
   if (els.metricSelect) {
     refreshRankingControls();
-    ["metricSelect", "foundryFilter", "processFilter", "libraryFilter", "confidenceFilter", "rowLimit"].forEach((id) => {
+    ["metricSelect", "foundryFilter", "processFilter", "libraryFilter", "confidenceFilter", "rankingSearch", "rowLimit"].forEach((id) => {
       els[id]?.addEventListener("input", renderRankingArea);
+    });
+    document.querySelectorAll("[data-sort-key]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sortKey;
+        if (state.tableSortKey === key) {
+          state.tableSortAsc = !state.tableSortAsc;
+        } else {
+          state.tableSortKey = key;
+          state.tableSortAsc = key === "foundry" || key === "variant" || key === "libraryClass";
+        }
+        renderRankingArea();
+      });
     });
   }
 
@@ -448,6 +815,7 @@ function initPageControls() {
       "breakModel",
       "libraryScale",
       "sramCellInput",
+      "sramEfficiency",
       "targetDensity",
     ].forEach((id) => {
       els[id]?.addEventListener("input", () => {
@@ -484,6 +852,7 @@ function initPageControls() {
       "wafersPerMonth",
     ].forEach((id) => {
       els[id]?.addEventListener("input", renderYieldAnalyzer);
+      els[id]?.addEventListener("change", renderYieldAnalyzer);
     });
     window.addEventListener("resize", debounce(renderYieldAnalyzer, 120));
   }
@@ -507,19 +876,48 @@ function initPageControls() {
       "reticleOffsetY",
       "showReticleGrid",
       "showReticleBackground",
-      "layerCount",
     ].forEach((id) => {
-      els[id]?.addEventListener("input", () => {
-        if (id === "layerCount") {
-          renderLogicFoldingLayerControls();
-        }
+      els[id]?.addEventListener("input", renderLogicFoldingAnalyzer);
+      els[id]?.addEventListener("change", renderLogicFoldingAnalyzer);
+    });
+    els.layerCount?.addEventListener("input", () => {
+      const raw = els.layerCount.value.trim();
+      if (raw === "") return;
+      const parsed = Math.round(toNumber(raw));
+      if (Number.isFinite(parsed) && parsed >= 2 && parsed <= 8) {
+        renderLogicFoldingLayerControls(false);
         renderLogicFoldingAnalyzer();
-      });
+      }
+    });
+    els.layerCount?.addEventListener("change", () => {
+      renderLogicFoldingLayerControls(true);
+      renderLogicFoldingAnalyzer();
     });
     els.logicFoldingForm.addEventListener("input", (event) => {
       if (event.target.closest("#logicLayerControls, #bondingControls")) {
+        syncLogicFoldingAlphaStates();
         renderLogicFoldingAnalyzer();
       }
+    });
+    els.logicFoldingForm.addEventListener("change", (event) => {
+      if (event.target.closest("#logicLayerControls, #bondingControls")) {
+        syncLogicFoldingAlphaStates();
+        renderLogicFoldingAnalyzer();
+      }
+    });
+    document.querySelectorAll("[data-lf-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.logicFoldingView = btn.dataset.lfView || "stack3d";
+        document.querySelectorAll("[data-lf-view]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderLogicFoldingAnalyzer();
+      });
+    });
+    const tiltSlider = document.getElementById("lfTiltSlider");
+    tiltSlider?.addEventListener("input", () => {
+      state.logicFoldingTiltDeg = clamp(toNumber(tiltSlider.value) || 33, 18, 48);
+      const tiltVal = document.getElementById("lfTiltValue");
+      if (tiltVal) tiltVal.textContent = `${Math.round(state.logicFoldingTiltDeg)} deg`;
+      renderLogicFoldingAnalyzer();
     });
     window.addEventListener("resize", debounce(renderLogicFoldingAnalyzer, 120));
   }
@@ -531,6 +929,9 @@ function refreshControlLabels() {
   }
   if (els.presetSelect) {
     refreshDensityPresets();
+  }
+  if (els.logicFoldingForm) {
+    renderLogicFoldingLayerControls(false);
   }
 }
 
@@ -602,11 +1003,92 @@ function refreshDensityPresets() {
 }
 
 function renderHome() {
-  if (!els.kpiRecords && !els.foundryGrid) {
+  if (!els.kpiRecords && !els.foundryGrid && !els.heroShowcaseImg) {
     return;
   }
   renderKpis();
   renderFoundryGrid();
+  renderHeroShowcase();
+  renderHomeFeaturedArticles();
+}
+
+function renderHeroShowcase() {
+  if (!els.heroShowcaseImg || !window.INSIGHTS_SILICON?.dieshots?.length) {
+    return;
+  }
+  const preferredSlugs = [
+    ["apple_m1_poly", "Apple M1"],
+    ["intel_lunar_lake_poly", "Lunar Lake"],
+    ["amd_zen5_ccd_poly_ff", "AMD Zen 5"],
+    ["kurnal_nvidia_gb202", "RTX 5090"],
+  ];
+  const heroPool = preferredSlugs
+    .map(([slug, shortLabel]) => {
+      const shot = window.INSIGHTS_SILICON.dieshots.find((d) => d.slug === slug);
+      return shot ? { shot, shortLabel } : null;
+    })
+    .filter(Boolean);
+  if (!heroPool.length) return;
+  const current = heroPool[state.heroShotIndex % heroPool.length];
+  const active = current.shot;
+  const isZh = state.lang === "zh";
+
+  els.heroShowcaseImg.src = active.image;
+  els.heroShowcaseImg.alt = isZh ? active.nameZh : active.name;
+  if (els.heroShowcaseTitle) {
+    els.heroShowcaseTitle.textContent = isZh ? active.nameZh : active.name;
+  }
+  if (els.heroShowcaseMeta) {
+    const areaText = Number.isFinite(active.dieAreaMm2) ? `${active.dieAreaMm2} mm2` : active.shotType;
+    els.heroShowcaseMeta.textContent = `${active.processNode} | ${areaText}`;
+  }
+  if (els.heroShowcaseCredit) {
+    els.heroShowcaseCredit.textContent = `${active.artist} (${active.license})`;
+  }
+  if (els.heroShowcaseLink) {
+    els.heroShowcaseLink.href = `dieshots.html#${active.slug}`;
+  }
+  if (els.heroSwitcher) {
+    els.heroSwitcher.innerHTML = heroPool
+      .map(
+        (entry, idx) =>
+          `<button type="button" class="${idx === state.heroShotIndex % heroPool.length ? "active" : ""}" data-hero-idx="${idx}">${escapeHtml(entry.shortLabel)}</button>`,
+      )
+      .join("");
+    els.heroSwitcher.querySelectorAll("[data-hero-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.heroShotIndex = Number(btn.dataset.heroIdx) || 0;
+        renderHeroShowcase();
+      });
+    });
+  }
+}
+
+function renderHomeFeaturedArticles() {
+  if (!els.homeFeaturedArticles || !Array.isArray(window.INSIGHTS_ARTICLES)) {
+    return;
+  }
+  const isZh = state.lang === "zh";
+  const picks = window.INSIGHTS_ARTICLES.slice(0, 3);
+  els.homeFeaturedArticles.innerHTML = picks
+    .map(
+      (article) => `
+      <a class="article-card" href="articles.html#${escapeHtml(article.slug)}" style="text-decoration:none;color:inherit">
+        <div class="article-card-media">
+          <img src="${escapeHtml(article.coverImage)}" alt="${escapeHtml(isZh ? article.titleZh : article.titleEn)}" loading="lazy" />
+        </div>
+        <div class="article-card-body">
+          <div class="article-meta">
+            <span>${escapeHtml(isZh ? article.categoryLabelZh : article.categoryLabelEn)}</span>
+            <span>${article.readTimeMin} ${isZh ? "分钟阅读" : "min read"}</span>
+          </div>
+          <h3>${escapeHtml(isZh ? article.titleZh : article.titleEn)}</h3>
+          <p>${escapeHtml(isZh ? article.excerptZh : article.excerptEn)}</p>
+        </div>
+      </a>
+    `,
+    )
+    .join("");
 }
 
 function renderKpis() {
@@ -618,9 +1100,15 @@ function renderKpis() {
   const bestSram = maxBy(state.records, (row) => row.sram);
 
   els.kpiRecords.textContent = formatNumber(state.records.length, 0);
-  els.kpiFoundries.textContent = formatNumber(foundries.length, 0);
-  els.kpiBestLogic.textContent = bestLogic ? formatNumber(bestLogic.logic, 1) : "--";
-  els.kpiBestSram.textContent = bestSram ? formatNumber(bestSram.sram, 1) : "--";
+  if (els.kpiFoundries) els.kpiFoundries.textContent = formatNumber(foundries.length, 0);
+  if (els.kpiBestLogic) els.kpiBestLogic.textContent = bestLogic ? formatNumber(bestLogic.logic, 1) : "--";
+  if (els.kpiBestSram) els.kpiBestSram.textContent = bestSram ? formatNumber(bestSram.sram, 1) : "--";
+  if (els.kpiDieshots && window.INSIGHTS_SILICON?.dieshots) {
+    els.kpiDieshots.textContent = formatNumber(window.INSIGHTS_SILICON.dieshots.length, 0);
+  }
+  if (els.kpiCpuCores && window.INSIGHTS_SILICON?.cpuPpa) {
+    els.kpiCpuCores.textContent = formatNumber(window.INSIGHTS_SILICON.cpuPpa.length, 0);
+  }
 }
 
 function renderFoundryGrid() {
@@ -666,6 +1154,7 @@ function renderRankingArea() {
   const processFilter = els.processFilter.value || ALL_VALUE;
   const libraryFilter = els.libraryFilter.value || ALL_VALUE;
   const confidenceFilter = els.confidenceFilter.value || ALL_VALUE;
+  const query = (els.rankingSearch?.value || "").trim().toLowerCase();
   const rowLimit = els.rowLimit.value || "all";
   const config = metricConfig(metric);
 
@@ -674,9 +1163,15 @@ function renderRankingArea() {
     .filter((row) => processFilter === ALL_VALUE || processBucket(row) === processFilter)
     .filter((row) => libraryFilter === ALL_VALUE || libraryBucket(row) === libraryFilter)
     .filter((row) => confidenceFilter === ALL_VALUE || confidenceBucket(row.confidence) === confidenceFilter)
+    .filter((row) => {
+      if (!query) return true;
+      return `${row.foundry} ${row.process} ${row.variant} ${row.libraryClass} ${row.structure} ${row.notes}`
+        .toLowerCase()
+        .includes(query);
+    })
     .filter((row) => Number.isFinite(config.value(row)));
 
-  const ranked = filtered.sort((a, b) => {
+  const ranked = [...filtered].sort((a, b) => {
     const diff = config.value(a) - config.value(b);
     return config.asc ? diff : -diff;
   });
@@ -686,8 +1181,27 @@ function renderRankingArea() {
   els.rankingCount.textContent = t("ranking.count", { shown: state.rankRecords.length, total: ranked.length });
   els.tableCount.textContent = t("common.rows", { count: ranked.length });
 
+  const tableSorted = [...ranked].sort((a, b) => {
+    const key = state.tableSortKey || metric;
+    const av = a[key];
+    const bv = b[key];
+    let diff = 0;
+    if (typeof av === "number" || typeof bv === "number") {
+      const an = Number.isFinite(av) ? av : -Infinity;
+      const bn = Number.isFinite(bv) ? bv : -Infinity;
+      diff = an - bn;
+    } else {
+      diff = String(av || "").localeCompare(String(bv || ""));
+    }
+    return state.tableSortAsc ? diff : -diff;
+  });
+
+  document.querySelectorAll("[data-sort-key]").forEach((th) => {
+    th.classList.toggle("sort-active", th.dataset.sortKey === state.tableSortKey);
+  });
+
   renderRankingList(state.rankRecords, config);
-  renderDataTable(ranked);
+  renderDataTable(tableSorted);
 }
 
 function renderRankingList(rows, config) {
@@ -713,7 +1227,7 @@ function renderRankingList(rows, config) {
         row.reviewRequired ? t("quality.review") : "",
       ].filter(Boolean);
       return `
-        <article class="rank-row">
+        <article class="rank-row" data-record-id="${escapeHtml(row.id)}">
           <div class="rank-index">#${index + 1}</div>
           <div class="rank-main">
             <strong title="${escapeHtml(row.variant)}">${escapeHtml(row.variant)}</strong>
@@ -728,6 +1242,10 @@ function renderRankingList(rows, config) {
       `;
     })
     .join("");
+
+  els.rankingList.querySelectorAll("[data-record-id]").forEach((el) => {
+    el.addEventListener("click", () => openProcessDetail(el.dataset.recordId));
+  });
 }
 
 function renderDataTable(rows) {
@@ -742,9 +1260,9 @@ function renderDataTable(rows) {
   els.dataTable.innerHTML = rows
     .map(
       (row) => `
-        <tr>
+        <tr class="clickable-row" data-record-id="${escapeHtml(row.id)}">
           <td data-label="Foundry">${escapeHtml(displayFoundry(row.foundry))}</td>
-          <td data-label="Node">${escapeHtml(row.variant)}</td>
+          <td data-label="Node"><strong>${escapeHtml(row.variant)}</strong></td>
           <td data-label="Library">${escapeHtml(row.libraryClass)}</td>
           <td data-label="CPP" class="numeric">${formatMaybe(row.cpp, 0)}</td>
           <td data-label="Height" class="numeric">${formatMaybe(row.height, 0)}</td>
@@ -757,6 +1275,57 @@ function renderDataTable(rows) {
       `,
     )
     .join("");
+
+  els.dataTable.querySelectorAll("[data-record-id]").forEach((tr) => {
+    tr.addEventListener("click", () => openProcessDetail(tr.dataset.recordId));
+  });
+}
+
+function initProcessModal() {
+  if (!els.processDetailModal) return;
+  els.processDetailModal.addEventListener("click", (event) => {
+    if (event.target === els.processDetailModal || event.target.closest("[data-modal-close]")) {
+      els.processDetailModal.classList.remove("open");
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && els.processDetailModal.classList.contains("open")) {
+      els.processDetailModal.classList.remove("open");
+    }
+  });
+}
+
+function openProcessDetail(recordId) {
+  if (!els.processDetailModal || !els.processDetailBody) return;
+  const row = state.records.find((r) => r.id === recordId);
+  if (!row) return;
+  const isZh = state.lang === "zh";
+  if (els.processDetailTitle) {
+    els.processDetailTitle.textContent = `${displayFoundry(row.foundry)} | ${row.variant}`;
+  }
+  const sourceHtml = row.source
+    ? `<a class="btn btn-sm" href="${escapeHtml(row.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("common.openSource"))}</a>`
+    : `<span class="muted-note">${isZh ? "无外部直链" : "No direct URL attached"}</span>`;
+  els.processDetailBody.innerHTML = `
+    <div class="spec-list">
+      <div class="spec-item"><span>${isZh ? "工艺家族 / 晶体管结构" : "Family / Structure"}</span><strong>${escapeHtml(row.family || "--")} / ${escapeHtml(row.structure || "--")}</strong></div>
+      <div class="spec-item"><span>${isZh ? "单元库归类" : "Library Option"}</span><strong>${escapeHtml(row.libraryClass)} ${row.libraryOption ? `(${escapeHtml(row.libraryOption)})` : ""}</strong></div>
+      <div class="spec-item"><span>CPP / CGP (nm)</span><strong>${formatMaybe(row.cpp, 1)}</strong></div>
+      <div class="spec-item"><span>${isZh ? "单元高度 / 轨道" : "Cell Height / Tracks"}</span><strong>${formatMaybe(row.height, 1)} nm ${Number.isFinite(row.trackCount) ? `(${row.trackCount}T)` : ""}</strong></div>
+      <div class="spec-item"><span>${isZh ? "报告逻辑密度 / 推算值" : "Logic Reported / Calc"}</span><strong>${formatMaybe(row.logicReported, 1)} / ${formatMaybe(row.logicCalc, 1)} MTr/mm2</strong></div>
+      <div class="spec-item"><span>${isZh ? "扩散断点模型" : "Diffusion Break"}</span><strong>${escapeHtml(row.breakModel || "--")}</strong></div>
+      <div class="spec-item"><span>${isZh ? "可比宏 SRAM 密度" : "Comparable Macro SRAM"}</span><strong>${formatMaybe(row.sram, 1)} Mb/mm2</strong></div>
+      <div class="spec-item"><span>${isZh ? "6T SRAM 位单元 / 理想上限" : "6T Bitcell / Ideal Ceiling"}</span><strong>${formatMaybe(row.sramCell, 4)} um2 / ${formatMaybe(row.sramIdeal, 1)} Mb/mm2</strong></div>
+    </div>
+    ${row.sramBasis ? `<p class="muted-note" style="margin-bottom:10px"><strong>${isZh ? "SRAM 换算口径：" : "SRAM comparison basis: "}</strong>${escapeHtml(row.sramBasis)}</p>` : ""}
+    ${row.reviewReason ? `<div class="callout-box"><strong>${isZh ? "数据复核提醒" : "Review note"}</strong><p>${escapeHtml(row.reviewReason)}</p></div>` : ""}
+    ${row.notes ? `<p style="color:var(--text-secondary);font-size:14px;margin-bottom:14px">${escapeHtml(row.notes)}</p>` : ""}
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border)">
+      <span class="confidence${row.reviewRequired ? " review" : ""}">${escapeHtml(row.confidence)}${row.reviewRequired ? ` / ${escapeHtml(t("quality.review"))}` : ""}</span>
+      ${sourceHtml}
+    </div>
+  `;
+  els.processDetailModal.classList.add("open");
 }
 
 function applyDensityPreset() {
@@ -767,9 +1336,7 @@ function applyDensityPreset() {
   els.cppInput.value = preset.cpp || els.cppInput.value;
   els.heightInput.value = preset.height || els.heightInput.value;
   els.breakModel.value = (Number.isFinite(preset.breakExtra) && preset.breakExtra > 0) || isDdb(preset.breakModel) ? "ddb" : "sdb";
-  if (Number.isFinite(preset.sramCell)) {
-    els.sramCellInput.value = preset.sramCell;
-  }
+  els.sramCellInput.value = Number.isFinite(preset.sramCell) ? preset.sramCell : "";
 }
 
 function getDensityPresets() {
@@ -787,17 +1354,22 @@ function renderDensityCalculator() {
   const scale = toNumber(els.libraryScale.value) || 1;
   const target = toNumber(els.targetDensity.value);
   const sramCell = toNumber(els.sramCellInput.value);
+  const sramEff = clamp(toNumber(els.sramEfficiency?.value) || 75, 25, 100) / 100;
   const breakExtra = els.breakModel.value === "ddb" ? 1 : 0;
   const logicDensity = cpp > 0 && height > 0 ? calculateLogicDensity(cpp, height, breakExtra, scale) : NaN;
-  const sramDensity = sramCell > 0 ? 1 / sramCell : NaN;
+  const sramIdeal = sramCell > 0 ? 1 / sramCell : NaN;
+  const sramMacro = Number.isFinite(sramIdeal) ? sramIdeal * sramEff : NaN;
   const gap = Number.isFinite(target) && target > 0 ? ((logicDensity - target) / target) * 100 : NaN;
 
   els.calcLogicDensity.textContent = formatMaybe(logicDensity, 1);
-  els.calcSramDensity.textContent = formatMaybe(sramDensity, 1);
+  els.calcSramDensity.textContent = formatMaybe(sramIdeal, 1);
+  if (els.calcSramMacro) {
+    els.calcSramMacro.textContent = formatMaybe(sramMacro, 1);
+  }
   els.calcGap.textContent = Number.isFinite(gap) ? `${gap >= 0 ? "+" : ""}${formatNumber(gap, 1)}%` : "--";
   els.formulaLabel.textContent = els.breakModel.value === "ddb" ? t("density.formulaDdb") : t("density.formulaSdb");
 
-  const needle = Number.isFinite(logicDensity) ? clamp((logicDensity / 240) * 100, 0, 100) : 0;
+  const needle = Number.isFinite(logicDensity) ? clamp((logicDensity / 320) * 100, 0, 100) : 0;
   els.densityNeedle.style.width = `${needle}%`;
 
   const nearest = nearestBy(
@@ -843,6 +1415,9 @@ function renderYieldAnalyzer() {
   const substrateCost = Math.max(0, toNumber(els.substrateCost?.value) || 0);
   const wafersPerMonth = Math.max(0, toNumber(els.wafersPerMonth.value) || 0);
   const model = els.yieldModel.value;
+  if (els.clusterAlpha) {
+    els.clusterAlpha.disabled = model !== "negative";
+  }
   const dieYield = calculateYield(dieArea, defectDensity, model, alpha);
   const reticle = readReticlePacking({ dieWidth, dieHeight, scribeX, scribeY });
   const substrate = generateSubstrateDies({ dieWidth, dieHeight, waferDiameter, edgeLoss, notchKeepOut, reticlePacking: reticle });
@@ -1068,6 +1643,8 @@ function readReticlePacking({ dieWidth, dieHeight, scribeX, scribeY }) {
     reticleHeight: Math.max(1, toNumber(els.reticleHeight?.value) || 33),
     halfField: Boolean(els.halfFieldExposure?.checked),
   });
+  if (els.reticleOffsetX) els.reticleOffsetX.disabled = auto;
+  if (els.reticleOffsetY) els.reticleOffsetY.disabled = auto;
   if (!auto) {
     packing.offsetX = clamp(toNumber(els.reticleOffsetX?.value) || 0, 0, Math.max(0, packing.usableWidth - packing.occupiedWidth));
     packing.offsetY = clamp(toNumber(els.reticleOffsetY?.value) || 0, 0, Math.max(0, packing.usableHeight - packing.occupiedHeight));
@@ -1216,34 +1793,35 @@ function isInsideNotchKeepOut(x, y, radius, notchKeepOut) {
   return y > radius - notchKeepOut * 2.4 && Math.abs(x) < notchKeepOut * 2.5;
 }
 
-function renderLogicFoldingLayerControls() {
+function renderLogicFoldingLayerControls(syncInput = true) {
   if (!els.logicLayerControls || !els.bondingControls) {
     return;
   }
   const previous = readLogicFoldingInputs();
-  const count = Math.max(2, Math.round(toNumber(els.layerCount?.value) || 2));
-  if (els.layerCount) {
+  const count = clamp(Math.round(toNumber(els.layerCount?.value) || 2), 2, 8);
+  if (syncInput && els.layerCount) {
     els.layerCount.value = count;
   }
 
   els.logicLayerControls.innerHTML = Array.from({ length: count }, (_, index) => {
     const layer = previous.layers[index] || {};
+    const layerModel = layer.model || "negative";
     return `
       <article class="layer-card">
-        <strong>Layer ${index + 1}</strong>
+        <strong>${escapeHtml(t("lf.layerLabel", { n: index + 1 }))}</strong>
         <label>
-          <span>Yield model</span>
+          <span>${escapeHtml(t("yield.model"))}</span>
           <select data-layer-model="${index}">
-            ${yieldModelOptions(layer.model || "negative")}
+            ${yieldModelOptions(layerModel)}
           </select>
         </label>
         <label>
-          <span>D0 defects/cm2</span>
+          <span>${escapeHtml(t("yield.defectDensity"))}</span>
           <input data-layer-d0="${index}" type="number" min="0" step="0.01" value="${escapeHtml(layer.defectDensity ?? defaultLayerD0(index))}" />
         </label>
         <label>
-          <span>Alpha</span>
-          <input data-layer-alpha="${index}" type="number" min="0.1" step="0.1" value="${escapeHtml(layer.alpha ?? 3)}" />
+          <span>${escapeHtml(t("yield.alpha"))}</span>
+          <input data-layer-alpha="${index}" type="number" min="0.1" step="0.1" value="${escapeHtml(layer.alpha ?? 3)}" ${layerModel !== "negative" ? "disabled" : ""} />
         </label>
       </article>
     `;
@@ -1253,11 +1831,19 @@ function renderLogicFoldingLayerControls() {
     const value = previous.bondingYields[index] ?? 99.5;
     return `
       <label class="bond-card">
-        <span>Bond ${index + 1} yield %</span>
+        <span>${escapeHtml(t("lf.bondLabel", { n: index + 1 }))}</span>
         <input data-bond-yield="${index}" type="number" min="0" max="100" step="0.01" value="${escapeHtml(value)}" />
       </label>
     `;
   }).join("");
+}
+
+function syncLogicFoldingAlphaStates() {
+  els.logicLayerControls?.querySelectorAll(".layer-card").forEach((card, index) => {
+    const model = card.querySelector(`[data-layer-model="${index}"]`)?.value || "negative";
+    const alphaInput = card.querySelector(`[data-layer-alpha="${index}"]`);
+    if (alphaInput) alphaInput.disabled = model !== "negative";
+  });
 }
 
 function yieldModelOptions(selected) {
@@ -1331,13 +1917,31 @@ function renderLogicFoldingAnalyzer() {
     waferDiameter,
     substrate,
     layerYields,
+    layersMeta: layers,
+    bondingFractions,
+    stackYield,
+    goodStacks,
     reticlePacking: reticle,
     showReticleGrid: Boolean(els.showReticleGrid?.checked),
   });
   drawReticleResults(els.logicReticleCanvas, reticle, { showBackground: Boolean(els.showReticleBackground?.checked) });
 }
 
-function drawLogicFoldingWaferStack({ canvas, dieWidth, dieHeight, dieArea, waferDiameter, substrate, layerYields, reticlePacking, showReticleGrid }) {
+function drawLogicFoldingWaferStack({
+  canvas,
+  dieWidth,
+  dieHeight,
+  dieArea,
+  waferDiameter,
+  substrate,
+  layerYields,
+  layersMeta = [],
+  bondingFractions = [],
+  stackYield = 1,
+  goodStacks = 0,
+  reticlePacking,
+  showReticleGrid,
+}) {
   if (!canvas) {
     return;
   }
@@ -1346,8 +1950,32 @@ function drawLogicFoldingWaferStack({ canvas, dieWidth, dieHeight, dieArea, wafe
   const width = size.width;
   const height = size.height;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = CANVAS_BG_FILL;
+
+  // Studio depth background gradient + subtle perspective stage glow
+  const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.42, 30, width * 0.5, height * 0.5, Math.max(width, height) * 0.72);
+  bgGrad.addColorStop(0, "#0c1724");
+  bgGrad.addColorStop(0.55, "#070d15");
+  bgGrad.addColorStop(1, CANVAS_BG_FILL);
+  ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, width, height);
+
+  // Subtle horizontal stage horizon grid lines
+  ctx.save();
+  ctx.strokeStyle = "rgba(103, 214, 255, 0.05)";
+  ctx.lineWidth = 1;
+  for (let gx = 40; gx < width; gx += 48) {
+    ctx.beginPath();
+    ctx.moveTo(gx, 0);
+    ctx.lineTo(gx, height);
+    ctx.stroke();
+  }
+  for (let gy = 40; gy < height; gy += 48) {
+    ctx.beginPath();
+    ctx.moveTo(0, gy);
+    ctx.lineTo(width, gy);
+    ctx.stroke();
+  }
+  ctx.restore();
 
   const layout = calculateLogicFoldingStackLayout({
     width,
@@ -1355,41 +1983,282 @@ function drawLogicFoldingWaferStack({ canvas, dieWidth, dieHeight, dieArea, wafe
     waferDiameter,
     layerCount: layerYields.length,
   });
+  if (Number.isFinite(state.logicFoldingTiltDeg)) {
+    layout.outOfPlaneTiltRadians = clamp((state.logicFoldingTiltDeg * Math.PI) / 180, 0.3, 0.85);
+  }
   const { layers, radius, spacing, startX, baseY, scale } = layout;
+
+  if (state.logicFoldingView === "composite") {
+    drawLogicFoldingCompositeView(ctx, {
+      width,
+      height,
+      waferDiameter,
+      substrate,
+      layerYields,
+      bondingFractions,
+      stackYield,
+      goodStacks,
+      dieWidth,
+      dieHeight,
+      dieArea,
+      reticlePacking,
+      showReticleGrid,
+      layout,
+    });
+    return;
+  }
 
   for (let layer = 0; layer < layers; layer += 1) {
     const cx = startX + layer * spacing;
-    const cy = baseY + layer * radius * 0.035;
+    const cy = baseY;
     const good = Math.round(substrate.fullDies.length * (layerYields[layer] || 1));
+
+    // Grounded elliptical cast shadow underneath each 3D tilted wafer
+    ctx.save();
+    const shadowGrad = ctx.createRadialGradient(cx + 8, cy + radius * 1.06, 4, cx + 8, cy + radius * 1.06, radius * 0.88);
+    shadowGrad.addColorStop(0, "rgba(0, 0, 0, 0.56)");
+    shadowGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = shadowGrad;
+    ctx.beginPath();
+    ctx.ellipse(cx + 8, cy + radius * 1.06, radius * 0.82, Math.max(10, radius * 0.14), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 3D extruded silicon wafer rim thickness behind the front face
+    const rimThickness = clamp(radius * 0.065, 5, 11);
+    ctx.save();
+    ctx.translate(cx - rimThickness, cy + 2);
+    const rimGrad = ctx.createLinearGradient(0, -radius, 0, radius);
+    rimGrad.addColorStop(0, "#3a5066");
+    rimGrad.addColorStop(0.28, "#6f8da8");
+    rimGrad.addColorStop(0.52, "#1c2c3b");
+    rimGrad.addColorStop(0.8, "#4c6983");
+    rimGrad.addColorStop(1, "#16212c");
+    ctx.fillStyle = rimGrad;
+    traceProjectedWaferPath(ctx, radius, layout);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(180, 210, 236, 0.32)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Front patterned wafer face (constant LOGICFOLDING_LAYER_ALPHA across all layers)
     ctx.save();
     ctx.globalAlpha = LOGICFOLDING_LAYER_ALPHA;
-    drawLayerWafer(ctx, { cx, cy, radius, scale, waferDiameter, substrate, good, seedOffset: layer * 997, projection: layout });
+    drawLayerWafer(ctx, {
+      cx,
+      cy,
+      radius,
+      scale,
+      waferDiameter,
+      substrate,
+      good,
+      seedOffset: layer * 997,
+      projection: layout,
+      reticlePacking,
+      showReticleGrid,
+    });
     ctx.restore();
-    if (showReticleGrid && reticlePacking?.diePerReticle) {
-      drawReticleShotGrid(ctx, { cx, cy, scale, waferDiameter, reticlePacking, projection: layout });
-    }
+
+    // Crisp aligned layer pill directly beneath wafer
+    const pillW = Math.min(spacing - 14, 146);
+    const pillH = 38;
+    const pillX = cx - pillW / 2;
+    const pillY = layout.layerLabelBaselineY - 24;
+    ctx.save();
+    roundRect(ctx, pillX, pillY, pillW, pillH, 7);
+    ctx.fillStyle = "rgba(12, 20, 30, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(45, 212, 191, 0.34)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
 
     ctx.fillStyle = LOGICFOLDING_LABEL_FILL;
-    ctx.font = "700 12px Segoe UI";
-    ctx.fillText(
-      `L${layer + 1} ${formatNumber((layerYields[layer] || 0) * 100, 1)}%`,
-      cx - radius * 0.42,
-      layout.layerLabelBaselineY - (layers - layer - 1) * 16,
-    );
+    ctx.font = "700 12px 'JetBrains Mono', 'Segoe UI', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`L${layer + 1}  ${formatNumber((layerYields[layer] || 0) * 100, 1)}%`, cx, pillY + 16);
+    const d0Val = layersMeta[layer]?.defectDensity ?? defaultLayerD0(layer);
+    ctx.fillStyle = CANVAS_MUTED_FILL;
+    ctx.font = "11px 'JetBrains Mono', 'Segoe UI', monospace";
+    ctx.fillText(`D0 ${d0Val} | ${good} good`, cx, pillY + 31);
+    ctx.restore();
+
+    // Inter-layer hybrid-bonding interface badge cleanly centered between adjacent wafers
+    if (layer < layers - 1) {
+      const midX = cx + spacing * 0.5;
+      const midY = cy;
+      const bondPct = formatNumber((bondingFractions[layer] ?? 0.995) * 100, 2);
+      ctx.save();
+      const bw = Math.min(72, Math.max(52, spacing - radius * 1.48));
+      roundRect(ctx, midX - bw / 2, midY - 18, bw, 36, 8);
+      ctx.fillStyle = "rgba(9, 18, 28, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(230, 178, 84, 0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#e6b254";
+      ctx.font = "700 10px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`HB ${layer + 1}`, midX, midY - 4);
+      ctx.fillStyle = CANVAS_TEXT_FILL;
+      ctx.font = "600 11px 'JetBrains Mono', monospace";
+      ctx.fillText(`${bondPct}%`, midX, midY + 11);
+      ctx.restore();
+    }
   }
 
+  // Polished bottom telemetry HUD strip
+  ctx.save();
+  roundRect(ctx, 20, layout.infoBandY, width - 40, layout.infoBandHeight, 9);
   ctx.fillStyle = CANVAS_PANEL_FILL;
-  ctx.fillRect(24, layout.infoBandY, width - 48, layout.infoBandHeight);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = CANVAS_TEXT_FILL;
+  ctx.font = "600 12px 'JetBrains Mono', 'Segoe UI', monospace";
+  const maxHudW = Math.max(200, width - 72);
+  const summaryLeft = `Die ${formatNumber(dieWidth, 1)} x ${formatNumber(dieHeight, 1)} mm (${formatNumber(dieArea, 1)} mm2) | ${layers} Layers | Gross ${formatNumber(substrate.fullDies.length, 0)}`;
+  ctx.fillText(summaryLeft, 36, layout.infoBandY + 23, maxHudW);
+
   ctx.fillStyle = CANVAS_MUTED_FILL;
-  ctx.font = "12px Segoe UI";
-  ctx.fillText(
-    `Shared die ${formatNumber(dieWidth, 1)} x ${formatNumber(dieHeight, 1)} mm | area ${formatNumber(dieArea, 1)} mm2 | layers ${layers}`,
-    38,
-    layout.infoBandY + 34,
-  );
+  ctx.font = "11.5px 'JetBrains Mono', 'Segoe UI', monospace";
+  const bondProd = bondingFractions.reduce((a, b) => a * b, 1);
+  const summarySub = `W2W Composite: ${formatNumber(stackYield * 100, 2)}% | Bond Product: ${formatNumber(bondProd * 100, 2)}% | Good Stacks: ${formatNumber(goodStacks, 0)}`;
+  ctx.fillText(summarySub, 36, layout.infoBandY + 42, maxHudW);
+  ctx.restore();
 }
 
-function drawLayerWafer(ctx, { cx, cy, radius, scale, substrate, good, seedOffset, projection = null }) {
+function drawLogicFoldingCompositeView(ctx, { width, height, waferDiameter, substrate, layerYields, bondingFractions, stackYield, goodStacks, dieWidth, dieHeight, dieArea, reticlePacking, showReticleGrid, layout }) {
+  const cx = width >= 620 ? width * 0.60 : width * 0.5;
+  const cy = height * 0.44;
+  const radius = Math.min(width * 0.31, height * 0.35);
+  const scale = radius / (waferDiameter / 2);
+
+  // Subtle 3D rim glow on composite wafer
+  ctx.save();
+  const rimGlow = ctx.createRadialGradient(cx, cy, radius * 0.85, cx, cy, radius * 1.12);
+  rimGlow.addColorStop(0, "rgba(45, 212, 191, 0.14)");
+  rimGlow.addColorStop(1, "rgba(45, 212, 191, 0)");
+  ctx.fillStyle = rimGlow;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius * 1.12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Determine per-die defect cause across all layers + bonding
+  const fullDies = substrate.fullDies;
+  const l1BadCount = Math.max(0, fullDies.length - Math.round(fullDies.length * (layerYields[0] || 1)));
+  const l1BadSet = new Set(
+    [...fullDies]
+      .sort((a, b) => deterministicNoise(a.row, a.col, 0) - deterministicNoise(b.row, b.col, 0))
+      .slice(0, l1BadCount)
+      .map((c) => `${c.row}:${c.col}`),
+  );
+  const otherLayerBadSet = new Set();
+  for (let layer = 1; layer < layerYields.length; layer += 1) {
+    const cnt = Math.max(0, fullDies.length - Math.round(fullDies.length * (layerYields[layer] || 1)));
+    [...fullDies]
+      .sort((a, b) => deterministicNoise(a.row, a.col, layer * 997) - deterministicNoise(b.row, b.col, layer * 997))
+      .slice(0, cnt)
+      .forEach((c) => otherLayerBadSet.add(`${c.row}:${c.col}`));
+  }
+  const bondProd = bondingFractions.reduce((a, b) => a * b, 1);
+  const bondBadCount = Math.max(0, Math.round(fullDies.length * (1 - bondProd)));
+  const bondBadSet = new Set(
+    [...fullDies]
+      .sort((a, b) => deterministicNoise(a.row, a.col, 54321) - deterministicNoise(b.row, b.col, 54321))
+      .slice(0, bondBadCount)
+      .map((c) => `${c.row}:${c.col}`),
+  );
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.fillStyle = "#08141c";
+  ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+  (substrate.excludedDies || []).forEach((cell) => drawWaferDieCell(ctx, cell, cx, cy, scale, WAFER_NO_PRINT_FILL));
+  (substrate.partialDies || []).forEach((cell) => drawWaferDieCell(ctx, cell, cx, cy, scale, WAFER_EDGE_FILL));
+
+  let cGood = 0;
+  let cL1 = 0;
+  let cUpper = 0;
+  let cBond = 0;
+  fullDies.forEach((cell) => {
+    const key = `${cell.row}:${cell.col}`;
+    let fill = WAFER_GOOD_FILL;
+    if (l1BadSet.has(key)) {
+      fill = WAFER_BAD_FILL;
+      cL1 += 1;
+    } else if (otherLayerBadSet.has(key)) {
+      fill = "rgba(249, 115, 22, 0.78)";
+      cUpper += 1;
+    } else if (bondBadSet.has(key)) {
+      fill = "rgba(167, 139, 250, 0.82)";
+      cBond += 1;
+    } else {
+      cGood += 1;
+    }
+    drawWaferDieCell(ctx, cell, cx, cy, scale, fill);
+  });
+
+  if (showReticleGrid && reticlePacking?.diePerReticle) {
+    drawReticleShotGrid(ctx, { cx, cy, scale, waferDiameter, reticlePacking });
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = WAFER_OUTLINE_STROKE;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Top-left composite breakdown legend
+  ctx.save();
+  ctx.textAlign = "left";
+  ctx.fillStyle = CANVAS_TEXT_FILL;
+  ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(state.lang === "zh" ? "W2W 叠层缺陷叠加分布" : "W2W Composite Defect Attribution", 24, 30);
+  const items = [
+    [WAFER_GOOD_FILL, `${state.lang === "zh" ? "全部良品堆叠" : "Good 3D Stack"}: ${cGood}`],
+    [WAFER_BAD_FILL, `${state.lang === "zh" ? "Layer 1 硅缺陷" : "Layer 1 Silicon Loss"}: ${cL1}`],
+    ["rgba(249, 115, 22, 0.85)", `${state.lang === "zh" ? "上层 (L2..N) 叠加缺陷" : "Upper Layer (L2..N) Loss"}: ${cUpper}`],
+    ["rgba(167, 139, 250, 0.88)", `${state.lang === "zh" ? "混合键合失效" : "Hybrid Bond Failure"}: ${cBond}`],
+  ];
+  items.forEach(([col, lbl], idx) => {
+    const y = 48 + idx * 20;
+    ctx.fillStyle = col;
+    ctx.fillRect(24, y, 11, 11);
+    ctx.fillStyle = CANVAS_MUTED_FILL;
+    ctx.font = "12px 'JetBrains Mono', monospace";
+    ctx.fillText(lbl, 42, y + 10);
+  });
+  ctx.restore();
+
+  // Bottom HUD
+  ctx.save();
+  roundRect(ctx, 20, layout.infoBandY, width - 40, layout.infoBandHeight, 9);
+  ctx.fillStyle = CANVAS_PANEL_FILL;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = CANVAS_TEXT_FILL;
+  ctx.font = "600 12px 'JetBrains Mono', monospace";
+  ctx.fillText(
+    `Composite Stack Yield ${formatNumber(stackYield * 100, 2)}%  |  Good Stacks ${formatNumber(goodStacks, 0)}  |  Die ${formatNumber(dieWidth, 1)} x ${formatNumber(dieHeight, 1)} mm (${formatNumber(dieArea, 1)} mm2)`,
+    36,
+    layout.infoBandY + 32,
+  );
+  ctx.restore();
+}
+
+function drawLayerWafer(ctx, { cx, cy, radius, scale, waferDiameter, substrate, good, seedOffset, projection = null, reticlePacking = null, showReticleGrid = false }) {
   ctx.save();
   if (projection) {
     ctx.translate(cx, cy);
@@ -1399,7 +2268,13 @@ function drawLayerWafer(ctx, { cx, cy, radius, scale, substrate, good, seedOffse
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   }
   ctx.clip();
-  ctx.fillStyle = "rgba(9, 28, 33, 0.76)";
+
+  // Patterned silicon wafer substrate gradient
+  const waferBg = ctx.createLinearGradient(-radius, -radius, radius, radius);
+  waferBg.addColorStop(0, "rgba(14, 38, 48, 0.92)");
+  waferBg.addColorStop(0.5, "rgba(8, 22, 30, 0.95)");
+  waferBg.addColorStop(1, "rgba(16, 36, 48, 0.92)");
+  ctx.fillStyle = waferBg;
   if (projection) {
     traceProjectedWaferPath(ctx, radius, projection);
     ctx.fill();
@@ -1433,14 +2308,45 @@ function drawLayerWafer(ctx, { cx, cy, radius, scale, substrate, good, seedOffse
     const bad = badSet.has(`${cell.row}:${cell.col}`);
     drawLayerDieCell(ctx, cell, cx, cy, scale, bad ? WAFER_BAD_FILL : WAFER_GOOD_FILL, projection);
   });
+
+  // Reticle shot grid cleanly clipped INSIDE the wafer contour
+  if (showReticleGrid && reticlePacking?.diePerReticle) {
+    if (projection) {
+      calculateReticleShotGrid({ waferDiameter, reticlePacking }).rects.forEach((rect) => {
+        drawProjectedRect(ctx, rect.x * scale, rect.y * scale, rect.width * scale, rect.height * scale, projection, null, "rgba(125, 226, 255, 0.34)", 0.9);
+      });
+    } else {
+      drawReticleShotGrid(ctx, { cx, cy, scale, waferDiameter, reticlePacking });
+    }
+  }
+
+  // Subtle diagonal metallic silicon specular highlight across wafer surface
+  const sheen = ctx.createLinearGradient(-radius, -radius * 0.85, radius * 0.85, radius);
+  sheen.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+  sheen.addColorStop(0.32, "rgba(180, 236, 255, 0.04)");
+  sheen.addColorStop(0.55, "rgba(255, 255, 255, 0)");
+  sheen.addColorStop(0.82, "rgba(45, 212, 191, 0.08)");
+  sheen.addColorStop(1, "rgba(0, 0, 0, 0.18)");
+  ctx.fillStyle = sheen;
+  if (projection) {
+    traceProjectedWaferPath(ctx, radius, projection);
+    ctx.fill();
+  } else {
+    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+  }
   ctx.restore();
 
+  // Crisp double-pass metallic bevel outline
   ctx.save();
   if (projection) {
     ctx.translate(cx, cy);
   }
-  ctx.strokeStyle = WAFER_OUTLINE_STROKE;
-  ctx.lineWidth = 3;
+  const outlineGrad = ctx.createLinearGradient(0, -radius, 0, radius);
+  outlineGrad.addColorStop(0, "rgba(248, 208, 122, 0.92)");
+  outlineGrad.addColorStop(0.5, WAFER_OUTLINE_STROKE);
+  outlineGrad.addColorStop(1, "rgba(180, 134, 52, 0.85)");
+  ctx.strokeStyle = outlineGrad;
+  ctx.lineWidth = 2.6;
   if (projection) {
     traceProjectedWaferPath(ctx, radius, projection);
   } else {
@@ -1907,18 +2813,18 @@ function startWaferAnimation() {
 
   state.waferAnimationStarted = true;
   const canvas = els.waferCanvas;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const { width, height } = resizeCanvasToDisplay(canvas);
   const ctx = canvas.getContext("2d");
 
   function draw(time) {
-    const width = canvas.width;
-    const height = canvas.height;
     const cx = width * 0.52;
     const cy = height * 0.49;
     const radius = Math.min(width, height) * 0.37;
     const active = rows[Math.floor(time / 1800) % rows.length];
 
-    els.waferNode.textContent = `${displayFoundry(active.foundry)} ${active.variant}`;
-    els.waferDensity.textContent = formatNumber(active.logic, 1);
+    if (els.waferNode) els.waferNode.textContent = `${displayFoundry(active.foundry)} ${active.variant}`;
+    if (els.waferDensity) els.waferDensity.textContent = formatNumber(active.logic, 1);
 
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = CANVAS_BG_FILL;
@@ -1933,45 +2839,26 @@ function startWaferAnimation() {
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.stroke();
     }
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 12) {
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * 24, Math.sin(a) * 24);
-      ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
-      ctx.stroke();
-    }
-
     rows.forEach((row, index) => {
-      const angle = (index / rows.length) * Math.PI * 2 + time * 0.00015;
-      const normalized = clamp(row.logic / 220, 0.18, 1);
+      const angle = (index / rows.length) * Math.PI * 2 + (reducedMotion ? 0 : time * 0.00012);
+      const normalized = clamp(row.logic / 300, 0.18, 1);
       const lane = radius * (0.26 + (index % 4) * 0.16);
       const x = Math.cos(angle) * lane;
       const y = Math.sin(angle) * lane;
-      const size = 5 + normalized * 13;
-      const pulse = 0.72 + Math.sin(time * 0.004 + index) * 0.28;
+      const size = 5 + normalized * 12;
       ctx.fillStyle = row === active ? "rgba(255, 209, 102, 0.92)" : `rgba(82, 218, 190, ${0.32 + normalized * 0.46})`;
       ctx.beginPath();
-      ctx.arc(x, y, size * pulse, 0, Math.PI * 2);
+      ctx.arc(x, y, size, 0, Math.PI * 2);
       ctx.fill();
     });
-
-    ctx.strokeStyle = WAFER_OUTLINE_STROKE;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius + Math.sin(time * 0.002) * 5, 0, Math.PI * 2);
-    ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = CANVAS_TEXT_FILL;
-    ctx.font = "700 13px Segoe UI";
-    ctx.fillText("LOGIC DENSITY ORBIT", 26, 34);
-    ctx.fillStyle = CANVAS_MUTED_FILL;
-    ctx.font = "12px Segoe UI";
-    ctx.fillText("Top process/library entries from public dataset", 26, 56);
-
-    requestAnimationFrame(draw);
+    if (!reducedMotion) {
+      requestAnimationFrame(draw);
+    }
   }
 
-  requestAnimationFrame(draw);
+  draw(0);
 }
 
 function metricConfig(metric) {
@@ -2045,8 +2932,11 @@ function parseCsv(csv) {
 function normalizeRecord(row) {
   const calc = firstNumber(row, "logic_density_calculated_mtr_mm2", "Logic_density_calc_MTr_per_mm2");
   const reported = firstNumber(row, "logic_density_reported_mtr_mm2", "Logic_density_reported_MTr_per_mm2");
+  const sramCompare = firstNumber(row, "sram_density_compare_mb_mm2");
   const sramIdeal = firstNumber(row, "sram_ideal_mb_mm2", "SRAM_ideal_Mb_per_mm2");
   const sramReported = firstNumber(row, "sram_reported_mb_mm2", "SRAM_reported_Mb_mm2");
+  const sramBasis = field(row, "sram_density_compare_basis");
+  const hasCompareColumn = Object.prototype.hasOwnProperty.call(row, "sram_density_compare_mb_mm2");
   const confidence =
     field(row, "Confidence") || confidenceScoreLabel(firstNumber(row, "overall_confidence", "Overall_confidence"));
   return {
@@ -2067,12 +2957,16 @@ function normalizeRecord(row) {
     logicReported: reported,
     logic: Number.isFinite(reported) ? reported : calc,
     sramCell: firstNumber(row, "sram_bitcell_um2", "SRAM_bitcell_um2"),
-    sram: Number.isFinite(sramIdeal) ? sramIdeal : sramReported,
+    sramIdeal,
+    sramReported,
+    sramBasis,
+    sram: hasCompareColumn ? sramCompare : Number.isFinite(sramIdeal) ? sramIdeal : sramReported,
     confidence,
     geometryConfidence: firstNumber(row, "geometry_confidence"),
     logicConfidence: firstNumber(row, "logic_density_confidence"),
     sramConfidence: firstNumber(row, "sram_confidence"),
     reviewRequired: parseBoolean(field(row, "review_required")),
+    reviewReason: field(row, "review_reason"),
     notes: field(row, "notes", "Notes"),
     source: field(row, "density_source_url", "Density_source_URL", "geometry_source_url", "Geometry_source_URL", "sram_source_url", "SRAM_source_URL", "source_url"),
   };
@@ -2290,6 +3184,14 @@ function debounce(fn, wait) {
 }
 
 if (typeof window !== "undefined") {
+  window.InsightsLakeApp = {
+    getLang: () => state.lang,
+    getTheme: () => state.theme,
+    formatNumber,
+    formatMaybe,
+    escapeHtml,
+    clamp,
+  };
   window.InsightsLakeYield = {
     calculateYield,
     calculateLogicFoldingYield,

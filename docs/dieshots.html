@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curated Die Shot Gallery & Floorplan Ruler | InsightsLake</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="dieshots">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="dieshots.eyebrow">OPEN-LICENSE SILICON ARCHIVE</span>
+          <h1 data-i18n="dieshots.title">Curated Die Shot Gallery & Floorplan Ruler</h1>
+          <p data-i18n="dieshots.lead">
+            32 verified real silicon die photographs (CC0 / CC BY) with full photographer attribution. Click any die shot to open the interactive zoom, floorplan overlay, and pixel-to-mm2 area ruler.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-sm" data-download="dieshots" download>Download Die Shots CSV</a>
+          <a class="btn btn-sm btn-primary" href="ppa.html" data-i18n="nav.ppa">CPU PPA</a>
+        </div>
+      </div>
+
+      <section class="filter-bar">
+        <label class="field">
+          <span data-i18n="dieshots.vendor">Vendor</span>
+          <select id="dieVendorFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="dieshots.category">Category</span>
+          <select id="dieCategoryFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="dieshots.artist">Source / Creator</span>
+          <select id="dieArtistFilter"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="dieshots.search">Search</span>
+          <input id="dieSearchInput" type="search" placeholder="Search chip, process, arch, artist..." />
+        </label>
+      </section>
+
+      <div class="section-head">
+        <h2 data-i18n="dieshots.sectionTitle">Visually Audited Multi-Source Silicon Captures</h2>
+        <p id="dieshotCount" class="mono">82 audited shots</p>
+      </div>
+
+      <section class="dieshot-grid" id="dieshotGrid"></section>
+    </main>
+
+    <div class="modal-backdrop" id="dieInspectorModal" role="dialog" aria-modal="true" aria-labelledby="dieInspectorTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="dieInspectorTitle">Die Shot Inspector</h2>
+          <button type="button" class="btn btn-sm" data-modal-close data-i18n="common.close">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="inspector-grid">
+            <div>
+              <div class="inspector-toolbar">
+                <div class="segmented" role="group" aria-label="Inspector mode">
+                  <button type="button" class="active" data-die-mode="measure" data-i18n="dieshots.modeMeasure">Measure mm2</button>
+                  <button type="button" data-die-mode="pan" data-i18n="dieshots.modePan">Pan View</button>
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-sm" id="dieZoomOut">-</button>
+                  <span class="badge" id="dieZoomLabel">1.0x</span>
+                  <button type="button" class="btn btn-sm" id="dieZoomIn">+</button>
+                  <button type="button" class="btn btn-sm" id="dieZoomReset">Reset</button>
+                </div>
+                <label class="checkbox-row" style="padding-top: 0">
+                  <input id="dieOverlayToggle" type="checkbox" checked />
+                  <span data-i18n="dieshots.overlay">Floorplan Overlay</span>
+                </label>
+              </div>
+              <div class="inspector-canvas-wrap">
+                <canvas id="dieInspectorCanvas" width="900" height="620"></canvas>
+              </div>
+              <div class="ruler-readout" id="dieRulerReadout">
+                Drag any rectangle on the die shot to measure area in mm2.
+              </div>
+            </div>
+            <aside id="dieInspectorSidebar"></aside>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/process-data.js"></script>
+    <script src="assets/js/silicon-data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/silicon-pages.js"></script>
+  </body>
+</html>

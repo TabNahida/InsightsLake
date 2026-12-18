@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Single-Core Area & SPEC2017 PPA Lab | InsightsLake</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="ppa">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="ppa.eyebrow">CPU MICROARCHITECTURE BENCHMARK LAB</span>
+          <h1 data-i18n="ppa.title">CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC2017 PPA</h1>
+          <p data-i18n="ppa.lead">
+            Compare 26 modern CPU cores across three standardized physical area definitions, paired with David Huang's public-domain GCC 12 SPEC CPU 2017 1T scores and live iso-node normalization.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-sm" data-download="cpuPpa" download>Download CPU PPA CSV</a>
+          <a class="btn btn-sm btn-primary" href="articles.html#cpu-single-core-area-boundaries">Read PPA Deep Dive</a>
+        </div>
+      </div>
+
+      <section class="panel" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.boundary">Core Area Definition</div>
+          <div class="segmented" role="group" aria-label="Area definition">
+            <button type="button" class="active" data-ppa-boundary="onlyL1">Only L1</button>
+            <button type="button" data-ppa-boundary="withL2">With L2</button>
+            <button type="button" data-ppa-boundary="withL3">With L3</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.norm">Process Scaling Mode</div>
+          <div class="segmented" role="group" aria-label="Scaling mode">
+            <button type="button" class="active" data-ppa-norm="raw" data-i18n="ppa.raw">Raw Silicon</button>
+            <button type="button" data-ppa-norm="iso" data-i18n="ppa.iso">Iso-Node</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px" data-i18n="ppa.chartScope">Chart Scope</div>
+          <div class="segmented" role="group" aria-label="Chart scope">
+            <button type="button" class="active" data-ppa-scope="bestArch" data-i18n="ppa.scopeBestArch">Best / Arch</button>
+            <button type="button" data-ppa-scope="bestVendor" data-i18n="ppa.scopeBestVendor">Best / Vendor</button>
+            <button type="button" data-ppa-scope="all" data-i18n="ppa.scopeAll">All Variants</button>
+          </div>
+        </div>
+
+        <label class="field" style="min-width: 175px">
+          <span data-i18n="ppa.targetNode">Target Node</span>
+          <select id="ppaTargetNode" disabled>
+            <option value="215.6" selected>TSMC N3E (215.6 MTr/mm2)</option>
+            <option value="255.0">TSMC N2 (255.0 MTr/mm2)</option>
+            <option value="184.2">Intel 18A (184.2 MTr/mm2)</option>
+            <option value="137.6">TSMC N5 (137.6 MTr/mm2)</option>
+          </select>
+        </label>
+
+        <label class="field" style="min-width: 155px">
+          <span data-i18n="ppa.benchmark">Benchmark</span>
+          <select id="ppaMetricSelect">
+            <option value="specInt2017" selected>SPECint2017 1T</option>
+            <option value="specFp2017">SPECfp2017 1T</option>
+            <option value="ipcInt">SPECint / GHz (IPC)</option>
+          </select>
+        </label>
+
+        <label class="field" style="min-width: 175px">
+          <span data-i18n="ppa.chartAxes">Chart Axes</span>
+          <select id="ppaChartMode">
+            <option value="areaVsPerf" selected>Area (mm2) vs Score</option>
+            <option value="powerVsPerf">Power (W) vs Score</option>
+            <option value="efficiency">Perf/W vs Perf/mm2 (Pareto)</option>
+          </select>
+        </label>
+
+        <label class="field" style="min-width: 130px">
+          <span data-i18n="ppa.vendor">Vendor</span>
+          <select id="ppaVendorFilter"></select>
+        </label>
+
+        <label class="field" style="min-width: 150px">
+          <span data-i18n="ppa.coreType">Core Type</span>
+          <select id="ppaTypeFilter"></select>
+        </label>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="ppa.kpiTopScore">Peak Score</span>
+          <span class="kpi-value" id="ppaKpiTopScore">--</span>
+          <small id="ppaKpiTopScoreSub">--</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="ppa.kpiAreaEff">Best Area Efficiency (Perf / mm2)</span>
+          <span class="kpi-value" id="ppaKpiAreaEff">--</span>
+          <small id="ppaKpiAreaEffSub">--</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="ppa.kpiPowerEff">Best Power Efficiency (SPECint / W)</span>
+          <span class="kpi-value" id="ppaKpiPowerEff">--</span>
+          <small id="ppaKpiPowerEffSub">--</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="ppa.kpiSmallest">Smallest Effective Area</span>
+          <span class="kpi-value" id="ppaKpiSmallest">--</span>
+          <small id="ppaKpiSmallestSub">--</small>
+        </div>
+      </section>
+
+      <section class="page-section panel chart-panel">
+        <div class="section-head">
+          <h2>Interactive PPA Scatter & Efficiency Frontier</h2>
+          <div class="canvas-legend" style="color: var(--muted)">
+            <span class="legend-item"><span class="swatch" style="background: #38bdf8"></span>Apple</span>
+            <span class="legend-item"><span class="swatch" style="background: #f97316"></span>AMD</span>
+            <span class="legend-item"><span class="swatch" style="background: #60a5fa"></span>Intel</span>
+            <span class="legend-item"><span class="swatch" style="background: #a78bfa"></span>Qualcomm</span>
+            <span class="legend-item"><span class="swatch" style="background: #2dd4bf"></span>ARM</span>
+            <span class="legend-item"><span class="swatch" style="background: #fbbf24"></span>Loongson</span>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="ppaScatterCanvas" width="1040" height="460"></canvas>
+        </div>
+        <div class="ppa-hover-bar" id="ppaHoverBar" aria-live="polite"></div>
+        <p class="muted-note" style="margin-top: 10px" id="ppaChartFootnote">
+          Hover or click any point to inspect full 3-boundary area, backend implementer, and cache config below without blocking nearby points. All measured backend/cache variants are computed in the matrix below; chart defaults to the strongest representative per microarchitecture.
+        </p>
+      </section>
+
+      <section class="page-section lab-grid">
+        <div class="panel">
+          <div class="section-head">
+            <h2>Custom Core PPA Estimator</h2>
+          </div>
+          <p class="muted-note" style="margin-bottom: 14px">
+            Model a hypothetical CPU core across all three area boundaries and compare against real measured silicon.
+          </p>
+          <form class="form-grid" onsubmit="return false;">
+            <label>
+              <span>Only L1 Area (mm2)</span>
+              <input id="customL1" type="number" min="0.2" step="0.1" value="2.10" />
+            </label>
+            <label>
+              <span>+ L2 Share Area (mm2)</span>
+              <input id="customL2" type="number" min="0" step="0.1" value="1.05" />
+            </label>
+            <label>
+              <span>+ L3 Share Area (mm2)</span>
+              <input id="customL3" type="number" min="0" step="0.1" value="0.95" />
+            </label>
+            <label>
+              <span>Node Density (MTr/mm2)</span>
+              <input id="customNodeDensity" type="number" min="20" step="5" value="255" />
+            </label>
+            <label>
+              <span>Target SPECint2017 1T</span>
+              <input id="customSpec" type="number" min="1" step="0.2" value="15.0" />
+            </label>
+            <label>
+              <span>Single-Core Power (W)</span>
+              <input id="customPower" type="number" min="0.5" step="0.5" value="6.0" />
+            </label>
+          </form>
+          <div style="margin-top: 14px" id="customPpaResult"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <h2>Cache Footprint Breakdown (Only L1 vs +L2 vs +L3)</h2>
+            <div class="canvas-legend" style="color: var(--muted)">
+              <span class="legend-item"><span class="swatch seg-l1"></span>Only L1</span>
+              <span class="legend-item"><span class="swatch seg-l2"></span>+L2 Share</span>
+              <span class="legend-item"><span class="swatch seg-l3"></span>+L3 Share</span>
+            </div>
+          </div>
+          <div class="stacked-list" id="ppaStackedBars"></div>
+        </div>
+      </section>
+
+      <section class="page-section panel">
+        <div class="section-head">
+          <h2 id="ppaMatrixTitle">All Measured CPU Backend & Cache Variants (Click Column Headers to Sort)</h2>
+          <p id="ppaMatrixCount" class="mono">--</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-ppa-sort="microarch">Microarchitecture & Backend / Cache</th>
+                <th class="sortable numeric" data-ppa-sort="areaOnlyL1Mm2">Only L1 (mm2)</th>
+                <th class="sortable numeric" data-ppa-sort="areaWithL2Mm2">With L2 (mm2)</th>
+                <th class="sortable numeric" data-ppa-sort="areaWithL3Mm2">With L3 (mm2)</th>
+                <th class="sortable numeric" data-ppa-sort="effArea">Active Area</th>
+                <th class="sortable numeric" data-ppa-sort="specInt2017">SPECint17</th>
+                <th class="sortable numeric" data-ppa-sort="ipcInt">Perf/GHz</th>
+                <th class="sortable numeric" data-ppa-sort="corePowerW">Power (W)</th>
+                <th class="sortable numeric" data-ppa-sort="perfPerMm2">Perf / mm2</th>
+                <th class="sortable numeric" data-ppa-sort="perfPerW">SPECint / W</th>
+                <th>Backend & Cache Notes</th>
+              </tr>
+            </thead>
+            <tbody id="ppaTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/process-data.js"></script>
+    <script src="assets/js/silicon-data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/silicon-pages.js"></script>
+  </body>
+</html>

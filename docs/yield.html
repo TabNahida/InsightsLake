@@ -1,238 +1,251 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yield Analyzer | InsightsLake</title>
-    <meta name="description" content="Wafer yield calculator and wafer cut map visualization." />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wafer Yield & Reticle Simulator | InsightsLake</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body data-page="yield">
-    <a class="skip-link" href="#mainContent">Skip to content</a>
-    <div class="shell-grid" aria-hidden="true"></div>
-
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="InsightsLake">
-        <span class="brand-mark">IL</span>
-        <span>
-          <strong>InsightsLake</strong>
-          <small data-i18n="brand.subtitle">Process Intelligence</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a data-nav="home" data-i18n="nav.home" href="index.html">Overview</a>
-        <a data-nav="ranking" data-i18n="nav.ranking" href="ranking.html">Ranking</a>
-        <a data-nav="density" data-i18n="nav.density" href="density.html">Density</a>
-        <a data-nav="yield" data-i18n="nav.yield" href="yield.html">Yield</a>
-        <a data-nav="reports" data-i18n="nav.reports" href="reports.html">Reports</a>
-      </nav>
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="zh">中文</button>
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="mainContent" tabindex="-1">
-      <section class="page-hero">
-        <p class="eyebrow" data-i18n="yield.eyebrow">YIELD ANALYZER</p>
-        <h1 data-i18n="yield.title">Model die yield and wafer output</h1>
-        <p class="lead" data-i18n="yield.lead">
-          Compare common yield models and inspect a wafer cut map that shows gross dies, good dies, and defect losses.
-        </p>
-        <div class="report-actions">
-          <a id="logicFoldingCta" class="command primary" href="logicfolding-yield.html">Open LogicFolding yield calculator</a>
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="yield.eyebrow">WAFER & RETICLE YIELD ANALYZER</span>
+          <h1 data-i18n="yield.title">300mm Wafer Yield & Reticle Packing Simulator</h1>
+          <p data-i18n="yield.lead">
+            Model die yield with Poisson, Murphy, or Negative Binomial clustering, inspect reticle exposure packing, and estimate cost per good die.
+          </p>
         </div>
-      </section>
+        <a class="btn btn-primary" id="logicFoldingCta" href="logicfolding-yield.html" data-i18n="yield.logicFoldingCta">Open 3D LogicFolding Yield Simulator</a>
+      </div>
 
-      <section class="tool-band page-section">
-        <div class="tool-grid yield-grid">
-          <form id="yieldForm" class="tool-panel">
-            <label>
-              <span data-i18n="yield.dieWidth">Die width mm</span>
-              <input id="dieWidth" type="number" min="1" step="0.1" value="10" />
-            </label>
-            <label>
-              <span data-i18n="yield.dieHeight">Die height mm</span>
-              <input id="dieHeight" type="number" min="1" step="0.1" value="10" />
-            </label>
-            <label>
-              <span>Scribe lane X mm</span>
-              <input id="scribeX" type="number" min="0" step="0.01" value="0.2" />
-            </label>
-            <label>
-              <span>Scribe lane Y mm</span>
-              <input id="scribeY" type="number" min="0" step="0.01" value="0.2" />
-            </label>
-            <label>
-              <span>Defect density /cm2</span>
-              <input id="defectDensity" type="number" min="0" step="0.01" value="0.2" />
-            </label>
-            <label>
-              <span>Yield model</span>
-              <select id="yieldModel">
-                <option value="poisson">Poisson</option>
-                <option value="murphy">Murphy</option>
-                <option value="negative">Negative binomial</option>
-              </select>
-            </label>
-            <label>
-              <span data-i18n="yield.alpha">Clustering alpha</span>
-              <input id="clusterAlpha" type="number" min="0.1" step="0.1" value="3" />
-            </label>
-            <label>
-              <span>Wafer diameter mm</span>
-              <select id="waferDiameter">
-                <option value="300">300</option>
-                <option value="200">200</option>
-              </select>
-            </label>
-            <label>
-              <span>Edge loss mm</span>
-              <input id="edgeLoss" type="number" min="0" step="0.1" value="3" />
-            </label>
-            <label>
-              <span>Notch keep-out mm</span>
-              <input id="notchKeepOut" type="number" min="0" step="0.1" value="5" />
-            </label>
-            <label>
-              <span>Substrate cost $</span>
-              <input id="substrateCost" type="number" min="0" step="100" value="20000" />
-            </label>
-            <label>
-              <span data-i18n="yield.wafersPerMonth">Wafers per month</span>
-              <input id="wafersPerMonth" type="number" min="0" step="100" value="10000" />
-            </label>
-            <div class="form-section wide">
-              <strong>Reticle</strong>
+      <section class="page-section lab-grid">
+        <form class="panel form-grid" id="yieldForm" onsubmit="return false;">
+          <div class="form-divider" data-i18n="yield.secDie">Die & Scribe Geometry</div>
+          <label>
+            <span data-i18n="yield.dieWidth">Die width (mm)</span>
+            <input id="dieWidth" type="number" min="1" max="60" step="0.1" value="12" />
+          </label>
+          <label>
+            <span data-i18n="yield.dieHeight">Die height (mm)</span>
+            <input id="dieHeight" type="number" min="1" max="60" step="0.1" value="10" />
+          </label>
+          <label>
+            <span data-i18n="yield.scribeX">Scribe X (mm)</span>
+            <input id="scribeX" type="number" min="0" max="2" step="0.02" value="0.12" />
+          </label>
+          <label>
+            <span data-i18n="yield.scribeY">Scribe Y (mm)</span>
+            <input id="scribeY" type="number" min="0" max="2" step="0.02" value="0.12" />
+          </label>
+
+          <div class="form-divider" data-i18n="yield.secDefect">Defect & Yield Model</div>
+          <label>
+            <span data-i18n="yield.defectDensity">Defect density D0 (/cm2)</span>
+            <input id="defectDensity" type="number" min="0" max="5" step="0.01" value="0.12" />
+          </label>
+          <label>
+            <span data-i18n="yield.model">Yield model</span>
+            <select id="yieldModel">
+              <option value="negative" selected>Negative binomial</option>
+              <option value="murphy">Murphy</option>
+              <option value="poisson">Poisson</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="yield.alpha">Clustering alpha</span>
+            <input id="clusterAlpha" type="number" min="0.1" max="20" step="0.1" value="3" />
+          </label>
+          <label>
+            <span data-i18n="yield.wafersPerMonth">Wafers per month</span>
+            <input id="wafersPerMonth" type="number" min="1" step="100" value="1000" />
+          </label>
+
+          <div class="form-divider" data-i18n="yield.secWafer">Wafer & Cost</div>
+          <label>
+            <span data-i18n="yield.waferDiameter">Wafer diameter (mm)</span>
+            <select id="waferDiameter">
+              <option value="300" selected>300 mm</option>
+              <option value="200">200 mm</option>
+              <option value="450">450 mm</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="yield.substrateCost">Wafer cost (USD)</span>
+            <input id="substrateCost" type="number" min="0" step="500" value="18000" />
+          </label>
+          <label>
+            <span data-i18n="yield.edgeLoss">Edge exclusion (mm)</span>
+            <input id="edgeLoss" type="number" min="0" max="20" step="0.5" value="3" />
+          </label>
+          <label>
+            <span data-i18n="yield.notchKeepOut">Notch keep-out (mm)</span>
+            <input id="notchKeepOut" type="number" min="0" max="20" step="0.5" value="5" />
+          </label>
+
+          <div class="form-divider" data-i18n="yield.secReticle">Lithography Reticle</div>
+          <label>
+            <span data-i18n="yield.reticleWidth">Reticle width (mm)</span>
+            <input id="reticleWidth" type="number" min="5" max="60" step="0.5" value="26" />
+          </label>
+          <label>
+            <span data-i18n="yield.reticleHeight">Reticle height (mm)</span>
+            <input id="reticleHeight" type="number" min="5" max="60" step="0.5" value="33" />
+          </label>
+          <label class="checkbox-row full-span">
+            <input id="halfFieldExposure" type="checkbox" />
+            <span data-i18n="yield.halfField">Half-field High-NA exposure (halves longer side)</span>
+          </label>
+          <label class="checkbox-row full-span">
+            <input id="autoOptimizeReticle" type="checkbox" checked />
+            <span data-i18n="yield.autoReticle">Auto-center reticle offset</span>
+          </label>
+          <label>
+            <span data-i18n="yield.offsetX">Reticle offset X (mm)</span>
+            <input id="reticleOffsetX" type="number" min="0" step="0.1" value="0" />
+          </label>
+          <label>
+            <span data-i18n="yield.offsetY">Reticle offset Y (mm)</span>
+            <input id="reticleOffsetY" type="number" min="0" step="0.1" value="0" />
+          </label>
+          <label class="checkbox-row full-span">
+            <input id="showReticleGrid" type="checkbox" checked />
+            <span data-i18n="yield.showGrid">Show reticle shot grid on wafer</span>
+          </label>
+          <label class="checkbox-row full-span">
+            <input id="showReticleBackground" type="checkbox" checked />
+            <span data-i18n="yield.showBg">Show reticle field backdrop</span>
+          </label>
+        </form>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="yield.kpiYield">Die yield</span>
+              <span class="kpi-value"><span id="yieldPercent">--</span>%</span>
             </div>
-            <label>
-              <span>Reticle width mm</span>
-              <input id="reticleWidth" type="number" min="1" step="0.1" value="26" />
-            </label>
-            <label>
-              <span>Reticle height mm</span>
-              <input id="reticleHeight" type="number" min="1" step="0.1" value="33" />
-            </label>
-            <label class="check-row">
-              <input id="halfFieldExposure" type="checkbox" />
-              <span>Half-field exposure</span>
-            </label>
-            <label class="check-row">
-              <input id="autoOptimizeReticle" type="checkbox" checked />
-              <span>Auto-optimize placement</span>
-            </label>
-            <label>
-              <span>Reticle offset X mm</span>
-              <input id="reticleOffsetX" type="number" min="0" step="0.001" value="0" />
-            </label>
-            <label>
-              <span>Reticle offset Y mm</span>
-              <input id="reticleOffsetY" type="number" min="0" step="0.001" value="0" />
-            </label>
-            <label class="check-row">
-              <input id="showReticleGrid" type="checkbox" checked />
-              <span>Show reticle shot grid</span>
-            </label>
-            <label class="check-row">
-              <input id="showReticleBackground" type="checkbox" checked />
-              <span>Show illustrative background</span>
-            </label>
-          </form>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="yield.kpiGross">Gross printable dies</span>
+              <span class="kpi-value" id="grossDie">--</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="yield.kpiGood">Good dies / wafer</span>
+              <span class="kpi-value" id="goodDie">--</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="yield.kpiMonthly">Monthly good dies</span>
+              <span class="kpi-value" id="monthlyGoodDie">--</span>
+            </div>
+          </div>
 
-          <div class="result-panel yield-results">
-            <article>
-              <small>Die yield</small>
-              <strong id="yieldPercent">--</strong>
-              <span>%</span>
-            </article>
-            <article>
-              <small>Gross die / wafer</small>
-              <strong id="grossDie">--</strong>
-              <span>die</span>
-            </article>
-            <article>
-              <small>Good die / wafer</small>
-              <strong id="goodDie">--</strong>
-              <span>die</span>
-            </article>
-            <article>
-              <small>Good die / month</small>
-              <strong id="monthlyGoodDie">--</strong>
-              <span>die</span>
-            </article>
-            <article>
-              <small>Cost per good die</small>
-              <strong id="costPerGoodDie">--</strong>
-              <span>USD</span>
-            </article>
-            <article>
-              <small>Full dies</small>
-              <strong id="fullDieCount">--</strong>
-              <span>inside wafer</span>
-            </article>
-            <article>
-              <small>Defective dies</small>
-              <strong id="defectiveDieCount">--</strong>
-              <span>modeled</span>
-            </article>
-            <article>
-              <small>Partial dies</small>
-              <strong id="partialDieCount">--</strong>
-              <span>edge</span>
-            </article>
-            <article>
-              <small>Excluded dies</small>
-              <strong id="excludedDieCount">--</strong>
-              <span>keep-out</span>
-            </article>
-            <article>
-              <small>Wafer area</small>
-              <strong id="waferArea">--</strong>
-              <span>substrate</span>
-            </article>
-            <article>
-              <small>Total die area</small>
-              <strong id="totalDieArea">--</strong>
-              <span>full dies</span>
-            </article>
-            <article>
-              <small>Waste area</small>
-              <strong id="wasteArea">--</strong>
-              <span>remaining</span>
-            </article>
-            <div class="wafer-map-wrap">
-              <canvas id="waferCutCanvas" width="1100" height="720" aria-label="Wafer cut map"></canvas>
+          <div class="panel">
+            <div class="section-head">
+              <h2 data-i18n="yield.waferTitle">Wafer cut map</h2>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="waferCutCanvas" width="900" height="600"></canvas>
+              <div class="canvas-legend">
+                <span class="legend-item"><span class="swatch swatch-good"></span><span data-i18n="yield.goodLegend">good die</span></span>
+                <span class="legend-item"><span class="swatch swatch-bad"></span><span data-i18n="yield.badLegend">defect loss</span></span>
+                <span class="legend-item"><span class="swatch swatch-edge"></span><span data-i18n="yield.edgeLegend">wafer edge</span></span>
+                <span class="legend-item"><span class="swatch swatch-noprint"></span><span data-i18n="yield.noPrintLegend">no-print shot</span></span>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-chip"><span data-i18n="yield.statFull">Full printable</span><strong id="fullDieCount">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statDefect">Defective</span><strong id="defectiveDieCount">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statPartial">Edge / partial</span><strong id="partialDieCount">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statExcluded">No-print shot</span><strong id="excludedDieCount">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statCost">Cost / good die</span><strong id="costPerGoodDie">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statWaferArea">Wafer area</span><strong id="waferArea">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statDieArea">Printable die area</span><strong id="totalDieArea">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.statWaste">Unusable area</span><strong id="wasteArea">--</strong></div>
             </div>
           </div>
         </div>
       </section>
 
       <section class="page-section reticle-section">
-        <div class="reticle-results standalone-reticle">
-          <h2>Reticle Results</h2>
-          <div class="reticle-canvas-wrap">
-            <canvas id="standardReticleCanvas" width="980" height="620" aria-label="Reticle physical packing"></canvas>
+        <div class="panel reticle-results standalone-reticle">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="yield.reticleTitle">Reticle Exposure Packing</h2>
+              <p data-i18n="yield.reticleLead">Automatically tests 0 deg and 90 deg die orientation inside the scanner exposure field.</p>
+            </div>
+            <div class="btn-group">
+              <div class="stat-chip"><span data-i18n="yield.reticleDies">Dies per reticle shot</span><strong id="reticleDieCount">--</strong></div>
+              <div class="stat-chip"><span data-i18n="yield.reticleUtil">Reticle utilization</span><strong id="reticleUtilization">--</strong></div>
+            </div>
           </div>
-          <div class="reticle-metrics">
-            <article>
-              <small>Die per reticle</small>
-              <strong id="reticleDieCount">--</strong>
-            </article>
-            <article>
-              <small>Reticle utilization</small>
-              <strong id="reticleUtilization">--</strong>
-            </article>
+          <div class="canvas-stage">
+            <canvas id="standardReticleCanvas" width="980" height="620"></canvas>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>InsightsLake</span>
-      <span data-i18n="footer.note">Public-source estimates for process comparison and early planning.</span>
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
     </footer>
 
     <script src="assets/js/process-data.js"></script>
-    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/app.js"></script>
   </body>
 </html>

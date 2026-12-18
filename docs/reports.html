@@ -1,124 +1,177 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Reports | InsightsLake</title>
-    <meta name="description" content="Source reports and public dataset downloads." />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Exports & Sources | InsightsLake</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem("insightslake-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body data-page="reports">
-    <a class="skip-link" href="#mainContent">Skip to content</a>
-    <div class="shell-grid" aria-hidden="true"></div>
-
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="InsightsLake">
-        <span class="brand-mark">IL</span>
-        <span>
-          <strong>InsightsLake</strong>
-          <small data-i18n="brand.subtitle">Process Intelligence</small>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a data-nav="home" data-i18n="nav.home" href="index.html">Overview</a>
-        <a data-nav="ranking" data-i18n="nav.ranking" href="ranking.html">Ranking</a>
-        <a data-nav="density" data-i18n="nav.density" href="density.html">Density</a>
-        <a data-nav="yield" data-i18n="nav.yield" href="yield.html">Yield</a>
-        <a data-nav="reports" data-i18n="nav.reports" href="reports.html">Reports</a>
-      </nav>
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="zh">中文</button>
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>InsightsLake</strong>
+            <small data-i18n="brand.subtitle">Silicon & Process Lab</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" data-nav="home" data-i18n="nav.home">Overview</a>
+          <a href="ranking.html" data-nav="ranking" data-i18n="nav.ranking">Process</a>
+          <a href="density.html" data-nav="density" data-i18n="nav.density">Density</a>
+          <a href="yield.html" data-nav="yield" data-i18n="nav.yield">Yield</a>
+          <a href="dieshots.html" data-nav="dieshots" data-i18n="nav.dieshots">Die Shots</a>
+          <a href="ppa.html" data-nav="ppa" data-i18n="nav.ppa">CPU PPA</a>
+          <a href="silicon.html" data-nav="silicon" data-i18n="nav.silicon">GPU & IP</a>
+          <a href="articles.html" data-nav="articles" data-i18n="nav.articles">Articles</a>
+          <a href="reports.html" data-nav="reports" data-i18n="nav.reports">Data</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="mainContent" tabindex="-1">
-      <section class="page-hero">
-        <p class="eyebrow" data-i18n="reports.eyebrow">SOURCE REPORTS</p>
-        <h1 data-i18n="reports.title">Reports and data exports</h1>
-        <p class="lead" data-i18n="reports.lead">
-          Download the v0.4.2 normalized CSV exports used by the interactive pages.
-        </p>
-      </section>
-
-      <section class="release-band page-section" data-report-release-notes>
-        <div class="release-card">
-          <div class="section-head compact release-head">
-            <div>
-              <p class="eyebrow" data-i18n="reports.updateEyebrow">LATEST UPDATE</p>
-              <h2><span data-current-version>v0.4.2</span> <span data-i18n="reports.updateTitle">release summary</span></h2>
-            </div>
-            <a
-              class="command primary"
-              href="https://github.com/TabNahida"
-              data-github-home
-              data-i18n="reports.githubCta"
-            >
-              Visit GitHub profile
-            </a>
-          </div>
-          <p class="lead release-lead" data-i18n="reports.updateLead">
-            Short release notes for the current public dataset refresh.
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <span class="eyebrow" data-i18n="reports.eyebrow">SOURCE REPORTS & OPEN EXPORTS</span>
+          <h1 data-i18n="reports.title">v0.5.0 Datasets, Attribution & Downloads</h1>
+          <p data-i18n="reports.lead">
+            Download every normalized CSV file powering InsightsLake v0.5.0 across process nodes, die shots, CPU PPA, and silicon IP.
           </p>
-          <ul class="release-list">
-            <li data-i18n="reports.updateItem1">Main dataset coverage increases from 72 to 75 rows.</li>
-            <li data-i18n="reports.updateItem2">Raw source coverage expands from 60 to 64 entries.</li>
-            <li data-i18n="reports.updateItem3">
-              N2 is split into official generic and leaked HD comparison rows, and the Intel 18A HD comparison density is corrected.
-            </li>
-            <li data-i18n="reports.updateItem4">
-              Rapidus 2HP official and leaked comparison rows are added to the compact public dataset.
-            </li>
-          </ul>
+        </div>
+        <a class="btn btn-primary" data-github-home href="https://github.com/TabNahida" data-i18n="reports.githubCta">Visit GitHub profile</a>
+      </div>
+
+      <section class="page-section panel" data-report-release-notes>
+        <div class="section-head">
+          <h2 data-i18n="reports.updateTitle">What changed in v0.5.0</h2>
+          <span class="badge badge-accent" data-current-version>v0.5.0</span>
+        </div>
+        <p class="muted-note" style="margin-bottom: 14px" data-i18n="reports.updateLead">
+          Major 2026 platform refresh spanning updated 2nm/1.4nm process nodes, verified die photography, CPU PPA, and silicon IP sizing.
+        </p>
+        <ul class="release-list">
+          <li data-i18n="reports.updateItem1"></li>
+          <li data-i18n="reports.updateItem2"></li>
+          <li data-i18n="reports.updateItem3"></li>
+          <li data-i18n="reports.updateItem4"></li>
+        </ul>
+      </section>
+
+      <section class="page-section">
+        <div class="section-head">
+          <h2>v0.5.0 Open CSV Exports</h2>
+          <p class="mono">UTF-8 CSV | Direct download</p>
+        </div>
+        <div class="download-grid">
+          <article class="download-card">
+            <span class="badge badge-accent">PROCESS MAIN</span>
+            <h3>cgp_ch_density_sram_compare_v0_5_0.csv</h3>
+            <p data-i18n="reports.csvDesc"></p>
+            <a class="btn btn-sm btn-primary" data-download="compare" download data-i18n="common.downloadCsv">Download v0.5.0 CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge badge-accent">CPU PPA</span>
+            <h3>cpu_ppa_v0_5_0.csv</h3>
+            <p data-i18n="reports.cpuPpaDesc"></p>
+            <a class="btn btn-sm btn-primary" data-download="cpuPpa" download>Download CPU PPA CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge badge-accent">GPU & IP</span>
+            <h3>silicon_ip_gpu_v0_5_0.csv</h3>
+            <p data-i18n="reports.siliconIpDesc"></p>
+            <a class="btn btn-sm btn-primary" data-download="siliconIp" download>Download GPU & IP CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge badge-accent">DIE SHOTS</span>
+            <h3>dieshots_v0_5_0.csv</h3>
+            <p data-i18n="reports.dieshotsDesc"></p>
+            <a class="btn btn-sm btn-primary" data-download="dieshots" download>Download Die Shots CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge">QUALITY</span>
+            <h3>data_quality_report_v0_5_0.csv</h3>
+            <p data-i18n="reports.qualityDesc"></p>
+            <a class="btn btn-sm" data-download="quality" download data-i18n="common.dataQualityCsv">Data quality v0.5.0 CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge">METRICS</span>
+            <h3>derived_metrics_v0_5_0.csv</h3>
+            <p data-i18n="reports.metricsDesc"></p>
+            <a class="btn btn-sm" data-download="metrics" download>Download Metrics CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge">OBSERVATIONS</span>
+            <h3>process_observations_v0_5_0.csv</h3>
+            <p data-i18n="reports.observationsDesc"></p>
+            <a class="btn btn-sm" data-download="observations" download>Download Observations CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge">SOURCES</span>
+            <h3>raw_sources_v0_5_0.csv</h3>
+            <p data-i18n="reports.sourcesDesc"></p>
+            <a class="btn btn-sm" data-download="sources" download>Download Sources CSV</a>
+          </article>
+          <article class="download-card">
+            <span class="badge">ARCHIVE v0.3</span>
+            <h3>foundry_process_density_public_v0_3.xlsx</h3>
+            <p data-i18n="reports.xlsxDesc"></p>
+            <a class="btn btn-sm" data-download="legacyWorkbook" download data-i18n="common.downloadXlsx">Download XLSX</a>
+          </article>
         </div>
       </section>
 
-      <section class="reports-band page-section">
-        <div class="report-grid">
-          <a
-            class="report-card primary-report"
-            href="assets/data/cgp_ch_density_sram_compare_v0_4_2.csv"
-            data-download="compare"
-          >
-            <span>CSV</span>
-            <strong>CGP / CH / Density / SRAM Dataset <span data-current-version>v0.4.2</span></strong>
-            <small data-i18n="reports.csvDesc">Normalized data source for the static site and downstream scripts.</small>
-          </a>
-          <a class="report-card" href="assets/data/data_quality_report_v0_4_2.csv" data-download="quality">
-            <span>CSV</span>
-            <strong>Data Quality Report <span data-current-version>v0.4.2</span></strong>
-            <small data-i18n="reports.qualityDesc">Data quality summary with coverage counts and records marked for review.</small>
-          </a>
-          <a class="report-card" href="assets/data/derived_metrics_v0_4_2.csv" data-download="metrics">
-            <span>CSV</span>
-            <strong>Derived Metrics <span data-current-version>v0.4.2</span></strong>
-            <small data-i18n="reports.metricsDesc">Derived density and SRAM calculations with formula inputs and assumptions.</small>
-          </a>
-          <a class="report-card" href="assets/data/process_observations_v0_4_2.csv" data-download="observations">
-            <span>CSV</span>
-            <strong>Process Observations <span data-current-version>v0.4.2</span></strong>
-            <small data-i18n="reports.observationsDesc">Normalized process observations before derived metrics are attached.</small>
-          </a>
-          <a class="report-card" href="assets/data/raw_sources_v0_4_2.csv" data-download="sources">
-            <span>CSV</span>
-            <strong>Raw Sources <span data-current-version>v0.4.2</span></strong>
-            <small data-i18n="reports.sourcesDesc">Raw public source index used by the v0.4.2 report.</small>
-          </a>
-          <a class="report-card legacy-report" href="assets/data/foundry_process_density_public_v0_3.xlsx" data-download="legacyWorkbook">
-            <span>XLSX</span>
-            <strong>Legacy Foundry Process Density Public v0.3</strong>
-            <small data-i18n="reports.xlsxDesc">Workbook with foundry sheets, comparison views, source index, and dashboard.</small>
-          </a>
+      <section class="page-section panel">
+        <div class="section-head">
+          <h2>Attribution & Licensing</h2>
         </div>
+        <ul class="release-list">
+          <li><strong>Die Photography (82 visually audited local assets across 10 sources):</strong> Curated from Kurnal (Kurnal Insights, <code>kurnal-insights.com/dieshot/</code>), Fritzchens Fritz (CC0 1.0, Flickr / Wikimedia Commons), JmsDoug (CC0 1.0), John McMaster (Siliconpr0n, CC BY 4.0), Mikhail Svarichevsky (ZeptoBars, CC BY 3.0), Pauli Rautakorpi (CC BY 3.0), Martijn Boer (Public Domain), Travis Goodspeed (CC0), and Epop (CC BY-SA 3.0). Exact creator, terms, and source URL appear on every card and inside <code>dieshots_v0_5_0.csv</code>.</li>
+          <li><strong>SPEC CPU 2017 Single-Thread Benchmarks:</strong> Sourced from David Huang's public-domain benchmark database (<a href="https://benchview.hjc.im/" target="_blank" rel="noopener noreferrer">benchview.hjc.im</a>, GCC 12.x <code>-Ofast -flto</code>).</li>
+          <li><strong>Floorplan & IP Measurements:</strong> Derived from direct pixel measurements on our local open-license die shots alongside published semiconductor analyses by AMD/Intel/TSMC disclosures, Locuza, Kurnal, HighYield, SemiAnalysis, Chips and Cheese, and TechInsights.</li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>InsightsLake</span>
-      <span data-i18n="footer.note">Public-source estimates for process comparison and early planning.</span>
+      <div class="footer-inner">
+        <span data-i18n="footer.note">Open-source semiconductor process, die-shot & PPA reference. All die photographs retain original CC0/CC-BY credits.</span>
+        <div class="footer-links">
+          <span class="mono" data-current-version>v0.5.0</span>
+          <a href="reports.html" data-i18n="nav.reports">Data</a>
+          <a data-github-home href="https://github.com/TabNahida">GitHub</a>
+        </div>
+      </div>
     </footer>
 
     <script src="assets/js/process-data.js"></script>
-    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/app.js"></script>
   </body>
 </html>
