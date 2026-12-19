@@ -316,8 +316,7 @@
             <div>
               <div class="inspector-toolbar">
                 <div class="segmented" role="group" aria-label="Verifier mode">
-                  <button type="button" class="active" data-bbox-mode="measure" data-i18n="dieshots.modeMeasure">Rect mm2</button>
-                  <button type="button" data-bbox-mode="polygon" data-i18n="dieshots.modePolygon">Polygon mm2</button>
+                  <button type="button" class="active" data-bbox-mode="polygon" data-i18n="dieshots.modePolygon">Polygon mm2</button>
                   <button type="button" data-bbox-mode="pan" data-i18n="dieshots.modePan">Pan View</button>
                 </div>
                 <div class="btn-group">
@@ -335,7 +334,7 @@
                 <canvas id="bboxVerifierCanvas" width="900" height="600"></canvas>
               </div>
               <div class="ruler-readout" id="bboxRulerReadout">
-                Drag any rectangle on the die shot to independently verify mm2 area.
+                Click vertices along any irregular core or cache boundary to verify exact Shoelace mm2 area.
               </div>
             </div>
             <aside id="bboxVerifierSidebar"></aside>

@@ -166,6 +166,25 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   assert.ok(creators.size >= 10, `expected >= 10 distinct die-shot sources, got ${creators.size}`);
   const multiSourceChips = [...groups.values()].filter((n) => n >= 2).length;
   assert.ok(multiSourceChips >= 15, `expected >= 15 multi-source same-chip groups, got ${multiSourceChips}`);
+  // Validate all gallery floorplan region contours and Nemez-verified Lunar Lake placement (Xe2 GPU left, NPU4 bot-mid-left, Skymont mid-right, Lion Cove right)
+  const withRegions = shots.filter((s) => Array.isArray(s.regions) && s.regions.length > 0);
+  assert.equal(withRegions.length, 8, "expected 8 gallery die shots with calibrated floorplan regions");
+  for (const s of withRegions) {
+    for (const r of s.regions) {
+      assertValidContour(r, `region:${s.slug}:${r.label}`);
+    }
+  }
+  const lnl = shots.find((s) => s.slug === "intel_lunar_lake_poly");
+  assert.ok(lnl && lnl.regions.length >= 10, "Lunar Lake full package must have >= 10 Nemez-verified regions");
+  const lnlXe2 = lnl.regions.find((r) => /Xe2/i.test(r.label));
+  const lnlLion = lnl.regions.find((r) => /Lion Cove/i.test(r.label));
+  const lnlNpu = lnl.regions.find((r) => /NPU 4/i.test(r.label));
+  const lnlSkymont = lnl.regions.find((r) => /Skymont/i.test(r.label));
+  assert.ok(lnlXe2 && Math.max(...lnlXe2.points.map((p) => p[0])) < 0.42, "Lunar Lake full package Xe2 GPU must be on left of compute tile (Nemez-verified)");
+  assert.ok(lnlLion && Math.min(...lnlLion.points.map((p) => p[0])) > 0.60, "Lunar Lake full package Lion Cove must be on right of compute tile (Nemez-verified)");
+  assert.ok(lnlNpu && lnlNpu.points.length > 4, "Lunar Lake NPU 4 must be a stepped non-rectangular polygon");
+  assert.ok(lnlSkymont && Math.min(...lnlSkymont.points.map((p) => p[0])) > 0.50, "Lunar Lake Skymont LP-E must be center-right");
+  assert.match(siliconPagesJs, /function syncHiDpiCanvas/);
   // Confirm ALL visually rejected non-die-shots stay deleted
   for (const banned of [
     "nvidia_ad102_rtx4090.jpg",
@@ -201,17 +220,15 @@ function polygonArea(pts) {
 }
 
 function assertValidContour(b, ctxLabel) {
-  if (Array.isArray(b.points) && b.points.length >= 3) {
-    for (const pt of b.points) {
-      assert.ok(
-        Array.isArray(pt) && pt.length === 2 && pt[0] >= 0 && pt[0] <= 1.01 && pt[1] >= 0 && pt[1] <= 1.01,
-        `out-of-bounds polygon vertex in ${ctxLabel}`,
-      );
-    }
-    assert.ok(polygonArea(b.points) > 0.0001, `zero-area polygon in ${ctxLabel}`);
-    return;
+  assert.equal(b.shape, "polygon", `contour must be polygon-native (no default rect) in ${ctxLabel}`);
+  assert.ok(Array.isArray(b.points) && b.points.length >= 3, `missing polygon points in ${ctxLabel}`);
+  for (const pt of b.points) {
+    assert.ok(
+      Array.isArray(pt) && pt.length === 2 && pt[0] >= 0 && pt[0] <= 1.01 && pt[1] >= 0 && pt[1] <= 1.01,
+      `out-of-bounds polygon vertex in ${ctxLabel}`,
+    );
   }
-  assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.01 && b.y + b.h <= 1.01, `out-of-bounds rect in ${ctxLabel}`);
+  assert.ok(polygonArea(b.points) > 0.0001, `zero-area polygon in ${ctxLabel}`);
 }
 
 test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen 4c/5c, and polygon contours", () => {
@@ -259,14 +276,21 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
   assert.equal(x925Variants.filter((c) => c.is_best_for_arch).length, 1, "exactly 1 best representative per arch_group");
   const zen5Variants = cores.filter((c) => c.arch_group === "AMD Zen 5");
   assert.ok(zen5Variants.length >= 3, "expected >= 3 AMD Zen 5 cache variants");
+  // Verify Nemez horizontal-mirror placement on Kurnal Lunar Lake Compute Tile
+  const lnlLionCpu = cores.find((c) => c.core_id === "intel_lion_258v");
+  assert.ok(lnlLionCpu && Math.max(...lnlLionCpu.bboxes[0].points.map((p) => p[0])) < 0.20, "Kurnal LNL Compute Tile Lion Cove must be on LEFT (mirrored vs package)");
+  assert.ok(lnlLionCpu.bboxes[0].points.length === 8, "Lion Cove Only L1 must be an 8-vertex T-polygon around split L2");
+  const lnlSkyCpu = cores.find((c) => c.core_id === "intel_skymont_258v_lpe");
+  assert.ok(lnlSkyCpu && Math.min(...lnlSkyCpu.bboxes[0].points.map((p) => p[0])) > 0.28 && Math.max(...lnlSkyCpu.bboxes[0].points.map((p) => p[0])) < 0.48, "Kurnal LNL Compute Tile Skymont must be center-left");
 });
 
-test("Die Shots has compact multi-select sidebar + polygon ruler, PPA has left multi-select sidebar + polygon verifier, Silicon has polygon verifier", () => {
+test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & Silicon default to polygon verifier (no default rect)", () => {
   const dieshotsHtml = readDoc("dieshots.html");
   assert.match(dieshotsHtml, /id="dieVendorSidebar"/);
   assert.match(dieshotsHtml, /id="dieNmTierChips"/);
   assert.match(dieshotsHtml, /class="vendor-sidebar"/);
-  assert.match(dieshotsHtml, /data-die-mode="polygon"/);
+  assert.match(dieshotsHtml, /class="active"\s+data-die-mode="polygon"/);
+  assert.doesNotMatch(dieshotsHtml, /data-die-mode="measure"/);
   assert.match(siliconPagesJs, /VENDOR_LOGOS/);
   assert.match(siliconPagesJs, /dieMoreVendorsBtn/);
   assert.match(siliconPagesJs, /function polygonAreaNorm/);
@@ -280,7 +304,8 @@ test("Die Shots has compact multi-select sidebar + polygon ruler, PPA has left m
   assert.match(ppaHtml, /id="ppaVendorPills"/);
   assert.match(ppaHtml, /id="ppaHoverBar"/);
   assert.match(ppaHtml, /id="bboxVerifierModal"/);
-  assert.match(ppaHtml, /data-bbox-mode="polygon"/);
+  assert.match(ppaHtml, /class="active"\s+data-bbox-mode="polygon"/);
+  assert.doesNotMatch(ppaHtml, /data-bbox-mode="measure"/);
   assert.doesNotMatch(ppaHtml, /id="ppaTooltip"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2006"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2017"/);
@@ -289,7 +314,8 @@ test("Die Shots has compact multi-select sidebar + polygon ruler, PPA has left m
   const siliconHtml = readDoc("silicon.html");
   assert.match(siliconHtml, /id="bboxVerifierModal"/);
   assert.match(siliconHtml, /id="bboxVerifierCanvas"/);
-  assert.match(siliconHtml, /data-bbox-mode="polygon"/);
+  assert.match(siliconHtml, /class="active"\s+data-bbox-mode="polygon"/);
+  assert.doesNotMatch(siliconHtml, /data-bbox-mode="measure"/);
   assert.match(appJs, /function applyNodeQueryToDensity/);
   assert.match(appJs, /function applyNodeQueryToRanking/);
   assert.match(logicFoldingHtml, /data-lf-view="stack3d"/);
@@ -314,13 +340,15 @@ test("all 35 GPU and Silicon IP measurements have calibrated polygon/rect contou
       assertValidContour(b, ip.id);
     }
   }
-  for (const polyIpId of ["mem_ad102_g6x", "mem_gb202_g7", "mem_adl_ddr5"]) {
+  for (const polyIpId of ["mem_ad102_g6x", "mem_gb202_g7", "mem_adl_ddr5", "npu_lnl_npu4", "pcie_raphael_gen5", "mem_raphael_ddr5", "mem_matisse_ddr4"]) {
     const ip = ips.find((i) => i.id === polyIpId);
     assert.ok(
       ip && ip.bboxes.some((b) => Array.isArray(b.points) && b.points.length > 4),
       `${polyIpId} must use a true non-rectangular polygon contour (> 4 vertices)`,
     );
   }
+  const lnlNpuIp = ips.find((i) => i.id === "npu_lnl_npu4");
+  assert.ok(lnlNpuIp && Math.min(...lnlNpuIp.bboxes[0].points.map((p) => p[0])) > 0.45, "Kurnal LNL Compute Tile NPU 4 must be center-right-bottom");
   const hbm3 = ips.find((i) => i.id === "mem_gh100_hbm3");
   const ddr5 = ips.find((i) => i.id === "mem_genoa_ddr5");
   assert.ok(hbm3 && ddr5 && ddr5.normalized_metric / hbm3.normalized_metric > 9, "HBM3 should be ~10x denser per bit than DDR5");

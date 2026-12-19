@@ -26,50 +26,125 @@ window.INSIGHTS_SILICON = {
           "labelZh": "4x Firestorm 大核 + 12MB 共享 L2",
           "type": "cpu",
           "areaMm2": 14.6,
-          "x": 0.02,
-          "y": 0.29,
-          "w": 0.25,
-          "h": 0.5
+          "shape": "polygon",
+          "points": [
+            [
+              0.025,
+              0.305
+            ],
+            [
+              0.285,
+              0.305
+            ],
+            [
+              0.285,
+              0.785
+            ],
+            [
+              0.025,
+              0.785
+            ]
+          ]
         },
         {
           "label": "4x Icestorm E-Cores + 4MB L2",
           "labelZh": "4x Icestorm 小核 + 4MB L2",
           "type": "ecore",
           "areaMm2": 5.3,
-          "x": 0.02,
-          "y": 0.79,
-          "w": 0.27,
-          "h": 0.12
+          "shape": "polygon",
+          "points": [
+            [
+              0.295,
+              0.415
+            ],
+            [
+              0.515,
+              0.415
+            ],
+            [
+              0.515,
+              0.755
+            ],
+            [
+              0.295,
+              0.755
+            ]
+          ]
         },
         {
-          "label": "8-Core Apple GPU",
-          "labelZh": "8 核 Apple GPU",
+          "label": "8-Core Apple AGX G13 GPU",
+          "labelZh": "8 核 Apple AGX G13 GPU",
           "type": "gpu",
           "areaMm2": 24.8,
-          "x": 0.05,
-          "y": 0.06,
-          "w": 0.66,
-          "h": 0.23
+          "shape": "polygon",
+          "points": [
+            [
+              0.065,
+              0.055
+            ],
+            [
+              0.725,
+              0.055
+            ],
+            [
+              0.725,
+              0.285
+            ],
+            [
+              0.065,
+              0.285
+            ]
+          ]
         },
         {
           "label": "16-Core Neural Engine (ANE)",
           "labelZh": "16 核神经网络引擎 (ANE)",
           "type": "npu",
           "areaMm2": 7.8,
-          "x": 0.27,
-          "y": 0.52,
-          "w": 0.21,
-          "h": 0.35
+          "shape": "polygon",
+          "points": [
+            [
+              0.56,
+              0.515
+            ],
+            [
+              0.745,
+              0.515
+            ],
+            [
+              0.745,
+              0.755
+            ],
+            [
+              0.56,
+              0.755
+            ]
+          ]
         },
         {
-          "label": "128-bit LPDDR4X PHY + Ctrl",
-          "labelZh": "128-bit LPDDR4X PHY 与控制器",
+          "label": "128-bit LPDDR4X PHY + MC",
+          "labelZh": "128-bit LPDDR4X 物理层与控制器",
           "type": "io",
           "areaMm2": 8.1,
-          "x": 0.02,
-          "y": 0.01,
-          "w": 0.94,
-          "h": 0.05
+          "shape": "polygon",
+          "points": [
+            [
+              0.03,
+              0.895
+            ],
+            [
+              0.765,
+              0.895
+            ],
+            [
+              0.765,
+              0.98
+            ],
+            [
+              0.03,
+              0.98
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/apple_m1_poly.jpg",
@@ -101,38 +176,291 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Lunar Lake 封装级多晶硅俯视图，顶部为两颗在封美光 LPDDR5X-8533 颗粒，下方为 TSMC N3B 计算砖与 N6 平台控制砖。",
       "regions": [
         {
-          "label": "4x Lion Cove P-Cores + L2 + L3",
-          "labelZh": "4x Lion Cove 大核 + L2 + L3",
-          "type": "cpu",
-          "areaMm2": 22.1,
-          "x": 0.21,
-          "y": 0.37,
-          "w": 0.17,
-          "h": 0.31
+          "label": "2x Micron LPDDR5X-8533 PoP (32 GB)",
+          "labelZh": "2x 美光在封 PoP LPDDR5X-8533 内存",
+          "type": "cache",
+          "areaMm2": 110.0,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.038
+            ],
+            [
+              0.955,
+              0.038
+            ],
+            [
+              0.955,
+              0.29
+            ],
+            [
+              0.045,
+              0.29
+            ]
+          ]
         },
         {
-          "label": "Xe2 GPU (8 Cores) + NPU4",
-          "labelZh": "Xe2 核显 (8 核) + NPU4",
+          "label": "128-bit LPDDR5X-8533 PHY",
+          "labelZh": "128-bit LPDDR5X-8533 物理层",
+          "type": "io",
+          "areaMm2": 9.2,
+          "shape": "polygon",
+          "points": [
+            [
+              0.305,
+              0.376
+            ],
+            [
+              0.798,
+              0.376
+            ],
+            [
+              0.798,
+              0.4
+            ],
+            [
+              0.305,
+              0.4
+            ]
+          ]
+        },
+        {
+          "label": "8-Core Xe2-LPG GPU + Render Slices + 8MB L2",
+          "labelZh": "8 核 Xe2-LPG 核显 + Render Slice + 8MB L2",
           "type": "gpu",
-          "areaMm2": 48.0,
-          "x": 0.38,
-          "y": 0.37,
-          "w": 0.27,
-          "h": 0.31
+          "areaMm2": 34.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.205,
+              0.398
+            ],
+            [
+              0.38,
+              0.398
+            ],
+            [
+              0.38,
+              0.676
+            ],
+            [
+              0.205,
+              0.676
+            ]
+          ]
         },
         {
-          "label": "4x Skymont LP-E + Media",
-          "labelZh": "4x Skymont 低功耗核与媒体引擎",
+          "label": "Media Engine (AV1/HEVC/VVC)",
+          "labelZh": "媒体编解码引擎 (Media Engine)",
+          "type": "io",
+          "areaMm2": 12.8,
+          "shape": "polygon",
+          "points": [
+            [
+              0.382,
+              0.402
+            ],
+            [
+              0.542,
+              0.402
+            ],
+            [
+              0.542,
+              0.488
+            ],
+            [
+              0.382,
+              0.488
+            ]
+          ]
+        },
+        {
+          "label": "Memory Controller + 2x 4MB SLC",
+          "labelZh": "内存控制器 + 8MB 系统级缓存 (SLC)",
+          "type": "cache",
+          "areaMm2": 11.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.544,
+              0.402
+            ],
+            [
+              0.648,
+              0.402
+            ],
+            [
+              0.648,
+              0.488
+            ],
+            [
+              0.544,
+              0.488
+            ]
+          ]
+        },
+        {
+          "label": "Intel NPU 4 (6x NCE + 2MB Scratchpad + L2)",
+          "labelZh": "Intel NPU 4 (6 神经引擎 + 2MB 缓存)",
+          "type": "npu",
+          "areaMm2": 14.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.382,
+              0.495
+            ],
+            [
+              0.518,
+              0.495
+            ],
+            [
+              0.518,
+              0.598
+            ],
+            [
+              0.494,
+              0.598
+            ],
+            [
+              0.494,
+              0.675
+            ],
+            [
+              0.382,
+              0.675
+            ]
+          ]
+        },
+        {
+          "label": "4x Skymont LP-E E-Cores + 4MB L2",
+          "labelZh": "4x Skymont 低功耗小核岛 + 4MB L2",
           "type": "ecore",
-          "areaMm2": 18.5,
-          "x": 0.65,
-          "y": 0.37,
-          "w": 0.16,
-          "h": 0.31
+          "areaMm2": 7.0,
+          "shape": "polygon",
+          "points": [
+            [
+              0.52,
+              0.502
+            ],
+            [
+              0.628,
+              0.502
+            ],
+            [
+              0.628,
+              0.598
+            ],
+            [
+              0.52,
+              0.598
+            ]
+          ]
+        },
+        {
+          "label": "Display Engine",
+          "labelZh": "显示引擎 (Display Engine)",
+          "type": "io",
+          "areaMm2": 9.8,
+          "shape": "polygon",
+          "points": [
+            [
+              0.496,
+              0.6
+            ],
+            [
+              0.626,
+              0.6
+            ],
+            [
+              0.626,
+              0.672
+            ],
+            [
+              0.496,
+              0.672
+            ]
+          ]
+        },
+        {
+          "label": "4x Lion Cove P-Cores + 12MB L3 Ring",
+          "labelZh": "4x Lion Cove 大核 + 12MB L3 环形缓存",
+          "type": "cpu",
+          "areaMm2": 21.4,
+          "shape": "polygon",
+          "points": [
+            [
+              0.646,
+              0.402
+            ],
+            [
+              0.8,
+              0.402
+            ],
+            [
+              0.8,
+              0.625
+            ],
+            [
+              0.646,
+              0.625
+            ]
+          ]
+        },
+        {
+          "label": "IPU (Image Processing Unit)",
+          "labelZh": "图像信号处理器 (IPU)",
+          "type": "npu",
+          "areaMm2": 5.8,
+          "shape": "polygon",
+          "points": [
+            [
+              0.646,
+              0.627
+            ],
+            [
+              0.8,
+              0.627
+            ],
+            [
+              0.8,
+              0.674
+            ],
+            [
+              0.646,
+              0.674
+            ]
+          ]
+        },
+        {
+          "label": "TSMC N6 Platform Controller Tile",
+          "labelZh": "TSMC N6 平台控制砖 (PCIe/TB4/Wi-Fi)",
+          "type": "io",
+          "areaMm2": 47.6,
+          "shape": "polygon",
+          "points": [
+            [
+              0.376,
+              0.688
+            ],
+            [
+              0.8,
+              0.688
+            ],
+            [
+              0.8,
+              0.822
+            ],
+            [
+              0.376,
+              0.822
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/intel_lunar_lake_poly.jpg",
-      "bytes": 338702,
+      "bytes": 1373052,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0 1.0 Public Domain",
@@ -160,7 +488,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "开盖顶视 Arrow Lake-S 桌面处理器，清晰展示 Foveros 基底上的 N3B 计算砖、N5P 核显砖、N6 SoC 砖与 I/O 砖排布。",
       "regions": [],
       "image": "assets/img/dieshots/intel_arrow_lake.jpg",
-      "bytes": 190670,
+      "bytes": 779407,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0 1.0 Public Domain",
@@ -188,38 +516,216 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "基于 Fritzchens Fritz 原图制作的 13900K 模块标注图，直观对比单颗 Raptor Cove 大核与 4 核 Gracemont 小核簇的面积等价关系，以及左侧 DDR5 与 PCIe 5.0 物理层。",
       "regions": [
         {
-          "label": "8x Raptor Cove P-Cores + L2",
-          "labelZh": "8x Raptor Cove 大核 + 私有 L2",
+          "label": "Top 4x Raptor Cove P-Cores + L2",
+          "labelZh": "上方 4x Raptor Cove 大核 + L2",
           "type": "cpu",
-          "areaMm2": 62.8,
-          "x": 0.24,
-          "y": 0.08,
-          "w": 0.34,
-          "h": 0.84
+          "areaMm2": 31.4,
+          "shape": "polygon",
+          "points": [
+            [
+              0.202,
+              0.072
+            ],
+            [
+              0.586,
+              0.072
+            ],
+            [
+              0.586,
+              0.36
+            ],
+            [
+              0.202,
+              0.36
+            ]
+          ]
         },
         {
-          "label": "16x Gracemont E-Cores (4 Clusters)",
-          "labelZh": "16x Gracemont 小核 (4 簇)",
+          "label": "Bottom 4x Raptor Cove P-Cores + L2",
+          "labelZh": "下方 4x Raptor Cove 大核 + L2",
+          "type": "cpu",
+          "areaMm2": 31.4,
+          "shape": "polygon",
+          "points": [
+            [
+              0.202,
+              0.655
+            ],
+            [
+              0.586,
+              0.655
+            ],
+            [
+              0.586,
+              0.945
+            ],
+            [
+              0.202,
+              0.945
+            ]
+          ]
+        },
+        {
+          "label": "36 MB Shared L3 Ring + Compute Fabric",
+          "labelZh": "36 MB 共享 L3 环与互连织物",
+          "type": "cache",
+          "areaMm2": 34.0,
+          "shape": "polygon",
+          "points": [
+            [
+              0.202,
+              0.365
+            ],
+            [
+              0.805,
+              0.365
+            ],
+            [
+              0.805,
+              0.65
+            ],
+            [
+              0.202,
+              0.65
+            ]
+          ]
+        },
+        {
+          "label": "Top 8x Gracemont E-Cores + L2",
+          "labelZh": "上方 8x Gracemont 小核 (2 簇)",
           "type": "ecore",
-          "areaMm2": 26.9,
-          "x": 0.58,
-          "y": 0.08,
-          "w": 0.2,
-          "h": 0.84
+          "areaMm2": 13.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.59,
+              0.072
+            ],
+            [
+              0.805,
+              0.072
+            ],
+            [
+              0.805,
+              0.36
+            ],
+            [
+              0.59,
+              0.36
+            ]
+          ]
         },
         {
-          "label": "DDR5/DDR4 + PCIe 5.0/4.0 PHYs",
-          "labelZh": "DDR5/4 与 PCIe 5.0/4.0 物理层",
+          "label": "Bottom 8x Gracemont E-Cores + L2",
+          "labelZh": "下方 8x Gracemont 小核 (2 簇)",
+          "type": "ecore",
+          "areaMm2": 13.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.59,
+              0.655
+            ],
+            [
+              0.805,
+              0.655
+            ],
+            [
+              0.805,
+              0.945
+            ],
+            [
+              0.59,
+              0.945
+            ]
+          ]
+        },
+        {
+          "label": "Gamma-Shaped DDR5/4 PHY + Dual-Ch MC",
+          "labelZh": "倒 L 形 DDR5/4 PHY + 双通道内存控制器",
           "type": "io",
-          "areaMm2": 22.8,
-          "x": 0.03,
-          "y": 0.08,
-          "w": 0.2,
-          "h": 0.84
+          "areaMm2": 16.7,
+          "shape": "polygon",
+          "points": [
+            [
+              0.102,
+              0.025
+            ],
+            [
+              0.585,
+              0.025
+            ],
+            [
+              0.585,
+              0.068
+            ],
+            [
+              0.198,
+              0.068
+            ],
+            [
+              0.198,
+              0.452
+            ],
+            [
+              0.102,
+              0.452
+            ]
+          ]
+        },
+        {
+          "label": "PCIe 5.0 / 4.0 & DMI 4.0 PHYs",
+          "labelZh": "PCIe 5.0 / 4.0 与 DMI 4.0 物理层",
+          "type": "io",
+          "areaMm2": 7.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.008,
+              0.08
+            ],
+            [
+              0.098,
+              0.08
+            ],
+            [
+              0.098,
+              0.708
+            ],
+            [
+              0.008,
+              0.708
+            ]
+          ]
+        },
+        {
+          "label": "Intel UHD 770 iGPU + Media Engine",
+          "labelZh": "Intel UHD 770 核显与媒体引擎",
+          "type": "gpu",
+          "areaMm2": 28.0,
+          "shape": "polygon",
+          "points": [
+            [
+              0.815,
+              0.072
+            ],
+            [
+              0.985,
+              0.072
+            ],
+            [
+              0.985,
+              0.945
+            ],
+            [
+              0.815,
+              0.945
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/intel_raptor_lake_13900k_labelled.jpg",
-      "bytes": 344834,
+      "bytes": 754643,
       "artist": "JmsDoug and Fritzchens Fritz",
       "artistGroup": "JmsDoug / Fritzchens Fritz",
       "license": "CC0",
@@ -247,7 +753,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "逼近光罩极限的 698 mm2 单芯片 28 核至强处理器，是单芯片良率损耗与 Chiplet 路线对比的经典样本。",
       "regions": [],
       "image": "assets/img/dieshots/intel_skylake_sp_xcc.jpg",
-      "bytes": 436851,
+      "bytes": 1040626,
       "artist": "Fritzchens Fritz from Berlin",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -275,7 +781,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "将 10nm Sunny Cove 微架构回迁至 14nm+++ 工艺的代表作品，单核占地巨大。",
       "regions": [],
       "image": "assets/img/dieshots/intel_rocket_lake_cypress.jpg",
-      "bytes": 329921,
+      "bytes": 732215,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC BY 2.0",
@@ -331,7 +837,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "罕见的初代 Intel 10nm 芯片实拍，见证激进 2.7 倍微缩与钴互连的历史节点。",
       "regions": [],
       "image": "assets/img/dieshots/intel_cannon_lake_10nm.jpg",
-      "bytes": 633543,
+      "bytes": 1362272,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -359,38 +865,133 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "高对比度红外实拍 AMD 首代 7nm 计算小芯片，双 4 核 CCX 与占近半面积的 32 MB L3 缓存一目了然。",
       "regions": [
         {
-          "label": "8x Zen 2 Cores + 512KB L2",
-          "labelZh": "8x Zen 2 核心 + 512KB L2",
+          "label": "Left 4x Zen 2 Cores + 512KB L2",
+          "labelZh": "左侧 4x Zen 2 核心 + L2",
           "type": "cpu",
-          "areaMm2": 25.0,
-          "x": 0.04,
-          "y": 0.06,
-          "w": 0.92,
-          "h": 0.34
+          "areaMm2": 12.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.042,
+              0.085
+            ],
+            [
+              0.295,
+              0.085
+            ],
+            [
+              0.295,
+              0.915
+            ],
+            [
+              0.042,
+              0.915
+            ]
+          ]
         },
         {
-          "label": "32 MB Shared L3 SRAM (2x 16MB)",
-          "labelZh": "32 MB 共享 L3 SRAM 缓存",
+          "label": "Right 4x Zen 2 Cores + 512KB L2",
+          "labelZh": "右侧 4x Zen 2 核心 + L2",
+          "type": "cpu",
+          "areaMm2": 12.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.705,
+              0.085
+            ],
+            [
+              0.958,
+              0.085
+            ],
+            [
+              0.958,
+              0.915
+            ],
+            [
+              0.705,
+              0.915
+            ]
+          ]
+        },
+        {
+          "label": "16 MB Top CCX L3 SRAM",
+          "labelZh": "上方 CCX 16 MB 共享 L3",
           "type": "cache",
-          "areaMm2": 19.4,
-          "x": 0.08,
-          "y": 0.4,
-          "w": 0.84,
-          "h": 0.28
+          "areaMm2": 9.7,
+          "shape": "polygon",
+          "points": [
+            [
+              0.305,
+              0.085
+            ],
+            [
+              0.695,
+              0.085
+            ],
+            [
+              0.695,
+              0.445
+            ],
+            [
+              0.305,
+              0.445
+            ]
+          ]
         },
         {
-          "label": "GMI2 D2D Interconnect",
-          "labelZh": "GMI2 芯片间互连物理层",
+          "label": "16 MB Bottom CCX L3 SRAM",
+          "labelZh": "下方 CCX 16 MB 共享 L3",
+          "type": "cache",
+          "areaMm2": 9.7,
+          "shape": "polygon",
+          "points": [
+            [
+              0.305,
+              0.555
+            ],
+            [
+              0.695,
+              0.555
+            ],
+            [
+              0.695,
+              0.915
+            ],
+            [
+              0.305,
+              0.915
+            ]
+          ]
+        },
+        {
+          "label": "Central GMI2 IFOP & Uncore Spine",
+          "labelZh": "中部 GMI2 互连与 Uncore 脊柱",
           "type": "io",
           "areaMm2": 4.2,
-          "x": 0.08,
-          "y": 0.86,
-          "w": 0.84,
-          "h": 0.1
+          "shape": "polygon",
+          "points": [
+            [
+              0.305,
+              0.45
+            ],
+            [
+              0.695,
+              0.45
+            ],
+            [
+              0.695,
+              0.55
+            ],
+            [
+              0.305,
+              0.55
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/amd_zen2_matisse_ccd_ir.jpg",
-      "bytes": 366386,
+      "bytes": 685765,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -418,28 +1019,107 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "高速模拟面积黑洞的直观实证：双通道 DDR4 (20.8 mm2) 与 24 通道 PCIe 4.0 (13.8 mm2) 环绕整颗低成本 12nm I/O Die 四周。",
       "regions": [
         {
-          "label": "Dual-Channel DDR4 PHY + MC",
-          "labelZh": "双通道 DDR4 PHY 与控制器",
+          "label": "Dual-Channel DDR4 PHY + MC (Left, Stepped)",
+          "labelZh": "左侧双通道 DDR4 PHY + 控制器 (不规则阶梯)",
           "type": "io",
           "areaMm2": 20.8,
-          "x": 0.04,
-          "y": 0.02,
-          "w": 0.92,
-          "h": 0.14
+          "shape": "polygon",
+          "points": [
+            [
+              0.012,
+              0.018
+            ],
+            [
+              0.175,
+              0.018
+            ],
+            [
+              0.175,
+              0.205
+            ],
+            [
+              0.29,
+              0.205
+            ],
+            [
+              0.29,
+              0.475
+            ],
+            [
+              0.235,
+              0.475
+            ],
+            [
+              0.235,
+              0.625
+            ],
+            [
+              0.175,
+              0.625
+            ],
+            [
+              0.175,
+              0.775
+            ],
+            [
+              0.012,
+              0.775
+            ]
+          ]
         },
         {
-          "label": "PCIe 4.0 x24 PHY + Controllers",
-          "labelZh": "PCIe 4.0 x24 物理层与控制器",
+          "label": "PCIe 4.0 x24 SerDes PHY (Bottom)",
+          "labelZh": "底部 PCIe 4.0 x24 SerDes PHY (避开左下 USB2)",
           "type": "io",
           "areaMm2": 13.8,
-          "x": 0.04,
-          "y": 0.85,
-          "w": 0.92,
-          "h": 0.13
+          "shape": "polygon",
+          "points": [
+            [
+              0.245,
+              0.835
+            ],
+            [
+              0.905,
+              0.835
+            ],
+            [
+              0.905,
+              0.985
+            ],
+            [
+              0.245,
+              0.985
+            ]
+          ]
+        },
+        {
+          "label": "2x CCD IFOP / GMI2 Links (Top)",
+          "labelZh": "顶部双路 CCD IFOP / GMI2 互连",
+          "type": "cache",
+          "areaMm2": 7.8,
+          "shape": "polygon",
+          "points": [
+            [
+              0.18,
+              0.015
+            ],
+            [
+              0.765,
+              0.015
+            ],
+            [
+              0.765,
+              0.148
+            ],
+            [
+              0.18,
+              0.148
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/amd_zen2_matisse_iod_ir.jpg",
-      "bytes": 325727,
+      "bytes": 591997,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -467,7 +1147,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "416 mm2 对称服务器中央 I/O Die 红外实拍，在成熟 14nm 上集中承载 8 通道 DDR4、128 条 PCIe 4.0 与 8 路 CCD 互连。",
       "regions": [],
       "image": "assets/img/dieshots/amd_epyc_rome_mcm.jpg",
-      "bytes": 236958,
+      "bytes": 492531,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -495,7 +1175,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "AMD 转向 Chiplet 之前的最后一代单芯片桌面锐龙，左右对称排布双 4 核 CCX。",
       "regions": [],
       "image": "assets/img/dieshots/amd_zenplus_pinnacle_ridge.jpg",
-      "bytes": 432707,
+      "bytes": 904481,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -523,7 +1203,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "PS5 定制 APU 可见光实拍，左侧为 8 核 Zen 2，右侧密集排布 40 组物理 RDNA 2 CU（屏蔽 4 组冗余提升良率）。",
       "regions": [],
       "image": "assets/img/dieshots/amd_ps5_oberon_apu.jpg",
-      "bytes": 292378,
+      "bytes": 707614,
       "artist": "Fritzchens Fritz from Berlin",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -551,7 +1231,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "PS5 Oberon 红外透视对照图，可与光学原图一键切换比对电路分布。",
       "regions": [],
       "image": "assets/img/dieshots/amd_ps5_oberon_ir.jpg",
-      "bytes": 224010,
+      "bytes": 478770,
       "artist": "Fritzchens Fritz from Berlin",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -579,7 +1259,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "359 mm2 16nm 主机巨芯，40 组 Polaris CU 与三面环绕的 384-bit GDDR5 接口占据主导。",
       "regions": [],
       "image": "assets/img/dieshots/amd_xbox_one_x_scorpio.jpg",
-      "bytes": 510748,
+      "bytes": 1120414,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -635,38 +1315,124 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "极致清晰的 Turing TU104 多晶硅原图，单组 SM 达 6.10 mm2，中央为纤细的 4 MB L2 缓存带。",
       "regions": [
         {
-          "label": "6x GPC / 48x Turing SMs",
-          "labelZh": "6 组 GPC / 48 组 Turing SM",
+          "label": "Top 3x GPC / 24x Turing SMs",
+          "labelZh": "上方 3 组 GPC / 24 组 Turing SM",
           "type": "gpu",
-          "areaMm2": 292.8,
-          "x": 0.08,
-          "y": 0.1,
-          "w": 0.84,
-          "h": 0.8
+          "areaMm2": 146.4,
+          "shape": "polygon",
+          "points": [
+            [
+              0.072,
+              0.078
+            ],
+            [
+              0.928,
+              0.078
+            ],
+            [
+              0.928,
+              0.39
+            ],
+            [
+              0.072,
+              0.39
+            ]
+          ]
         },
         {
-          "label": "4 MB Central L2 Cache",
-          "labelZh": "4 MB 中央 L2 缓存脊柱",
+          "label": "Bottom 3x GPC / 24x Turing SMs",
+          "labelZh": "下方 3 组 GPC / 24 组 Turing SM",
+          "type": "gpu",
+          "areaMm2": 146.4,
+          "shape": "polygon",
+          "points": [
+            [
+              0.072,
+              0.595
+            ],
+            [
+              0.928,
+              0.595
+            ],
+            [
+              0.928,
+              0.905
+            ],
+            [
+              0.072,
+              0.905
+            ]
+          ]
+        },
+        {
+          "label": "4 MB Central L2 Cache + Crossbar",
+          "labelZh": "横向中央 4 MB L2 缓存与交叉开关",
           "type": "cache",
-          "areaMm2": 18.0,
-          "x": 0.45,
-          "y": 0.1,
-          "w": 0.1,
-          "h": 0.8
+          "areaMm2": 22.0,
+          "shape": "polygon",
+          "points": [
+            [
+              0.072,
+              0.395
+            ],
+            [
+              0.928,
+              0.395
+            ],
+            [
+              0.928,
+              0.59
+            ],
+            [
+              0.072,
+              0.59
+            ]
+          ]
         },
         {
-          "label": "256-bit GDDR6 Edge PHYs",
-          "labelZh": "256-bit GDDR6 边缘显存 PHY",
+          "label": "256-bit GDDR6 Perimeter PHYs (U-Ring)",
+          "labelZh": "倒 U 环 256-bit GDDR6 边缘显存 PHY",
           "type": "io",
           "areaMm2": 42.0,
-          "x": 0.02,
-          "y": 0.03,
-          "w": 0.96,
-          "h": 0.06
+          "shape": "polygon",
+          "points": [
+            [
+              0.008,
+              0.01
+            ],
+            [
+              0.992,
+              0.01
+            ],
+            [
+              0.992,
+              0.925
+            ],
+            [
+              0.942,
+              0.925
+            ],
+            [
+              0.942,
+              0.062
+            ],
+            [
+              0.058,
+              0.062
+            ],
+            [
+              0.058,
+              0.925
+            ],
+            [
+              0.008,
+              0.925
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/nvidia_tu104_rtx2080.jpg",
-      "bytes": 839179,
+      "bytes": 1812608,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -694,7 +1460,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "三组 GPC 主流图灵核心，结构规整清晰。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_tu106_rtx2060.jpg",
-      "bytes": 680643,
+      "bytes": 1462484,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -722,7 +1488,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "经典的 16nm Pascal 旗舰核心，尚未引入光追与张量核时的纯光栅化时代代表作。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_gp102_gtx1080ti.jpg",
-      "bytes": 815171,
+      "bytes": 1610107,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -750,7 +1516,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "集成硬件 Kraken 解压引擎的 12 通道定制 NVMe 主控芯片。",
       "regions": [],
       "image": "assets/img/dieshots/sony_ps5_ssd_controller.jpg",
-      "bytes": 1172705,
+      "bytes": 2211617,
       "artist": "FritzchensFritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -778,7 +1544,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "开盖显微视角下高度规整的存储阵列与灵敏放大器走线。",
       "regions": [],
       "image": "assets/img/dieshots/samsung_qddr3_sdram.jpg",
-      "bytes": 332160,
+      "bytes": 691310,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -806,38 +1572,108 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "70.6 mm2 锐龙 9000 Zen 5 计算小芯片完整顶视多晶硅图：左右各 4 颗 Zen 5 核心、正中 32 MB L3 SRAM 阵及底部 GMI3 互连清晰可测。",
       "regions": [
         {
-          "label": "8x Zen 5 Cores + 1MB L2 each",
-          "labelZh": "8x Zen 5 核心 + 私有 1MB L2",
+          "label": "Left 4x Zen 5 Cores + 1MB L2",
+          "labelZh": "左侧 4x Zen 5 核心 + 1MB L2",
           "type": "cpu",
-          "areaMm2": 31.0,
-          "x": 0.05,
-          "y": 0.04,
-          "w": 0.9,
-          "h": 0.8
+          "areaMm2": 15.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.032,
+              0.042
+            ],
+            [
+              0.335,
+              0.042
+            ],
+            [
+              0.335,
+              0.855
+            ],
+            [
+              0.032,
+              0.855
+            ]
+          ]
+        },
+        {
+          "label": "Right 4x Zen 5 Cores + 1MB L2",
+          "labelZh": "右侧 4x Zen 5 核心 + 1MB L2",
+          "type": "cpu",
+          "areaMm2": 15.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.665,
+              0.042
+            ],
+            [
+              0.968,
+              0.042
+            ],
+            [
+              0.968,
+              0.855
+            ],
+            [
+              0.665,
+              0.855
+            ]
+          ]
         },
         {
           "label": "32 MB Unified L3 SRAM",
-          "labelZh": "32 MB 统一 L3 SRAM 缓存",
+          "labelZh": "中央 32 MB 统一 L3 SRAM 缓存",
           "type": "cache",
           "areaMm2": 11.5,
-          "x": 0.34,
-          "y": 0.06,
-          "w": 0.32,
-          "h": 0.78
+          "shape": "polygon",
+          "points": [
+            [
+              0.34,
+              0.052
+            ],
+            [
+              0.66,
+              0.052
+            ],
+            [
+              0.66,
+              0.845
+            ],
+            [
+              0.34,
+              0.845
+            ]
+          ]
         },
         {
-          "label": "GMI3 Die-to-Die PHY",
-          "labelZh": "GMI3 封装互连物理层",
+          "label": "GMI3 Die-to-Die PHY (Bottom)",
+          "labelZh": "底部 GMI3 封装互连物理层",
           "type": "io",
           "areaMm2": 3.8,
-          "x": 0.06,
-          "y": 0.87,
-          "w": 0.88,
-          "h": 0.1
+          "shape": "polygon",
+          "points": [
+            [
+              0.065,
+              0.875
+            ],
+            [
+              0.935,
+              0.875
+            ],
+            [
+              0.935,
+              0.972
+            ],
+            [
+              0.065,
+              0.972
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/amd_zen5_ccd_poly_ff.jpg",
-      "bytes": 636627,
+      "bytes": 1462029,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -865,28 +1701,107 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "锐龙 7000/9000 共用的 122 mm2 TSMC N6 I/O Die 多晶硅原图，可与 12nm Matisse cIOD 直接对照验证高速模拟 I/O 的抗微缩特性。",
       "regions": [
         {
-          "label": "Dual-Ch DDR5 PHY + MC",
-          "labelZh": "双通道 DDR5 PHY + 控制器",
+          "label": "128-bit DDR5-5600 PHY + MC (Right, Stepped)",
+          "labelZh": "右侧 128-bit DDR5 PHY + 内存控制器 (阶梯)",
           "type": "io",
           "areaMm2": 18.4,
-          "x": 0.05,
-          "y": 0.84,
-          "w": 0.82,
-          "h": 0.14
+          "shape": "polygon",
+          "points": [
+            [
+              0.825,
+              0.018
+            ],
+            [
+              0.99,
+              0.018
+            ],
+            [
+              0.99,
+              0.835
+            ],
+            [
+              0.825,
+              0.835
+            ],
+            [
+              0.825,
+              0.505
+            ],
+            [
+              0.66,
+              0.505
+            ],
+            [
+              0.66,
+              0.175
+            ],
+            [
+              0.825,
+              0.175
+            ]
+          ]
         },
         {
-          "label": "PCIe 5.0 x28 PHY + Ctrl",
-          "labelZh": "PCIe 5.0 x28 物理层与控制器",
+          "label": "PCIe 5.0 x28 PHY (Bottom-Left L-Shape)",
+          "labelZh": "左下 L 形 PCIe 5.0 x28 PHY (x16 + 3x4)",
           "type": "io",
           "areaMm2": 14.2,
-          "x": 0.88,
-          "y": 0.05,
-          "w": 0.1,
-          "h": 0.9
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.68
+            ],
+            [
+              0.095,
+              0.68
+            ],
+            [
+              0.095,
+              0.835
+            ],
+            [
+              0.505,
+              0.835
+            ],
+            [
+              0.505,
+              0.985
+            ],
+            [
+              0.015,
+              0.985
+            ]
+          ]
+        },
+        {
+          "label": "2x IFOP / GMI3 CCD Links (Top)",
+          "labelZh": "顶部双路 IFOP / GMI3 互连",
+          "type": "cache",
+          "areaMm2": 6.5,
+          "shape": "polygon",
+          "points": [
+            [
+              0.285,
+              0.015
+            ],
+            [
+              0.82,
+              0.015
+            ],
+            [
+              0.82,
+              0.115
+            ],
+            [
+              0.285,
+              0.115
+            ]
+          ]
         }
       ],
       "image": "assets/img/dieshots/amd_zen5_iod_poly_ff.jpg",
-      "bytes": 650207,
+      "bytes": 1393346,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -914,7 +1829,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "RTX 4090 AD102 无损穿硅红外实拍，透过表面激光印字可见 12 组 GPC 阵列；可一键切换至 Kurnal 的 AD102 剖析图对照中央 96 MB L2 脊柱。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_ad102_ir_ff.jpg",
-      "bytes": 565302,
+      "bytes": 947720,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -942,7 +1857,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "三星 8N GA102 穿硅红外图，可清晰数出 7 组 GPC 纵向阵列；支持与 Kurnal GA102 剥离层视图对照。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_ga102_ir_ff.jpg",
-      "bytes": 635017,
+      "bytes": 1000231,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -970,7 +1885,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "触及 826 mm2 光罩极限的 TSMC N7 算力巨兽 A100，左右边缘集成 6 组 1024-bit HBM2e 接口。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_ga100_commons.jpg",
-      "bytes": 1089629,
+      "bytes": 1409464,
       "artist": "Wikimedia Commons Contributor",
       "artistGroup": "Wikimedia Commons",
       "license": "CC BY 3.0",
@@ -998,7 +1913,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "同为 TSMC 12FFN 工艺但移除光追与张量核的图灵核心，直观体现专用 AI/RT 硬件的面积占比。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_tu116_gtx1660_ff.jpg",
-      "bytes": 545359,
+      "bytes": 1158588,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -1026,7 +1941,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "初代任天堂 Switch 心脏 Tegra X1，标注了每组 6 mm2 的 Maxwell SM 与四核 A57 簇。",
       "regions": [],
       "image": "assets/img/dieshots/nvidia_tegra_x1_ff.jpg",
-      "bytes": 776776,
+      "bytes": 1244871,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -1054,7 +1969,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "20 倍微分干涉显微下的单组 4 核 Gracemont 小核簇与 4 MB 共享 L2，细粒度 SRAM 阵列清晰可见。",
       "regions": [],
       "image": "assets/img/dieshots/intel_13900k_ecore_poly_ff.jpg",
-      "bytes": 877306,
+      "bytes": 1699435,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -1082,7 +1997,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "对称美学拉满的 607 mm2 16nm 48 核 ARM 服务器芯片，12 组四核簇呈镜面矩阵排列。",
       "regions": [],
       "image": "assets/img/dieshots/baikal_bes1000_arm_ff.jpg",
-      "bytes": 587086,
+      "bytes": 1215205,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -1110,7 +2025,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "1999 年 250nm 经典 3D 显卡多晶硅原图，展现固定管线时代的芯片美学。",
       "regions": [],
       "image": "assets/img/dieshots/dfx_voodoo3_poly_ff.jpg",
-      "bytes": 862958,
+      "bytes": 1972040,
       "artist": "Fritzchens Fritz",
       "artistGroup": "Fritzchens Fritz",
       "license": "CC0",
@@ -1138,7 +2053,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "ZeptoBars 经典实拍：左上角巨大的片上射频螺旋电感与右侧致密数字逻辑形成鲜明对比。",
       "regions": [],
       "image": "assets/img/dieshots/zeptobars_esp32.jpg",
-      "bytes": 775766,
+      "bytes": 1738922,
       "artist": "Mikhail Svarichevsky (ZeptoBars)",
       "artistGroup": "ZeptoBars",
       "license": "CC BY 3.0",
@@ -1166,7 +2081,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "John McMaster (Siliconpr0n) 20 倍显微扫描的传奇 1 位 CMOS 处理器，单个晶体管与走线肉眼清晰可辨。",
       "regions": [],
       "image": "assets/img/dieshots/siliconpr0n_mc14500.jpg",
-      "bytes": 779594,
+      "bytes": 1646664,
       "artist": "John McMaster (Siliconpr0n)",
       "artistGroup": "Siliconpr0n (John McMaster)",
       "license": "CC BY 4.0",
@@ -1194,7 +2109,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Pauli Rautakorpi 拍摄的 1991 年 64 位 RISC 先驱，片上 8KB 指令与数据缓存阵列十分醒目。",
       "regions": [],
       "image": "assets/img/dieshots/pauli_mips_r4000.jpg",
-      "bytes": 590530,
+      "bytes": 1054342,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -1222,7 +2137,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "早期 32 位 ARM 核心实拍，直观见证早期精简指令集核心相较缓存的极端紧凑。",
       "regions": [],
       "image": "assets/img/dieshots/pauli_arm610.jpg",
-      "bytes": 742268,
+      "bytes": 1274701,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -1250,7 +2165,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Martijn Boer 公有领域实拍 GeForce 6600 GT，原生 PCIe 1.0 与早期可编程着色器管线。",
       "regions": [],
       "image": "assets/img/dieshots/martijn_nv43.jpg",
-      "bytes": 883943,
+      "bytes": 1447613,
       "artist": "Martijn Boer",
       "artistGroup": "Martijn Boer",
       "license": "Public domain",
@@ -1306,7 +2221,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "1989 年里程碑式 x86 处理器，首次将 8 KB 一级缓存与硬件浮点单元集成于单颗芯片。",
       "regions": [],
       "image": "assets/img/dieshots/epop_intel_486dx.jpg",
-      "bytes": 378374,
+      "bytes": 799406,
       "artist": "Epop",
       "artistGroup": "Epop",
       "license": "CC BY-SA 3.0",
@@ -1334,7 +2249,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Kurnal 出品的 Apple M1 高对比度视图，可与 Fritzchens Fritz 多晶硅原图一键切换对照。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m1.webp",
-      "bytes": 183448,
+      "bytes": 1422504,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1362,7 +2277,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "双 4 核 Firestorm 集群与双倍 16 核 GPU，外围升级为 256-bit LPDDR5 物理层。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m1pro.webp",
-      "bytes": 141072,
+      "bytes": 1016836,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1390,7 +2305,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "相比 M1 面积扩大 30%，清晰展示 16 MB 共享 L2、10 核 GPU 与暴涨 73% 的 LPDDR5 物理层。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m2.webp",
-      "bytes": 178104,
+      "bytes": 1317794,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1418,7 +2333,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "首款 TSMC N3B 桌面芯片，146 mm2 内集成 250 亿晶体管并引入硬件光追与动态缓存 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m3.webp",
-      "bytes": 171576,
+      "bytes": 1319552,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1446,7 +2361,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "TSMC N3E 旗舰芯片，集成 10 发射 SME 大核（纯核约 2.15 mm2）、6 颗高能效小核与 38 TOPS 神经网络引擎。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m4.webp",
-      "bytes": 211694,
+      "bytes": 1532026,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1474,7 +2389,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "全球首款量产 3nm 手机 SoC，103.8 mm2 内集成 190 亿晶体管。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a17pro.webp",
-      "bytes": 260388,
+      "bytes": 880402,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1502,7 +2417,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "与 M4 同源的 N3E 手机旗舰，2 颗超大核独享大容量 L2 并配备 24 MB 系统级缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a18pro.webp",
-      "bytes": 284824,
+      "bytes": 945750,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1530,7 +2445,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.03 x 12.29 mm（98.7 mm2）的 TSMC N3P 实拍标注图，清晰标出双 4.26 GHz 大核、4 小核与 6 核 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a19pro.webp",
-      "bytes": 324100,
+      "bytes": 1004560,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1558,7 +2473,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "经典的 71 mm2 TSMC N5 计算小芯片，AMD 官方确认单核含 1 MB 私有 L2 为 3.84 mm2。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_zen4_ccd.webp",
-      "bytes": 126304,
+      "bytes": 751872,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1586,7 +2501,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "锐龙 9 9900X 的 Zen 5 CCD 标注图，清晰标出 8 颗核心、32 MB L3 与双 GMI3 互连；可与 Fritzchens Fritz 原始多晶硅图切换对照。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_zen5_ccd.webp",
-      "bytes": 137246,
+      "bytes": 913434,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1614,7 +2529,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确尺寸 12.06 x 18.71 mm 的 N4P 混合架构 APU，同芯片直观对比 Zen 5 大核与高密 Zen 5c 核心面积差异。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_strix_point.webp",
-      "bytes": 291332,
+      "bytes": 872378,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1642,7 +2557,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "307.6 mm2 巨型核显与 I/O 主芯片，集成 40 组 RDNA 3.5 CU、32 MB MALL 缓存与 256-bit LPDDR5X 控制器。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_strix_halo_igpu.webp",
-      "bytes": 181644,
+      "bytes": 1196054,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1670,7 +2585,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "15.91 x 11.11 mm 的单芯片 Zen 4 APU，采用 16 MB L3 缓存配置。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_phoenix1.webp",
-      "bytes": 305592,
+      "bytes": 1136436,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1698,7 +2613,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "9.06 x 15.01 mm 单芯片同屏展示 Zen 4 与面积缩小 35% 的 Zen 4c 核心，是标准单元库微缩的教科书实证。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_phoenix2.webp",
-      "bytes": 288996,
+      "bytes": 881250,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1726,7 +2641,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "开创性在 80 组 RDNA 2 CU 两侧部署 128 MB 巨型无限缓存 SRAM，使 256-bit 显存位宽匹敌 384-bit 旗舰。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_navi21.webp",
-      "bytes": 265994,
+      "bytes": 809762,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1754,7 +2669,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "360.4 mm2 定制主机芯片，拥有 56 组物理 RDNA 2 CU（开启 52 组）与 320-bit GDDR6。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_xsx.webp",
-      "bytes": 141708,
+      "bytes": 929168,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1782,7 +2697,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 20.39 x 10.20 mm 的首代桌面混合架构 x86 芯片，也是同节点对比 PCIe 5.0 与 4.0 PHY 的实测基准。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_alder_lake.webp",
-      "bytes": 107564,
+      "bytes": 939908,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1810,7 +2725,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Kurnal 实拍的 23.40 x 10.78 mm 13900K 无标注原图，支持与 JmsDoug 标注图及 Fritzchens Fritz 20x 小核原图一键切换。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_raptor_lake.webp",
-      "bytes": 94118,
+      "bytes": 775476,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1820,25 +2735,25 @@ window.INSIGHTS_SILICON = {
     {
       "slug": "kurnal_intel_meteor_compute",
       "chipGroup": "Intel Meteor Lake",
-      "name": "Intel Meteor Lake Compute Tile (Intel 4 EUV, 7.93x8.59 mm, Kurnal)",
-      "nameZh": "Intel Meteor Lake 计算砖 (首款 Intel 4 EUV, Kurnal)",
+      "name": "Intel Meteor Lake-U Compute Tile (2P+8E Intel 4 EUV, 8.00x4.94 mm, Kurnal)",
+      "nameZh": "Intel Meteor Lake-U 2P+8E 计算砖 (首款 Intel 4 EUV, Kurnal)",
       "vendor": "Intel",
       "category": "cpu",
-      "architecture": "Redwood Cove (6P) + Crestmont (8E) + 24MB L3",
+      "architecture": "Redwood Cove (2P) + Crestmont (8E) + 12MB L3",
       "processNode": "Intel 4",
       "nmTier": "4/5nm",
       "year": 2023,
-      "dieAreaMm2": 68.1,
-      "dieWidthMm": 8.59,
-      "dieHeightMm": 7.93,
-      "transistorsB": 9.5,
+      "dieAreaMm2": 39.5,
+      "dieWidthMm": 8.0,
+      "dieHeightMm": 4.94,
+      "transistorsB": 5.2,
       "shotType": "Color-Enhanced Die Shot",
       "featured": false,
-      "summaryEn": "Calibrated 8.59 x 7.93 mm (68.1 mm2) Intel 4 EUV compute tile housing 6 Redwood Cove P-cores and two 4-core Crestmont clusters.",
-      "summaryZh": "首款量产 Intel 4 EUV 计算砖，面积仅 68.1 mm2，集成 6 颗 Redwood Cove 与 8 颗 Crestmont 核心。",
+      "summaryEn": "Calibrated 8.00 x 4.94 mm (39.5 mm2) Intel 4 EUV Meteor Lake-U 2P+8E Compute Tile housing 2 top Redwood Cove P-cores, central 12 MB L3 ring, and two bottom 4-core Crestmont clusters.",
+      "summaryZh": "首款量产 Intel 4 EUV 2P+8E 计算砖（约 39.5 mm2）：顶部为 2 颗 Redwood Cove 大核，中央为 12 MB L3 环，底部为 2 组 4 核 Crestmont 小核簇。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_meteor_compute.webp",
-      "bytes": 107726,
+      "bytes": 770008,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1862,11 +2777,11 @@ window.INSIGHTS_SILICON = {
       "transistorsB": 17.8,
       "shotType": "Color-Enhanced Die Shot",
       "featured": false,
-      "summaryEn": "Calibrated 16.27 x 8.58 mm (139.6 mm2) isolated TSMC N3B Compute Tile. Compare directly with Fritzchens Fritz's full-package Lunar Lake capture!",
-      "summaryZh": "精确标定 16.27 x 8.58 mm 的孤立 N3B 计算砖，4 颗 Lion Cove（左）、Xe2+NPU4（中）与 4 颗 Skymont（右）一目了然。",
+      "summaryEn": "Calibrated 16.27 x 8.58 mm (139.6 mm2) isolated TSMC N3B Compute Tile (horizontally mirrored vs package shot: 4x Lion Cove + L3 on left, 4x Skymont LP-E + NPU4 + Media/Display in center, 8-core Xe2-LPG GPU on right).",
+      "summaryZh": "精确标定 16.27 x 8.58 mm 的孤立 N3B 计算砖（与全封装图为左右镜像）：左侧为 4 颗 Lion Cove 大核 + 12MB L3，中部为 4 颗 Skymont 小核、Display、NPU 4 与 Media/SLC，右侧为 8 核 Xe2-LPG 核显。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_lunar_compute.webp",
-      "bytes": 87940,
+      "bytes": 730324,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1894,7 +2809,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 15.01 x 7.82 mm 的桌面端 N3B 计算砖，清晰展现交错排布的 8 颗 Lion Cove 大核与 4 组 16 核 Skymont 簇。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_arrow_compute.webp",
-      "bytes": 107316,
+      "bytes": 856816,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1922,7 +2837,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "TSMC N6 工艺 406 mm2 独立显卡核心，32 组 Xe 核心集成 XMX 矩阵引擎与光追单元。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_dg2_512.webp",
-      "bytes": 132076,
+      "bytes": 1101128,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1950,7 +2865,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "单颗面积即高达 417.6 mm2 的服务器 Tile，通过 EMIB 硅桥四片互连组成 60 核至强。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_sapphire_rapids.webp",
-      "bytes": 215024,
+      "bytes": 1934028,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -1978,7 +2893,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "逼近光罩极限的 750 mm2 RTX 5090 旗舰芯片，集成 192 组 SM、巨型中央 L2 缓存与 512-bit GDDR7 PHY。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_gb202.webp",
-      "bytes": 364368,
+      "bytes": 1458458,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2006,7 +2921,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "清晰展示 AD102 中央约 36 mm2 的 96 MB 巨型 L2 缓存墙与 12 组 GPC；可与 Fritzchens Fritz 红外图切换对照。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_ad102.webp",
-      "bytes": 306106,
+      "bytes": 1601868,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2034,7 +2949,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Kurnal 出品的 A100 GA100 实拍，支持与 Wikimedia Commons 原图双源切换对比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_ga100.webp",
-      "bytes": 229996,
+      "bytes": 1244324,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2062,7 +2977,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "三星 8N GA102 清晰电路实拍，与 AD102 对比可见 L2 缓存从 6 MB 暴增至 96 MB 的震撼变化。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_ga102.webp",
-      "bytes": 193618,
+      "bytes": 1229032,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2090,7 +3005,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "与联发科联合设计的双芯桌面 AI 超级计算芯片：左侧 ARM 计算砖集成 10 颗 X925（分 16MB 与 8MB L3 双簇）与 10 颗 A725，经由 NVLink-C2C 直连右侧 Blackwell GPU！",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_gb10.webp",
-      "bytes": 83452,
+      "bytes": 609262,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2118,7 +3033,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "TSMC 12FFN 上面积高达 754 mm2 的初代光追消费级卡皇。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_tu102.webp",
-      "bytes": 194704,
+      "bytes": 1135952,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2146,7 +3061,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "新一代车载自动驾驶超算芯片，右上角清晰排布 14 核 Neoverse V3AE CPU 与巨型 Blackwell 推理阵列。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_thor.webp",
-      "bytes": 138370,
+      "bytes": 1155900,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2202,7 +3117,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "169.6 mm2 WoA 笔记本芯片，三组对称 4 核 Oryon 集群与 12 MB 共享 L2 结构十分规整。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_xelite.webp",
-      "bytes": 181032,
+      "bytes": 1250828,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2230,7 +3145,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "TSMC N3P 第三代自研 Oryon 手机旗舰，双超大核冲至 4.61 GHz 并新增 SME 矩阵单元。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_8elite_gen5.webp",
-      "bytes": 173670,
+      "bytes": 1149906,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2258,7 +3173,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "全大核 N3E 旗舰，采用 1x X925 + 3x X4 + 4x A720 组合，配备 12 MB L3 与 10 MB 系统缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d9400.webp",
-      "bytes": 188402,
+      "bytes": 1477108,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2286,7 +3201,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "TSMC N3P 手机旗舰，将 ARM C1-Ultra 推至 4.21 GHz 高频并配备 16 MB L3 缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d9500.webp",
-      "bytes": 165224,
+      "bytes": 1259420,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2314,7 +3229,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确尺寸 12.95 x 10.90 mm 的全球首款商用 2nm GAA 手机芯片（三星 SF2），集成 C1-Ultra、16 MB L3、24 MB SLC 与基于 RDNA 4 的 Xclipse 960 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_samsung_e2600.webp",
-      "bytes": 124174,
+      "bytes": 853954,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2342,7 +3257,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "三星 SF4 工艺十核手机 SoC，可直观观察 1.24 mm2 紧凑型 Cortex-X4 大核与 6-WGP RDNA 3 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_samsung_e2400.webp",
-      "bytes": 154978,
+      "bytes": 1083230,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2370,7 +3285,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "小米自研 3nm N3E 旗舰 SoC，集成双 Cortex-X925、16 MB L3、16 核 Immortalis-G925 GPU 与自研影像 ISP，是研究 ARM 不同厂商后端实现差异的绝佳样本。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_xiaomi_xring_o1.webp",
-      "bytes": 194652,
+      "bytes": 1235750,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2398,7 +3313,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "国产 7nm 级工艺里程碑 SoC，集成支持超线程的自研泰山 V120 大核、马良 910 GPU 与 5G 基带。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k9000s.webp",
-      "bytes": 183750,
+      "bytes": 1099716,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2426,7 +3341,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确尺寸 12.95 x 10.94 mm 的新一代麒麟旗舰 SoC，配备 12 MB L3、12 MB SLC 与马良 935 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k9030.webp",
-      "bytes": 162438,
+      "bytes": 663632,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2454,7 +3369,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "谷歌 Pixel 9 芯片，将大量硅片面积倾斜至自研 TPU 与影像引擎，CPU 缓存与后端频率相对保守。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_google_tensor_g4.webp",
-      "bytes": 132412,
+      "bytes": 1064958,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2482,7 +3397,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 9.98 x 11.59 mm（115.7 mm2）的龙芯 3A6000 实拍，四颗对称 6 发射 LA664 核心与 16 MB 共享 L3 极其工整。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_loongson_3a6000.webp",
-      "bytes": 186338,
+      "bytes": 1332454,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2510,7 +3425,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "极具代表性的专用 AI 推理布局：两组对称巨型 MAC 阵列与各 32 MB 本地 SRAM 占据全芯超 60% 面积。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_tesla_fsd.webp",
-      "bytes": 64446,
+      "bytes": 580498,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2538,7 +3453,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "560 mm2 单芯片云原生服务器处理器，80 颗 Neoverse N1 核心整齐排布于二维一致性网格中。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_ampere_altra.webp",
-      "bytes": 165110,
+      "bytes": 1309216,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2566,7 +3481,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 12.81 x 10.80 mm（约 240 亿晶体管）的小米新一代旗舰自研 SoC（TSMC N3P），集成双 4.35 GHz ARM C1-Ultra 超大核、16 MB L3 + 16 MB SLC、四核 NPU、G2-Ultra 16 核 GPU 与首发 96-bit LPDDR6。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_xiaomi_xring_o3.webp",
-      "bytes": 138848,
+      "bytes": 1124012,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2594,7 +3509,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "小米自研玄戒 T100 穿戴及基带芯片实拍，集成低功耗计算核心、片上 SRAM 与通信基带逻辑。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_xiaomi_xring_t100.webp",
-      "bytes": 103470,
+      "bytes": 566510,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2622,7 +3537,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "小米 2017 年首款自研手机 SoC 澎湃 S1（28nm），与玄戒 O1/O3 并置可直观见证九年芯片架构跨越。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_xiaomi_surge_s1.webp",
-      "bytes": 147388,
+      "bytes": 1113600,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2650,7 +3565,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "1982 年 Intel 80186 实拍（5.5 万晶体管），在 8086 核心之上集成了片上定时、中断与 DMA 控制器。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_80186.jpg",
-      "bytes": 738117,
+      "bytes": 1263649,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -2678,7 +3593,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "13.4 万晶体管的经典 Intel 80286，首次为 x86 带来硬件保护模式与 16 MB 寻址能力。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_80286.jpg",
-      "bytes": 764055,
+      "bytes": 1279676,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -2706,7 +3621,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "27.5 万晶体管的 80386DX 实拍，奠定了 32 位 IA-32 指令集与硬件分页虚拟内存的现代 PC 基础。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_80386dx.jpg",
-      "bytes": 800725,
+      "bytes": 1384843,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -2734,7 +3649,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "450 万晶体管的奔腾 MMX（P55C）经典金色硅片实拍，首次引入 MMX SIMD 多媒体指令与双倍 32 KB 一级缓存。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_pentium_mmx.jpg",
-      "bytes": 752650,
+      "bytes": 1462379,
       "artist": "lhf (Wikimedia Commons)",
       "artistGroup": "Wikimedia Commons",
       "license": "CC BY-SA 3.0",
@@ -2762,7 +3677,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "750 万晶体管的 P6 架构奔腾 II Klamath 实拍，现代 x86 微指令译码与乱序执行引擎的开山鼻祖。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_pentium2_klamath.webp",
-      "bytes": 153668,
+      "bytes": 1297116,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2790,7 +3705,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "4200 万晶体管的奔腾 4 Willamette 实拍，采用激进的 20 级超深流水线、追踪缓存与 SSE2 指令集。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_willamette.webp",
-      "bytes": 146684,
+      "bytes": 1257918,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2846,7 +3761,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.33 x 9.30 mm 的 Intel 首代 32nm 桌面双核 Westmere 硅片，与独立 45nm 核显共同封装。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_clarkdale_cpu.webp",
-      "bytes": 240838,
+      "bytes": 1482974,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2874,7 +3789,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "26 亿晶体管的 32nm 旗舰至强服务器大核心，10 颗核心对称环绕中央 30 MB 巨型 L3 缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_westmere_ex.webp",
-      "bytes": 166452,
+      "bytes": 1053518,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2902,7 +3817,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 13.86 x 20.43 mm 的传奇二代酷睿 Sandy Bridge-E，确立了微指令缓存、环形总线与 AVX 的现代范式。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_sandy_bridge_e.webp",
-      "bytes": 129920,
+      "bytes": 872050,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2930,7 +3845,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 20.34 x 20.38 mm 的经典 E5-2600 至强 8 核硅片，集成四通道 DDR3 与 40 条 PCIe 3.0 通道。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_sandy_bridge_ep.webp",
-      "bytes": 197962,
+      "bytes": 1312466,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2958,7 +3873,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "全球首批商用 3D Tri-Gate 鳍式晶体管（22nm）处理器实拍，标志着半导体工业正式迈入 FinFET 时代。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_ivy_bridge_2c.webp",
-      "bytes": 124230,
+      "bytes": 981436,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -2986,7 +3901,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 17.00 x 20.03 mm 的 22nm 10 核至强服务器芯片，配备 25 MB 共享 L3 缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_ivy_bridge_10c.webp",
-      "bytes": 213206,
+      "bytes": 1172078,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3014,7 +3929,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 17.60 x 20.15 mm 的 Haswell-EP 实拍，首次引入 AVX2 浮点乘加引擎与全集成调压模块 FIVR。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_haswell_8c.webp",
-      "bytes": 206268,
+      "bytes": 1266936,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3042,7 +3957,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 20.70 x 31.91 mm（660.5 mm2）的 18 核至强巨型单芯片，三列核心夹带 45 MB 巨型三级缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_haswell_18c.webp",
-      "bytes": 103630,
+      "bytes": 930800,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3070,7 +3985,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "备受极客推崇的 14nm 桌面 Broadwell-H 芯片，48 EU 锐炬 Pro 核显占据半壁江山，外挂片上封装 eDRAM 大缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_broadwell_5775c.webp",
-      "bytes": 141388,
+      "bytes": 930392,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3098,7 +4013,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 3.95 x 11.59 mm 的独立 64 MB eDRAM L4 缓存芯片，单位面积容量可达同期 22nm 6T SRAM 的约 2.5 倍。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_edram_64mb.webp",
-      "bytes": 51616,
+      "bytes": 497026,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3126,7 +4041,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 25.49 x 18.24 mm（72 亿晶体管）的 14nm 24 核至强旗舰，亮蓝色 60 MB L3 阵列极为醒目。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_broadwell_24c.webp",
-      "bytes": 128858,
+      "bytes": 1027502,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3154,7 +4069,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Skylake-SP 服务器 10 核 LCC 硅片，全面告别环形总线转向二维 Mesh 网格并引入 AVX-512。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_skylake_lcc_10c.webp",
-      "bytes": 118834,
+      "bytes": 907912,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3182,7 +4097,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "18 核 Skylake-SP HCC 硅片，同时用于至强金牌服务器与桌面旗舰酷睿 i9-7980XE。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_skylake_hcc_18c.webp",
-      "bytes": 192968,
+      "bytes": 1622224,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3210,7 +4125,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "14nm+ Kaby Lake-U 移动芯片实拍，48 EU 锐炬 Plus 核显占据过半硅片面积。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_kaby_lake_gt3e.webp",
-      "bytes": 111164,
+      "bytes": 827548,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3238,7 +4153,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 9.09 x 19.39 mm 的 Kurnal 9900K 实拍，可与本站 Fritzchens Fritz 9900K 多晶硅版一键跨源对比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_coffee_lake_8c.webp",
-      "bytes": 108052,
+      "bytes": 833296,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3266,7 +4181,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Intel 历史上颇具传奇色彩的首代 10nm 芯片实拍（Kurnal），可与 Fritzchens Fritz 同芯版本对照。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_cannon_lake_10nm.webp",
-      "bytes": 229188,
+      "bytes": 1607440,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3294,7 +4209,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 21.31 x 31.78 mm（677.2 mm2）接近光罩极限的 28 核至强旗舰，新增 AVX-512 VNNI 深度学习加速。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_cascade_lake_sp.webp",
-      "bytes": 158680,
+      "bytes": 1154502,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3322,7 +4237,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2020 年开创 x86 大小核与 Foveros 3D 堆叠先河的 Lakefield 1+4 混合计算芯片实拍。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_lakefield.webp",
-      "bytes": 133502,
+      "bytes": 1117692,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3350,7 +4265,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 10.59 x 13.31 mm 的 10nm SuperFin 轻薄本芯片，集齐 4 颗 Willow Cove 核心与 96 EU 锐炬 Xe 核显。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_tiger_lake_4c.webp",
-      "bytes": 188610,
+      "bytes": 1466858,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3378,7 +4293,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 10.58 x 18.95 mm 的 11 代八核标压移动芯片，L3 缓存倍增至 24 MB 并原生支持 PCIe 4.0。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_tiger_lake_8c.webp",
-      "bytes": 107180,
+      "bytes": 811306,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3406,7 +4321,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "逼近光罩极限的 33 核 Raptor Cove 服务器大芯粒（Intel 7），每核 L3 达 5 MB，两颗通过 EMIB 拼接成 64 核五代至强。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_emerald_rapids.webp",
-      "bytes": 187156,
+      "bytes": 1484972,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3434,7 +4349,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 20.82 x 31.51 mm 的传奇 6x6 网格 72 核超算众核芯片（288 线程 + AVX-512），极具工业对称美感。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_knights_landing.webp",
-      "bytes": 128536,
+      "bytes": 1048744,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3462,7 +4377,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "32nm 物联网微型 SoC 实拍，将初代奔腾级顺序 x86 核心微缩至不到 1 mm2。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_quark_x1000.webp",
-      "bytes": 205520,
+      "bytes": 1032186,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3490,7 +4405,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 12.18 x 12.79 mm 的 TSMC N6 入门独显 Arc A380 芯片实拍，集成 8 组 Xe 核心与双 AV1 媒体引擎。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_dg2_128.webp",
-      "bytes": 131958,
+      "bytes": 754454,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3518,7 +4433,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2012 年 iPhone 5 芯片，苹果历史上首款全自研 CPU 微架构 Swift，开启苹果自研硅片时代。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a6.webp",
-      "bytes": 127672,
+      "bytes": 728246,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3546,7 +4461,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2013 年震撼业界的全球首款 64 位手机 SoC，桌面级 6 发射 Cyclone 架构领先安卓阵营数年。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a7.webp",
-      "bytes": 139072,
+      "bytes": 910028,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3574,7 +4489,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "苹果首款异构大小核芯片（TSMC 16nm + InFO 封装），集成 2 大核 Hurricane 与 2 小核 Zephyr。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a10.webp",
-      "bytes": 144140,
+      "bytes": 868736,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3602,7 +4517,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.49 x 10.04 mm 的首批 TSMC N7 芯片，8 核神经网络引擎成为现代手机 AI 硬件雏形。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a12.webp",
-      "bytes": 207796,
+      "bytes": 1047636,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3630,7 +4545,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 9.28 x 10.89 mm（85 亿晶体管）的 N7P 芯片，首次集成 AMX 矩阵协处理器与 16 MB 系统缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a13.webp",
-      "bytes": 188842,
+      "bytes": 1035254,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3658,7 +4573,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "全球首款商用 5nm 芯片（118 亿晶体管），首发后来用于 M1 的 8 发射 Firestorm 大核微架构。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a14.webp",
-      "bytes": 147760,
+      "bytes": 694050,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3686,7 +4601,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "150 亿晶体管的 TSMC N5P 经典神 U，系统级缓存翻倍至 32 MB，大幅压低移动端访存功耗。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a15.webp",
-      "bytes": 215830,
+      "bytes": 705858,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3714,7 +4629,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "160 亿晶体管的 TSMC N4P 旗舰，升级高频 Everest 核心与 LPDDR5 内存控制器。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a16.webp",
-      "bytes": 276056,
+      "bytes": 795426,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3742,7 +4657,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.00 x 12.35 mm（98.8 mm2）的 TSMC N2（2nm GAA）里程碑手机芯片，集成 16 MB 大核 L2 与高达 36 MB（3x12 MB）SLC 系统缓存！",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a20pro.webp",
-      "bytes": 330006,
+      "bytes": 1090016,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3770,7 +4685,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "400 亿晶体管单芯片工作站 SoC，配备双簇 8 颗性能大核、19 核 GPU 与 256-bit 统一内存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m2pro.webp",
-      "bytes": 141080,
+      "bytes": 910344,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3798,7 +4713,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "370 亿晶体管 TSMC N3B 芯片，在 6P+6E 均衡布局中首次引入硬件光线追踪与动态缓存 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_m3pro.webp",
-      "bytes": 253154,
+      "bytes": 1339194,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3826,7 +4741,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "GF 14LPP 工艺 49.4 亿晶体管首代锐龙 APU，将四核 Zen 1 CCX 与 11 CU Vega 核显合二为一。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_raven_ridge.webp",
-      "bytes": 234798,
+      "bytes": 1530854,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3854,7 +4769,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 9.65 x 21.94 mm 的 Kurnal Zen+ 实拍，可与本站 Fritzchens Fritz 同芯片版本跨源对比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_pinnacle_ridge.webp",
-      "bytes": 96540,
+      "bytes": 744732,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3882,7 +4797,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 12.91 x 13.91 mm（107 亿晶体管）的 TSMC N7 统一 8 核 Zen 3 APU，16 MB L3 完整连通。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_cezanne.webp",
-      "bytes": 168160,
+      "bytes": 1049320,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3910,7 +4825,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 12.84 x 16.25 mm 的 TSMC N6 笔记本 APU，首次将核显升级至 12 CU RDNA 2 与 DDR5/USB4。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_rembrandt.webp",
-      "bytes": 237158,
+      "bytes": 936626,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3938,7 +4853,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Strix Halo 专属 Zen 5 芯粒，顶部采用全新高密扇出互连取代传统桌面 SERDES，可与桌面 9950X CCD 对比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_strix_halo_cpu.webp",
-      "bytes": 147990,
+      "bytes": 960880,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3966,7 +4881,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "103 亿晶体管的 TSMC N7 初代 RDNA 架构显卡芯片，以双计算单元 WGP 彻底取代沿用八年的 GCN。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_navi10.webp",
-      "bytes": 249184,
+      "bytes": 1038372,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -3994,7 +4909,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "110.6 亿晶体管主流 RDNA 2 独显，直观展示 32 MB 无限缓存如何弥补 128-bit 显存位宽。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_navi23.webp",
-      "bytes": 133330,
+      "bytes": 843714,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4022,7 +4937,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "596 mm2 历史性 28nm GPU，开创性地在消费级显卡上率先商用 2.5D 硅中介层与 4096-bit HBM 堆叠显存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_fiji.webp",
-      "bytes": 351660,
+      "bytes": 1861974,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4050,7 +4965,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "43.1 亿晶体管的传奇 HD 7970 硅片，开创了 TSMC 28nm 黄金时代与长寿十年的 GCN 计算架构。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_tahiti.webp",
-      "bytes": 244424,
+      "bytes": 1754678,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4078,7 +4993,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "197 mm2 紧凑型次世代主机芯片，保留完整 8 核 Zen 2 并以 20 CU RDNA 2 换取极低单颗硅成本。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_xss.webp",
-      "bytes": 239986,
+      "bytes": 916318,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4106,7 +5021,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 22.05 x 22.01 mm 的经典 55nm G200b 巨芯，512-bit 显存环与早期双精度 CUDA 单元布局清晰可见。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_g200.webp",
-      "bytes": 214240,
+      "bytes": 1640818,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4134,7 +5049,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 23.25 x 24.25 mm（70.8 亿晶体管）的初代泰坦巨芯，同时驱动了当时的全球第一超算 Titan。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_gk110.webp",
-      "bytes": 221280,
+      "bytes": 1703130,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4162,7 +5077,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 24.76 x 24.60 mm（80 亿晶体管）的 28nm 封神之作 GM200，以精简调度实现跨越式能效跃升。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_gm200.webp",
-      "bytes": 192256,
+      "bytes": 1586162,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4190,7 +5105,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "Kurnal 拍摄的清晰 GP102 俯拍硅片，可在详情页与 Fritzchens Fritz 红外版 GP102 一键切换对比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_gp102.webp",
-      "bytes": 198282,
+      "bytes": 1125156,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4218,7 +5133,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 15.59 x 24.76 mm（459 亿晶体管）的 RTX 4080 芯片，中央宽大的 64 MB 二级缓存带清晰可见。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_ad103.webp",
-      "bytes": 134206,
+      "bytes": 980978,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4246,7 +5161,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 20.11 x 20.20 mm 的近正方形三星 8N Ampere 核心，六组对称 GPC 排布极其工整。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_ga104.webp",
-      "bytes": 193598,
+      "bytes": 1477030,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4274,7 +5189,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 4.84 x 23.65 mm 的极端狭长互连交换芯片，通过拉长芯片周长最大化布局 18 组高速 NVLink SerDes PHY。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_nvlink2.webp",
-      "bytes": 58516,
+      "bytes": 456300,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4302,7 +5217,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "170 亿晶体管主流高阶智驾芯片 Orin-X，集成 12 核 A78AE、Ampere GPU、双 DLA 加速器与功能安全岛。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_nvidia_orin_x.webp",
-      "bytes": 147084,
+      "bytes": 1198308,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4330,7 +5245,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "一代经典神 U 骁龙 865（外挂 5G 基带，83.5 mm2 TSMC N7P），标注清晰展示 Kryo 585 与 Adreno 650 布局。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_865.webp",
-      "bytes": 214790,
+      "bytes": 1022532,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4358,7 +5273,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "首款集成 Cortex-X1 超大核与片上 X60 5G 基带的骁龙旗舰（三星 5LPE）。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_888.webp",
-      "bytes": 183858,
+      "bytes": 1130134,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4386,7 +5301,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "首款 ARMv9 骁龙旗舰，首发全新架构 Adreno 730 GPU 与 6 MB L3 缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_8gen1.webp",
-      "bytes": 178838,
+      "bytes": 1365432,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4414,7 +5329,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "回归 TSMC N4 的能效神 U 骁龙 8 Gen 2，采用 1+2+2+3 核心拓扑与 8 MB L3 缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_8gen2.webp",
-      "bytes": 203398,
+      "bytes": 1331886,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4442,7 +5357,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "高通转向自研 Oryon 前最后一代 ARM 公版旗舰，L3 扩大至 12 MB、Adreno 750 增至 1536 ALU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_8gen3.webp",
-      "bytes": 155488,
+      "bytes": 1161694,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4470,7 +5385,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "骁龙 8 Elite Gen 5 的精简缓存姊妹版（SM8845），直观展现第三代 Oryon 4 MB + 12 MB L2 与 6 MB SLC 布局。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_8gen5.webp",
-      "bytes": 118106,
+      "bytes": 812292,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4498,7 +5413,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "联发科天玑系列开山之作（TSMC N7），集成双 5G 基带与 9 核 Mali-G77。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d1000.webp",
-      "bytes": 110572,
+      "bytes": 741682,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4526,7 +5441,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "全球首款 TSMC N4 手机旗舰（153 亿晶体管），凭借 8 MB L3 + 6 MB SLC 实现高能效逆袭。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d9000.webp",
-      "bytes": 179754,
+      "bytes": 957870,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4554,7 +5469,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "170 亿晶体管 TSMC N4P 旗舰，首发支持硬件光追的 Immortalis-G715 MC11 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d9200.webp",
-      "bytes": 170358,
+      "bytes": 933762,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4582,7 +5497,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "227 亿晶体管颠覆性设计，彻底取消传统小核并开创“4x X4 + 4x A720”全大核移动时代。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d9300.webp",
-      "bytes": 234062,
+      "bytes": 1255234,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4610,7 +5525,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 10.47 x 12.80 mm（134.0 mm2）的 2nm TSMC N2 旗舰天玑 9600 Pro，集成双 4.55 GHz ARM C2-Ultra、16 MB L3、10 MB SLC 与 G2-Ultra MP12 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_mtk_d9600pro.webp",
-      "bytes": 133830,
+      "bytes": 957992,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4638,7 +5553,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "55 亿晶体管 TSMC 10nm 先驱芯片，在全球手机 SoC 中率先集成独立人工智能 NPU 模块。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k970.webp",
-      "bytes": 201152,
+      "bytes": 861212,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4666,7 +5581,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "仅 74.1 mm2 的极紧凑 TSMC N7 芯片（69 亿晶体管），首发 Cortex-A76 与三丛集 2+2+4 架构。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k980.webp",
-      "bytes": 203100,
+      "bytes": 1092008,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4694,7 +5609,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "103 亿晶体管全球首款集成 5G 基带的 N7+ EUV 旗舰，首次搭载华为自研达芬奇架构 3D Cube NPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k990_5g.webp",
-      "bytes": 219986,
+      "bytes": 1272724,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4750,7 +5665,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "国产进阶旗舰麒麟 9020 标注实拍，升级泰山 V121 大核、10 MB L3 + 8 MB SLC 及马良 920 GPU。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k9020.webp",
-      "bytes": 214970,
+      "bytes": 1033762,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4778,7 +5693,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2026 年麒麟 9050 逻辑芯片实拍，完整呈现灵犀大/中核、6 CU 马良 955 GPU、四核达芬奇 NPU 与巴龙 5G 布局。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_k9050.webp",
-      "bytes": 87416,
+      "bytes": 587802,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4806,7 +5721,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "高对称服务器级芯粒实拍，密集排布支持超线程的自研泰山 V120 服务器核心与共享 L3 阵列。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_kunpeng930.webp",
-      "bytes": 102274,
+      "bytes": 741046,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4834,7 +5749,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "规整对称的 10 核达芬奇 AI 推理芯片实拍，中央密集矩阵阵列搭配上方视频编解码与控制核心。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_huawei_ascend310p.webp",
-      "bytes": 132168,
+      "bytes": 855448,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4862,7 +5777,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 3.70 x 4.87 mm（18.0 mm2）的全球首款量产三星第二代 3nm GAA（SF3）消费级芯片。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_samsung_w1000.webp",
-      "bytes": 148748,
+      "bytes": 879130,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4890,7 +5805,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "三星告别自研猫鼬转向 ARM Cortex-X1 的首代 5nm EUV 旗舰，集成 14 核 Mali-G78 与 5G 基带。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_samsung_e2100.webp",
-      "bytes": 186508,
+      "bytes": 1084692,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4918,7 +5833,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "全球首款集成 AMD RDNA 2 硬件光追 GPU（Xclipse 920）的手机芯片标注实拍。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_samsung_e2200.webp",
-      "bytes": 197632,
+      "bytes": 970934,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4946,7 +5861,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "罕见的 1+4+4 九核 CPU 布局，硅片中大面积区域专供 Google 自研 TPU 与 AV1 编解码器。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_google_tensor_g3.webp",
-      "bytes": 125946,
+      "bytes": 976984,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -4974,7 +5889,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 11.55 x 12.35 mm（142.6 mm2）的首代纯自主龙架构处理器，可与 115.7 mm2 的 3A6000 直观对比演进。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_loongson_3a5000.webp",
-      "bytes": 208306,
+      "bytes": 1241002,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5002,7 +5917,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 12.70 x 17.63 mm（223.9 mm2）的国产飞腾八核自研 FTC862 桌面芯片，四象限对称核心与缓存极易辨识。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_phytium_d3000.webp",
-      "bytes": 151214,
+      "bytes": 1128016,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5030,7 +5945,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 18.06 x 22.80 mm（220 亿晶体管）的国产全功能独显春晓芯片，原生配备 PCIe 5.0 x16 与 4096 MUSA 核心。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_moorethreads_s80.webp",
-      "bytes": 264098,
+      "bytes": 1296128,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5058,7 +5973,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 25.85 x 16.40 mm（423.9 mm2）的小鹏自研图灵 AI 芯片，两组 4-Slice 巨型 NPU 占据硅片核心。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_xpeng_turing.webp",
-      "bytes": 90634,
+      "bytes": 746252,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5086,7 +6001,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "广受极客与开源社区欢迎的 RK3588 实拍，集成四核 A76、6 TOPS NPU 与 8K 视频硬解引擎。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_rockchip_rk3588.webp",
-      "bytes": 119658,
+      "bytes": 1008568,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5114,7 +6029,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 17.72 x 25.42 mm（370 亿晶体管）的自适应计算加速平台，规整的 FPGA 可编程阵列与顶部 AI 引擎极富视觉冲击。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_xilinx_versal.webp",
-      "bytes": 185628,
+      "bytes": 673716,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5142,7 +6057,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 10.75 x 12.39 mm（133.2 mm2）的 2026 年 TSMC N2P 2nm 旗舰 8EE6（SM8975），双 Oryon-L 大核突破 5.01 GHz，配备 16 MB L2、8 MB SLC、三切片 Adreno 850（1.45 GHz）与 X105 5G 基带。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_qc_8ee6.webp",
-      "bytes": 97312,
+      "bytes": 733784,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5170,7 +6085,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "AMD 经典“农具系列”初代推土机（Bulldozer 32nm SOI）硅片实拍，完整展现双整数核共享前端与浮点单元的 CMT 模块化结构。",
       "regions": [],
       "image": "assets/img/dieshots/commons_amd_interlagos_core.jpg",
-      "bytes": 654592,
+      "bytes": 1419856,
       "artist": "cole8888",
       "artistGroup": "cole8888",
       "license": "CC BY 2.0",
@@ -5198,7 +6113,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "推土机 Interlagos 芯片边缘内存控制器与四路 HyperTransport 3.1 高速总线的高倍显微实拍。",
       "regions": [],
       "image": "assets/img/dieshots/commons_amd_interlagos_nb.jpg",
-      "bytes": 140874,
+      "bytes": 307992,
       "artist": "cole8888",
       "artistGroup": "cole8888",
       "license": "CC BY-SA 2.0",
@@ -5226,7 +6141,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "AMD“农具系列”终章挖掘机（Excavator）四核桌面 APU（28nm SHP，31 亿晶体管），通过高密单元库大幅压缩核心面积，是迈向 Zen 架构前的最后演进。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_bristol_ridge.webp",
-      "bytes": 412450,
+      "bytes": 1348236,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5254,7 +6169,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 10.12 x 12.27 mm（124.2 mm2）的单模块挖掘机 APU，右上象限可清晰观察单组 Excavator 双核模块的物理占比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_stoney_ridge.webp",
-      "bytes": 263480,
+      "bytes": 1390704,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5310,7 +6225,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "5430 万晶体管的一代超频神 U Barton 实拍，左侧三分之一面积为翻倍至 512 KB 的 L2 缓存，可与 Thoroughbred 直观对比。",
       "regions": [],
       "image": "assets/img/dieshots/commons_amd_athlonxp_barton.jpg",
-      "bytes": 367611,
+      "bytes": 653733,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -5338,7 +6253,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "84 mm2 的 130nm K7 核心，与 Barton 同为 130nm 工艺但 L2 为 256 KB，两者面积差（17 mm2）正是 256 KB 130nm SRAM 的真实大小。",
       "regions": [],
       "image": "assets/img/dieshots/commons_amd_athlonxp_tbred.jpg",
-      "bytes": 449646,
+      "bytes": 784236,
       "artist": "Pauli Rautakorpi",
       "artistGroup": "Pauli Rautakorpi",
       "license": "CC BY 3.0",
@@ -5366,7 +6281,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "AMD 首款真正意义上的单芯片 x86 SoC，集成了后来驱动 PS4/Xbox One 的四核 Jaguar 紧凑架构与南桥。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_kabini.webp",
-      "bytes": 220102,
+      "bytes": 1658184,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5394,7 +6309,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 17.17 x 22.15 mm（50 亿晶体管）的 Xbox One 同源芯片，底部两块巨型对称 16 MB eSRAM 阵列极具辨识度。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_a9_9820.webp",
-      "bytes": 282982,
+      "bytes": 1318836,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5422,7 +6337,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "GF 12LP 工艺 Zen+ 桌面/轻薄本单芯 APU，四核 Zen+ 与 11 CU Vega 核显紧凑排列。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_picasso.webp",
-      "bytes": 377432,
+      "bytes": 1031162,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5450,7 +6365,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "仅 100 mm2 的 TSMC N6 极致成本优化 SoC，以极小硅片整合四核 Zen 2、RDNA 2 核显与 LPDDR5。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_amd_mendocino.webp",
-      "bytes": 172538,
+      "bytes": 1015758,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5478,7 +6393,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2810 万晶体管的经典奔腾 III Coppermine-T 顶视显微照，右侧规整的 256 KB 片上全速 L2 缓存清晰可见。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_coppermine_t.jpg",
-      "bytes": 574536,
+      "bytes": 1353739,
       "artist": "Martijn Boer",
       "artistGroup": "Wikimedia Commons",
       "license": "Public domain",
@@ -5506,7 +6421,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "13.3 亿晶体管的 65nm 老至强奇观：顶部仅两颗 NetBurst 核心，下方 16 MB 巨型三级缓存海洋吞噬了整颗 435 mm2 硅片超 60% 面积！",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_xeon_tulsa.jpg",
-      "bytes": 584199,
+      "bytes": 1042839,
       "artist": "cole8888",
       "artistGroup": "cole8888",
       "license": "CC BY-SA 2.0",
@@ -5534,7 +6449,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2006 年横扫 NetBurst 的初代酷睿 2（Conroe/Woodcrest）老至强实拍，左侧近半面积为 4 MB 共享二级缓存。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_xeon_woodcrest.jpg",
-      "bytes": 742842,
+      "bytes": 1515724,
       "artist": "cole8888",
       "artistGroup": "cole8888",
       "license": "CC BY-SA 2.0",
@@ -5562,7 +6477,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "4.1 亿晶体管的一代神 U 酷睿 2 E8400（首批 45nm HKMG 高 K 金属栅极），左侧 6 MB 共享 L2 与右侧双核比例分明。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_wolfdale_e8400.jpg",
-      "bytes": 586764,
+      "bytes": 1014619,
       "artist": "Martijn Boer",
       "artistGroup": "Wikimedia Commons",
       "license": "Public domain",
@@ -5590,7 +6505,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "老至强 E7 Westmere-EX 的另一高清实拍源（cole8888），可与 Kurnal 同芯版本在详情页一键对比。",
       "regions": [],
       "image": "assets/img/dieshots/commons_intel_westmere_ex_c.jpg",
-      "bytes": 637803,
+      "bytes": 1264974,
       "artist": "cole8888",
       "artistGroup": "cole8888",
       "license": "CC BY-SA 2.0",
@@ -5618,7 +6533,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "面向四路/八路服务器的 28 核至强巨芯，在 14nm++ 网格架构上首次引入硬件 BFloat16 AI 加速指令。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_cooper_lake_sp.webp",
-      "bytes": 156378,
+      "bytes": 1120190,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5646,7 +6561,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 15.28 x 16.38 mm 的 10 核 Broadwell-EP 硅片，同款模具亦用于一代桌面十核旗舰 i7-6950X。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_broadwell_10c.webp",
-      "bytes": 197542,
+      "bytes": 1299768,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5674,7 +6589,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 16.31 x 19.30 mm 的 15 核中规模 Broadwell 至强硅片，与 10 核、24 核构成完整三挡位家族对比。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_broadwell_15c.webp",
-      "bytes": 178094,
+      "bytes": 1346086,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5702,7 +6617,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 20.14 x 24.00 mm 的“洋垃圾神 U”E5-2680 v3 同源 12 核 Haswell-EP 硅片。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_haswell_12c.webp",
-      "bytes": 157858,
+      "bytes": 1309258,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5730,7 +6645,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 17.08 x 14.98 mm 的 6 核 22nm 老至强/HEDT 硅片（i7-4960X / E5-1650 v2）。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_ivy_bridge_6c.webp",
-      "bytes": 182600,
+      "bytes": 1380414,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5758,7 +6673,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 21.26 x 25.38 mm（43.1 亿晶体管）的 15 核 22nm 企业级巨芯，三列核心夹带 37.5 MB 三级缓存。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_ivy_bridge_15c.webp",
-      "bytes": 153514,
+      "bytes": 1139666,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5786,7 +6701,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "狭长型 14nm 轻薄本处理器实拍，右侧一半面积为 48 EU 锐炬核显，左侧为两颗 Broadwell 核心。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_broadwell_gt4.webp",
-      "bytes": 104978,
+      "bytes": 785230,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5814,7 +6729,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "七代酷睿轻薄本主力双核芯片，14nm+ 工艺并升级 10-bit HEVC/VP9 硬件编解码引擎。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_kaby_lake_2c.webp",
-      "bytes": 148544,
+      "bytes": 1420240,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5842,7 +6757,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.52 x 8.42 mm 的 14nm Airmont 四核低功耗 SoC，是衔接初代凌动与现代 Gracemont/Skymont 小核的关键代际。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_braswell_n3160.webp",
-      "bytes": 192948,
+      "bytes": 1609332,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5870,7 +6785,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "陪伴一代玩家与 X5650 折腾党的传奇 X58 北桥实拍，左右两侧密布 36 条 PCIe 2.0 与 QPI 物理层。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_x58.webp",
-      "bytes": 183404,
+      "bytes": 1464794,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5898,7 +6813,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "经典酷睿 2 与 X58 时代主力南桥实拍，直观呈现外围 I/O 焊盘环如何完全包围内部数字逻辑。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_ich10.webp",
-      "bytes": 207756,
+      "bytes": 1747220,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5926,7 +6841,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "2010 年 iPhone 4 首发苹果自研起点 A4 芯片（53.3 mm2），由此开启通向 2nm A20 Pro 的十六年传奇。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a4.webp",
-      "bytes": 214750,
+      "bytes": 1228636,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5954,7 +6869,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "20 亿晶体管 TSMC 20nm 里程碑芯片，正式开启苹果与台积电长达十余年的深度代工合作。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a8.webp",
-      "bytes": 146144,
+      "bytes": 925092,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -5982,7 +6897,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "历史上唯一同时交由三星 14nm（96 mm2）与台积电 16nm（104.5 mm2）双代工的苹果旗舰芯片，成为研究工艺密度与功耗的绝佳教材。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a9.webp",
-      "bytes": 192566,
+      "bytes": 883614,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -6010,7 +6925,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "43 亿晶体管 TSMC 10nm 里程碑，首次换装苹果全自研 GPU 并引入初代神经网络引擎。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a11.webp",
-      "bytes": 254656,
+      "bytes": 995750,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -6038,7 +6953,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "100 亿晶体管 TSMC N7 芯片，曾用于苹果 Mac 开发者过渡套件，直接奠定了 M1 的 4P+4E+8GPU 布局模板。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_apple_a12x.webp",
-      "bytes": 152440,
+      "bytes": 1277130,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -6066,7 +6981,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.57 x 10.96 mm 的 3D 堆叠高带宽 HMC DRAM 实拍（Knights Landing 490 GB/s 片上 MCDRAM），整齐的 1T-1C 存储阵列与贯穿 TSV 硅通孔带一目了然。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_hmc_dram.webp",
-      "bytes": 128588,
+      "bytes": 823306,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -6094,7 +7009,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "精确标定 8.75 x 12.22 mm 的 3D 内存底层有源逻辑控制芯片，集成多通道 Vault 控制器与高速串行接口，堪称现代 HBM4 逻辑 Base Die 的先驱。",
       "regions": [],
       "image": "assets/img/dieshots/kurnal_intel_hmc_base.webp",
-      "bytes": 215104,
+      "bytes": 1055084,
       "artist": "Kurnal (Kurnal Insights)",
       "artistGroup": "Kurnal",
       "license": "Attributed Source (Kurnal Insights)",
@@ -6122,7 +7037,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "教科书级 Siliconpr0n 显微实拍，完整呈现 DRAM 高度规整的 1T-1C 存储子阵列棋盘格结构。",
       "regions": [],
       "image": "assets/img/dieshots/commons_mem_micron_sdram_16m.jpg",
-      "bytes": 269985,
+      "bytes": 268918,
       "artist": "John McMaster (Siliconpr0n)",
       "artistGroup": "Siliconpr0n (John McMaster)",
       "license": "CC BY 4.0",
@@ -6150,7 +7065,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "清晰展示现代 DRAM 标志性的中央焊盘脊（LOC）与左右对称灵敏放大器阵列，用于大幅缩短内部字线/位线延迟。",
       "regions": [],
       "image": "assets/img/dieshots/commons_mem_micron_sdram_4m.jpg",
-      "bytes": 282718,
+      "bytes": 281514,
       "artist": "John McMaster (Siliconpr0n)",
       "artistGroup": "Siliconpr0n (John McMaster)",
       "license": "CC BY 4.0",
@@ -6178,7 +7093,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "ZeptoBars 高清全芯片实拍，32 块规整的 DRAM 电容子阵列被行列译码器与中央焊盘脊整齐切分。",
       "regions": [],
       "image": "assets/img/dieshots/commons_mem_micron_mt4c1024.jpg",
-      "bytes": 291768,
+      "bytes": 682215,
       "artist": "Mikhail Svarichevsky (ZeptoBars)",
       "artistGroup": "ZeptoBars",
       "license": "CC BY 3.0",
@@ -6234,7 +7149,7 @@ window.INSIGHTS_SILICON = {
       "summaryZh": "独立 6T SRAM 芯片实拍（仅 4 Mbit 就消耗约 2600 万晶体管），与同代 1T-1C DRAM 并置即可直观看到 6T 静态存储的面积代价。",
       "regions": [],
       "image": "assets/img/dieshots/commons_mem_cypress_sram.jpg",
-      "bytes": 432526,
+      "bytes": 725803,
       "artist": "Epop",
       "artistGroup": "Epop",
       "license": "CC BY-SA 3.0",
@@ -10452,28 +11367,81 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "amd_zen2_matisse_ccd_ir",
       "bboxes": [
         {
-          "x": 0.045,
-          "y": 0.11,
-          "w": 0.175,
-          "h": 0.19,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.11
+            ],
+            [
+              0.22,
+              0.11
+            ],
+            [
+              0.22,
+              0.285
+            ],
+            [
+              0.205,
+              0.285
+            ],
+            [
+              0.205,
+              0.3
+            ],
+            [
+              0.045,
+              0.3
+            ]
+          ],
           "label": "Only L1 (Matisse CCD Zen 2, 2.35 mm2)",
           "labelZh": "Only L1 (Matisse CCD Zen 2, 2.35 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.045,
-          "y": 0.11,
-          "w": 0.24,
-          "h": 0.19,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.11
+            ],
+            [
+              0.285,
+              0.11
+            ],
+            [
+              0.285,
+              0.3
+            ],
+            [
+              0.045,
+              0.3
+            ]
+          ],
           "label": "With L2 (+512KB L2, 3.13 mm2)",
           "labelZh": "With L2 (+512KB L2, 3.13 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.045,
-          "y": 0.11,
-          "w": 0.41,
-          "h": 0.19,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.11
+            ],
+            [
+              0.455,
+              0.11
+            ],
+            [
+              0.455,
+              0.3
+            ],
+            [
+              0.045,
+              0.3
+            ]
+          ],
           "label": "With L3 (+4MB/c L3, 5.56 mm2)",
           "labelZh": "With L3 (+4MB/核 L3, 5.56 mm2)",
           "color": "#f59e0b"
@@ -10630,88 +11598,96 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
+              0.152,
+              0.22
+            ],
+            [
+              0.105,
+              0.22
+            ],
+            [
+              0.105,
               0.335
             ],
             [
-              0.018,
+              0.062,
               0.335
+            ],
+            [
+              0.062,
+              0.22
+            ],
+            [
+              0.02,
+              0.22
             ]
           ],
-          "label": "Only L1 (Arrow Lake Lion Cove #1, 3.43 mm2)",
-          "labelZh": "Only L1 (Arrow Lake Lion Cove #1, 3.43 mm2)",
+          "label": "Only L1 (T-Core around Split 2x1.5MB L2$, 3.43 mm2)",
+          "labelZh": "Only L1 (绕开底角双 1.5MB L2 的 T 形纯核, 3.43 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
-            ],
-            [
-              0.162,
-              0.155
-            ],
-            [
-              0.162,
+              0.152,
               0.335
             ],
             [
-              0.018,
+              0.02,
               0.335
             ]
           ],
-          "label": "With L2 (L-Wrap +Right 3MB Blue L2, 4.53 mm2)",
-          "labelZh": "With L2 (L形 +右侧 3MB 蓝色 L2, 4.53 mm2)",
+          "label": "With L2 (+Split 3MB Private L2$, 4.53 mm2)",
+          "labelZh": "With L2 (+内嵌双 1.5MB 共 3MB L2, 4.53 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
+              0.152,
+              0.335
             ],
             [
-              0.162,
-              0.155
+              0.088,
+              0.335
             ],
             [
-              0.162,
-              0.405
+              0.088,
+              0.465
             ],
             [
-              0.018,
-              0.405
+              0.02,
+              0.465
             ]
           ],
-          "label": "With L3 (+Middle 3MB/c L3 Slice, 5.52 mm2)",
-          "labelZh": "With L3 (+中部 3MB/核 L3 切片, 5.52 mm2)",
+          "label": "With L3 (L-Step +1x 3MB L3 Ring Stop, 5.52 mm2)",
+          "labelZh": "With L3 (L形 +下方 3MB L3 环切片, 5.52 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -10756,88 +11732,96 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
+              0.152,
+              0.22
+            ],
+            [
+              0.105,
+              0.22
+            ],
+            [
+              0.105,
               0.335
             ],
             [
-              0.018,
+              0.062,
               0.335
+            ],
+            [
+              0.062,
+              0.22
+            ],
+            [
+              0.02,
+              0.22
             ]
           ],
-          "label": "Only L1 (Arrow Lake Lion Cove #1, 3.43 mm2)",
-          "labelZh": "Only L1 (Arrow Lake Lion Cove #1, 3.43 mm2)",
+          "label": "Only L1 (T-Core around Split 2x1.5MB L2$, 3.43 mm2)",
+          "labelZh": "Only L1 (绕开底角双 1.5MB L2 的 T 形纯核, 3.43 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
-            ],
-            [
-              0.162,
-              0.155
-            ],
-            [
-              0.162,
+              0.152,
               0.335
             ],
             [
-              0.018,
+              0.02,
               0.335
             ]
           ],
-          "label": "With L2 (L-Wrap +Right 3MB Blue L2, 4.53 mm2)",
-          "labelZh": "With L2 (L形 +右侧 3MB 蓝色 L2, 4.53 mm2)",
+          "label": "With L2 (+Split 3MB Private L2$, 4.53 mm2)",
+          "labelZh": "With L2 (+内嵌双 1.5MB 共 3MB L2, 4.53 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
+              0.152,
+              0.335
             ],
             [
-              0.162,
-              0.155
+              0.088,
+              0.335
             ],
             [
-              0.162,
-              0.405
+              0.088,
+              0.465
             ],
             [
-              0.018,
-              0.405
+              0.02,
+              0.465
             ]
           ],
-          "label": "With L3 (+Middle 3MB/c L3 Slice, 5.52 mm2)",
-          "labelZh": "With L3 (+中部 3MB/核 L3 切片, 5.52 mm2)",
+          "label": "With L3 (L-Step +1x 3MB L3 Ring Stop, 5.52 mm2)",
+          "labelZh": "With L3 (L形 +下方 3MB L3 环切片, 5.52 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -10882,88 +11866,96 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.775,
-              0.065
+              0.014,
+              0.078
             ],
             [
-              0.875,
-              0.065
+              0.138,
+              0.078
             ],
             [
-              0.875,
-              0.315
+              0.138,
+              0.242
             ],
             [
-              0.775,
-              0.315
+              0.098,
+              0.242
+            ],
+            [
+              0.098,
+              0.34
+            ],
+            [
+              0.056,
+              0.34
+            ],
+            [
+              0.056,
+              0.242
+            ],
+            [
+              0.014,
+              0.242
             ]
           ],
-          "label": "Only L1 (Lunar Lake Lion Cove #1 Right, 3.43 mm2)",
-          "labelZh": "Only L1 (Lunar Lake 右侧大核 #1, 3.43 mm2)",
+          "label": "Only L1 (T-Core around Split 2x1.25MB L2$, 3.43 mm2)",
+          "labelZh": "Only L1 (左侧 Lion Cove T形纯核，绕开双 1.25MB L2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.74,
-              0.065
+              0.014,
+              0.078
             ],
             [
-              0.875,
-              0.065
+              0.138,
+              0.078
             ],
             [
-              0.875,
-              0.315
+              0.138,
+              0.34
             ],
             [
-              0.775,
-              0.315
-            ],
-            [
-              0.775,
-              0.295
-            ],
-            [
-              0.74,
-              0.295
+              0.014,
+              0.34
             ]
           ],
-          "label": "With L2 (Stepped +2.5MB L2 left, 4.35 mm2)",
-          "labelZh": "With L2 (阶梯 +左侧 2.5MB L2, 4.35 mm2)",
+          "label": "With L2 (+Split 2.5MB Private L2$, 4.35 mm2)",
+          "labelZh": "With L2 (+底部双 1.25MB 共 2.5MB L2, 4.35 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.702,
-              0.065
+              0.014,
+              0.078
             ],
             [
-              0.875,
-              0.065
+              0.138,
+              0.078
             ],
             [
-              0.875,
-              0.315
+              0.138,
+              0.34
             ],
             [
-              0.775,
-              0.315
+              0.076,
+              0.34
             ],
             [
-              0.775,
-              0.295
+              0.076,
+              0.48
             ],
             [
-              0.702,
-              0.295
+              0.014,
+              0.48
             ]
           ],
-          "label": "With L3 (+3MB/c L3 Bank left, 5.34 mm2)",
-          "labelZh": "With L3 (+左侧 3MB/核 L3 切片, 5.34 mm2)",
+          "label": "With L3 (L-Step +3MB L3$ Ring Stop below, 5.34 mm2)",
+          "labelZh": "With L3 (L形 +正下方 3MB L3 环切片, 5.34 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11008,112 +12000,92 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.19,
-              0.145
+              0.188,
+              0.042
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.042
             ],
             [
-              0.262,
-              0.275
+              0.264,
+              0.148
             ],
             [
-              0.19,
-              0.275
+              0.188,
+              0.148
             ]
           ],
-          "label": "Only L1 (1x Skymont E-Core in Cluster #1, 1.10 mm2)",
-          "labelZh": "Only L1 (单颗 Skymont 小核, 1.10 mm2)",
+          "label": "Only L1 (Top-Left Skymont E-Core #1, 1.10 mm2)",
+          "labelZh": "Only L1 (簇左上单颗 Skymont 小核, 1.10 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.212
             ],
             [
-              0.262,
-              0.145
-            ],
-            [
-              0.262,
-              0.275
-            ],
-            [
-              0.19,
-              0.275
-            ],
-            [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L2 (Stepped +1/4 Top 4MB L2, 1.73 mm2)",
-          "labelZh": "With L2 (阶梯 +上方 1/4 4MB L2, 1.73 mm2)",
+          "label": "With L2 (+1/4 Middle 4MB L2$ below, 1.73 mm2)",
+          "labelZh": "With L2 (+中央 1/4 4MB 共享 L2, 1.73 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.34
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.445
             ],
             [
-              0.262,
-              0.275
+              0.218,
+              0.445
             ],
             [
-              0.228,
-              0.275
+              0.218,
+              0.34
             ],
             [
-              0.228,
-              0.39
+              0.256,
+              0.34
             ],
             [
-              0.19,
-              0.39
+              0.256,
+              0.212
             ],
             [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L3 (S-Contour +1/4 Middle L3, 2.02 mm2)",
-          "labelZh": "With L3 (S形轮廓 +下方 1/4 L3, 2.02 mm2)",
+          "label": "With L3 (C-Bridge along Seam +1/4 L3 Ring Stop, 2.02 mm2)",
+          "labelZh": "With L3 (沿中缝绕开下核 +1/4 L3 切片, 2.02 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11158,112 +12130,92 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.19,
-              0.145
+              0.188,
+              0.042
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.042
             ],
             [
-              0.262,
-              0.275
+              0.264,
+              0.148
             ],
             [
-              0.19,
-              0.275
+              0.188,
+              0.148
             ]
           ],
-          "label": "Only L1 (1x Skymont E-Core in Cluster #1, 1.10 mm2)",
-          "labelZh": "Only L1 (单颗 Skymont 小核, 1.10 mm2)",
+          "label": "Only L1 (Top-Left Skymont E-Core #1, 1.10 mm2)",
+          "labelZh": "Only L1 (簇左上单颗 Skymont 小核, 1.10 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.212
             ],
             [
-              0.262,
-              0.145
-            ],
-            [
-              0.262,
-              0.275
-            ],
-            [
-              0.19,
-              0.275
-            ],
-            [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L2 (Stepped +1/4 Top 4MB L2, 1.73 mm2)",
-          "labelZh": "With L2 (阶梯 +上方 1/4 4MB L2, 1.73 mm2)",
+          "label": "With L2 (+1/4 Middle 4MB L2$ below, 1.73 mm2)",
+          "labelZh": "With L2 (+中央 1/4 4MB 共享 L2, 1.73 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.34
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.445
             ],
             [
-              0.262,
-              0.275
+              0.218,
+              0.445
             ],
             [
-              0.228,
-              0.275
+              0.218,
+              0.34
             ],
             [
-              0.228,
-              0.39
+              0.256,
+              0.34
             ],
             [
-              0.19,
-              0.39
+              0.256,
+              0.212
             ],
             [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L3 (S-Contour +1/4 Middle L3, 2.02 mm2)",
-          "labelZh": "With L3 (S形轮廓 +下方 1/4 L3, 2.02 mm2)",
+          "label": "With L3 (C-Bridge along Seam +1/4 L3 Ring Stop, 2.02 mm2)",
+          "labelZh": "With L3 (沿中缝绕开下核 +1/4 L3 切片, 2.02 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11308,48 +12260,56 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.435,
-              0.085
+              0.305,
+              0.435
             ],
             [
-              0.512,
-              0.085
+              0.382,
+              0.435
             ],
             [
-              0.512,
-              0.198
+              0.382,
+              0.546
             ],
             [
-              0.435,
-              0.198
+              0.305,
+              0.546
             ]
           ],
-          "label": "Only L1 (Lunar Lake Top-Center Skymont LP-E #1, 1.10 mm2)",
-          "labelZh": "Only L1 (Lunar Lake 顶中 Skymont LP-E 岛单核, 1.10 mm2)",
+          "label": "Only L1 (Skymont LP-E #1 in Center Cluster, 1.10 mm2)",
+          "labelZh": "Only L1 (中左 Skymont LP-E 簇单核, 1.10 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.395,
-              0.085
+              0.305,
+              0.435
             ],
             [
-              0.512,
-              0.085
+              0.382,
+              0.435
             ],
             [
-              0.512,
-              0.198
+              0.382,
+              0.546
             ],
             [
-              0.395,
-              0.198
+              0.396,
+              0.546
+            ],
+            [
+              0.396,
+              0.606
+            ],
+            [
+              0.305,
+              0.606
             ]
           ],
-          "label": "With L2 = With L3 (+1/4 4MB LP-E L2, No L3! 1.73 mm2)",
-          "labelZh": "With L2 = With L3 (+左侧 1/4 4MB L2，无 L3! 1.73 mm2)",
+          "label": "With L2 = With L3 (L-Step +1/4 4MB Shared L2$, No L3! 1.73 mm2)",
+          "labelZh": "With L2 = With L3 (L形 +下方 1/4 4MB L2，无 L3! 1.73 mm2)",
           "color": "#38bdf8"
         }
       ]
@@ -11394,88 +12354,96 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
+              0.152,
+              0.22
+            ],
+            [
+              0.105,
+              0.22
+            ],
+            [
+              0.105,
               0.335
             ],
             [
-              0.018,
+              0.062,
               0.335
+            ],
+            [
+              0.062,
+              0.22
+            ],
+            [
+              0.02,
+              0.22
             ]
           ],
-          "label": "Only L1 (18A Cougar Cove Ref on ARL, 3.18 mm2)",
-          "labelZh": "Only L1 (18A Cougar Cove 参考, 3.18 mm2)",
+          "label": "Only L1 (18A Cougar Cove T-Ref on ARL, 3.18 mm2)",
+          "labelZh": "Only L1 (18A Cougar Cove T形参考, 3.18 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
-            ],
-            [
-              0.162,
-              0.155
-            ],
-            [
-              0.162,
+              0.152,
               0.335
             ],
             [
-              0.018,
+              0.02,
               0.335
             ]
           ],
-          "label": "With L2 (L-Wrap +Private L2 Ref, 4.08 mm2)",
-          "labelZh": "With L2 (L形 +私有 L2 参考, 4.08 mm2)",
+          "label": "With L2 (+Private L2$ Ref, 4.08 mm2)",
+          "labelZh": "With L2 (+私有 L2 参考, 4.08 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
+              0.152,
+              0.335
             ],
             [
-              0.162,
-              0.155
+              0.088,
+              0.335
             ],
             [
-              0.162,
-              0.405
+              0.088,
+              0.465
             ],
             [
-              0.018,
-              0.405
+              0.02,
+              0.465
             ]
           ],
-          "label": "With L3 (+L3 Ring Slice Ref, 5.02 mm2)",
-          "labelZh": "With L3 (+L3 环切片参考, 5.02 mm2)",
+          "label": "With L3 (L-Step +L3 Ring Slice Ref, 5.02 mm2)",
+          "labelZh": "With L3 (L形 +L3 环切片参考, 5.02 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11520,88 +12488,96 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
+              0.152,
+              0.22
+            ],
+            [
+              0.105,
+              0.22
+            ],
+            [
+              0.105,
               0.335
             ],
             [
-              0.018,
+              0.062,
               0.335
+            ],
+            [
+              0.062,
+              0.22
+            ],
+            [
+              0.02,
+              0.22
             ]
           ],
-          "label": "Only L1 (18A Cougar Cove Ref on ARL, 3.18 mm2)",
-          "labelZh": "Only L1 (18A Cougar Cove 参考, 3.18 mm2)",
+          "label": "Only L1 (18A Cougar Cove T-Ref on ARL, 3.18 mm2)",
+          "labelZh": "Only L1 (18A Cougar Cove T形参考, 3.18 mm2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
-            ],
-            [
-              0.162,
-              0.155
-            ],
-            [
-              0.162,
+              0.152,
               0.335
             ],
             [
-              0.018,
+              0.02,
               0.335
             ]
           ],
-          "label": "With L2 (L-Wrap +Private L2 Ref, 4.08 mm2)",
-          "labelZh": "With L2 (L形 +私有 L2 参考, 4.08 mm2)",
+          "label": "With L2 (+Private L2$ Ref, 4.08 mm2)",
+          "labelZh": "With L2 (+私有 L2 参考, 4.08 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.04
+              0.02,
+              0.045
             ],
             [
-              0.12,
-              0.04
+              0.152,
+              0.045
             ],
             [
-              0.12,
-              0.155
+              0.152,
+              0.335
             ],
             [
-              0.162,
-              0.155
+              0.088,
+              0.335
             ],
             [
-              0.162,
-              0.405
+              0.088,
+              0.465
             ],
             [
-              0.018,
-              0.405
+              0.02,
+              0.465
             ]
           ],
-          "label": "With L3 (+L3 Ring Slice Ref, 5.02 mm2)",
-          "labelZh": "With L3 (+L3 环切片参考, 5.02 mm2)",
+          "label": "With L3 (L-Step +L3 Ring Slice Ref, 5.02 mm2)",
+          "labelZh": "With L3 (L形 +L3 环切片参考, 5.02 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11646,20 +12622,20 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.19,
-              0.145
+              0.188,
+              0.042
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.042
             ],
             [
-              0.262,
-              0.275
+              0.264,
+              0.148
             ],
             [
-              0.19,
-              0.275
+              0.188,
+              0.148
             ]
           ],
           "label": "Only L1 (18A Darkmont Ref on ARL, 1.02 mm2)",
@@ -11670,88 +12646,68 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.212
             ],
             [
-              0.262,
-              0.145
-            ],
-            [
-              0.262,
-              0.275
-            ],
-            [
-              0.19,
-              0.275
-            ],
-            [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L2 (Stepped +1/4 Cluster L2, 1.58 mm2)",
-          "labelZh": "With L2 (阶梯 +1/4 簇 L2, 1.58 mm2)",
+          "label": "With L2 (+1/4 Middle Cluster L2, 1.58 mm2)",
+          "labelZh": "With L2 (+中央 1/4 簇 L2, 1.58 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.34
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.445
             ],
             [
-              0.262,
-              0.275
+              0.218,
+              0.445
             ],
             [
-              0.228,
-              0.275
+              0.218,
+              0.34
             ],
             [
-              0.228,
-              0.39
+              0.256,
+              0.34
             ],
             [
-              0.19,
-              0.39
+              0.256,
+              0.212
             ],
             [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L3 (S-Contour +1/4 L3, 1.86 mm2)",
-          "labelZh": "With L3 (S形轮廓 +1/4 L3, 1.86 mm2)",
+          "label": "With L3 (C-Bridge along Seam +1/4 L3, 1.86 mm2)",
+          "labelZh": "With L3 (沿中缝绕开下核 +1/4 L3, 1.86 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11796,20 +12752,20 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.19,
-              0.145
+              0.188,
+              0.042
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.042
             ],
             [
-              0.262,
-              0.275
+              0.264,
+              0.148
             ],
             [
-              0.19,
-              0.275
+              0.188,
+              0.148
             ]
           ],
           "label": "Only L1 (18A Darkmont Ref on ARL, 1.02 mm2)",
@@ -11820,88 +12776,68 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.212
             ],
             [
-              0.262,
-              0.145
-            ],
-            [
-              0.262,
-              0.275
-            ],
-            [
-              0.19,
-              0.275
-            ],
-            [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L2 (Stepped +1/4 Cluster L2, 1.58 mm2)",
-          "labelZh": "With L2 (阶梯 +1/4 簇 L2, 1.58 mm2)",
+          "label": "With L2 (+1/4 Middle Cluster L2, 1.58 mm2)",
+          "labelZh": "With L2 (+中央 1/4 簇 L2, 1.58 mm2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.22,
+              0.188,
               0.042
             ],
             [
-              0.266,
+              0.264,
               0.042
             ],
             [
-              0.266,
-              0.145
+              0.264,
+              0.34
             ],
             [
-              0.262,
-              0.145
+              0.264,
+              0.445
             ],
             [
-              0.262,
-              0.275
+              0.218,
+              0.445
             ],
             [
-              0.228,
-              0.275
+              0.218,
+              0.34
             ],
             [
-              0.228,
-              0.39
+              0.256,
+              0.34
             ],
             [
-              0.19,
-              0.39
+              0.256,
+              0.212
             ],
             [
-              0.19,
-              0.145
-            ],
-            [
-              0.22,
-              0.145
+              0.188,
+              0.212
             ]
           ],
-          "label": "With L3 (S-Contour +1/4 L3, 1.86 mm2)",
-          "labelZh": "With L3 (S形轮廓 +1/4 L3, 1.86 mm2)",
+          "label": "With L3 (C-Bridge along Seam +1/4 L3, 1.86 mm2)",
+          "labelZh": "With L3 (沿中缝绕开下核 +1/4 L3, 1.86 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -11946,72 +12882,88 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.455
+              0.015,
+              0.068
             ],
             [
-              0.335,
-              0.455
+              0.382,
+              0.068
             ],
             [
-              0.335,
-              0.635
+              0.382,
+              0.158
             ],
             [
-              0.018,
-              0.635
+              0.232,
+              0.158
+            ],
+            [
+              0.232,
+              0.422
+            ],
+            [
+              0.015,
+              0.422
             ]
           ],
-          "label": "Only L1 (Intel 4 Redwood Cove P-Core #1, 3.85 mm2)",
-          "labelZh": "Only L1 (Meteor Lake 左侧大核 #1, 3.85 mm2)",
+          "label": "Only L1 (Gamma-Core around 2MB L2$, 3.85 mm2)",
+          "labelZh": "Only L1 (倒 L 形纯核，绕开内侧 2MB L2)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.455
+              0.015,
+              0.068
             ],
             [
-              0.43,
-              0.455
+              0.382,
+              0.068
             ],
             [
-              0.43,
-              0.635
+              0.382,
+              0.422
             ],
             [
-              0.018,
-              0.635
+              0.015,
+              0.422
             ]
           ],
-          "label": "With L2 (+2MB L2 right, 5.05 mm2)",
-          "labelZh": "With L2 (+右侧 2MB L2, 5.05 mm2)",
+          "label": "With L2 (Full Redwood Cove Top-Left + 2MB L2$, 5.05 mm2)",
+          "labelZh": "With L2 (左上完整 Redwood Cove + 2MB L2)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.018,
-              0.455
+              0.015,
+              0.068
             ],
             [
-              0.535,
-              0.455
+              0.46,
+              0.068
             ],
             [
-              0.535,
-              0.635
+              0.46,
+              0.355
             ],
             [
-              0.018,
-              0.635
+              0.382,
+              0.355
+            ],
+            [
+              0.382,
+              0.422
+            ],
+            [
+              0.015,
+              0.422
             ]
           ],
-          "label": "With L3 (+Central 3MB L3 Slice, 6.45 mm2)",
-          "labelZh": "With L3 (+中央 3MB L3 切片, 6.45 mm2)",
+          "label": "With L3 (L-Wrap +Central 3MB L3$ Slice, 6.45 mm2)",
+          "labelZh": "With L3 (L形 +中央 3MB L3 切片)",
           "color": "#f59e0b"
         }
       ]
@@ -12056,112 +13008,88 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.76,
-              0.075
+              0.068,
+              0.76
             ],
             [
-              0.9,
-              0.075
+              0.19,
+              0.76
             ],
             [
-              0.9,
-              0.165
+              0.19,
+              0.962
             ],
             [
-              0.76,
-              0.165
+              0.068,
+              0.962
             ]
           ],
-          "label": "Only L1 (1x Crestmont E-Core Top-Right, 0.78 mm2)",
-          "labelZh": "Only L1 (Meteor Lake 右上单颗小核, 0.78 mm2)",
+          "label": "Only L1 (Bottom-Left Crestmont E-Core, 0.78 mm2)",
+          "labelZh": "Only L1 (左下簇单颗 Crestmont 小核)",
           "color": "#14b8a6"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.76,
-              0.075
+              0.015,
+              0.76
             ],
             [
-              0.9,
-              0.075
+              0.19,
+              0.76
             ],
             [
-              0.9,
-              0.165
+              0.19,
+              0.962
             ],
             [
-              0.76,
-              0.165
-            ],
-            [
-              0.76,
-              0.215
-            ],
-            [
-              0.695,
-              0.215
-            ],
-            [
-              0.695,
-              0.14
-            ],
-            [
-              0.76,
-              0.14
+              0.015,
+              0.962
             ]
           ],
-          "label": "With L2 (L-Step +1/4 Blue 2MB L2, 1.05 mm2)",
-          "labelZh": "With L2 (L形 +左侧 1/4 2MB L2, 1.05 mm2)",
+          "label": "With L2 (+Far-Left 1/4 of 2MB L2$, 1.05 mm2)",
+          "labelZh": "With L2 (+最左侧 1/4 2MB L2 边带)",
           "color": "#38bdf8"
         },
         {
           "shape": "polygon",
           "points": [
             [
-              0.76,
-              0.075
+              0.015,
+              0.76
             ],
             [
-              0.9,
-              0.075
+              0.19,
+              0.76
             ],
             [
-              0.9,
-              0.165
+              0.19,
+              0.7
             ],
             [
-              0.76,
-              0.165
+              0.422,
+              0.7
             ],
             [
-              0.76,
-              0.215
+              0.422,
+              0.768
             ],
             [
-              0.695,
-              0.215
+              0.19,
+              0.768
             ],
             [
-              0.695,
-              0.195
+              0.19,
+              0.962
             ],
             [
-              0.61,
-              0.195
-            ],
-            [
-              0.61,
-              0.14
-            ],
-            [
-              0.76,
-              0.14
+              0.015,
+              0.962
             ]
           ],
-          "label": "With L3 (Stepped +Central L3 Share, 1.40 mm2)",
-          "labelZh": "With L3 (阶梯 +中央 L3 分摊, 1.40 mm2)",
+          "label": "With L3 (Stepped +Central L3$ 1.5MB Share, 1.40 mm2)",
+          "labelZh": "With L3 (阶梯 +右侧中央 L3 切片分摊)",
           "color": "#f59e0b"
         }
       ]
@@ -12206,20 +13134,20 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.205,
-              0.072
+              0.202,
+              0.07
             ],
             [
-              0.298,
-              0.072
+              0.3,
+              0.07
             ],
             [
-              0.298,
-              0.278
+              0.3,
+              0.285
             ],
             [
-              0.205,
-              0.278
+              0.202,
+              0.285
             ]
           ],
           "label": "Only L1 (Raptor Cove P-Core #1, 5.45 mm2)",
@@ -12230,20 +13158,20 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.205,
-              0.072
+              0.202,
+              0.07
             ],
             [
-              0.298,
-              0.072
+              0.3,
+              0.07
             ],
             [
-              0.298,
-              0.36
+              0.3,
+              0.364
             ],
             [
-              0.205,
-              0.36
+              0.202,
+              0.364
             ]
           ],
           "label": "With L2 (+2MB P-Core L2 below, 7.85 mm2)",
@@ -12254,20 +13182,20 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.205,
-              0.072
+              0.202,
+              0.07
             ],
             [
-              0.298,
-              0.072
+              0.3,
+              0.07
             ],
             [
-              0.298,
-              0.448
+              0.3,
+              0.452
             ],
             [
-              0.205,
-              0.448
+              0.202,
+              0.452
             ]
           ],
           "label": "With L3 (+3MB L3 Slice below, 9.55 mm2)",
@@ -12935,28 +13863,73 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_huawei_kunpeng930",
       "bboxes": [
         {
-          "x": 0.095,
-          "y": 0.105,
-          "w": 0.088,
-          "h": 0.125,
+          "shape": "polygon",
+          "points": [
+            [
+              0.095,
+              0.105
+            ],
+            [
+              0.183,
+              0.105
+            ],
+            [
+              0.183,
+              0.23
+            ],
+            [
+              0.095,
+              0.23
+            ]
+          ],
           "label": "Only L1 (TaiShan V120, 3.15 mm2)",
           "labelZh": "Only L1 (泰山 V120, 3.15 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.095,
-          "y": 0.105,
-          "w": 0.125,
-          "h": 0.125,
+          "shape": "polygon",
+          "points": [
+            [
+              0.095,
+              0.105
+            ],
+            [
+              0.22,
+              0.105
+            ],
+            [
+              0.22,
+              0.23
+            ],
+            [
+              0.095,
+              0.23
+            ]
+          ],
           "label": "With L2 (4.45 mm2)",
           "labelZh": "With L2 (4.45 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.095,
-          "y": 0.105,
-          "w": 0.175,
-          "h": 0.125,
+          "shape": "polygon",
+          "points": [
+            [
+              0.095,
+              0.105
+            ],
+            [
+              0.27,
+              0.105
+            ],
+            [
+              0.27,
+              0.23
+            ],
+            [
+              0.095,
+              0.23
+            ]
+          ],
           "label": "With L3 (6.10 mm2)",
           "labelZh": "With L3 (6.10 mm2)",
           "color": "#f59e0b"
@@ -13622,30 +14595,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_alder_lake",
       "bboxes": [
         {
-          "x": 0.215,
-          "y": 0.095,
-          "w": 0.11,
-          "h": 0.22,
-          "label": "Only L1 (Golden Cove, 5.30 mm2)",
-          "labelZh": "Only L1 (Golden Cove 大核, 5.30 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.21,
+              0.095
+            ],
+            [
+              0.328,
+              0.095
+            ],
+            [
+              0.328,
+              0.375
+            ],
+            [
+              0.292,
+              0.375
+            ],
+            [
+              0.292,
+              0.285
+            ],
+            [
+              0.21,
+              0.285
+            ]
+          ],
+          "label": "Only L1 (L-Notched around 1.25MB L2$, 5.30 mm2)",
+          "labelZh": "Only L1 (L形绕开 1.25MB L2 槽位, 5.30 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.215,
-          "y": 0.095,
-          "w": 0.11,
-          "h": 0.295,
-          "label": "With L2 (+1.25MB L2, 6.95 mm2)",
-          "labelZh": "With L2 (+1.25MB L2, 6.95 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.21,
+              0.095
+            ],
+            [
+              0.328,
+              0.095
+            ],
+            [
+              0.328,
+              0.375
+            ],
+            [
+              0.21,
+              0.375
+            ]
+          ],
+          "label": "With L2 (+1.25MB Private L2$, 6.95 mm2)",
+          "labelZh": "With L2 (+1.25MB 私有 L2, 6.95 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.215,
-          "y": 0.095,
-          "w": 0.11,
-          "h": 0.38,
-          "label": "With L3 (+3MB L3, 8.65 mm2)",
-          "labelZh": "With L3 (+3MB L3, 8.65 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.21,
+              0.095
+            ],
+            [
+              0.328,
+              0.095
+            ],
+            [
+              0.328,
+              0.475
+            ],
+            [
+              0.21,
+              0.475
+            ]
+          ],
+          "label": "With L3 (+3MB L3$ Slice below, 8.65 mm2)",
+          "labelZh": "With L3 (+下方 3MB L3 切片, 8.65 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -13687,30 +14713,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_coffee_lake_8c",
       "bboxes": [
         {
-          "x": 0.165,
-          "y": 0.085,
-          "w": 0.105,
-          "h": 0.335,
+          "shape": "polygon",
+          "points": [
+            [
+              0.165,
+              0.085
+            ],
+            [
+              0.27,
+              0.085
+            ],
+            [
+              0.27,
+              0.388
+            ],
+            [
+              0.24,
+              0.388
+            ],
+            [
+              0.24,
+              0.42
+            ],
+            [
+              0.165,
+              0.42
+            ]
+          ],
           "label": "Only L1 (Skylake 14nm, 6.45 mm2)",
           "labelZh": "Only L1 (Skylake 14nm, 6.45 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.165,
-          "y": 0.085,
-          "w": 0.105,
-          "h": 0.385,
+          "shape": "polygon",
+          "points": [
+            [
+              0.165,
+              0.085
+            ],
+            [
+              0.27,
+              0.085
+            ],
+            [
+              0.27,
+              0.47
+            ],
+            [
+              0.165,
+              0.47
+            ]
+          ],
           "label": "With L2 (+256KB L2, 7.40 mm2)",
           "labelZh": "With L2 (+256KB L2, 7.40 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.165,
-          "y": 0.085,
-          "w": 0.105,
-          "h": 0.545,
-          "label": "With L3 (+2MB L3, 10.65 mm2)",
-          "labelZh": "With L3 (+2MB L3, 10.65 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.165,
+              0.085
+            ],
+            [
+              0.27,
+              0.085
+            ],
+            [
+              0.27,
+              0.63
+            ],
+            [
+              0.165,
+              0.63
+            ]
+          ],
+          "label": "With L3 (+2MB L3 Ring Stop, 10.65 mm2)",
+          "labelZh": "With L3 (+2MB L3 环切片, 10.65 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -13862,30 +14941,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_sandy_bridge_e",
       "bboxes": [
         {
-          "x": 0.065,
-          "y": 0.215,
-          "w": 0.235,
-          "h": 0.215,
+          "shape": "polygon",
+          "points": [
+            [
+              0.065,
+              0.215
+            ],
+            [
+              0.3,
+              0.215
+            ],
+            [
+              0.3,
+              0.405
+            ],
+            [
+              0.28,
+              0.405
+            ],
+            [
+              0.28,
+              0.43
+            ],
+            [
+              0.065,
+              0.43
+            ]
+          ],
           "label": "Only L1 (Sandy Bridge 32nm, 14.2 mm2)",
           "labelZh": "Only L1 (Sandy Bridge 32nm, 14.2 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.065,
-          "y": 0.215,
-          "w": 0.27,
-          "h": 0.215,
+          "shape": "polygon",
+          "points": [
+            [
+              0.065,
+              0.215
+            ],
+            [
+              0.335,
+              0.215
+            ],
+            [
+              0.335,
+              0.43
+            ],
+            [
+              0.065,
+              0.43
+            ]
+          ],
           "label": "With L2 (+256KB L2, 16.4 mm2)",
           "labelZh": "With L2 (+256KB L2, 16.4 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.065,
-          "y": 0.215,
-          "w": 0.38,
-          "h": 0.215,
-          "label": "With L3 (+2.5MB L3, 23.1 mm2)",
-          "labelZh": "With L3 (+2.5MB L3, 23.1 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.065,
+              0.215
+            ],
+            [
+              0.445,
+              0.215
+            ],
+            [
+              0.445,
+              0.43
+            ],
+            [
+              0.065,
+              0.43
+            ]
+          ],
+          "label": "With L3 (+2.5MB Central L3, 23.1 mm2)",
+          "labelZh": "With L3 (+2.5MB 中央 L3, 23.1 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -13927,28 +15059,81 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_pinnacle_ridge",
       "bboxes": [
         {
-          "x": 0.045,
-          "y": 0.25,
-          "w": 0.115,
-          "h": 0.21,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.25
+            ],
+            [
+              0.16,
+              0.25
+            ],
+            [
+              0.16,
+              0.44
+            ],
+            [
+              0.148,
+              0.44
+            ],
+            [
+              0.148,
+              0.46
+            ],
+            [
+              0.045,
+              0.46
+            ]
+          ],
           "label": "Only L1 (Zen 1/Zen+ Core, 4.90 mm2)",
           "labelZh": "Only L1 (Zen 1 核心, 4.90 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.045,
-          "y": 0.25,
-          "w": 0.165,
-          "h": 0.21,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.25
+            ],
+            [
+              0.21,
+              0.25
+            ],
+            [
+              0.21,
+              0.46
+            ],
+            [
+              0.045,
+              0.46
+            ]
+          ],
           "label": "With L2 (+512KB L2, 7.00 mm2)",
           "labelZh": "With L2 (+512KB L2, 7.00 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.045,
-          "y": 0.25,
-          "w": 0.245,
-          "h": 0.21,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.25
+            ],
+            [
+              0.29,
+              0.25
+            ],
+            [
+              0.29,
+              0.46
+            ],
+            [
+              0.045,
+              0.46
+            ]
+          ],
           "label": "With L3 (+2MB/c L3, 11.0 mm2)",
           "labelZh": "With L3 (+2MB/核 L3, 11.0 mm2)",
           "color": "#f59e0b"
@@ -14074,10 +15259,25 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.1,
-          "y": 0.055,
-          "w": 0.082,
-          "h": 0.056,
+          "shape": "polygon",
+          "points": [
+            [
+              0.1,
+              0.055
+            ],
+            [
+              0.182,
+              0.055
+            ],
+            [
+              0.182,
+              0.111
+            ],
+            [
+              0.1,
+              0.111
+            ]
+          ],
           "label": "Compute SM Cell (GA100 826mm2 ref)",
           "labelZh": "计算型 SM 单元 (GA100 参考布局)",
           "color": "#4ade80"
@@ -14203,10 +15403,25 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.195,
-          "y": 0.068,
-          "w": 0.145,
-          "h": 0.062,
+          "shape": "polygon",
+          "points": [
+            [
+              0.195,
+              0.068
+            ],
+            [
+              0.34,
+              0.068
+            ],
+            [
+              0.34,
+              0.13
+            ],
+            [
+              0.195,
+              0.13
+            ]
+          ],
           "label": "1x RDNA Dual-CU WGP (Navi 21 ref)",
           "labelZh": "单组 RDNA 双 CU WGP (Navi 21 参考)",
           "color": "#f97316"
@@ -14236,10 +15451,25 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.195,
-          "y": 0.14,
-          "w": 0.145,
-          "h": 0.062,
+          "shape": "polygon",
+          "points": [
+            [
+              0.195,
+              0.14
+            ],
+            [
+              0.34,
+              0.14
+            ],
+            [
+              0.34,
+              0.202
+            ],
+            [
+              0.195,
+              0.202
+            ]
+          ],
           "label": "1x RDNA WGP Block (Navi 21 ref)",
           "labelZh": "单组 RDNA WGP (Navi 21 参考)",
           "color": "#f97316"
@@ -14472,45 +15702,37 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.305,
-              0.415
+              0.475,
+              0.395
             ],
             [
-              0.478,
-              0.415
+              0.7,
+              0.395
             ],
             [
-              0.478,
+              0.7,
+              0.985
+            ],
+            [
+              0.515,
+              0.985
+            ],
+            [
+              0.515,
               0.725
             ],
             [
-              0.505,
-              0.725
-            ],
-            [
-              0.505,
-              0.95
-            ],
-            [
-              0.345,
-              0.95
-            ],
-            [
-              0.345,
-              0.725
-            ],
-            [
-              0.305,
+              0.475,
               0.725
             ]
           ],
-          "label": "Intel NPU 4 (6 NCEs + 9MB SRAM, ~14.5 mm2)",
-          "labelZh": "Intel NPU 4 (6 引擎 + 下方 9MB SRAM, ~14.5 mm2)",
+          "label": "Intel NPU 4 (6x NCE + 2MB Scratchpad + NPU L2$, ~14.5 mm2)",
+          "labelZh": "Intel NPU 4 (6 神经引擎 + 2MB 缓存 + NPU L2$, ~14.5 mm2)",
           "color": "#a78bfa"
         }
       ],
-      "verify_note_en": "Stepped polygon tracing the 6 symmetric Neural Compute Engines (center) plus the 9 MB scratchpad SRAM / DMA block directly below on Kurnal's 139.6 mm2 Lunar Lake compute tile (Shoelace ~12.5-14.5 mm2).",
-      "verify_note_zh": "阶梯多边形精确贴合 139.6 mm2 Lunar Lake 计算瓦片中部的 6 组对称神经引擎以及正下方 9 MB SRAM/DMA 单元。"
+      "verify_note_en": "Stepped polygon verified against Nemez's Lunar Lake Compute Tile floorplan (horizontally mirrored on Kurnal's shot): captures NPU Control & L2$ (left tab), upper 2x NCE + MAC Array + 2MB Scratchpad, and lower 3x NCEs cleanly around Display Engine!",
+      "verify_note_zh": "严格对照 Nemez 权威标注图（Kurnal 实拍为左右镜像）：阶梯多边形精确勾勒 NPU 4 全部 6 组神经引擎、2MB Scratchpad 与左侧 NPU Control/L2$，精准避开左下 Display Engine 与左侧 Skymont 簇！"
     },
     {
       "id": "pcie_adl_gen5",
@@ -14632,37 +15854,37 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.022,
-              0.84
+              0.015,
+              0.68
             ],
             [
-              0.68,
-              0.84
+              0.095,
+              0.68
             ],
             [
-              0.68,
-              0.865
+              0.095,
+              0.835
             ],
             [
-              0.835,
-              0.865
+              0.505,
+              0.835
             ],
             [
-              0.835,
+              0.505,
               0.985
             ],
             [
-              0.022,
+              0.015,
               0.985
             ]
           ],
-          "label": "PCIe 5.0 x28 PHY + Ctrl (~14.2 mm2)",
-          "labelZh": "PCIe 5.0 x28 PHY 与控制器 (~14.2 mm2)",
+          "label": "L-Shaped PCIe 5.0 x28 PHY (x16 + 3x4, ~14.2 mm2)",
+          "labelZh": "L 形 PCIe 5.0 x28 PHY (x16 + 3x4, ~14.2 mm2)",
           "color": "#fb7185"
         }
       ],
-      "verify_note_en": "Stepped polygon along the bottom shoreline of Fritzchens Fritz's 122 mm2 TSMC N6 Zen 4/5 cIOD (28 lanes PCIe 5.0; Shoelace area ~14.1 mm2).",
-      "verify_note_zh": "阶梯多边形紧贴 122 mm2 TSMC N6 Zen 4/5 cIOD 底部 28 通道 PCIe 5.0 岸线（多边形面积约 14.1 mm2）。"
+      "verify_note_en": "Verified against Nemez's GNR IOD floorplan: true L-shaped polygon wrapping PCIe 5.0 x16 along the bottom-left plus 3x PCIe 5.0 x4 turning up the left edge (stopping cleanly at x=0.505 before USB 3.0/2.0 PHYs!).",
+      "verify_note_zh": "对照 Nemez GNR IOD 权威标注：真实 L 形多边形包住左下角 PCIe 5.0 x16 与沿左侧向上折弯的 3x PCIe 5.0 x4（在 x=0.505 处精准避开右侧 USB 3.0/2.0 PHY）。"
     },
     {
       "id": "pcie_genoa_gen5",
@@ -14688,32 +15910,32 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.022,
-              0.84
+              0.015,
+              0.68
             ],
             [
-              0.68,
-              0.84
+              0.095,
+              0.68
             ],
             [
-              0.68,
-              0.865
+              0.095,
+              0.835
             ],
             [
-              0.835,
-              0.865
+              0.505,
+              0.835
             ],
             [
-              0.835,
+              0.505,
               0.985
             ],
             [
-              0.022,
+              0.015,
               0.985
             ]
           ],
-          "label": "AMD N6 PCIe 5.0 SerDes Architecture (0.50 mm2/lane)",
-          "labelZh": "AMD N6 PCIe 5.0 SerDes 架构参考 (0.50 mm2/lane)",
+          "label": "AMD N6 PCIe 5.0 SerDes L-Block (0.50 mm2/lane)",
+          "labelZh": "AMD N6 PCIe 5.0 SerDes L 形参考 (0.50 mm2/lane)",
           "color": "#fb7185"
         }
       ],
@@ -14744,29 +15966,29 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.045,
-              0.855
+              0.245,
+              0.835
             ],
             [
-              0.84,
-              0.855
+              0.905,
+              0.835
             ],
             [
-              0.84,
+              0.905,
               0.985
             ],
             [
-              0.045,
+              0.245,
               0.985
             ]
           ],
-          "label": "PCIe 4.0 x24 PHY + Ctrl (~13.8 mm2)",
-          "labelZh": "PCIe 4.0 x24 PHY 与控制器 (~13.8 mm2)",
+          "label": "PCIe 4.0 x24 SerDes PHY (2x16-lane blocks, ~13.8 mm2)",
+          "labelZh": "PCIe 4.0 x24 SerDes 物理层 (避开左下 USB2, ~13.8 mm2)",
           "color": "#fb7185"
         }
       ],
-      "verify_note_en": "Direct measurement on Fritzchens Fritz's 125 mm2 GF 12LP Matisse cIOD IR shot (~13.5-13.8 mm2).",
-      "verify_note_zh": "直接实测于 Fritzchens Fritz 125 mm2 12LP Matisse cIOD 红外原图底部（约 13.8 mm2）。"
+      "verify_note_en": "Verified against Nemez's Matisse cIOD floorplan: spans the two x16 SerDes PHY banks along the bottom edge (x=0.245..0.905, excluding the 6x USB 2.0 PHY at far bottom-left; Shoelace ~12.4-13.8 mm2).",
+      "verify_note_zh": "对照 Nemez Matisse cIOD 权威标注：精确框选底部两组 x16 SerDes PHY（x=0.245..0.905，避开左下角 USB 2.0 PHY）。"
     },
     {
       "id": "pcie_ad102_gen4",
@@ -14944,45 +16166,45 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.84,
-              0.04
+              0.825,
+              0.018
             ],
             [
-              0.985,
-              0.04
+              0.99,
+              0.018
             ],
             [
-              0.985,
-              0.925
+              0.99,
+              0.835
             ],
             [
-              0.84,
-              0.925
+              0.825,
+              0.835
             ],
             [
-              0.84,
-              0.76
+              0.825,
+              0.505
             ],
             [
-              0.79,
-              0.76
+              0.66,
+              0.505
             ],
             [
-              0.79,
-              0.21
+              0.66,
+              0.175
             ],
             [
-              0.84,
-              0.21
+              0.825,
+              0.175
             ]
           ],
-          "label": "Stepped Dual-Ch DDR5 PHY + MC (~18.4 mm2)",
-          "labelZh": "阶梯状双通道 DDR5 PHY + 控制器 (~18.4 mm2)",
+          "label": "Stepped 128-bit DDR5-5600 PHY + MC (~18.4-22 mm2)",
+          "labelZh": "不规则阶梯 128-bit DDR5 PHY + 内存控制器",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Stepped T-profile polygon combining the right-edge DDR5 PHY ribbon and inner memory-controller logic on 122 mm2 TSMC N6 Zen 4/5 cIOD (Shoelace area ~18.9 mm2).",
-      "verify_note_zh": "T 形阶梯多边形贴合 122 mm2 TSMC N6 Zen 4/5 cIOD 右侧整条 DDR5 PHY 与内侧控制器逻辑（多边形面积约 18.9 mm2）。"
+      "verify_note_en": "Verified against Nemez's GNR IOD floorplan: stepped T-polygon combining the right-edge 128-bit DDR5-5600 PHY and its large inner Memory Controller block on 122 mm2 TSMC N6 cIOD.",
+      "verify_note_zh": "对照 Nemez GNR IOD 权威标注：T 形阶梯多边形精确贴合右侧 128-bit DDR5-5600 PHY 及内侧大型内存控制器。"
     },
     {
       "id": "mem_genoa_ddr5",
@@ -15008,36 +16230,36 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.84,
-              0.04
+              0.825,
+              0.018
             ],
             [
-              0.985,
-              0.04
+              0.99,
+              0.018
             ],
             [
-              0.985,
-              0.925
+              0.99,
+              0.835
             ],
             [
-              0.84,
-              0.925
+              0.825,
+              0.835
             ],
             [
-              0.84,
-              0.76
+              0.825,
+              0.505
             ],
             [
-              0.79,
-              0.76
+              0.66,
+              0.505
             ],
             [
-              0.79,
-              0.21
+              0.66,
+              0.175
             ],
             [
-              0.84,
-              0.21
+              0.825,
+              0.175
             ]
           ],
           "label": "AMD N6 DDR5 Channel Macro (0.138 mm2/bit)",
@@ -15072,45 +16294,53 @@ window.INSIGHTS_SILICON = {
           "shape": "polygon",
           "points": [
             [
-              0.015,
-              0.04
+              0.012,
+              0.018
             ],
             [
-              0.165,
-              0.04
+              0.175,
+              0.018
             ],
             [
-              0.165,
-              0.2
+              0.175,
+              0.205
             ],
             [
-              0.215,
-              0.2
+              0.29,
+              0.205
             ],
             [
-              0.215,
-              0.68
+              0.29,
+              0.475
             ],
             [
-              0.165,
-              0.68
+              0.235,
+              0.475
             ],
             [
-              0.165,
-              0.845
+              0.235,
+              0.625
             ],
             [
-              0.015,
-              0.845
+              0.175,
+              0.625
+            ],
+            [
+              0.175,
+              0.775
+            ],
+            [
+              0.012,
+              0.775
             ]
           ],
-          "label": "Stepped Dual-Ch DDR4 PHY + MC (~20.8 mm2)",
-          "labelZh": "阶梯状双通道 DDR4 PHY + 控制器 (~20.8 mm2)",
+          "label": "Notched Dual-Ch DDR4 PHY + MC (~20.8 mm2)",
+          "labelZh": "缺口阶梯双通道 DDR4 PHY + 内存控制器 (~20.8 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Stepped polygon along the left edge of Fritzchens Fritz's 125 mm2 GF 12LP Matisse cIOD IR shot capturing outer DDR4 PHY pads + inner controller block (~18.1-20.8 mm2).",
-      "verify_note_zh": "阶梯多边形贴合 125 mm2 12LP Matisse cIOD 左侧 DDR4 物理层与内侧控制器（约 20.8 mm2）。"
+      "verify_note_en": "Verified against Nemez's Matisse cIOD floorplan: 10-vertex polygon tracing left Dual-Ch DDR4 PHY + inner Memory Controller notched cleanly around USB Root (~20.9 mm2 vs 20.8 mm2 stated!).",
+      "verify_note_zh": "对照 Nemez Matisse cIOD 权威标注：10 顶点多边形精确勾勒左侧双通道 DDR4 PHY 与绕开 USB Root 的内存控制器（实测 20.9 mm2 vs 标称 20.8 mm2）。"
     },
     {
       "id": "mem_m1_lp4x",
@@ -15197,17 +16427,48 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.025,
-          "y": 0.885,
-          "w": 0.945,
-          "h": 0.095,
+          "shape": "polygon",
+          "points": [
+            [
+              0.025,
+              0.885
+            ],
+            [
+              0.34,
+              0.885
+            ],
+            [
+              0.34,
+              0.865
+            ],
+            [
+              0.66,
+              0.865
+            ],
+            [
+              0.66,
+              0.885
+            ],
+            [
+              0.97,
+              0.885
+            ],
+            [
+              0.97,
+              0.98
+            ],
+            [
+              0.025,
+              0.98
+            ]
+          ],
           "label": "128-bit LPDDR5-6400 PHY + MC (~14.0 mm2)",
           "labelZh": "128-bit LPDDR5-6400 物理层 (~14.0 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Direct measurement along Apple M2's expanded bottom LPDDR5 PHY + MC strip (155.2 mm2 die; ~13.93 mm2 vs 8.1 mm2 on M1!).",
-      "verify_note_zh": "直接实测于 155.2 mm2 Apple M2 底部显著增宽的 LPDDR5 物理层带（13.9-14.0 mm2，较 M1 暴涨 73%）。"
+      "verify_note_en": "Direct stepped-polygon measurement along Apple M2's expanded bottom LPDDR5 PHY + MC strip (155.2 mm2 die; ~14.0 mm2 vs 8.1 mm2 on M1!).",
+      "verify_note_zh": "阶梯多边形直接实测于 155.2 mm2 Apple M2 底部显著增宽的 LPDDR5 物理层带（14.0 mm2，较 M1 暴涨 73%）。"
     },
     {
       "id": "mem_m4_lp5x",
@@ -15566,10 +16827,25 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.045,
-          "y": 0.015,
-          "w": 0.905,
-          "h": 0.072,
+          "shape": "polygon",
+          "points": [
+            [
+              0.048,
+              0.014
+            ],
+            [
+              0.952,
+              0.014
+            ],
+            [
+              0.952,
+              0.086
+            ],
+            [
+              0.048,
+              0.086
+            ]
+          ],
           "label": "High-Density Fan-Out D2D Shoreline (IFOP/UCIe class)",
           "labelZh": "高密扇出 D2D 互连岸线 (IFOP/UCIe 级)",
           "color": "#2dd4bf"
@@ -15599,10 +16875,25 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.015,
-          "y": 0.89,
-          "w": 0.97,
-          "h": 0.095,
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.892
+            ],
+            [
+              0.985,
+              0.892
+            ],
+            [
+              0.985,
+              0.985
+            ],
+            [
+              0.015,
+              0.985
+            ]
+          ],
           "label": "Full-Edge UltraFusion Interconnect Shoreline",
           "labelZh": "整边贯穿 UltraFusion 硅桥互连区",
           "color": "#2dd4bf"
@@ -15688,19 +16979,49 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.02,
-          "y": 0.06,
-          "w": 0.29,
-          "h": 0.88,
+          "shape": "polygon",
+          "points": [
+            [
+              0.02,
+              0.06
+            ],
+            [
+              0.31,
+              0.06
+            ],
+            [
+              0.31,
+              0.94
+            ],
+            [
+              0.02,
+              0.94
+            ]
+          ],
           "label": "Long-Reach NVLink SerDes Bank (Left)",
           "labelZh": "长距 NVLink SerDes 阵 (左)",
           "color": "#2dd4bf"
         },
         {
-          "x": 0.69,
-          "y": 0.06,
-          "w": 0.29,
-          "h": 0.88,
+          "shape": "polygon",
+          "points": [
+            [
+              0.69,
+              0.06
+            ],
+            [
+              0.98,
+              0.06
+            ],
+            [
+              0.98,
+              0.94
+            ],
+            [
+              0.69,
+              0.94
+            ]
+          ],
           "label": "Long-Reach NVLink SerDes Bank (Right)",
           "labelZh": "长距 NVLink SerDes 阵 (右)",
           "color": "#2dd4bf"

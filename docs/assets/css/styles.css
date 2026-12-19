@@ -1894,7 +1894,7 @@ table.data-table {
 
 .inspector-canvas-wrap canvas {
   width: 100%;
-  height: auto;
+  height: min(65vh, 660px);
   display: block;
   cursor: crosshair;
 }

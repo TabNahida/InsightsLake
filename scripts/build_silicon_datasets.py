@@ -201,11 +201,11 @@ DIESHOTS.append(mk_shot(
     "Full-die polysilicon capture of Apple M1 on TSMC N5. Resolves 4 Firestorm P-cores, 12 MB shared L2, 4 Icestorm E-cores, 8-core GPU, 16-core ANE, and dual-edge 128-bit LPDDR4X PHYs.",
     "TSMC N5 工艺 Apple M1 多晶硅原图，清晰分辨 4 颗 Firestorm 大核与 12 MB 共享 L2、4 颗 Icestorm 小核、8 核 GPU、16 核神经网络引擎及 128-bit LPDDR4X PHY。",
     regions=[
-        {"label": "4x Firestorm P-Cores + 12MB L2", "labelZh": "4x Firestorm 大核 + 12MB 共享 L2", "type": "cpu", "areaMm2": 14.6, "x": 0.02, "y": 0.29, "w": 0.25, "h": 0.50},
-        {"label": "4x Icestorm E-Cores + 4MB L2", "labelZh": "4x Icestorm 小核 + 4MB L2", "type": "ecore", "areaMm2": 5.3, "x": 0.02, "y": 0.79, "w": 0.27, "h": 0.12},
-        {"label": "8-Core Apple GPU", "labelZh": "8 核 Apple GPU", "type": "gpu", "areaMm2": 24.8, "x": 0.05, "y": 0.06, "w": 0.66, "h": 0.23},
-        {"label": "16-Core Neural Engine (ANE)", "labelZh": "16 核神经网络引擎 (ANE)", "type": "npu", "areaMm2": 7.8, "x": 0.27, "y": 0.52, "w": 0.21, "h": 0.35},
-        {"label": "128-bit LPDDR4X PHY + Ctrl", "labelZh": "128-bit LPDDR4X PHY 与控制器", "type": "io", "areaMm2": 8.1, "x": 0.02, "y": 0.01, "w": 0.94, "h": 0.05},
+        {"label": "4x Firestorm P-Cores + 12MB L2", "labelZh": "4x Firestorm 大核 + 12MB 共享 L2", "type": "cpu", "areaMm2": 14.6, "shape": "polygon", "points": [[0.025, 0.305], [0.285, 0.305], [0.285, 0.785], [0.025, 0.785]]},
+        {"label": "4x Icestorm E-Cores + 4MB L2", "labelZh": "4x Icestorm 小核 + 4MB L2", "type": "ecore", "areaMm2": 5.3, "shape": "polygon", "points": [[0.295, 0.415], [0.515, 0.415], [0.515, 0.755], [0.295, 0.755]]},
+        {"label": "8-Core Apple AGX G13 GPU", "labelZh": "8 核 Apple AGX G13 GPU", "type": "gpu", "areaMm2": 24.8, "shape": "polygon", "points": [[0.065, 0.055], [0.725, 0.055], [0.725, 0.285], [0.065, 0.285]]},
+        {"label": "16-Core Neural Engine (ANE)", "labelZh": "16 核神经网络引擎 (ANE)", "type": "npu", "areaMm2": 7.8, "shape": "polygon", "points": [[0.560, 0.515], [0.745, 0.515], [0.745, 0.755], [0.560, 0.755]]},
+        {"label": "128-bit LPDDR4X PHY + MC", "labelZh": "128-bit LPDDR4X 物理层与控制器", "type": "io", "areaMm2": 8.1, "shape": "polygon", "points": [[0.030, 0.895], [0.765, 0.895], [0.765, 0.980], [0.030, 0.980]]},
     ], featured=True,
 ))
 
@@ -218,9 +218,17 @@ DIESHOTS.append(mk_shot(
     "Full-package polysilicon capture showing both on-package Micron LPDDR5X-8533 stacks, the N3B Compute Tile (4 Lion Cove + 8 Xe2 + NPU4 + 4 Skymont), and the N6 Platform Controller Tile.",
     "Lunar Lake 封装级多晶硅俯视图，顶部为两颗在封美光 LPDDR5X-8533 颗粒，下方为 TSMC N3B 计算砖与 N6 平台控制砖。",
     regions=[
-        {"label": "4x Lion Cove P-Cores + L2 + L3", "labelZh": "4x Lion Cove 大核 + L2 + L3", "type": "cpu", "areaMm2": 22.1, "x": 0.21, "y": 0.37, "w": 0.17, "h": 0.31},
-        {"label": "Xe2 GPU (8 Cores) + NPU4", "labelZh": "Xe2 核显 (8 核) + NPU4", "type": "gpu", "areaMm2": 48.0, "x": 0.38, "y": 0.37, "w": 0.27, "h": 0.31},
-        {"label": "4x Skymont LP-E + Media", "labelZh": "4x Skymont 低功耗核与媒体引擎", "type": "ecore", "areaMm2": 18.5, "x": 0.65, "y": 0.37, "w": 0.16, "h": 0.31},
+        {"label": "2x Micron LPDDR5X-8533 PoP (32 GB)", "labelZh": "2x 美光在封 PoP LPDDR5X-8533 内存", "type": "cache", "areaMm2": 110.0, "shape": "polygon", "points": [[0.045, 0.038], [0.955, 0.038], [0.955, 0.290], [0.045, 0.290]]},
+        {"label": "128-bit LPDDR5X-8533 PHY", "labelZh": "128-bit LPDDR5X-8533 物理层", "type": "io", "areaMm2": 9.2, "shape": "polygon", "points": [[0.305, 0.376], [0.798, 0.376], [0.798, 0.400], [0.305, 0.400]]},
+        {"label": "8-Core Xe2-LPG GPU + Render Slices + 8MB L2", "labelZh": "8 核 Xe2-LPG 核显 + Render Slice + 8MB L2", "type": "gpu", "areaMm2": 34.5, "shape": "polygon", "points": [[0.205, 0.398], [0.380, 0.398], [0.380, 0.676], [0.205, 0.676]]},
+        {"label": "Media Engine (AV1/HEVC/VVC)", "labelZh": "媒体编解码引擎 (Media Engine)", "type": "io", "areaMm2": 12.8, "shape": "polygon", "points": [[0.382, 0.402], [0.542, 0.402], [0.542, 0.488], [0.382, 0.488]]},
+        {"label": "Memory Controller + 2x 4MB SLC", "labelZh": "内存控制器 + 8MB 系统级缓存 (SLC)", "type": "cache", "areaMm2": 11.5, "shape": "polygon", "points": [[0.544, 0.402], [0.648, 0.402], [0.648, 0.488], [0.544, 0.488]]},
+        {"label": "Intel NPU 4 (6x NCE + 2MB Scratchpad + L2)", "labelZh": "Intel NPU 4 (6 神经引擎 + 2MB 缓存)", "type": "npu", "areaMm2": 14.5, "shape": "polygon", "points": [[0.382, 0.495], [0.518, 0.495], [0.518, 0.598], [0.494, 0.598], [0.494, 0.675], [0.382, 0.675]]},
+        {"label": "4x Skymont LP-E E-Cores + 4MB L2", "labelZh": "4x Skymont 低功耗小核岛 + 4MB L2", "type": "ecore", "areaMm2": 7.0, "shape": "polygon", "points": [[0.520, 0.502], [0.628, 0.502], [0.628, 0.598], [0.520, 0.598]]},
+        {"label": "Display Engine", "labelZh": "显示引擎 (Display Engine)", "type": "io", "areaMm2": 9.8, "shape": "polygon", "points": [[0.496, 0.600], [0.626, 0.600], [0.626, 0.672], [0.496, 0.672]]},
+        {"label": "4x Lion Cove P-Cores + 12MB L3 Ring", "labelZh": "4x Lion Cove 大核 + 12MB L3 环形缓存", "type": "cpu", "areaMm2": 21.4, "shape": "polygon", "points": [[0.646, 0.402], [0.800, 0.402], [0.800, 0.625], [0.646, 0.625]]},
+        {"label": "IPU (Image Processing Unit)", "labelZh": "图像信号处理器 (IPU)", "type": "npu", "areaMm2": 5.8, "shape": "polygon", "points": [[0.646, 0.627], [0.800, 0.627], [0.800, 0.674], [0.646, 0.674]]},
+        {"label": "TSMC N6 Platform Controller Tile", "labelZh": "TSMC N6 平台控制砖 (PCIe/TB4/Wi-Fi)", "type": "io", "areaMm2": 47.6, "shape": "polygon", "points": [[0.376, 0.688], [0.800, 0.688], [0.800, 0.822], [0.376, 0.822]]},
     ], featured=True,
 ))
 
@@ -243,9 +251,14 @@ DIESHOTS.append(mk_shot(
     "Color-coded floorplan built on Fritzchens Fritz's 13900K die shot. Clearly shows 8 Raptor Cove P-cores (5.45 mm2 Only-L1 / 9.55 mm2 With-L3), four 4-core Gracemont clusters, 36 MB L3 ring, DDR5/DDR4 & PCIe 5.0 PHYs.",
     "基于 Fritzchens Fritz 原图制作的 13900K 模块标注图，直观对比单颗 Raptor Cove 大核与 4 核 Gracemont 小核簇的面积等价关系，以及左侧 DDR5 与 PCIe 5.0 物理层。",
     regions=[
-        {"label": "8x Raptor Cove P-Cores + L2", "labelZh": "8x Raptor Cove 大核 + 私有 L2", "type": "cpu", "areaMm2": 62.8, "x": 0.24, "y": 0.08, "w": 0.34, "h": 0.84},
-        {"label": "16x Gracemont E-Cores (4 Clusters)", "labelZh": "16x Gracemont 小核 (4 簇)", "type": "ecore", "areaMm2": 26.9, "x": 0.58, "y": 0.08, "w": 0.20, "h": 0.84},
-        {"label": "DDR5/DDR4 + PCIe 5.0/4.0 PHYs", "labelZh": "DDR5/4 与 PCIe 5.0/4.0 物理层", "type": "io", "areaMm2": 22.8, "x": 0.03, "y": 0.08, "w": 0.20, "h": 0.84},
+        {"label": "Top 4x Raptor Cove P-Cores + L2", "labelZh": "上方 4x Raptor Cove 大核 + L2", "type": "cpu", "areaMm2": 31.4, "shape": "polygon", "points": [[0.202, 0.072], [0.586, 0.072], [0.586, 0.360], [0.202, 0.360]]},
+        {"label": "Bottom 4x Raptor Cove P-Cores + L2", "labelZh": "下方 4x Raptor Cove 大核 + L2", "type": "cpu", "areaMm2": 31.4, "shape": "polygon", "points": [[0.202, 0.655], [0.586, 0.655], [0.586, 0.945], [0.202, 0.945]]},
+        {"label": "36 MB Shared L3 Ring + Compute Fabric", "labelZh": "36 MB 共享 L3 环与互连织物", "type": "cache", "areaMm2": 34.0, "shape": "polygon", "points": [[0.202, 0.365], [0.805, 0.365], [0.805, 0.650], [0.202, 0.650]]},
+        {"label": "Top 8x Gracemont E-Cores + L2", "labelZh": "上方 8x Gracemont 小核 (2 簇)", "type": "ecore", "areaMm2": 13.5, "shape": "polygon", "points": [[0.590, 0.072], [0.805, 0.072], [0.805, 0.360], [0.590, 0.360]]},
+        {"label": "Bottom 8x Gracemont E-Cores + L2", "labelZh": "下方 8x Gracemont 小核 (2 簇)", "type": "ecore", "areaMm2": 13.5, "shape": "polygon", "points": [[0.590, 0.655], [0.805, 0.655], [0.805, 0.945], [0.590, 0.945]]},
+        {"label": "Gamma-Shaped DDR5/4 PHY + Dual-Ch MC", "labelZh": "倒 L 形 DDR5/4 PHY + 双通道内存控制器", "type": "io", "areaMm2": 16.7, "shape": "polygon", "points": [[0.102, 0.025], [0.585, 0.025], [0.585, 0.068], [0.198, 0.068], [0.198, 0.452], [0.102, 0.452]]},
+        {"label": "PCIe 5.0 / 4.0 & DMI 4.0 PHYs", "labelZh": "PCIe 5.0 / 4.0 与 DMI 4.0 物理层", "type": "io", "areaMm2": 7.5, "shape": "polygon", "points": [[0.008, 0.080], [0.098, 0.080], [0.098, 0.708], [0.008, 0.708]]},
+        {"label": "Intel UHD 770 iGPU + Media Engine", "labelZh": "Intel UHD 770 核显与媒体引擎", "type": "gpu", "areaMm2": 28.0, "shape": "polygon", "points": [[0.815, 0.072], [0.985, 0.072], [0.985, 0.945], [0.815, 0.945]]},
     ],
 ))
 
@@ -298,9 +311,11 @@ DIESHOTS.append(mk_shot(
     "High-contrast IR capture of AMD's pioneering 7nm chiplet CCD. Directly shows two 4-core CCXs where 32 MB L3 occupies nearly half the compute complex.",
     "高对比度红外实拍 AMD 首代 7nm 计算小芯片，双 4 核 CCX 与占近半面积的 32 MB L3 缓存一目了然。",
     regions=[
-        {"label": "8x Zen 2 Cores + 512KB L2", "labelZh": "8x Zen 2 核心 + 512KB L2", "type": "cpu", "areaMm2": 25.0, "x": 0.04, "y": 0.06, "w": 0.92, "h": 0.34},
-        {"label": "32 MB Shared L3 SRAM (2x 16MB)", "labelZh": "32 MB 共享 L3 SRAM 缓存", "type": "cache", "areaMm2": 19.4, "x": 0.08, "y": 0.40, "w": 0.84, "h": 0.28},
-        {"label": "GMI2 D2D Interconnect", "labelZh": "GMI2 芯片间互连物理层", "type": "io", "areaMm2": 4.2, "x": 0.08, "y": 0.86, "w": 0.84, "h": 0.10},
+        {"label": "Left 4x Zen 2 Cores + 512KB L2", "labelZh": "左侧 4x Zen 2 核心 + L2", "type": "cpu", "areaMm2": 12.5, "shape": "polygon", "points": [[0.042, 0.085], [0.295, 0.085], [0.295, 0.915], [0.042, 0.915]]},
+        {"label": "Right 4x Zen 2 Cores + 512KB L2", "labelZh": "右侧 4x Zen 2 核心 + L2", "type": "cpu", "areaMm2": 12.5, "shape": "polygon", "points": [[0.705, 0.085], [0.958, 0.085], [0.958, 0.915], [0.705, 0.915]]},
+        {"label": "16 MB Top CCX L3 SRAM", "labelZh": "上方 CCX 16 MB 共享 L3", "type": "cache", "areaMm2": 9.7, "shape": "polygon", "points": [[0.305, 0.085], [0.695, 0.085], [0.695, 0.445], [0.305, 0.445]]},
+        {"label": "16 MB Bottom CCX L3 SRAM", "labelZh": "下方 CCX 16 MB 共享 L3", "type": "cache", "areaMm2": 9.7, "shape": "polygon", "points": [[0.305, 0.555], [0.695, 0.555], [0.695, 0.915], [0.305, 0.915]]},
+        {"label": "Central GMI2 IFOP & Uncore Spine", "labelZh": "中部 GMI2 互连与 Uncore 脊柱", "type": "io", "areaMm2": 4.2, "shape": "polygon", "points": [[0.305, 0.450], [0.695, 0.450], [0.695, 0.550], [0.305, 0.550]]},
     ],
 ))
 
@@ -313,8 +328,9 @@ DIESHOTS.append(mk_shot(
     "Direct proof of the analog I/O scaling wall: 128-bit DDR4 (20.8 mm2) and 24-lane PCIe 4.0 (13.8 mm2) wrap the outer edges of this cost-optimized 12nm die.",
     "高速模拟面积黑洞的直观实证：双通道 DDR4 (20.8 mm2) 与 24 通道 PCIe 4.0 (13.8 mm2) 环绕整颗低成本 12nm I/O Die 四周。",
     regions=[
-        {"label": "Dual-Channel DDR4 PHY + MC", "labelZh": "双通道 DDR4 PHY 与控制器", "type": "io", "areaMm2": 20.8, "x": 0.04, "y": 0.02, "w": 0.92, "h": 0.14},
-        {"label": "PCIe 4.0 x24 PHY + Controllers", "labelZh": "PCIe 4.0 x24 物理层与控制器", "type": "io", "areaMm2": 13.8, "x": 0.04, "y": 0.85, "w": 0.92, "h": 0.13},
+        {"label": "Dual-Channel DDR4 PHY + MC (Left, Stepped)", "labelZh": "左侧双通道 DDR4 PHY + 控制器 (不规则阶梯)", "type": "io", "areaMm2": 20.8, "shape": "polygon", "points": [[0.012, 0.018], [0.175, 0.018], [0.175, 0.205], [0.290, 0.205], [0.290, 0.475], [0.235, 0.475], [0.235, 0.625], [0.175, 0.625], [0.175, 0.775], [0.012, 0.775]]},
+        {"label": "PCIe 4.0 x24 SerDes PHY (Bottom)", "labelZh": "底部 PCIe 4.0 x24 SerDes PHY (避开左下 USB2)", "type": "io", "areaMm2": 13.8, "shape": "polygon", "points": [[0.245, 0.835], [0.905, 0.835], [0.905, 0.985], [0.245, 0.985]]},
+        {"label": "2x CCD IFOP / GMI2 Links (Top)", "labelZh": "顶部双路 CCD IFOP / GMI2 互连", "type": "cache", "areaMm2": 7.8, "shape": "polygon", "points": [[0.180, 0.015], [0.765, 0.015], [0.765, 0.148], [0.180, 0.148]]},
     ],
 ))
 
@@ -387,9 +403,10 @@ DIESHOTS.append(mk_shot(
     "Ultra-sharp polysilicon die shot of Turing TU104. First GPU architecture embedding RT and Tensor cores inside every 6.10 mm2 SM, with a slim 4 MB L2 spine down the middle.",
     "极致清晰的 Turing TU104 多晶硅原图，单组 SM 达 6.10 mm2，中央为纤细的 4 MB L2 缓存带。",
     regions=[
-        {"label": "6x GPC / 48x Turing SMs", "labelZh": "6 组 GPC / 48 组 Turing SM", "type": "gpu", "areaMm2": 292.8, "x": 0.08, "y": 0.10, "w": 0.84, "h": 0.80},
-        {"label": "4 MB Central L2 Cache", "labelZh": "4 MB 中央 L2 缓存脊柱", "type": "cache", "areaMm2": 18.0, "x": 0.45, "y": 0.10, "w": 0.10, "h": 0.80},
-        {"label": "256-bit GDDR6 Edge PHYs", "labelZh": "256-bit GDDR6 边缘显存 PHY", "type": "io", "areaMm2": 42.0, "x": 0.02, "y": 0.03, "w": 0.96, "h": 0.06},
+        {"label": "Top 3x GPC / 24x Turing SMs", "labelZh": "上方 3 组 GPC / 24 组 Turing SM", "type": "gpu", "areaMm2": 146.4, "shape": "polygon", "points": [[0.072, 0.078], [0.928, 0.078], [0.928, 0.390], [0.072, 0.390]]},
+        {"label": "Bottom 3x GPC / 24x Turing SMs", "labelZh": "下方 3 组 GPC / 24 组 Turing SM", "type": "gpu", "areaMm2": 146.4, "shape": "polygon", "points": [[0.072, 0.595], [0.928, 0.595], [0.928, 0.905], [0.072, 0.905]]},
+        {"label": "4 MB Central L2 Cache + Crossbar", "labelZh": "横向中央 4 MB L2 缓存与交叉开关", "type": "cache", "areaMm2": 22.0, "shape": "polygon", "points": [[0.072, 0.395], [0.928, 0.395], [0.928, 0.590], [0.072, 0.590]]},
+        {"label": "256-bit GDDR6 Perimeter PHYs (U-Ring)", "labelZh": "倒 U 环 256-bit GDDR6 边缘显存 PHY", "type": "io", "areaMm2": 42.0, "shape": "polygon", "points": [[0.008, 0.010], [0.992, 0.010], [0.992, 0.925], [0.942, 0.925], [0.942, 0.062], [0.058, 0.062], [0.058, 0.925], [0.008, 0.925]]},
     ],
 ))
 
@@ -441,9 +458,10 @@ commons_defs = [
      "Full top-down polysilicon capture of the 70.6 mm2 Ryzen 9000 Zen 5 CCD. Clearly separates the 8 Zen 5 cores (4 left, 4 right), central 32 MB L3 SRAM array, and bottom GMI3 link.",
      "70.6 mm2 锐龙 9000 Zen 5 计算小芯片完整顶视多晶硅图：左右各 4 颗 Zen 5 核心、正中 32 MB L3 SRAM 阵及底部 GMI3 互连清晰可测。",
      [
-         {"label": "8x Zen 5 Cores + 1MB L2 each", "labelZh": "8x Zen 5 核心 + 私有 1MB L2", "type": "cpu", "areaMm2": 31.0, "x": 0.05, "y": 0.04, "w": 0.90, "h": 0.80},
-         {"label": "32 MB Unified L3 SRAM", "labelZh": "32 MB 统一 L3 SRAM 缓存", "type": "cache", "areaMm2": 11.5, "x": 0.34, "y": 0.06, "w": 0.32, "h": 0.78},
-         {"label": "GMI3 Die-to-Die PHY", "labelZh": "GMI3 封装互连物理层", "type": "io", "areaMm2": 3.8, "x": 0.06, "y": 0.87, "w": 0.88, "h": 0.10},
+         {"label": "Left 4x Zen 5 Cores + 1MB L2", "labelZh": "左侧 4x Zen 5 核心 + 1MB L2", "type": "cpu", "areaMm2": 15.5, "shape": "polygon", "points": [[0.032, 0.042], [0.335, 0.042], [0.335, 0.855], [0.032, 0.855]]},
+         {"label": "Right 4x Zen 5 Cores + 1MB L2", "labelZh": "右侧 4x Zen 5 核心 + 1MB L2", "type": "cpu", "areaMm2": 15.5, "shape": "polygon", "points": [[0.665, 0.042], [0.968, 0.042], [0.968, 0.855], [0.665, 0.855]]},
+         {"label": "32 MB Unified L3 SRAM", "labelZh": "中央 32 MB 统一 L3 SRAM 缓存", "type": "cache", "areaMm2": 11.5, "shape": "polygon", "points": [[0.340, 0.052], [0.660, 0.052], [0.660, 0.845], [0.340, 0.845]]},
+         {"label": "GMI3 Die-to-Die PHY (Bottom)", "labelZh": "底部 GMI3 封装互连物理层", "type": "io", "areaMm2": 3.8, "shape": "polygon", "points": [[0.065, 0.875], [0.935, 0.875], [0.935, 0.972], [0.065, 0.972]]},
      ], True),
     ("amd_zen5_iod_poly_ff", "amd_zen5_iod_poly_ff.jpg",
      "AMD Ryzen 7000/9000 6nm Client I/O Die (Polysilicon, Fritzchens Fritz)", "AMD 锐龙 7000/9000 6nm 桌面 I/O Die 多晶硅 (Fritzchens Fritz)",
@@ -451,8 +469,9 @@ commons_defs = [
      "Top-down polysilicon shot of AMD's 122 mm2 TSMC N6 desktop I/O die used across both Ryzen 7000 and 9000. Compare directly against 12nm Matisse cIOD to see how DDR5 and PCIe 5.0 resisted scaling!",
      "锐龙 7000/9000 共用的 122 mm2 TSMC N6 I/O Die 多晶硅原图，可与 12nm Matisse cIOD 直接对照验证高速模拟 I/O 的抗微缩特性。",
      [
-         {"label": "Dual-Ch DDR5 PHY + MC", "labelZh": "双通道 DDR5 PHY + 控制器", "type": "io", "areaMm2": 18.4, "x": 0.05, "y": 0.84, "w": 0.82, "h": 0.14},
-         {"label": "PCIe 5.0 x28 PHY + Ctrl", "labelZh": "PCIe 5.0 x28 物理层与控制器", "type": "io", "areaMm2": 14.2, "x": 0.88, "y": 0.05, "w": 0.10, "h": 0.90},
+         {"label": "128-bit DDR5-5600 PHY + MC (Right, Stepped)", "labelZh": "右侧 128-bit DDR5 PHY + 内存控制器 (阶梯)", "type": "io", "areaMm2": 18.4, "shape": "polygon", "points": [[0.825, 0.018], [0.990, 0.018], [0.990, 0.835], [0.825, 0.835], [0.825, 0.505], [0.660, 0.505], [0.660, 0.175], [0.825, 0.175]]},
+         {"label": "PCIe 5.0 x28 PHY (Bottom-Left L-Shape)", "labelZh": "左下 L 形 PCIe 5.0 x28 PHY (x16 + 3x4)", "type": "io", "areaMm2": 14.2, "shape": "polygon", "points": [[0.015, 0.680], [0.095, 0.680], [0.095, 0.835], [0.505, 0.835], [0.505, 0.985], [0.015, 0.985]]},
+         {"label": "2x IFOP / GMI3 CCD Links (Top)", "labelZh": "顶部双路 IFOP / GMI3 互连", "type": "cache", "areaMm2": 6.5, "shape": "polygon", "points": [[0.285, 0.015], [0.820, 0.015], [0.820, 0.115], [0.285, 0.115]]},
      ], False),
     ("nvidia_ad102_ir_ff", "nvidia_ad102_ir_ff.jpg",
      "NVIDIA AD102 (RTX 4090, Through-Silicon IR, Fritzchens Fritz)", "NVIDIA AD102 (RTX 4090 穿硅红外实拍, Fritzchens Fritz)",
@@ -613,14 +632,14 @@ kurnal_defs = [
      "Intel", "cpu", "Raptor Cove (8P) + Gracemont (16E) + 36MB L3", "Intel 7", 2022, 252.3, 23.40, 10.78, 25.9, "Optical Die Shot", "Intel Raptor Lake-S",
      "Clean unlabelled 23.40 x 10.78 mm Raptor Lake-S capture by Kurnal. Switch seamlessly to JmsDoug's annotated overlay or Fritzchens Fritz's 20x E-core close-up!",
      "Kurnal 实拍的 23.40 x 10.78 mm 13900K 无标注原图，支持与 JmsDoug 标注图及 Fritzchens Fritz 20x 小核原图一键切换。", False),
-    ("kurnal_intel_meteor_compute", "kurnal_intel_meteor_compute.webp", "Intel Meteor Lake Compute Tile (Intel 4 EUV, 7.93x8.59 mm, Kurnal)", "Intel Meteor Lake 计算砖 (首款 Intel 4 EUV, Kurnal)",
-     "Intel", "cpu", "Redwood Cove (6P) + Crestmont (8E) + 24MB L3", "Intel 4", 2023, 68.1, 8.59, 7.93, 9.5, "Color-Enhanced Die Shot", "Intel Meteor Lake",
-     "Calibrated 8.59 x 7.93 mm (68.1 mm2) Intel 4 EUV compute tile housing 6 Redwood Cove P-cores and two 4-core Crestmont clusters.",
-     "首款量产 Intel 4 EUV 计算砖，面积仅 68.1 mm2，集成 6 颗 Redwood Cove 与 8 颗 Crestmont 核心。", False),
+    ("kurnal_intel_meteor_compute", "kurnal_intel_meteor_compute.webp", "Intel Meteor Lake-U Compute Tile (2P+8E Intel 4 EUV, 8.00x4.94 mm, Kurnal)", "Intel Meteor Lake-U 2P+8E 计算砖 (首款 Intel 4 EUV, Kurnal)",
+     "Intel", "cpu", "Redwood Cove (2P) + Crestmont (8E) + 12MB L3", "Intel 4", 2023, 39.5, 8.00, 4.94, 5.2, "Color-Enhanced Die Shot", "Intel Meteor Lake",
+     "Calibrated 8.00 x 4.94 mm (39.5 mm2) Intel 4 EUV Meteor Lake-U 2P+8E Compute Tile housing 2 top Redwood Cove P-cores, central 12 MB L3 ring, and two bottom 4-core Crestmont clusters.",
+     "首款量产 Intel 4 EUV 2P+8E 计算砖（约 39.5 mm2）：顶部为 2 颗 Redwood Cove 大核，中央为 12 MB L3 环，底部为 2 组 4 核 Crestmont 小核簇。", False),
     ("kurnal_intel_lunar_compute", "kurnal_intel_lunar_compute.webp", "Intel Lunar Lake Compute Tile (TSMC N3B, 8.58x16.27 mm, Kurnal)", "Intel Lunar Lake N3B 计算砖单芯片实拍 (Kurnal)",
      "Intel", "cpu", "Lion Cove (4P) + Skymont (4LPE) + 8-Core Xe2 + NPU4", "TSMC N3B", 2024, 139.6, 16.27, 8.58, 17.8, "Color-Enhanced Die Shot", "Intel Lunar Lake",
-     "Calibrated 16.27 x 8.58 mm (139.6 mm2) isolated TSMC N3B Compute Tile. Compare directly with Fritzchens Fritz's full-package Lunar Lake capture!",
-     "精确标定 16.27 x 8.58 mm 的孤立 N3B 计算砖，4 颗 Lion Cove（左）、Xe2+NPU4（中）与 4 颗 Skymont（右）一目了然。", False),
+     "Calibrated 16.27 x 8.58 mm (139.6 mm2) isolated TSMC N3B Compute Tile (horizontally mirrored vs package shot: 4x Lion Cove + L3 on left, 4x Skymont LP-E + NPU4 + Media/Display in center, 8-core Xe2-LPG GPU on right).",
+     "精确标定 16.27 x 8.58 mm 的孤立 N3B 计算砖（与全封装图为左右镜像）：左侧为 4 颗 Lion Cove 大核 + 12MB L3，中部为 4 颗 Skymont 小核、Display、NPU 4 与 Media/SLC，右侧为 8 核 Xe2-LPG 核显。", False),
     ("kurnal_intel_arrow_compute", "kurnal_intel_arrow_compute.webp", "Intel Arrow Lake-S Compute Tile (TSMC N3B, 7.82x15.01 mm, Kurnal)", "Intel Arrow Lake-S N3B 计算砖单芯片实拍 (Kurnal)",
      "Intel", "cpu", "Lion Cove (8P) + Skymont (16E) + 36MB L3", "TSMC N3B", 2024, 117.4, 15.01, 7.82, 17.8, "Color-Enhanced Die Shot", "Intel Arrow Lake",
      "Calibrated 15.01 x 7.82 mm (117.4 mm2) desktop Compute Tile on TSMC N3B displaying interleaved Lion Cove P-cores and 4-core Skymont clusters along the L3 ring.",

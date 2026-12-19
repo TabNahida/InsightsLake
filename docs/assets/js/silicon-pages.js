@@ -240,7 +240,7 @@
     zoom: 1,
     panX: 0,
     panY: 0,
-    mode: "measure",
+    mode: "polygon",
     showOverlay: true,
     dragging: false,
     dragStart: null,
@@ -536,10 +536,12 @@
       }
     });
 
-    const hashSlug = location.hash.replace(/^#/, "");
-    if (hashSlug) {
-      openDieInspector(hashSlug);
-    }
+    const openHashShot = () => {
+      const hashSlug = location.hash.replace(/^#/, "");
+      if (hashSlug) openDieInspector(hashSlug);
+    };
+    window.addEventListener("hashchange", openHashShot);
+    openHashShot();
   }
 
   function setupDieInspectorControls() {
@@ -560,11 +562,11 @@
     });
 
     document.getElementById("dieZoomIn")?.addEventListener("click", () => {
-      dieState.zoom = clamp(dieState.zoom * 1.35, 1, 5);
+      dieState.zoom = clamp(dieState.zoom * 1.4, 1, 10);
       drawInspectorCanvas();
     });
     document.getElementById("dieZoomOut")?.addEventListener("click", () => {
-      dieState.zoom = clamp(dieState.zoom / 1.35, 1, 5);
+      dieState.zoom = clamp(dieState.zoom / 1.4, 1, 10);
       if (dieState.zoom <= 1.01) {
         dieState.panX = 0;
         dieState.panY = 0;
@@ -600,8 +602,8 @@
 
     const pointerToNorm = (evt) => {
       const rect = canvas.getBoundingClientRect();
-      const cx = ((evt.clientX - rect.left) / rect.width) * canvas.width;
-      const cy = ((evt.clientY - rect.top) / rect.height) * canvas.height;
+      const cx = evt.clientX - rect.left;
+      const cy = evt.clientY - rect.top;
       const box = dieState.lastDrawBox;
       if (!box) return null;
       return {
@@ -671,10 +673,8 @@
     canvas.addEventListener("pointermove", (evt) => {
       if (!dieState.dragging) return;
       if (dieState.mode === "pan" && dieState.panStart) {
-        const rect = canvas.getBoundingClientRect();
-        const scale = canvas.width / Math.max(1, rect.width);
-        dieState.panX = dieState.panStart.ox + (evt.clientX - dieState.panStart.x) * scale;
-        dieState.panY = dieState.panStart.oy + (evt.clientY - dieState.panStart.y) * scale;
+        dieState.panX = dieState.panStart.ox + (evt.clientX - dieState.panStart.x);
+        dieState.panY = dieState.panStart.oy + (evt.clientY - dieState.panStart.y);
         drawInspectorCanvas();
       } else if (dieState.dragStart) {
         const pt = pointerToNorm(evt);
@@ -701,8 +701,16 @@
       "wheel",
       (evt) => {
         evt.preventDefault();
-        const factor = evt.deltaY < 0 ? 1.15 : 1 / 1.15;
-        dieState.zoom = clamp(dieState.zoom * factor, 1, 5);
+        const rect = canvas.getBoundingClientRect();
+        const mx = evt.clientX - rect.left;
+        const my = evt.clientY - rect.top;
+        const factor = evt.deltaY < 0 ? 1.18 : 1 / 1.18;
+        const prevZoom = dieState.zoom;
+        const nextZoom = clamp(prevZoom * factor, 1, 10);
+        const ratio = nextZoom / prevZoom;
+        dieState.panX = (mx - rect.width / 2) * (1 - ratio) + dieState.panX * ratio;
+        dieState.panY = (my - rect.height / 2) * (1 - ratio) + dieState.panY * ratio;
+        dieState.zoom = nextZoom;
         if (dieState.zoom <= 1.01) {
           dieState.panX = 0;
           dieState.panY = 0;
@@ -711,6 +719,12 @@
       },
       { passive: false },
     );
+
+    window.addEventListener("resize", () => {
+      if (modal.classList.contains("open") && dieState.activeImg) {
+        drawInspectorCanvas();
+      }
+    });
   }
 
   function openDieInspector(slug) {
@@ -719,6 +733,7 @@
     if (!shot || !modal) return;
 
     dieState.activeShot = shot;
+    dieState.activeImg = null;
     dieState.zoom = 1;
     dieState.panX = 0;
     dieState.panY = 0;
@@ -734,11 +749,14 @@
 
     renderInspectorSidebar(shot);
     updateRulerReadout();
+    const canvas = document.getElementById("dieInspectorCanvas");
+    if (canvas) canvas.style.cursor = dieState.mode === "pan" ? "grab" : "crosshair";
     modal.classList.add("open");
 
     const img = new Image();
     img.onload = () => {
       dieState.activeImg = img;
+      renderInspectorSidebar(shot);
       drawInspectorCanvas();
     };
     img.src = shot.image;
@@ -791,12 +809,17 @@
         `
         : "";
 
+    const resTxt =
+      dieState.activeImg && dieState.activeImg.naturalWidth
+        ? `${dieState.activeImg.naturalWidth} x ${dieState.activeImg.naturalHeight} px`
+        : "--";
+
     sideEl.innerHTML = `
       <div class="spec-list">
         <div class="spec-item"><span>${zh ? "厂商 / 制程" : "Vendor / Node"}</span><strong>${esc(shot.vendor)} / <a class="node-jump-link" href="${processJumpUrl(shot.processNode)}" title="${zh ? "跳转到密度计算器查看该制程" : "Inspect node in Density Calculator"}">${esc(shot.processNode)} ↗</a></strong></div>
         <div class="spec-item"><span>${zh ? "芯片面积" : "Die Area"}</span><strong>${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"}</strong></div>
         <div class="spec-item"><span>${zh ? "标定尺寸" : "Calibrated Dim"}</span><strong>${esc(dims)}</strong></div>
-        <div class="spec-item"><span>${zh ? "拍摄类型" : "Capture Type"}</span><strong>${esc(shot.shotType)}</strong></div>
+        <div class="spec-item"><span>${zh ? "原图分辨率" : "Resolution"}</span><strong class="mono">${esc(resTxt)}</strong></div>
       </div>
       <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:8px">${esc(zh ? shot.summaryZh : shot.summaryEn)}</p>
       ${siblingsHtml}
@@ -883,12 +906,28 @@
     }
   }
 
+  function syncHiDpiCanvas(canvas, fallbackW = 900, fallbackH = 620) {
+    const dpr = clamp(window.devicePixelRatio || 1, 1, 2.5);
+    const rect = canvas.getBoundingClientRect();
+    const cw = Math.max(320, Math.round(rect.width) || fallbackW);
+    const ch = Math.max(260, Math.round(rect.height) || fallbackH);
+    const bufW = Math.round(cw * dpr);
+    const bufH = Math.round(ch * dpr);
+    if (canvas.width !== bufW || canvas.height !== bufH) {
+      canvas.width = bufW;
+      canvas.height = bufH;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    return { ctx, cw, ch, dpr };
+  }
+
   function drawInspectorCanvas() {
     const canvas = document.getElementById("dieInspectorCanvas");
     if (!canvas || !dieState.activeImg || !dieState.activeShot) return;
-    const ctx = canvas.getContext("2d");
-    const cw = canvas.width;
-    const ch = canvas.height;
+    const { ctx, cw, ch } = syncHiDpiCanvas(canvas, 900, 620);
     const img = dieState.activeImg;
 
     ctx.fillStyle = "#060a0f";
@@ -909,23 +948,53 @@
       const zh = isZh();
       shot.regions.forEach((r) => {
         const style = REGION_COLORS[r.type] || REGION_COLORS.cpu;
-        const rx = dx + r.x * dw;
-        const ry = dy + r.y * dh;
-        const rw = r.w * dw;
-        const rh = r.h * dh;
-        ctx.fillStyle = style.fill;
-        ctx.fillRect(rx, ry, rw, rh);
-        ctx.strokeStyle = style.stroke;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(rx, ry, rw, rh);
+        const pts = shapeToPoints(r);
+        const bounds = shapeBounds(pts);
 
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach(([px, py], i) => {
+          const cx = dx + px * dw;
+          const cy = dy + py * dh;
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        });
+        ctx.closePath();
+        ctx.fillStyle = style.fill;
+        ctx.fill();
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#060a0f";
+        ctx.lineWidth = 4.2;
+        ctx.stroke();
+        ctx.strokeStyle = style.stroke;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        if (pts.length >= 3) {
+          pts.forEach(([px, py]) => {
+            ctx.beginPath();
+            ctx.arc(dx + px * dw, dy + py * dh, pts.length > 4 ? 2.8 : 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = style.stroke;
+            ctx.fill();
+          });
+        }
+
+        const rx = dx + bounds.minX * dw;
+        const ry = dy + bounds.minY * dh;
+        const rw = (bounds.maxX - bounds.minX) * dw;
         const text = `${zh ? r.labelZh : r.label} (${fmt(r.areaMm2, 1)} mm2)`;
-        ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
-        const tw = ctx.measureText(text).width + 10;
-        ctx.fillStyle = "rgba(6, 10, 15, 0.84)";
-        ctx.fillRect(rx + 2, ry + 2, Math.min(tw, rw - 4), 20);
+        ctx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
+        const tw = Math.min(ctx.measureText(text).width + 10, Math.max(90, rw - 4));
+        const lx = clamp(rx + 2, 4, cw - tw - 4);
+        const ly = clamp(ry + 2, 4, ch - 24);
+        ctx.fillStyle = "rgba(6, 10, 15, 0.86)";
+        ctx.fillRect(lx, ly, tw, 19);
+        ctx.strokeStyle = style.stroke;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lx, ly, tw, 19);
         ctx.fillStyle = "#eef2f6";
-        ctx.fillText(text, rx + 7, ry + 16, Math.max(20, rw - 12));
+        ctx.fillText(text, lx + 5, ly + 13.5, Math.max(40, tw - 10));
+        ctx.restore();
       });
     }
 
@@ -964,7 +1033,7 @@
     zoom: 1,
     panX: 0,
     panY: 0,
-    mode: "measure",
+    mode: "polygon",
     showBoxes: true,
     dragging: false,
     dragStart: null,
@@ -994,11 +1063,11 @@
     });
 
     document.getElementById("bboxZoomIn")?.addEventListener("click", () => {
-      bboxState.zoom = clamp(bboxState.zoom * 1.35, 1, 5);
+      bboxState.zoom = clamp(bboxState.zoom * 1.4, 1, 10);
       drawBboxCanvas();
     });
     document.getElementById("bboxZoomOut")?.addEventListener("click", () => {
-      bboxState.zoom = clamp(bboxState.zoom / 1.35, 1, 5);
+      bboxState.zoom = clamp(bboxState.zoom / 1.4, 1, 10);
       if (bboxState.zoom <= 1.01) {
         bboxState.panX = 0;
         bboxState.panY = 0;
@@ -1034,8 +1103,8 @@
 
     const pointerToNorm = (evt) => {
       const rect = canvas.getBoundingClientRect();
-      const cx = ((evt.clientX - rect.left) / rect.width) * canvas.width;
-      const cy = ((evt.clientY - rect.top) / rect.height) * canvas.height;
+      const cx = evt.clientX - rect.left;
+      const cy = evt.clientY - rect.top;
       const box = bboxState.lastDrawBox;
       if (!box) return null;
       return {
@@ -1105,10 +1174,8 @@
     canvas.addEventListener("pointermove", (evt) => {
       if (!bboxState.dragging) return;
       if (bboxState.mode === "pan" && bboxState.panStart) {
-        const rect = canvas.getBoundingClientRect();
-        const scale = canvas.width / Math.max(1, rect.width);
-        bboxState.panX = bboxState.panStart.ox + (evt.clientX - bboxState.panStart.x) * scale;
-        bboxState.panY = bboxState.panStart.oy + (evt.clientY - bboxState.panStart.y) * scale;
+        bboxState.panX = bboxState.panStart.ox + (evt.clientX - bboxState.panStart.x);
+        bboxState.panY = bboxState.panStart.oy + (evt.clientY - bboxState.panStart.y);
         drawBboxCanvas();
       } else if (bboxState.dragStart) {
         const pt = pointerToNorm(evt);
@@ -1135,8 +1202,16 @@
       "wheel",
       (evt) => {
         evt.preventDefault();
-        const factor = evt.deltaY < 0 ? 1.15 : 1 / 1.15;
-        bboxState.zoom = clamp(bboxState.zoom * factor, 1, 5);
+        const rect = canvas.getBoundingClientRect();
+        const mx = evt.clientX - rect.left;
+        const my = evt.clientY - rect.top;
+        const factor = evt.deltaY < 0 ? 1.18 : 1 / 1.18;
+        const prevZoom = bboxState.zoom;
+        const nextZoom = clamp(prevZoom * factor, 1, 10);
+        const ratio = nextZoom / prevZoom;
+        bboxState.panX = (mx - rect.width / 2) * (1 - ratio) + bboxState.panX * ratio;
+        bboxState.panY = (my - rect.height / 2) * (1 - ratio) + bboxState.panY * ratio;
+        bboxState.zoom = nextZoom;
         if (bboxState.zoom <= 1.01) {
           bboxState.panX = 0;
           bboxState.panY = 0;
@@ -1145,6 +1220,12 @@
       },
       { passive: false },
     );
+
+    window.addEventListener("resize", () => {
+      if (modal.classList.contains("open") && bboxState.img) {
+        drawBboxCanvas();
+      }
+    });
 
     window.addEventListener("insightslake:langchange", () => {
       if (modal.classList.contains("open") && bboxState.payload) {
@@ -1163,6 +1244,7 @@
 
     bboxState.payload = payload;
     bboxState.shot = shot;
+    bboxState.img = null;
     bboxState.zoom = 1;
     bboxState.panX = 0;
     bboxState.panY = 0;
@@ -1175,11 +1257,14 @@
 
     renderBboxSidebar();
     updateBboxRulerReadout();
+    const canvas = document.getElementById("bboxVerifierCanvas");
+    if (canvas) canvas.style.cursor = bboxState.mode === "pan" ? "grab" : "crosshair";
     modal.classList.add("open");
 
     const img = new Image();
     img.onload = () => {
       bboxState.img = img;
+      renderBboxSidebar();
       drawBboxCanvas();
     };
     img.src = shot.image;
@@ -1275,16 +1360,9 @@
       .map((b) => {
         const pts = shapeToPoints(b);
         const normArea = polygonAreaNorm(pts);
-        const isPoly = pts.length > 4;
         const boxMm2 = hasCal ? normArea * shot.dieWidthMm * shot.dieHeightMm : null;
         if (boxMm2 !== null) totalBoxMm2 += boxMm2;
-        const shapeTag = isPoly
-          ? zh
-            ? `多边形 ${pts.length}点`
-            : `Poly ${pts.length}v`
-          : zh
-            ? "矩形"
-            : "Rect";
+        const shapeTag = zh ? `多边形 ${pts.length}点` : `Poly ${pts.length}v`;
         const boxDimTxt =
           boxMm2 !== null ? `${shapeTag} | ~${fmt(boxMm2, 2)} mm2` : `${shapeTag} | ${fmt(normArea * 100, 1)}%`;
         return `
@@ -1315,6 +1393,7 @@
       <div class="attribution-box">
         <div style="font-weight:600;color:var(--text);margin-bottom:4px">${zh ? "核验底图与原始出处" : "Verification Die Shot & Credit"}</div>
         <div>${zh ? "底图芯片：" : "Die Shot: "}<strong>${esc(zh ? shot.nameZh : shot.name)}</strong> (${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"})</div>
+        <div>${zh ? "底图分辨率：" : "Resolution: "}<span class="mono">${bboxState.img && bboxState.img.naturalWidth ? `${bboxState.img.naturalWidth} x ${bboxState.img.naturalHeight} px` : "--"}</span></div>
         <div>${zh ? "摄影师：" : "Creator: "}<strong>${esc(shot.artist)}</strong> (${esc(shot.license)})</div>
         <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
           <a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>
@@ -1327,9 +1406,7 @@
   function drawBboxCanvas() {
     const canvas = document.getElementById("bboxVerifierCanvas");
     if (!canvas || !bboxState.img || !bboxState.shot || !bboxState.payload) return;
-    const ctx = canvas.getContext("2d");
-    const cw = canvas.width;
-    const ch = canvas.height;
+    const { ctx, cw, ch } = syncHiDpiCanvas(canvas, 900, 600);
     const img = bboxState.img;
 
     ctx.fillStyle = "#060a0f";
@@ -1373,10 +1450,10 @@
         ctx.lineWidth = 2.6;
         ctx.stroke();
 
-        if (pts.length > 4) {
+        if (pts.length >= 3) {
           pts.forEach(([px, py]) => {
             ctx.beginPath();
-            ctx.arc(dx + px * dw, dy + py * dh, 2.8, 0, Math.PI * 2);
+            ctx.arc(dx + px * dw, dy + py * dh, pts.length > 4 ? 3.0 : 2.2, 0, Math.PI * 2);
             ctx.fillStyle = color;
             ctx.fill();
           });

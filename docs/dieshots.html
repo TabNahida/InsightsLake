@@ -126,8 +126,7 @@
             <div>
               <div class="inspector-toolbar">
                 <div class="segmented" role="group" aria-label="Inspector mode">
-                  <button type="button" class="active" data-die-mode="measure" data-i18n="dieshots.modeMeasure">Rect mm2</button>
-                  <button type="button" data-die-mode="polygon" data-i18n="dieshots.modePolygon">Polygon mm2</button>
+                  <button type="button" class="active" data-die-mode="polygon" data-i18n="dieshots.modePolygon">Polygon mm2</button>
                   <button type="button" data-die-mode="pan" data-i18n="dieshots.modePan">Pan View</button>
                 </div>
                 <div class="btn-group">
@@ -145,7 +144,7 @@
                 <canvas id="dieInspectorCanvas" width="900" height="620"></canvas>
               </div>
               <div class="ruler-readout" id="dieRulerReadout">
-                Drag any rectangle on the die shot to measure area in mm2.
+                Click vertices along any silicon block boundary to trace a polygon and measure Shoelace mm2 area.
               </div>
             </div>
             <aside id="dieInspectorSidebar"></aside>
