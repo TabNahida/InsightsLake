@@ -63,7 +63,7 @@
           <span class="eyebrow" data-i18n="dieshots.eyebrow">OPEN-LICENSE SILICON ARCHIVE</span>
           <h1 data-i18n="dieshots.title">Curated Die Shot Gallery & Floorplan Ruler</h1>
           <p data-i18n="dieshots.lead">
-            174 visually audited top-down silicon die photographs from 10 creators (Kurnal Insights, Fritzchens Fritz, Pauli Rautakorpi, Siliconpr0n, ZeptoBars, and more). Browse by vendor logo on the left, or click any die to launch the interactive zoom, multi-source switcher, and pixel-to-mm2 ruler.
+            214 visually audited top-down silicon die photographs from 11 creators (Kurnal Insights, Fritzchens Fritz, Pauli Rautakorpi, Siliconpr0n, ZeptoBars, cole8888, and more), spanning 2nm flagships (8EE6, A20 Pro, 9600 Pro), classic Xeons &amp; Core 2, AMD Bulldozer/Excavator, and DRAM/HMC/SRAM memory chips. Multi-select vendors on the left or nm-tiers above.
           </p>
         </div>
         <div class="btn-group">
@@ -75,10 +75,13 @@
       <div class="dieshot-layout">
         <aside class="vendor-sidebar" aria-label="Vendor directory">
           <div class="vendor-sidebar-head">
-            <span data-i18n="dieshots.vendor">Vendors</span>
-            <span class="badge mono" id="vendorTotalBadge">174</span>
+            <span data-i18n="dieshots.vendor">Vendors (Multi)</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="badge mono" id="vendorTotalBadge">214</span>
+              <button type="button" class="sidebar-reset-btn" id="dieVendorReset" style="display:none" data-i18n="common.reset">Reset</button>
+            </div>
           </div>
-          <div class="vendor-nav-list" id="dieVendorSidebar" role="tablist" aria-label="Filter die shots by vendor"></div>
+          <div class="vendor-nav-list" id="dieVendorSidebar" role="group" aria-label="Multi-select filter die shots by vendor"></div>
         </aside>
 
         <div class="dieshot-main">
@@ -97,9 +100,14 @@
             </label>
           </section>
 
+          <section class="nm-tier-strip" aria-label="Filter by nm generation">
+            <span class="nm-tier-label" data-i18n="dieshots.nmTier">Node Tier (Multi):</span>
+            <div class="filter-chip-group" id="dieNmTierChips"></div>
+          </section>
+
           <div class="section-head">
             <h2 data-i18n="dieshots.sectionTitle">Visually Audited Multi-Source Silicon Captures</h2>
-            <p id="dieshotCount" class="mono">174 audited shots</p>
+            <p id="dieshotCount" class="mono">214 audited shots</p>
           </div>
 
           <section class="dieshot-grid" id="dieshotGrid"></section>

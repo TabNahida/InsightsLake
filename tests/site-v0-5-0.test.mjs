@@ -115,20 +115,22 @@ test("SRAM comparison uses comparable macro density and excludes non-comparable 
   assert.ok(tsmcA14 && tsmcA14.sram >= 45, "TSMC A14 comparable SRAM should be >= 45 Mb/mm2");
 });
 
-test("all 174 visually audited multi-source die shots exist locally with mandatory creator, XRING O3, Intel classics & source URL", () => {
+test("all 214 visually audited multi-source die shots exist locally with mandatory creator, 8EE6, XRING O3, AMD Bulldozer, Intel classics & 9 memory dies", () => {
   const env = loadAppEnv();
   const shots = env.INSIGHTS_SILICON.dieshots;
-  assert.equal(shots.length, 174);
+  assert.equal(shots.length, 214);
   const slugs = new Set();
   const groups = new Map();
   const creators = new Set();
   const vendors = new Set();
+  const validTiers = new Set(["2nm", "3nm", "4/5nm", "7nm", "12/14nm", "22-32nm", "classic"]);
   for (const shot of shots) {
     assert.ok(shot.slug && !slugs.has(shot.slug), `duplicate or empty slug: ${shot.slug}`);
     slugs.add(shot.slug);
     assert.ok(shot.artist && shot.artist.trim().length > 2, `missing artist for ${shot.slug}`);
     assert.ok(shot.license && shot.license.trim().length > 2, `missing license/terms for ${shot.slug}`);
     assert.ok(shot.sourceUrl && shot.sourceUrl.startsWith("https://"), `missing sourceUrl for ${shot.slug}`);
+    assert.ok(validTiers.has(shot.nmTier), `invalid nmTier ${shot.nmTier} for ${shot.slug}`);
     const imgPath = new URL(shot.image, docsRoot);
     assert.ok(existsSync(imgPath), `missing image file on disk: ${shot.image}`);
     assert.ok(statSync(imgPath).size > 8000, `suspiciously tiny image: ${shot.image}`);
@@ -136,15 +138,35 @@ test("all 174 visually audited multi-source die shots exist locally with mandato
     vendors.add(shot.vendor);
     if (shot.chipGroup) groups.set(shot.chipGroup, (groups.get(shot.chipGroup) || 0) + 1);
   }
-  assert.ok(slugs.has("kurnal_xiaomi_xring_o3"), "Xiaomi XRING O3 die shot must be included");
-  assert.ok(slugs.has("kurnal_apple_a20pro"), "Apple A20 Pro 2nm die shot must be included");
+  for (const requiredSlug of [
+    "kurnal_qc_8ee6",
+    "kurnal_xiaomi_xring_o3",
+    "kurnal_apple_a20pro",
+    "kurnal_mtk_d9600pro",
+    "commons_amd_interlagos_core",
+    "kurnal_amd_bristol_ridge",
+    "commons_intel_xeon_tulsa",
+    "commons_intel_wolfdale_e8400",
+    "kurnal_intel_hmc_dram",
+    "commons_mem_micron_mt4c1024",
+    "commons_mem_cypress_sram",
+  ]) {
+    assert.ok(slugs.has(requiredSlug), `missing required die shot: ${requiredSlug}`);
+  }
   const intelCount = shots.filter((s) => s.vendor === "Intel").length;
-  assert.ok(intelCount >= 40, `expected >= 40 Intel die shots (classic-to-modern), got ${intelCount}`);
-  assert.ok(vendors.size >= 20, `expected >= 20 vendors, got ${vendors.size}`);
-  assert.ok(creators.size >= 8, `expected >= 8 distinct die-shot sources, got ${creators.size}`);
+  assert.ok(intelCount >= 55, `expected >= 55 Intel die shots (classic-to-modern), got ${intelCount}`);
+  const memCount = shots.filter((s) => s.category === "memory").length;
+  assert.ok(memCount >= 9, `expected >= 9 memory/DRAM/HMC/SRAM die shots, got ${memCount}`);
+  // Guard against substring nmTier misclassification (e.g., 32nm matching 2nm, 14nm matching 4n, 45nm matching 5nm)
+  assert.equal(shots.find((s) => s.slug === "commons_amd_interlagos_core")?.nmTier, "22-32nm", "GF 32nm SOI must map to 22-32nm");
+  assert.equal(shots.find((s) => s.slug === "intel_skylake_sp_xcc")?.nmTier, "12/14nm", "Intel 14nm+ must map to 12/14nm");
+  assert.equal(shots.find((s) => s.slug === "commons_intel_wolfdale_e8400")?.nmTier, "classic", "Intel 45nm HKMG must map to classic");
+  assert.equal(shots.find((s) => s.slug === "kurnal_qc_8ee6")?.nmTier, "2nm", "TSMC N2P must map to 2nm");
+  assert.ok(vendors.size >= 25, `expected >= 25 vendors, got ${vendors.size}`);
+  assert.ok(creators.size >= 10, `expected >= 10 distinct die-shot sources, got ${creators.size}`);
   const multiSourceChips = [...groups.values()].filter((n) => n >= 2).length;
-  assert.ok(multiSourceChips >= 12, `expected >= 12 multi-source same-chip groups, got ${multiSourceChips}`);
-  // Confirm ALL rejected non-die-shots stay deleted
+  assert.ok(multiSourceChips >= 15, `expected >= 15 multi-source same-chip groups, got ${multiSourceChips}`);
+  // Confirm ALL visually rejected non-die-shots stay deleted
   for (const banned of [
     "nvidia_ad102_rtx4090.jpg",
     "intel_raptor_lake_13900k.jpg",
@@ -153,14 +175,25 @@ test("all 174 visually audited multi-source die shots exist locally with mandato
     "commons_intel_pentium90.jpg",
     "commons_intel_conroe_l.jpg",
     "commons_intel_haswell_4c.jpg",
+    "commons_amd_athlon64_venice.jpg",
+    "commons_intel_4004.jpg",
+    "commons_intel_pentium_pro.jpg",
+    "commons_intel_coppermine_p3.jpg",
+    "commons_intel_nehalem_w3520.jpg",
+    "commons_mem_hbm2_vega64.jpg",
+    "commons_mem_samsung_ddr.jpg",
+    "commons_mem_gddr5_980ti.jpg",
+    "commons_mem_ti_tms4116.jpg",
+    "commons_mem_st_25p20_flash.jpg",
   ]) {
     assert.equal(existsSync(new URL(`assets/img/dieshots/${banned}`, docsRoot)), false, `rejected non-die-shot still present: ${banned}`);
   }
 });
 
-test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026 scores, SRAM density, and XRING O1/O3 ARM leaders", () => {
+test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, nm_tier, calibrated boxes, and explicit AMD Zen 4c provenance", () => {
   const env = loadAppEnv();
   const cores = env.INSIGHTS_SILICON.cpuPpa;
+  const shotSlugs = new Set(env.INSIGHTS_SILICON.dieshots.map((d) => d.slug));
   assert.equal(cores.length, 65);
   for (const c of cores) {
     assert.ok(c.area_only_l1_mm2 > 0, `invalid Only L1 for ${c.core_id}`);
@@ -170,12 +203,21 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026 scores, SRA
     assert.ok(c.spec2026_int > 0 && c.spec2026_fp > 0, `invalid SPEC 2026 scores for ${c.core_id}`);
     assert.ok(c.spec2006_int > 0, `invalid SPEC 2006 score for ${c.core_id}`);
     assert.ok(c.clock_ghz > 0 && c.core_power_w > 0 && c.node_logic_density > 0 && c.node_sram_density > 0, `invalid clock/power/density for ${c.core_id}`);
-    assert.ok(c.arch_group && c.implementer && c.area_source && c.spec_source && c.process_link_query, `missing metadata for ${c.core_id}`);
+    assert.ok(c.arch_group && c.implementer && c.area_source && c.spec_source && c.process_link_query && c.nm_tier, `missing metadata for ${c.core_id}`);
+    assert.ok(shotSlugs.has(c.die_shot_slug), `invalid CPU die_shot_slug ${c.die_shot_slug} for ${c.core_id}`);
+    assert.ok(Array.isArray(c.bboxes) && c.bboxes.length >= 2, `missing bounding boxes for ${c.core_id}`);
+    for (const b of c.bboxes) {
+      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.01 && b.y + b.h <= 1.01, `out-of-bounds CPU box for ${c.core_id}`);
+    }
   }
   const c1uBest = cores.find((c) => c.arch_group === "ARM C1-Ultra" && c.is_best_for_arch);
   assert.equal(c1uBest?.core_id, "arm_c1u_xring_o3", "Xiaomi XRING O3 should lead ARM C1-Ultra");
   const x925Best = cores.find((c) => c.arch_group === "ARM Cortex-X925" && c.is_best_for_arch);
   assert.equal(x925Best?.core_id, "arm_x925_xring_o1_peak", "Xiaomi XRING O1 Peak should lead ARM Cortex-X925");
+  const zen4c = cores.find((c) => c.core_id === "amd_zen4c_phoenix2");
+  assert.ok(zen4c && /Bergamo/i.test(zen4c.area_source) && /Phoenix 2/i.test(zen4c.area_source), "AMD Zen 4c must explicitly cite Bergamo CCD + Phoenix 2 sources");
+  const sevenNmNodes = new Set(cores.filter((c) => c.nm_tier === "7nm").map((c) => c.process_node));
+  assert.ok(sevenNmNodes.has("Intel 7") && sevenNmNodes.has("TSMC N7"), "7nm tier must group Intel 7 and TSMC N7 together");
   const m6 = cores.find((c) => c.core_id === "apple_m6_s");
   assert.ok(m6 && m6.spec2026_int > 9.5, "Apple M6 S-Core exact SPECrate2026 score must be present");
   const x925Variants = cores.filter((c) => c.arch_group === "ARM Cortex-X925");
@@ -185,23 +227,31 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026 scores, SRA
   assert.ok(zen5Variants.length >= 3, "expected >= 3 AMD Zen 5 cache variants");
 });
 
-test("Die Shots has Kurnal-style vendor logo sidebar, PPA has SPEC 06/17/26 + node filter + Iso-Node PPA, and LogicFolding retains 3D controls", () => {
+test("Die Shots has compact multi-select sidebar + nm-tier strip, PPA has left multi-select sidebar + box verifier, Silicon has box verifier", () => {
   const dieshotsHtml = readDoc("dieshots.html");
   assert.match(dieshotsHtml, /id="dieVendorSidebar"/);
+  assert.match(dieshotsHtml, /id="dieNmTierChips"/);
   assert.match(dieshotsHtml, /class="vendor-sidebar"/);
   assert.match(siliconPagesJs, /VENDOR_LOGOS/);
+  assert.match(siliconPagesJs, /dieMoreVendorsBtn/);
   const ppaHtml = readDoc("ppa.html");
+  assert.match(ppaHtml, /class="ppa-layout"/);
+  assert.match(ppaHtml, /class="ppa-sidebar"/);
+  assert.match(ppaHtml, /id="ppaNmTierChips"/);
+  assert.match(ppaHtml, /id="ppaExactNodeChips"/);
+  assert.match(ppaHtml, /id="ppaFoundryChips"/);
+  assert.match(ppaHtml, /id="ppaTypeChips"/);
+  assert.match(ppaHtml, /id="ppaVendorPills"/);
   assert.match(ppaHtml, /id="ppaHoverBar"/);
+  assert.match(ppaHtml, /id="bboxVerifierModal"/);
   assert.doesNotMatch(ppaHtml, /id="ppaTooltip"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2006"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2017"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2026"/);
   assert.match(ppaHtml, /data-ppa-norm="isoPpa"/);
-  assert.match(ppaHtml, /id="ppaNodeFilter"/);
-  assert.match(ppaHtml, /id="ppaVendorPills"/);
-  assert.match(ppaHtml, /data-ppa-scope="bestArch"/);
-  assert.match(ppaHtml, /data-ppa-scope="bestVendor"/);
-  assert.match(ppaHtml, /data-ppa-scope="all"/);
+  const siliconHtml = readDoc("silicon.html");
+  assert.match(siliconHtml, /id="bboxVerifierModal"/);
+  assert.match(siliconHtml, /id="bboxVerifierCanvas"/);
   assert.match(appJs, /function applyNodeQueryToDensity/);
   assert.match(appJs, /function applyNodeQueryToRanking/);
   assert.match(logicFoldingHtml, /data-lf-view="stack3d"/);
@@ -210,23 +260,31 @@ test("Die Shots has Kurnal-style vendor logo sidebar, PPA has SPEC 06/17/26 + no
   assert.match(appJs, /function drawLogicFoldingCompositeView/);
 });
 
-test("all 35 GPU and Silicon IP measurements cover GPU, AI/NPU, PCIe, Memory PHY, and D2D categories", () => {
+test("all 35 GPU and Silicon IP measurements have calibrated bounding boxes on existing local die shots", () => {
   const env = loadAppEnv();
   const ips = env.INSIGHTS_SILICON.siliconIp;
+  const shotSlugs = new Set(env.INSIGHTS_SILICON.dieshots.map((d) => d.slug));
   assert.equal(ips.length, 35);
   const cats = new Set(ips.map((i) => i.category));
   for (const required of ["gpu_unit", "ai_npu", "pcie_phy", "memory_phy", "d2d_phy"]) {
     assert.ok(cats.has(required), `missing silicon IP category ${required}`);
+  }
+  for (const ip of ips) {
+    assert.ok(shotSlugs.has(ip.die_shot_slug), `invalid IP die_shot_slug ${ip.die_shot_slug} for ${ip.id}`);
+    assert.ok(Array.isArray(ip.bboxes) && ip.bboxes.length >= 1, `missing bounding box for IP ${ip.id}`);
+    for (const b of ip.bboxes) {
+      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.01 && b.y + b.h <= 1.01, `out-of-bounds IP box for ${ip.id}`);
+    }
   }
   const hbm3 = ips.find((i) => i.id === "mem_gh100_hbm3");
   const ddr5 = ips.find((i) => i.id === "mem_genoa_ddr5");
   assert.ok(hbm3 && ddr5 && ddr5.normalized_metric / hbm3.normalized_metric > 9, "HBM3 should be ~10x denser per bit than DDR5");
 });
 
-test("all 5 bilingual technical articles have valid cover/figure images and EN/ZH content", () => {
+test("all 9 bilingual technical articles have valid cover/figure images and EN/ZH content", () => {
   const env = loadAppEnv();
   const articles = env.INSIGHTS_ARTICLES;
-  assert.equal(articles.length, 5);
+  assert.equal(articles.length, 9);
   for (const a of articles) {
     assert.ok(a.titleEn && a.titleZh && a.excerptEn && a.excerptZh);
     assert.ok(existsSync(new URL(a.coverImage, docsRoot)), `missing cover image: ${a.coverImage}`);

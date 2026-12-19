@@ -14,6 +14,14 @@ from batch3_audited_data import (
     EXISTING_PPA_SPEC_UPGRADES,
     NODE_META_MAP,
 )
+from batch4_audited_and_boxes import (
+    AMD_SOURCE_CLARIFICATIONS,
+    BATCH4_DIESHOTS,
+    BATCH4_REJECTED,
+    CPU_ARCH_BOXES,
+    SILICON_IP_BOXES,
+    classify_nm_tier,
+)
 
 ROOT = Path(r"D:\Project\Web\InsightsLake")
 IMG_DIR = ROOT / "docs" / "assets" / "img" / "dieshots"
@@ -58,6 +66,38 @@ for slug, item in batch3_by_slug.items():
     if src.exists():
         shutil.copy2(src, IMG_DIR / src.name)
 
+# Copy 40 visually-audited Batch 4 images (explicitly skipping 10 rejected files)
+batch4_manifest = json.loads((SCRATCH / "batch4_manifest.json").read_text(encoding="utf-8"))
+batch4_by_slug = {item["slug"]: item for item in batch4_manifest if item["slug"] not in BATCH4_REJECTED}
+for slug, item in batch4_by_slug.items():
+    src = Path(item["file"])
+    if src.exists():
+        shutil.copy2(src, IMG_DIR / src.name)
+
+def batch4_meta(slug):
+    s = batch4_by_slug[slug]
+    art = s["artist"]
+    low = art.lower()
+    if "kurnal" in low:
+        ag, art_clean, plat = "Kurnal", "Kurnal (Kurnal Insights)", "Kurnal Insights"
+    elif "mcmaster" in low or "siliconpr0n" in low:
+        ag, art_clean, plat = "Siliconpr0n (John McMaster)", "John McMaster (Siliconpr0n)", "Wikimedia Commons"
+    elif "zepto" in low or "svarichevsky" in low:
+        ag, art_clean, plat = "ZeptoBars", "Mikhail Svarichevsky (ZeptoBars)", "Wikimedia Commons"
+    elif "fritz" in low:
+        ag, art_clean, plat = "Fritzchens Fritz", "Fritzchens Fritz", "Wikimedia Commons"
+    elif "rautakorpi" in low:
+        ag, art_clean, plat = "Pauli Rautakorpi", "Pauli Rautakorpi", "Wikimedia Commons"
+    elif "epop" in low:
+        ag, art_clean, plat = "Epop", "Epop", "Wikimedia Commons"
+    elif "cole8888" in low or "cole l" in low:
+        ag, art_clean, plat = "cole8888", "cole8888", "Wikimedia Commons"
+    elif "der messer" in low or "amd_phenom" in low:
+        ag, art_clean, plat = "Wikimedia Commons", "AMD / Der Messer (Wikimedia Commons)", "Wikimedia Commons"
+    else:
+        ag, art_clean, plat = "Wikimedia Commons", art, "Wikimedia Commons"
+    return art_clean, ag, s["license"], plat, s["source_url"]
+
 def batch3_meta(slug):
     s = batch3_by_slug[slug]
     art = s["artist"]
@@ -92,6 +132,7 @@ def mk_shot(
         "category": category,
         "architecture": arch,
         "processNode": node,
+        "nmTier": classify_nm_tier(node),
         "year": year,
         "dieAreaMm2": area,
         "dieWidthMm": w,
@@ -386,7 +427,7 @@ a, l, p, u = orig_meta("samsung_qddr3_sdram")
 DIESHOTS.append(mk_shot(
     "samsung_qddr3_sdram", "samsung_qddr3_sdram.jpg",
     "Samsung High-Speed SRAM / DRAM Die (Decapped)", "三星高速存储芯片开盖实拍",
-    "Samsung", "classic", "Multi-Bank High-Speed Memory Array", "Mature CMOS", 2015,
+    "Samsung", "memory", "Multi-Bank High-Speed Memory Array", "Mature CMOS", 2015,
     36.0, 6.5, 5.5, 0.2, "Decapped Die Optical", "Samsung Memory", a, "Fritzchens Fritz", l, p, u,
     "Decapped memory die clearly exhibiting ultra-regular 8-bank capacitive memory mats and central sense-amplifier spines.",
     "开盖显微视角下高度规整的存储阵列与灵敏放大器走线。",
@@ -687,8 +728,18 @@ for row in kurnal_defs:
 
 for row in BATCH3_DIESHOTS:
     slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, sEn, sZh, feat = row
+    if slug == "kurnal_intel_edram_64mb":
+        cat = "memory"
     art, ag, lic, plat, surl = batch3_meta(slug)
     DIESHOTS.append(mk_shot(slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, art, ag, lic, plat, surl, sEn, sZh, [], feat))
+
+# --- 40 VISUALLY-AUDITED BATCH 4 SHOTS (8EE6, OLD XEON/CORE, AMD BULLDOZER/EXCAVATOR, MEMORY DIES) ---
+for row in BATCH4_DIESHOTS:
+    slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, sEn, sZh, feat = row
+    art, ag, lic, plat, surl = batch4_meta(slug)
+    DIESHOTS.append(mk_shot(slug, fn, name, nameZh, vend, cat, arch, node, yr, area, w, h, tr, stype, cg, art, ag, lic, plat, surl, sEn, sZh, [], feat))
+
+DIESHOT_BY_SLUG = {d["slug"]: d for d in DIESHOTS}
 
 # ==============================================================================
 # 2. EXPANDED 49-VARIANT CPU SINGLE-CORE PPA DATASET (ALL REAL BACKEND & CACHE CONFIGS)
@@ -1429,13 +1480,30 @@ for row in CPU_PPA:
     sram_den, proc_q = NODE_META_MAP.get(row["process_node"], (28.0, row["process_node"]))
     row["node_sram_density"] = sram_den
     row["process_link_query"] = proc_q
+    row["nm_tier"] = classify_nm_tier(row["process_node"])
     row.setdefault("spec2026_source", row["spec_source"])
+    # Attach default architecture bounding boxes & die shot
+    arch_default = CPU_ARCH_BOXES.get(row["arch_group"])
+    if arch_default:
+        row["die_shot_slug"] = arch_default[0]
+        row["bboxes"] = arch_default[1]
+    else:
+        raise ValueError(f"Missing CPU_ARCH_BOXES entry for arch_group: {row['arch_group']}")
+    # Apply explicit AMD CCD / Zen 4c / variant die shot & provenance clarifications
+    clar = AMD_SOURCE_CLARIFICATIONS.get(row["core_id"])
+    if clar:
+        for k, v in clar.items():
+            row[k] = v
+    assert row["die_shot_slug"] in DIESHOT_BY_SLUG, f"Unknown CPU die_shot_slug: {row['die_shot_slug']}"
 
-# Reuse the verified 35 GPU & Silicon IP rows from existing CSV
+# Reuse the verified 35 GPU & Silicon IP rows from existing CSV + attach calibrated bounding boxes
 old_ip_csv = DATA_DIR / "silicon_ip_gpu_v0_5_0.csv"
 SILICON_IP = []
 with open(old_ip_csv, encoding="utf-8") as f:
     for r in csv.DictReader(f):
+        box_cfg = SILICON_IP_BOXES.get(r["id"])
+        assert box_cfg is not None, f"Missing SILICON_IP_BOXES entry for {r['id']}"
+        assert box_cfg["die_shot_slug"] in DIESHOT_BY_SLUG, f"Unknown IP die_shot_slug: {box_cfg['die_shot_slug']}"
         SILICON_IP.append({
             "id": r["id"],
             "category": r["category"],
@@ -1444,6 +1512,7 @@ with open(old_ip_csv, encoding="utf-8") as f:
             "block": r["block"],
             "blockZh": r["blockZh"],
             "process_node": r["process_node"],
+            "nm_tier": classify_nm_tier(r["process_node"]),
             "area_mm2": float(r["area_mm2"]),
             "unit_metric": r["unit_metric"],
             "normalized_metric": float(r["normalized_metric"]),
@@ -1452,6 +1521,11 @@ with open(old_ip_csv, encoding="utf-8") as f:
             "source": r["source"],
             "notes_en": r["notes_en"],
             "notes_zh": r["notes_zh"],
+            "die_shot_slug": box_cfg["die_shot_slug"],
+            "is_exact_die": box_cfg["is_exact_die"],
+            "bboxes": box_cfg["bboxes"],
+            "verify_note_en": box_cfg["verify_note_en"],
+            "verify_note_zh": box_cfg["verify_note_zh"],
         })
 
 # Write CSV exports
@@ -1465,7 +1539,7 @@ def write_csv(path, rows, fieldnames):
 write_csv(
     DATA_DIR / "dieshots_v0_5_0.csv",
     DIESHOTS,
-    ["slug", "chipGroup", "name", "nameZh", "vendor", "category", "architecture", "processNode", "year",
+    ["slug", "chipGroup", "name", "nameZh", "vendor", "category", "architecture", "processNode", "nmTier", "year",
      "dieAreaMm2", "dieWidthMm", "dieHeightMm", "transistorsB", "shotType", "image", "artist", "artistGroup",
      "license", "sourcePlatform", "sourceUrl", "summaryEn", "summaryZh"],
 )
@@ -1475,19 +1549,25 @@ write_csv(
     DATA_DIR / "cpu_ppa_v0_5_0.csv",
     CPU_PPA,
     ["core_id", "vendor", "arch_group", "implementer", "microarch", "core_type", "reference_chip", "isa", "foundry",
-     "process_node", "node_logic_density", "node_sram_density", "process_link_query", "year", "clock_ghz",
+     "process_node", "nm_tier", "node_logic_density", "node_sram_density", "process_link_query", "year", "clock_ghz",
      "specint2017_1t", "specfp2017_1t", "spec2026_int", "spec2026_fp", "spec2006_int", "core_power_w",
      "area_only_l1_mm2", "area_with_l2_mm2", "area_with_l3_mm2", "cache_config", "is_best_for_arch", "is_best_for_vendor",
-     "area_source", "spec_source", "spec2026_source", "notes_en", "notes_zh"],
+     "die_shot_slug", "area_source", "spec_source", "spec2026_source", "notes_en", "notes_zh"],
 )
 
 bundle = {
-    "version": "v0.6.0",
+    "version": "v0.7.0",
     "dieshots": DIESHOTS,
     "cpuPpa": CPU_PPA,
     "siliconIp": SILICON_IP,
 }
 JS_OUT.write_text("window.INSIGHTS_SILICON = " + json.dumps(bundle, indent=2, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+# Sync updated CSVs to report/v5/ if present
+REPORT_V5 = ROOT / "report" / "v5"
+if REPORT_V5.exists():
+    shutil.copy2(DATA_DIR / "dieshots_v0_5_0.csv", REPORT_V5 / "dieshots_v0_5_0.csv")
+    shutil.copy2(DATA_DIR / "cpu_ppa_v0_5_0.csv", REPORT_V5 / "cpu_ppa_v0_5_0.csv")
 
 # Verify zero stray unused files in docs/assets/img/dieshots
 used_imgs = {Path(d["image"]).name for d in DIESHOTS}

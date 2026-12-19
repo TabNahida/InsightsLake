@@ -63,7 +63,7 @@
           <span class="eyebrow" data-i18n="silicon.eyebrow">GPU, PCIe, DDR & HBM SILICON SIZING</span>
           <h1 data-i18n="silicon.title">GPU Compute Units & High-Speed Silicon IP Measurements</h1>
           <p data-i18n="silicon.lead">
-            35 measured die blocks comparing GPU compute tiles (SM/WGP/Xe2/AGX), AI NPUs, PCIe 4.0/5.0 SerDes, DDR4/DDR5/LPDDR/GDDR/HBM3 PHYs, and D2D interconnects.
+            35 measured die blocks comparing GPU compute tiles (SM/WGP/Xe2/AGX), AI NPUs, PCIe 4.0/5.0 SerDes, DDR4/DDR5/LPDDR/GDDR/HBM3 PHYs, and D2D interconnects. Click Verify Box on any IP block or chart bar to inspect its calibrated bounding box directly over the real die shot and re-measure with the mm2 ruler.
           </p>
         </div>
         <div class="btn-group">
@@ -130,7 +130,8 @@
                 <th class="numeric">Area (mm2)</th>
                 <th class="numeric">Normalized Metric</th>
                 <th>Scale / Bandwidth</th>
-                <th>Engineering Notes & Source</th>
+                <th>Verify Box</th>
+                <th>Engineering Notes &amp; Source</th>
               </tr>
             </thead>
             <tbody id="siliconTableBody"></tbody>
@@ -138,6 +139,44 @@
         </div>
       </section>
     </main>
+
+    <div class="modal-backdrop" id="bboxVerifierModal" role="dialog" aria-modal="true" aria-labelledby="bboxVerifierTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="bboxVerifierTitle">Silicon IP Bounding-Box Verification</h2>
+          <button type="button" class="btn btn-sm" data-bbox-close data-i18n="common.close">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="inspector-grid">
+            <div>
+              <div class="inspector-toolbar">
+                <div class="segmented" role="group" aria-label="Verifier mode">
+                  <button type="button" class="active" data-bbox-mode="measure" data-i18n="dieshots.modeMeasure">Measure mm2</button>
+                  <button type="button" data-bbox-mode="pan" data-i18n="dieshots.modePan">Pan View</button>
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-sm" id="bboxZoomOut">-</button>
+                  <span class="badge" id="bboxZoomLabel">1.0x</span>
+                  <button type="button" class="btn btn-sm" id="bboxZoomIn">+</button>
+                  <button type="button" class="btn btn-sm" id="bboxZoomReset">Reset</button>
+                </div>
+                <label class="checkbox-row" style="padding-top: 0">
+                  <input id="bboxOverlayToggle" type="checkbox" checked />
+                  <span data-i18n="bbox.showBoxes">Reference Boxes</span>
+                </label>
+              </div>
+              <div class="inspector-canvas-wrap">
+                <canvas id="bboxVerifierCanvas" width="900" height="600"></canvas>
+              </div>
+              <div class="ruler-readout" id="bboxRulerReadout">
+                Drag any rectangle on the die shot to independently verify mm2 area.
+              </div>
+            </div>
+            <aside id="bboxVerifierSidebar"></aside>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="footer-inner">

@@ -35,8 +35,77 @@
     XPENG: "#38bdf8",
     Rockchip: "#22c55e",
     Xilinx: "#ec4899",
+    Micron: "#0ea5e9",
+    Sanyo: "#f43f5e",
+    Cypress: "#22d3ee",
     "UCIe Consortium": "#2dd4bf",
   };
+
+  /* Standardized nm-tier grouping metadata (familiar node generations) */
+  const NM_TIERS = [
+    {
+      key: "2nm",
+      labelEn: "2nm",
+      labelZh: "2nm 级",
+      tipEn: "2nm class: TSMC N2/N2P/A16, Samsung SF2, Intel 18A/14A",
+      tipZh: "2nm 级节点：TSMC N2/N2P、Samsung SF2、Intel 18A",
+    },
+    {
+      key: "3nm",
+      labelEn: "3nm",
+      labelZh: "3nm 级",
+      tipEn: "3nm class: TSMC N3P/N3E/N3B, Samsung SF3/3GAE",
+      tipZh: "3nm 级节点：TSMC N3P/N3E/N3B、Samsung SF3",
+    },
+    {
+      key: "4/5nm",
+      labelEn: "4/5nm",
+      labelZh: "4/5nm 级",
+      tipEn: "4/5nm class: TSMC N4P/N4/4N/N5, Intel 4/3, Samsung SF4/5LPE",
+      tipZh: "4/5nm 级节点：TSMC N4P/N4/4N/N5、Intel 4/3、Samsung SF4",
+    },
+    {
+      key: "7nm",
+      labelEn: "7nm",
+      labelZh: "7nm 级",
+      tipEn: "7nm class: Intel 7/10nm, TSMC N7/N6, SMIC N+1/N+2/N+3, Samsung 7LPP/8N",
+      tipZh: "7nm 级节点：Intel 7/10nm、TSMC N7/N6、SMIC N+2/N+3、Samsung 8N",
+    },
+    {
+      key: "12/14nm",
+      labelEn: "12/14nm",
+      labelZh: "12/14nm 级",
+      tipEn: "12/14nm class: Intel 14nm/+/++, GF 14LPP/12LP, TSMC 16FF/12FFN",
+      tipZh: "12/14nm 级节点：Intel 14nm 系列、GF 14LPP/12LP、TSMC 16FF/12FFN",
+    },
+    {
+      key: "22-32nm",
+      labelEn: "22-32nm",
+      labelZh: "22-32nm",
+      tipEn: "22-32nm class: Intel 22nm/32nm, GF 28/32nm SOI, TSMC 20/28nm, 20nm DRAM",
+      tipZh: "22-32nm 节点：Intel 22/32nm、GF 28/32nm、TSMC 20/28nm、20nm DRAM",
+    },
+    {
+      key: "classic",
+      labelEn: "Classic",
+      labelZh: "经典 45nm+",
+      tipEn: "Classic silicon: 45nm down to 5um historic CPUs, GPUs & DRAM",
+      tipZh: "经典制程：45nm 至 5um 历史 CPU/GPU/DRAM 硅片",
+    },
+  ];
+
+  function foundryBucket(foundryStr) {
+    const s = String(foundryStr || "").toLowerCase();
+    if (s.includes("tsmc")) return "TSMC";
+    if (s.includes("intel")) return "Intel Foundry";
+    if (s.includes("samsung")) return "Samsung Foundry";
+    return "SMIC / Mature";
+  }
+
+  function toggleSetValue(setObj, val) {
+    if (setObj.has(val)) setObj.delete(val);
+    else setObj.add(val);
+  }
 
   /* Crisp geometric SVG vendor logo marks for Kurnal-style sidebar & PPA filter pills */
   const VENDOR_LOGOS = {
@@ -56,6 +125,7 @@
     Tesla: '<svg viewBox="0 0 24 20" fill="currentColor"><path d="M3.5 5.2c3-1.2 14-1.2 17 0l-1 1.9c-2.5-.8-4.5-.9-5.8-.9L12 17.5 10.3 6.2c-1.3 0-3.3.1-5.8.9l-1-1.9zM4.2 3.4c4.2-1.1 11.4-1.1 15.6 0l-.5 1c-3.8-.9-10.8-.9-14.6 0l-.5-1z"/></svg>',
     Ampere: '<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5L12 3.5l7 13"/><path d="M8 12.2h8"/></svg>',
     Xilinx: '<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 4l14 12M19 4L5 16"/><path d="M12 4v12" stroke-width="1.2" opacity="0.55"/></svg>',
+    Micron: '<svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="13" cy="10" rx="10.5" ry="5.5" transform="rotate(-14 13 10)" opacity="0.55"/><path d="M6.5 14.5V6l4.2 5.2L15 6v8.5"/></svg>',
   };
 
   function getVendorLogoHtml(vendor) {
@@ -82,10 +152,12 @@
   };
 
   /* =========================================================================
-   * 1. MULTI-SOURCE DIE SHOT GALLERY WITH KURNAL-STYLE VENDOR LOGO SIDEBAR
+   * 1. MULTI-SOURCE DIE SHOT GALLERY WITH COMPACT MULTI-SELECT VENDOR SIDEBAR
    * ========================================================================= */
   const dieState = {
-    vendor: "__all",
+    vendors: new Set(),
+    nmTiers: new Set(),
+    moreVendorsOpen: false,
     category: "__all",
     artist: "__all",
     search: "",
@@ -109,6 +181,8 @@
 
     const sidebarEl = document.getElementById("dieVendorSidebar");
     const totalBadgeEl = document.getElementById("vendorTotalBadge");
+    const resetVendBtn = document.getElementById("dieVendorReset");
+    const nmStripEl = document.getElementById("dieNmTierChips");
     const catSel = document.getElementById("dieCategoryFilter");
     const artistSel = document.getElementById("dieArtistFilter");
     const searchInput = document.getElementById("dieSearchInput");
@@ -118,53 +192,122 @@
       acc[d.vendor] = (acc[d.vendor] || 0) + 1;
       return acc;
     }, {});
-    // Sort vendors by total die shot count descending, then alphabetically
     const vendors = Object.keys(totalByVendor).sort((a, b) => totalByVendor[b] - totalByVendor[a] || a.localeCompare(b));
+    const majorVendors = vendors.filter((v) => totalByVendor[v] >= 2);
+    const minorVendors = vendors.filter((v) => totalByVendor[v] < 2);
     const artists = [...new Set(allShots.map((d) => d.artistGroup || d.artist))].sort();
 
     if (totalBadgeEl) totalBadgeEl.textContent = String(allShots.length);
 
-    const matchesNonVendorFilters = (d) => {
+    const matchesCommonFilters = (d, opts = {}) => {
+      if (!opts.skipVendor && dieState.vendors.size > 0 && !dieState.vendors.has(d.vendor)) return false;
+      if (!opts.skipTier && dieState.nmTiers.size > 0 && !dieState.nmTiers.has(d.nmTier || "classic")) return false;
       if (dieState.category !== "__all" && d.category !== dieState.category) return false;
       if (dieState.artist !== "__all" && (d.artistGroup || d.artist) !== dieState.artist) return false;
       if (dieState.search) {
-        const hay = `${d.name} ${d.nameZh} ${d.vendor} ${d.architecture} ${d.processNode} ${d.artist} ${d.chipGroup || ""} ${d.summaryEn} ${d.summaryZh}`.toLowerCase();
+        const hay = `${d.name} ${d.nameZh} ${d.vendor} ${d.architecture} ${d.processNode} ${d.nmTier || ""} ${d.artist} ${d.chipGroup || ""} ${d.summaryEn} ${d.summaryZh}`.toLowerCase();
         if (!hay.includes(dieState.search)) return false;
       }
       return true;
     };
 
+    const renderVendorRow = (key, label, count, active) => {
+      const empty = key !== "__all" && count === 0;
+      return `
+        <button type="button" class="vendor-nav-item${active ? " active" : ""}${empty ? " empty-vendor" : ""}" data-die-vendor="${esc(key)}" aria-pressed="${active ? "true" : "false"}">
+          ${getVendorLogoHtml(key)}
+          <span class="vendor-nav-name">${esc(label)}</span>
+          <span class="vendor-nav-count">${count}</span>
+        </button>
+      `;
+    };
+
     const renderVendorSidebar = () => {
       if (!sidebarEl) return;
       const zh = isZh();
-      const baseFiltered = allShots.filter(matchesNonVendorFilters);
+      const baseFiltered = allShots.filter((d) => matchesCommonFilters(d, { skipVendor: true }));
       const filteredCounts = baseFiltered.reduce((acc, d) => {
         acc[d.vendor] = (acc[d.vendor] || 0) + 1;
         return acc;
       }, {});
 
-      const items = [
-        { key: "__all", label: zh ? "全部厂商" : "All Vendors", count: baseFiltered.length },
-        ...vendors.map((v) => ({ key: v, label: v, count: filteredCounts[v] || 0 })),
-      ];
+      const allSelected = dieState.vendors.size === 0;
+      if (resetVendBtn) {
+        resetVendBtn.style.display = allSelected ? "none" : "inline-block";
+      }
+      if (totalBadgeEl) {
+        totalBadgeEl.textContent = allSelected ? String(baseFiltered.length) : `${dieState.vendors.size} sel`;
+      }
 
-      sidebarEl.innerHTML = items
-        .map((it) => {
-          const active = dieState.vendor === it.key;
-          const empty = it.key !== "__all" && it.count === 0;
-          return `
-            <button type="button" class="vendor-nav-item${active ? " active" : ""}${empty ? " empty-vendor" : ""}" data-die-vendor="${esc(it.key)}" role="tab" aria-selected="${active ? "true" : "false"}">
-              ${getVendorLogoHtml(it.key)}
-              <span class="vendor-nav-name">${esc(it.label)}</span>
-              <span class="vendor-nav-count">${it.count}</span>
-            </button>
-          `;
-        })
-        .join("");
+      const activeMinorCount = minorVendors.filter((v) => dieState.vendors.has(v)).length;
+      const majorHtml = [
+        renderVendorRow("__all", zh ? "全部厂商" : "All Vendors", baseFiltered.length, allSelected),
+        ...majorVendors.map((v) => renderVendorRow(v, v, filteredCounts[v] || 0, dieState.vendors.has(v))),
+      ].join("");
+
+      const minorHtml = minorVendors.length
+        ? `
+          <button type="button" class="vendor-more-toggle" id="dieMoreVendorsBtn" aria-expanded="${dieState.moreVendorsOpen ? "true" : "false"}">
+            <span>${zh ? `更多单芯厂商 (+${minorVendors.length})` : `More Vendors (+${minorVendors.length})`}${activeMinorCount ? ` [${activeMinorCount}]` : ""}</span>
+            <span>${dieState.moreVendorsOpen ? "▲" : "▼"}</span>
+          </button>
+          <div class="vendor-more-drawer${dieState.moreVendorsOpen ? " open" : ""}" id="dieMoreVendorsDrawer">
+            ${minorVendors.map((v) => renderVendorRow(v, v, filteredCounts[v] || 0, dieState.vendors.has(v))).join("")}
+          </div>
+        `
+        : "";
+
+      sidebarEl.innerHTML = majorHtml + minorHtml;
 
       sidebarEl.querySelectorAll("[data-die-vendor]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          dieState.vendor = btn.dataset.dieVendor;
+          const key = btn.dataset.dieVendor;
+          if (key === "__all") {
+            dieState.vendors.clear();
+          } else {
+            toggleSetValue(dieState.vendors, key);
+          }
+          renderVendorSidebar();
+          renderNmTierStrip();
+          renderGallery();
+        });
+      });
+
+      document.getElementById("dieMoreVendorsBtn")?.addEventListener("click", () => {
+        dieState.moreVendorsOpen = !dieState.moreVendorsOpen;
+        renderVendorSidebar();
+      });
+    };
+
+    const renderNmTierStrip = () => {
+      if (!nmStripEl) return;
+      const zh = isZh();
+      const baseFiltered = allShots.filter((d) => matchesCommonFilters(d, { skipTier: true }));
+      const counts = baseFiltered.reduce((acc, d) => {
+        const t = d.nmTier || "classic";
+        acc[t] = (acc[t] || 0) + 1;
+        return acc;
+      }, {});
+      const allActive = dieState.nmTiers.size === 0;
+      const html = [
+        `<button type="button" class="filter-chip${allActive ? " active" : ""}" data-die-tier="__all">${zh ? "全部节点" : "All"} <span class="chip-cnt">${baseFiltered.length}</span></button>`,
+        ...NM_TIERS.map((t) => {
+          const cnt = counts[t.key] || 0;
+          const active = dieState.nmTiers.has(t.key);
+          return `<button type="button" class="filter-chip${active ? " active" : ""}" data-die-tier="${t.key}" title="${esc(zh ? t.tipZh : t.tipEn)}">${esc(zh ? t.labelZh : t.labelEn)} <span class="chip-cnt">${cnt}</span></button>`;
+        }),
+      ].join("");
+      nmStripEl.innerHTML = html;
+
+      nmStripEl.querySelectorAll("[data-die-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.dieTier;
+          if (key === "__all") {
+            dieState.nmTiers.clear();
+          } else {
+            toggleSetValue(dieState.nmTiers, key);
+          }
+          renderNmTierStrip();
           renderVendorSidebar();
           renderGallery();
         });
@@ -180,6 +323,7 @@
           ["cpu", zh ? "CPU / 移动 SoC" : "CPU & SoC"],
           ["gpu", zh ? "独立 GPU / AI 芯片" : "GPU & AI Accelerators"],
           ["apu", zh ? "主机 / 掌机 APU" : "Console & Handheld APU"],
+          ["memory", zh ? "内存 / DRAM / HMC / SRAM 芯片" : "Memory / DRAM / HMC / SRAM"],
           ["io", zh ? "I/O Die 与封装瓦片" : "I/O Die & Tiles"],
           ["classic", zh ? "经典架构 / 微控制器" : "Historic & MCU Silicon"],
         ];
@@ -195,7 +339,7 @@
         artistSel.value = cur;
       }
       if (searchInput) {
-        searchInput.placeholder = zh ? "搜索芯片、工艺、架构或摄影师..." : "Search chip, process, arch, artist...";
+        searchInput.placeholder = zh ? "搜索芯片、工艺、架构、内存或摄影师..." : "Search chip, process, arch, memory, artist...";
       }
     };
 
@@ -206,21 +350,21 @@
         return acc;
       }, {});
 
-      const shots = allShots.filter((d) => {
-        if (dieState.vendor !== "__all" && d.vendor !== dieState.vendor) return false;
-        return matchesNonVendorFilters(d);
-      });
+      const shots = allShots.filter((d) => matchesCommonFilters(d));
 
       const countEl = document.getElementById("dieshotCount");
       if (countEl) {
-        const vendorPrefix = dieState.vendor === "__all" ? "" : `${dieState.vendor} | `;
+        const parts = [];
+        if (dieState.vendors.size > 0) parts.push([...dieState.vendors].join(" + "));
+        if (dieState.nmTiers.size > 0) parts.push([...dieState.nmTiers].join(" + "));
+        const prefix = parts.length ? `${parts.join(" | ")} | ` : "";
         countEl.textContent = zh
-          ? `${vendorPrefix}显示 ${shots.length} / 共 ${allShots.length} 张经人工审核实拍 Die Shot`
-          : `${vendorPrefix}Showing ${shots.length} of ${allShots.length} visually audited die shots`;
+          ? `${prefix}显示 ${shots.length} / 共 ${allShots.length} 张人工审核实拍 Die Shot`
+          : `${prefix}Showing ${shots.length} of ${allShots.length} visually audited die shots`;
       }
 
       if (!shots.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${zh ? "没有匹配的 Die Shot，可点击左侧“全部厂商”重置筛选" : "No matching die shots. Select All Vendors on the left to reset."}</div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${zh ? "没有匹配的 Die Shot，可点击“全部厂商 / 全部节点”重置筛选" : "No matching die shots. Click All Vendors / All Tiers to reset."}</div>`;
         return;
       }
 
@@ -273,30 +417,42 @@
       });
     };
 
+    resetVendBtn?.addEventListener("click", () => {
+      dieState.vendors.clear();
+      renderVendorSidebar();
+      renderNmTierStrip();
+      renderGallery();
+    });
+
     catSel?.addEventListener("change", () => {
       dieState.category = catSel.value;
       renderVendorSidebar();
+      renderNmTierStrip();
       renderGallery();
     });
     artistSel?.addEventListener("change", () => {
       dieState.artist = artistSel.value;
       renderVendorSidebar();
+      renderNmTierStrip();
       renderGallery();
     });
     searchInput?.addEventListener("input", () => {
       dieState.search = searchInput.value.trim().toLowerCase();
       renderVendorSidebar();
+      renderNmTierStrip();
       renderGallery();
     });
 
     setupDieInspectorControls();
     fillDieFilters();
     renderVendorSidebar();
+    renderNmTierStrip();
     renderGallery();
 
     window.addEventListener("insightslake:langchange", () => {
       fillDieFilters();
       renderVendorSidebar();
+      renderNmTierStrip();
       renderGallery();
       if (dieState.activeShot) {
         renderInspectorSidebar(dieState.activeShot);
@@ -640,6 +796,367 @@
   }
 
   /* =========================================================================
+   * 1B. SHARED INTERACTIVE BOUNDING-BOX VERIFICATION MODAL (SILICON IP + CPU PPA)
+   * ========================================================================= */
+  const bboxState = {
+    initialized: false,
+    payload: null,
+    shot: null,
+    img: null,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    mode: "measure",
+    showBoxes: true,
+    dragging: false,
+    dragStart: null,
+    measureRect: null,
+    panStart: null,
+    lastDrawBox: null,
+  };
+
+  function setupBboxVerifierControls() {
+    if (bboxState.initialized) return;
+    const modal = document.getElementById("bboxVerifierModal");
+    const canvas = document.getElementById("bboxVerifierCanvas");
+    if (!modal || !canvas) return;
+    bboxState.initialized = true;
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal || e.target.closest("[data-bbox-close]")) {
+        modal.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        modal.classList.remove("open");
+      }
+    });
+
+    document.getElementById("bboxZoomIn")?.addEventListener("click", () => {
+      bboxState.zoom = clamp(bboxState.zoom * 1.35, 1, 5);
+      drawBboxCanvas();
+    });
+    document.getElementById("bboxZoomOut")?.addEventListener("click", () => {
+      bboxState.zoom = clamp(bboxState.zoom / 1.35, 1, 5);
+      if (bboxState.zoom <= 1.01) {
+        bboxState.panX = 0;
+        bboxState.panY = 0;
+      }
+      drawBboxCanvas();
+    });
+    document.getElementById("bboxZoomReset")?.addEventListener("click", () => {
+      bboxState.zoom = 1;
+      bboxState.panX = 0;
+      bboxState.panY = 0;
+      bboxState.measureRect = null;
+      updateBboxRulerReadout();
+      drawBboxCanvas();
+    });
+
+    const overlayToggle = document.getElementById("bboxOverlayToggle");
+    overlayToggle?.addEventListener("change", () => {
+      bboxState.showBoxes = overlayToggle.checked;
+      drawBboxCanvas();
+    });
+
+    document.querySelectorAll("[data-bbox-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bboxState.mode = btn.dataset.bboxMode;
+        document.querySelectorAll("[data-bbox-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        canvas.style.cursor = bboxState.mode === "pan" ? "grab" : "crosshair";
+      });
+    });
+
+    const pointerToNorm = (evt) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = ((evt.clientX - rect.left) / rect.width) * canvas.width;
+      const cy = ((evt.clientY - rect.top) / rect.height) * canvas.height;
+      const box = bboxState.lastDrawBox;
+      if (!box) return null;
+      return {
+        nx: clamp((cx - box.dx) / box.dw, 0, 1),
+        ny: clamp((cy - box.dy) / box.dh, 0, 1),
+      };
+    };
+
+    canvas.addEventListener("pointerdown", (evt) => {
+      const pt = pointerToNorm(evt);
+      if (!pt) return;
+      canvas.setPointerCapture(evt.pointerId);
+      bboxState.dragging = true;
+      if (bboxState.mode === "pan") {
+        bboxState.panStart = { x: evt.clientX, y: evt.clientY, ox: bboxState.panX, oy: bboxState.panY };
+        canvas.style.cursor = "grabbing";
+      } else {
+        bboxState.dragStart = pt;
+        bboxState.measureRect = { x1: pt.nx, y1: pt.ny, x2: pt.nx, y2: pt.ny };
+        drawBboxCanvas();
+      }
+    });
+
+    canvas.addEventListener("pointermove", (evt) => {
+      if (!bboxState.dragging) return;
+      if (bboxState.mode === "pan" && bboxState.panStart) {
+        const rect = canvas.getBoundingClientRect();
+        const scale = canvas.width / Math.max(1, rect.width);
+        bboxState.panX = bboxState.panStart.ox + (evt.clientX - bboxState.panStart.x) * scale;
+        bboxState.panY = bboxState.panStart.oy + (evt.clientY - bboxState.panStart.y) * scale;
+        drawBboxCanvas();
+      } else if (bboxState.dragStart) {
+        const pt = pointerToNorm(evt);
+        if (!pt) return;
+        bboxState.measureRect = {
+          x1: Math.min(bboxState.dragStart.nx, pt.nx),
+          y1: Math.min(bboxState.dragStart.ny, pt.ny),
+          x2: Math.max(bboxState.dragStart.nx, pt.nx),
+          y2: Math.max(bboxState.dragStart.ny, pt.ny),
+        };
+        updateBboxRulerReadout();
+        drawBboxCanvas();
+      }
+    });
+
+    const endDrag = () => {
+      bboxState.dragging = false;
+      if (bboxState.mode === "pan") canvas.style.cursor = "grab";
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    canvas.addEventListener(
+      "wheel",
+      (evt) => {
+        evt.preventDefault();
+        const factor = evt.deltaY < 0 ? 1.15 : 1 / 1.15;
+        bboxState.zoom = clamp(bboxState.zoom * factor, 1, 5);
+        if (bboxState.zoom <= 1.01) {
+          bboxState.panX = 0;
+          bboxState.panY = 0;
+        }
+        drawBboxCanvas();
+      },
+      { passive: false },
+    );
+
+    window.addEventListener("insightslake:langchange", () => {
+      if (modal.classList.contains("open") && bboxState.payload) {
+        renderBboxSidebar();
+        updateBboxRulerReadout();
+        drawBboxCanvas();
+      }
+    });
+  }
+
+  function openBboxVerifier(payload) {
+    setupBboxVerifierControls();
+    const modal = document.getElementById("bboxVerifierModal");
+    const shot = window.INSIGHTS_SILICON?.dieshots?.find((d) => d.slug === payload.dieShotSlug);
+    if (!modal || !shot) return;
+
+    bboxState.payload = payload;
+    bboxState.shot = shot;
+    bboxState.zoom = 1;
+    bboxState.panX = 0;
+    bboxState.panY = 0;
+    bboxState.measureRect = null;
+    bboxState.showBoxes = true;
+    const toggle = document.getElementById("bboxOverlayToggle");
+    if (toggle) toggle.checked = true;
+
+    renderBboxSidebar();
+    updateBboxRulerReadout();
+    modal.classList.add("open");
+
+    const img = new Image();
+    img.onload = () => {
+      bboxState.img = img;
+      drawBboxCanvas();
+    };
+    img.src = shot.image;
+  }
+
+  function updateBboxRulerReadout() {
+    const out = document.getElementById("bboxRulerReadout");
+    if (!out || !bboxState.shot) return;
+    const zh = isZh();
+    const shot = bboxState.shot;
+    const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm) && Number.isFinite(shot.dieAreaMm2);
+
+    if (!bboxState.measureRect) {
+      out.textContent = hasCal
+        ? zh
+          ? `标尺已就绪 (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm = ${fmt(shot.dieAreaMm2, 1)} mm2)：可直接在图上按住拖选任意框自行复测 mm2 面积。`
+          : `Calibrated (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm = ${fmt(shot.dieAreaMm2, 1)} mm2): drag your own rectangle anywhere on the die shot to independently re-measure mm2.`
+        : zh
+          ? "可在图上拖选任意矩形查看占比 (%)。"
+          : "Drag any rectangle on the die shot to inspect area share (%).";
+      return;
+    }
+
+    const r = bboxState.measureRect;
+    const fracW = Math.max(0, r.x2 - r.x1);
+    const fracH = Math.max(0, r.y2 - r.y1);
+    if (hasCal) {
+      const wMm = fracW * shot.dieWidthMm;
+      const hMm = fracH * shot.dieHeightMm;
+      const areaMm2 = wMm * hMm;
+      const diePct = (areaMm2 / shot.dieAreaMm2) * 100;
+      out.textContent = zh
+        ? `自定义复测选区：${fmt(wMm, 2)} mm x ${fmt(hMm, 2)} mm = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%）`
+        : `Custom re-measure: ${fmt(wMm, 2)} mm x ${fmt(hMm, 2)} mm = ${fmt(areaMm2, 2)} mm2 (${fmt(diePct, 1)}% of die)`;
+    } else {
+      out.textContent = zh
+        ? `选区占比：宽 ${fmt(fracW * 100, 1)}% x 高 ${fmt(fracH * 100, 1)}% = ${fmt(fracW * fracH * 100, 1)}%`
+        : `Selection share: ${fmt(fracW * 100, 1)}% W x ${fmt(fracH * 100, 1)}% H = ${fmt(fracW * fracH * 100, 1)}%`;
+    }
+  }
+
+  function renderBboxSidebar() {
+    const zh = isZh();
+    const p = bboxState.payload;
+    const shot = bboxState.shot;
+    if (!p || !shot) return;
+
+    const titleEl = document.getElementById("bboxVerifierTitle");
+    const sideEl = document.getElementById("bboxVerifierSidebar");
+    if (titleEl) titleEl.textContent = zh ? p.titleZh : p.titleEn;
+    if (!sideEl) return;
+
+    const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm);
+    const statusBadge = p.isExactDie
+      ? `<div class="bbox-status-badge bbox-status-exact">${zh ? "本芯片实拍直接框选核验" : "Exact Die Measurement Box"}</div>`
+      : `<div class="bbox-status-badge bbox-status-ref">${zh ? "同系参考芯片等效结构框选" : "Reference Sibling Die Illustration"}</div>`;
+
+    const specRowsHtml = (p.specs || [])
+      .map((s) => `<div class="spec-item"><span>${esc(zh ? s.labelZh : s.labelEn)}</span><strong>${s.rawHtml ? s.val : esc(s.val)}</strong></div>`)
+      .join("");
+
+    let totalBoxMm2 = 0;
+    const boxesHtml = (p.bboxes || [])
+      .map((b) => {
+        const boxMm2 = hasCal ? b.w * shot.dieWidthMm * b.h * shot.dieHeightMm : null;
+        if (boxMm2 !== null) totalBoxMm2 += boxMm2;
+        const boxDimTxt =
+          boxMm2 !== null
+            ? `${fmt(b.w * shot.dieWidthMm, 2)}x${fmt(b.h * shot.dieHeightMm, 2)}mm (~${fmt(boxMm2, 2)} mm2)`
+            : `${fmt(b.w * b.h * 100, 1)}%`;
+        return `
+          <div class="bbox-legend-row">
+            <span style="display:flex;align-items:center;gap:7px">
+              <span class="swatch" style="background:${esc(b.color || "#2dd4bf")};flex-shrink:0"></span>
+              <span>${esc(zh ? b.labelZh || b.label : b.label)}</span>
+            </span>
+            <strong class="mono" style="font-size:11px;white-space:nowrap">${esc(boxDimTxt)}</strong>
+          </div>
+        `;
+      })
+      .join("");
+
+    const multiSumNote =
+      p.kind === "ip" && (p.bboxes || []).length > 1 && hasCal
+        ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:8px" class="mono">${zh ? `合计框选总面积：~${fmt(totalBoxMm2, 2)} mm2 vs 表称 ${fmt(p.statedAreaMm2, 2)} mm2` : `Sum of drawn strips: ~${fmt(totalBoxMm2, 2)} mm2 vs stated ${fmt(p.statedAreaMm2, 2)} mm2`}</div>`
+        : "";
+
+    sideEl.innerHTML = `
+      ${statusBadge}
+      <div class="spec-list">${specRowsHtml}</div>
+      <h4 style="margin:10px 0 6px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">${zh ? "图中标注框明细" : "Calibrated Boxes Shown on Die"}</h4>
+      <div class="bbox-legend-list">${boxesHtml}</div>
+      ${multiSumNote}
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">${esc(zh ? p.noteZh : p.noteEn)}</p>
+      ${p.sourceText ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:10px"><strong>${zh ? "面积/数据来源：" : "Area / Provenance: "}</strong>${esc(p.sourceText)}</div>` : ""}
+      <div class="attribution-box">
+        <div style="font-weight:600;color:var(--text);margin-bottom:4px">${zh ? "核验底图与原始出处" : "Verification Die Shot & Credit"}</div>
+        <div>${zh ? "底图芯片：" : "Die Shot: "}<strong>${esc(zh ? shot.nameZh : shot.name)}</strong> (${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"})</div>
+        <div>${zh ? "摄影师：" : "Creator: "}<strong>${esc(shot.artist)}</strong> (${esc(shot.license)})</div>
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+          <a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>
+          <a class="btn btn-sm" href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${zh ? "原始图源" : "Original Source"}</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function drawBboxCanvas() {
+    const canvas = document.getElementById("bboxVerifierCanvas");
+    if (!canvas || !bboxState.img || !bboxState.shot || !bboxState.payload) return;
+    const ctx = canvas.getContext("2d");
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const img = bboxState.img;
+
+    ctx.fillStyle = "#060a0f";
+    ctx.fillRect(0, 0, cw, ch);
+
+    const baseScale = Math.min((cw - 24) / img.naturalWidth, (ch - 24) / img.naturalHeight);
+    const scale = baseScale * bboxState.zoom;
+    const dw = img.naturalWidth * scale;
+    const dh = img.naturalHeight * scale;
+    const dx = (cw - dw) / 2 + bboxState.panX;
+    const dy = (ch - dh) / 2 + bboxState.panY;
+    bboxState.lastDrawBox = { dx, dy, dw, dh };
+
+    ctx.drawImage(img, dx, dy, dw, dh);
+
+    if (bboxState.showBoxes && Array.isArray(bboxState.payload.bboxes)) {
+      const zh = isZh();
+      // Draw outer boxes first so inner nested CPU rings stay crisp on top
+      const boxes = [...bboxState.payload.bboxes].reverse();
+      boxes.forEach((b) => {
+        const rx = dx + b.x * dw;
+        const ry = dy + b.y * dh;
+        const rw = b.w * dw;
+        const rh = b.h * dh;
+        const color = b.color || "#2dd4bf";
+
+        ctx.save();
+        ctx.fillStyle = `${color}2b`;
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeStyle = "#060a0f";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.6;
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        const lbl = zh ? b.labelZh || b.label : b.label;
+        ctx.font = "700 11.5px 'Plus Jakarta Sans', sans-serif";
+        const tw = ctx.measureText(lbl).width + 12;
+        const lx = clamp(rx, 6, cw - tw - 6);
+        const ly = ry > 26 ? ry - 22 : ry + 4;
+        ctx.fillStyle = "rgba(6, 10, 15, 0.88)";
+        ctx.fillRect(lx, ly, tw, 20);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(lx, ly, tw, 20);
+        ctx.fillStyle = "#f1f5f9";
+        ctx.fillText(lbl, lx + 6, ly + 14);
+        ctx.restore();
+      });
+    }
+
+    if (bboxState.measureRect) {
+      const r = bboxState.measureRect;
+      const rx = dx + r.x1 * dw;
+      const ry = dy + r.y1 * dh;
+      const rw = (r.x2 - r.x1) * dw;
+      const rh = (r.y2 - r.y1) * dh;
+      ctx.save();
+      ctx.fillStyle = "rgba(34, 211, 238, 0.22)";
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(rx, ry, rw, rh);
+      ctx.restore();
+    }
+
+    const zoomBadge = document.getElementById("bboxZoomLabel");
+    if (zoomBadge) zoomBadge.textContent = `${fmt(bboxState.zoom, 1)}x`;
+  }
+
+  /* =========================================================================
    * 2. CPU SINGLE-CORE AREA & MULTI-SPEC (2006/2017/2026) PPA LAB
    *    - Process Node Filter + Click-to-Density Jump Links
    *    - Dual Logic+SRAM Composite Iso-Node Scaling + Iso-Node PPA Balancing
@@ -661,9 +1178,11 @@
     targetNodeKey: "TSMC N3E",
     metric: "int", // "int" | "fp" | "ipc"
     chartMode: "areaVsPerf",
-    vendor: "__all",
-    processNode: "__all",
-    coreType: "__all",
+    vendors: new Set(),
+    nmTiers: new Set(),
+    exactNodes: new Set(),
+    foundries: new Set(),
+    coreTypes: new Set(),
     sortKey: "perfPerMm2",
     sortAsc: false,
     plottedPoints: [],
@@ -702,8 +1221,14 @@
       microarch: rawCore.microarch,
       coreType: rawCore.core_type || rawCore.coreType,
       referenceChip: rawCore.reference_chip || rawCore.referenceChip,
+      foundry: rawCore.foundry || "",
+      foundryGroup: foundryBucket(rawCore.foundry),
       processNode: rawCore.process_node || rawCore.processNode,
+      nmTier: rawCore.nm_tier || "classic",
       processLinkQuery: rawCore.process_link_query || rawCore.process_node || rawCore.processNode,
+      dieShotSlug: rawCore.die_shot_slug || "",
+      bboxes: Array.isArray(rawCore.bboxes) ? rawCore.bboxes : [],
+      areaSource: rawCore.area_source || "",
       nodeLogicDensity: Number(rawCore.node_logic_density ?? rawCore.nodeLogicDensity) || 146.0,
       nodeSramDensity: Number(rawCore.node_sram_density ?? rawCore.nodeSramDensity) || 28.0,
       clockGhz: Number(rawCore.clock_ghz ?? rawCore.clockGhz) || 1,
@@ -828,25 +1353,52 @@
     return [...buckets.values()];
   }
 
+  function openCpuBboxVerifier(row) {
+    if (!row || !row.dieShotSlug || !row.bboxes?.length) return;
+    openBboxVerifier({
+      kind: "cpu",
+      dieShotSlug: row.dieShotSlug,
+      isExactDie: true,
+      bboxes: row.bboxes,
+      titleEn: `${row.microarch} (${row.implementer}) | 3-Boundary Core Verification`,
+      titleZh: `${row.microarch} (${row.implementer}) | 三档单核边界框选验证`,
+      specs: [
+        { labelEn: "Process Node", labelZh: "制程工艺", val: `<a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "density.html")}">${esc(row.processNode)} ↗</a>`, rawHtml: true },
+        { labelEn: "Only L1 / With L2 / With L3", labelZh: "Only L1 / L2 / L3", val: `${fmt(row.areaOnlyL1Mm2, 2)} / ${fmt(row.areaWithL2Mm2, 2)} / ${fmt(row.areaWithL3Mm2, 2)} mm2` },
+        { labelEn: "Clock & Cache Config", labelZh: "主频与缓存配置", val: `${fmt(row.clockGhz, 2)} GHz | ${row.cacheConfig}` },
+        { labelEn: "SPEC Score & Perf/mm2", labelZh: "SPEC 得分与面积效率", val: `${fmt(row.score, 2)} (${fmt(row.perfPerMm2, 2)} /mm2)` },
+      ],
+      noteEn: row.notesEn,
+      noteZh: row.notesZh,
+      sourceText: row.areaSource || row.activeSource,
+    });
+  }
+
   function initPpaPage() {
     const canvas = document.getElementById("ppaScatterCanvas");
     if (!canvas || !window.INSIGHTS_SILICON?.cpuPpa) return;
 
     const vendorPillsEl = document.getElementById("ppaVendorPills");
-    const nodeSel = document.getElementById("ppaNodeFilter");
-    const typeSel = document.getElementById("ppaTypeFilter");
+    const nmTierChipsEl = document.getElementById("ppaNmTierChips");
+    const exactNodeChipsEl = document.getElementById("ppaExactNodeChips");
+    const foundryChipsEl = document.getElementById("ppaFoundryChips");
+    const typeChipsEl = document.getElementById("ppaTypeChips");
+    const resetBtn = document.getElementById("ppaResetFilters");
+    const activeCountBadge = document.getElementById("ppaActiveFilterCount");
+    const nmTierHintEl = document.getElementById("ppaNmTierHint");
     const metricSel = document.getElementById("ppaMetricSelect");
     const chartSel = document.getElementById("ppaChartMode");
     const targetSel = document.getElementById("ppaTargetNode");
 
     const allRaw = window.INSIGHTS_SILICON.cpuPpa;
+    const allPreComputed = () => allRaw.map(computeCoreMetrics).filter((c) => c.score > 0);
+
     const vendorCounts = allRaw.reduce((acc, c) => {
       acc[c.vendor] = (acc[c.vendor] || 0) + 1;
       return acc;
     }, {});
     const vendors = Object.keys(vendorCounts).sort((a, b) => vendorCounts[b] - vendorCounts[a] || a.localeCompare(b));
 
-    // Process nodes ordered by logic density descending (bleeding-edge 2nm down to classic 32nm)
     const nodeDensityMap = new Map();
     allRaw.forEach((c) => {
       const prev = nodeDensityMap.get(c.process_node) || 0;
@@ -854,54 +1406,153 @@
     });
     const processNodes = [...nodeDensityMap.keys()].sort((a, b) => (nodeDensityMap.get(b) || 0) - (nodeDensityMap.get(a) || 0));
 
-    const renderVendorPills = () => {
-      if (!vendorPillsEl) return;
-      const zh = isZh();
-      const items = [
-        { key: "__all", label: zh ? "全部厂商" : "All Vendors", count: allRaw.length },
-        ...vendors.map((v) => ({ key: v, label: v, count: vendorCounts[v] })),
-      ];
-      vendorPillsEl.innerHTML = items
-        .map(
-          (it) => `
-          <button type="button" class="ppa-vendor-pill${ppaState.vendor === it.key ? " active" : ""}" data-ppa-vendor="${esc(it.key)}">
-            ${getVendorLogoHtml(it.key)}
-            <span>${esc(it.label)}</span>
-            <span class="mono" style="font-size:11px;opacity:0.75">${it.count}</span>
-          </button>
-        `,
-        )
-        .join("");
+    const foundryOrder = ["TSMC", "Intel Foundry", "Samsung Foundry", "SMIC / Mature"];
+    const coreTypeOrder = [
+      { key: "P-Core", en: "P-Core", zh: "大核 P-Core" },
+      { key: "E-Core", en: "E-Core", zh: "小核 E-Core" },
+      { key: "Dense", en: "Dense (4c/5c)", zh: "高密核 4c/5c" },
+    ];
 
-      vendorPillsEl.querySelectorAll("[data-ppa-vendor]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          ppaState.vendor = btn.dataset.ppaVendor;
-          renderVendorPills();
-          renderAll();
-        });
-      });
+    const matchesPpaFilters = (c, skip = {}) => {
+      if (!skip.vendor && ppaState.vendors.size > 0 && !ppaState.vendors.has(c.vendor)) return false;
+      if (!skip.nmTier && ppaState.nmTiers.size > 0 && !ppaState.nmTiers.has(c.nmTier)) return false;
+      if (!skip.exactNode && ppaState.exactNodes.size > 0 && !ppaState.exactNodes.has(c.processNode)) return false;
+      if (!skip.foundry && ppaState.foundries.size > 0 && !ppaState.foundries.has(c.foundryGroup)) return false;
+      if (!skip.coreType && ppaState.coreTypes.size > 0 && !ppaState.coreTypes.has(c.coreType)) return false;
+      return true;
     };
 
-    const fillPpaFilters = () => {
+    const renderSidebarFilters = (computedAll) => {
       const zh = isZh();
-      if (nodeSel) {
-        const cur = nodeSel.value || "__all";
-        nodeSel.innerHTML = [
-          `<option value="__all">${zh ? "全部制程工艺" : "All process nodes"}</option>`,
-          ...processNodes.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`),
-        ].join("");
-        nodeSel.value = cur;
+
+      // 1. Multi-select Process nm-Tiers
+      if (nmTierChipsEl) {
+        const tierBase = computedAll.filter((c) => matchesPpaFilters(c, { nmTier: true }));
+        const tierCounts = tierBase.reduce((acc, c) => {
+          acc[c.nmTier] = (acc[c.nmTier] || 0) + 1;
+          return acc;
+        }, {});
+        const visibleTiers = NM_TIERS.filter((t) => allRaw.some((r) => (r.nm_tier || "classic") === t.key));
+        if (nmTierHintEl) {
+          nmTierHintEl.textContent = ppaState.nmTiers.size ? `${ppaState.nmTiers.size} sel` : zh ? "全部" : "All";
+        }
+        nmTierChipsEl.innerHTML = visibleTiers
+          .map((t) => {
+            const active = ppaState.nmTiers.has(t.key);
+            const cnt = tierCounts[t.key] || 0;
+            return `<button type="button" class="filter-chip${active ? " active" : ""}" data-ppa-tier="${t.key}" title="${esc(zh ? t.tipZh : t.tipEn)}">${esc(zh ? t.labelZh : t.labelEn)} <span class="chip-cnt">${cnt}</span></button>`;
+          })
+          .join("");
+        nmTierChipsEl.querySelectorAll("[data-ppa-tier]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleSetValue(ppaState.nmTiers, btn.dataset.ppaTier);
+            renderAll();
+          });
+        });
       }
-      if (typeSel) {
-        const cur = typeSel.value || "__all";
-        typeSel.innerHTML = [
-          `<option value="__all">${zh ? "全部核心类型" : "All core types"}</option>`,
-          `<option value="P-Core">P-Core (${zh ? "性能大核" : "Performance"})</option>`,
-          `<option value="E-Core">E-Core (${zh ? "能效小核" : "Efficiency"})</option>`,
-          `<option value="Dense">Dense (${zh ? "高密核 Zen 4c/5c" : "Dense Zen 4c/5c"})</option>`,
-        ].join("");
-        typeSel.value = cur;
+
+      // 2. Multi-select Exact Process Nodes (inside collapsible <details>)
+      if (exactNodeChipsEl) {
+        const nodeBase = computedAll.filter((c) => matchesPpaFilters(c, { exactNode: true }));
+        const nodeCounts = nodeBase.reduce((acc, c) => {
+          acc[c.processNode] = (acc[c.processNode] || 0) + 1;
+          return acc;
+        }, {});
+        exactNodeChipsEl.innerHTML = processNodes
+          .map((n) => {
+            const active = ppaState.exactNodes.has(n);
+            const cnt = nodeCounts[n] || 0;
+            return `<button type="button" class="filter-chip${active ? " active" : ""}" data-ppa-node="${esc(n)}">${esc(n)} <span class="chip-cnt">${cnt}</span></button>`;
+          })
+          .join("");
+        exactNodeChipsEl.querySelectorAll("[data-ppa-node]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleSetValue(ppaState.exactNodes, btn.dataset.ppaNode);
+            renderAll();
+          });
+        });
       }
+
+      // 3. Multi-select Foundries
+      if (foundryChipsEl) {
+        const fBase = computedAll.filter((c) => matchesPpaFilters(c, { foundry: true }));
+        const fCounts = fBase.reduce((acc, c) => {
+          acc[c.foundryGroup] = (acc[c.foundryGroup] || 0) + 1;
+          return acc;
+        }, {});
+        const fLabels = {
+          TSMC: "TSMC",
+          "Intel Foundry": zh ? "Intel 代工" : "Intel",
+          "Samsung Foundry": zh ? "三星代工" : "Samsung",
+          "SMIC / Mature": zh ? "中芯 / 成熟" : "SMIC/Other",
+        };
+        foundryChipsEl.innerHTML = foundryOrder
+          .map((f) => {
+            const active = ppaState.foundries.has(f);
+            const cnt = fCounts[f] || 0;
+            return `<button type="button" class="filter-chip${active ? " active" : ""}" data-ppa-foundry="${esc(f)}">${esc(fLabels[f] || f)} <span class="chip-cnt">${cnt}</span></button>`;
+          })
+          .join("");
+        foundryChipsEl.querySelectorAll("[data-ppa-foundry]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleSetValue(ppaState.foundries, btn.dataset.ppaFoundry);
+            renderAll();
+          });
+        });
+      }
+
+      // 4. Multi-select Core Types
+      if (typeChipsEl) {
+        const tBase = computedAll.filter((c) => matchesPpaFilters(c, { coreType: true }));
+        const tCounts = tBase.reduce((acc, c) => {
+          acc[c.coreType] = (acc[c.coreType] || 0) + 1;
+          return acc;
+        }, {});
+        typeChipsEl.innerHTML = coreTypeOrder
+          .map((t) => {
+            const active = ppaState.coreTypes.has(t.key);
+            const cnt = tCounts[t.key] || 0;
+            return `<button type="button" class="filter-chip${active ? " active" : ""}" data-ppa-type="${esc(t.key)}">${esc(zh ? t.zh : t.en)} <span class="chip-cnt">${cnt}</span></button>`;
+          })
+          .join("");
+        typeChipsEl.querySelectorAll("[data-ppa-type]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleSetValue(ppaState.coreTypes, btn.dataset.ppaType);
+            renderAll();
+          });
+        });
+      }
+
+      // 5. Compact 2-column Multi-select Vendor Logo Grid
+      if (vendorPillsEl) {
+        const vBase = computedAll.filter((c) => matchesPpaFilters(c, { vendor: true }));
+        const vCounts = vBase.reduce((acc, c) => {
+          acc[c.vendor] = (acc[c.vendor] || 0) + 1;
+          return acc;
+        }, {});
+        vendorPillsEl.innerHTML = vendors
+          .map((v) => {
+            const active = ppaState.vendors.has(v);
+            const cnt = vCounts[v] || 0;
+            return `
+              <button type="button" class="ppa-vendor-chip${active ? " active" : ""}" data-ppa-vendor="${esc(v)}" aria-pressed="${active ? "true" : "false"}">
+                ${getVendorLogoHtml(v)}
+                <span class="ppa-vendor-chip-name">${esc(v)}</span>
+                <span class="ppa-vendor-chip-cnt">${cnt}</span>
+              </button>
+            `;
+          })
+          .join("");
+        vendorPillsEl.querySelectorAll("[data-ppa-vendor]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleSetValue(ppaState.vendors, btn.dataset.ppaVendor);
+            renderAll();
+          });
+        });
+      }
+    };
+
+    const syncMetricOptions = () => {
       if (metricSel) {
         const fpOpt = metricSel.querySelector('option[value="fp"]');
         if (fpOpt) {
@@ -922,7 +1573,7 @@
       const refRankLink = `<a class="node-jump-link" href="${processJumpUrl(ref.query, "ranking.html")}">${zh ? "工艺天梯" : "Process Ranking"} ↗</a>`;
       if (ppaState.normalizeMode === "raw") {
         banner.innerHTML = `
-          <span>${zh ? "当前模式：原始实测硅片面积（反映真实 Die 成本与封装开销）。点击任意工艺节点可跳转到密度计算器；切换 Iso-Node 可消除不同制程密度与 SRAM 缩微墙影响。" : "Mode: Raw physical silicon area (actual die cost). Click any process node pill to inspect its CPP/SRAM density, or switch to Iso-Node to strip out process shrink."}</span>
+          <span>${zh ? "当前模式：原始实测硅片面积。左侧支持多选厂商、制程节点档位（如 7nm 涵盖 Intel 7 / N7 / N6 / SMIC N+2 等）与代工厂；点击表格“框选”即可直接核验单核边界。" : "Mode: Raw physical silicon area. Multi-select Vendors, nm-Tiers (e.g. 7nm = Intel 7 / N7 / N6 / SMIC N+2), and Foundries on the left, or click Box on any row to verify core boundaries."}</span>
           <span style="display:inline-flex;gap:6px">${refDensityLink}${refRankLink}</span>
         `;
       } else if (ppaState.normalizeMode === "iso") {
@@ -941,14 +1592,15 @@
     const renderAll = () => {
       const zh = isZh();
       if (targetSel) targetSel.disabled = ppaState.normalizeMode === "raw";
-      fillPpaFilters();
+      syncMetricOptions();
 
-      const allFiltered = allRaw
-        .map(computeCoreMetrics)
-        .filter((c) => c.score > 0)
-        .filter((c) => ppaState.vendor === "__all" || c.vendor === ppaState.vendor)
-        .filter((c) => ppaState.processNode === "__all" || c.processNode === ppaState.processNode)
-        .filter((c) => ppaState.coreType === "__all" || c.coreType === ppaState.coreType);
+      const computedAll = allPreComputed();
+      renderSidebarFilters(computedAll);
+
+      const allFiltered = computedAll.filter((c) => matchesPpaFilters(c));
+      if (activeCountBadge) {
+        activeCountBadge.textContent = `${allFiltered.length}/${computedAll.length}`;
+      }
 
       const chartRows = selectChartRows(allFiltered);
 
@@ -965,6 +1617,17 @@
       renderPpaTable(allFiltered, chartRows, zh);
       renderCustomPpaCalc(zh);
     };
+
+    resetBtn?.addEventListener("click", () => {
+      ppaState.vendors.clear();
+      ppaState.nmTiers.clear();
+      ppaState.exactNodes.clear();
+      ppaState.foundries.clear();
+      ppaState.coreTypes.clear();
+      ppaState.hoveredId = null;
+      ppaState.pinnedId = null;
+      renderAll();
+    });
 
     document.querySelectorAll("[data-ppa-suite]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1000,14 +1663,6 @@
       });
     });
 
-    nodeSel?.addEventListener("change", () => {
-      ppaState.processNode = nodeSel.value;
-      renderAll();
-    });
-    typeSel?.addEventListener("change", () => {
-      ppaState.coreType = typeSel.value;
-      renderAll();
-    });
     metricSel?.addEventListener("change", () => {
       ppaState.metric = metricSel.value;
       renderAll();
@@ -1038,14 +1693,11 @@
       document.getElementById(id)?.addEventListener("input", () => renderCustomPpaCalc(isZh()));
     });
 
+    setupBboxVerifierControls();
     setupPpaInteraction(canvas, renderAll);
-    renderVendorPills();
-    fillPpaFilters();
     renderAll();
 
     window.addEventListener("insightslake:langchange", () => {
-      renderVendorPills();
-      fillPpaFilters();
       renderAll();
     });
     window.addEventListener("resize", () => renderAll());
@@ -1362,10 +2014,11 @@
     bar.innerHTML = `
       <div class="ppa-hover-main">
         <strong>${esc(row.microarch)} <span class="badge badge-accent" style="margin-left:6px">${esc(row.implementer)}</span></strong>
-        <span>
+        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">
           <a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "density.html")}" title="${zh ? "跳转到密度计算器查看该节点" : "Inspect node in Density Calculator"}">${esc(row.processNode)} ↗</a>
-          <a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "ranking.html")}" style="margin-left:4px">${zh ? "工艺排行" : "Ranking"} ↗</a>
-          | ${fmt(row.clockGhz, 2)} GHz | ${esc(row.cacheConfig)} | ${esc(statusBadge)}
+          <a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "ranking.html")}">${zh ? "工艺排行" : "Ranking"} ↗</a>
+          ${row.dieShotSlug ? `<button type="button" class="verify-btn" id="ppaHoverVerifyBtn">${zh ? "核框选验证" : "Verify Core Box"}</button>` : ""}
+          <span>| ${fmt(row.clockGhz, 2)} GHz | ${esc(row.cacheConfig)} | ${esc(statusBadge)}</span>
         </span>
       </div>
       <div class="ppa-hover-metrics">
@@ -1376,6 +2029,7 @@
         <div><small>${zh ? "能效" : "Perf / W"}</small><strong>${fmt(row.perfPerW, 2)} (${fmt(row.effPowerW, 1)}W)</strong></div>
       </div>
     `;
+    document.getElementById("ppaHoverVerifyBtn")?.addEventListener("click", () => openCpuBboxVerifier(row));
   }
 
   function setupPpaInteraction(canvas, rerender) {
@@ -1491,14 +2145,22 @@
           <td class="numeric">${fmt(r.effPowerW, 1)}</td>
           <td class="numeric"><span class="badge badge-accent">${fmt(r.perfPerMm2, 2)}</span></td>
           <td class="numeric">${fmt(r.perfPerW, 2)}</td>
+          <td>
+            <button type="button" class="verify-btn" data-verify-cpu="${esc(r.coreId)}">${zh ? "核框选" : "Verify"}</button>
+          </td>
           <td style="font-size:12px;color:var(--text-secondary);min-width:220px">
             ${esc(zh ? r.notesZh : r.notesEn)}
-            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${esc(r.activeSource)}</div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${esc(r.areaSource || r.activeSource)}</div>
           </td>
         </tr>
       `;
       })
       .join("");
+
+    const rowMap = new Map(sorted.map((r) => [r.coreId, r]));
+    tbody.querySelectorAll("[data-verify-cpu]").forEach((btn) => {
+      btn.addEventListener("click", () => openCpuBboxVerifier(rowMap.get(btn.dataset.verifyCpu)));
+    });
   }
 
   function renderCustomPpaCalc(zh) {
@@ -1561,7 +2223,35 @@
       source: raw.source || "",
       notesEn: raw.notes_en || raw.notesEn || "",
       notesZh: raw.notes_zh || raw.notesZh || "",
+      nmTier: raw.nm_tier || "classic",
+      dieShotSlug: raw.die_shot_slug || "",
+      isExactDie: Boolean(raw.is_exact_die),
+      bboxes: Array.isArray(raw.bboxes) ? raw.bboxes : [],
+      verifyNoteEn: raw.verify_note_en || raw.notes_en || "",
+      verifyNoteZh: raw.verify_note_zh || raw.notes_zh || "",
     };
+  }
+
+  function openIpBboxVerifier(item) {
+    if (!item || !item.dieShotSlug || !item.bboxes?.length) return;
+    openBboxVerifier({
+      kind: "ip",
+      dieShotSlug: item.dieShotSlug,
+      isExactDie: item.isExactDie,
+      bboxes: item.bboxes,
+      statedAreaMm2: item.areaMm2,
+      titleEn: `${item.chip} | ${item.block}`,
+      titleZh: `${item.chip} | ${item.blockZh}`,
+      specs: [
+        { labelEn: "Process Node", labelZh: "制程工艺", val: `<a class="node-jump-link" href="${processJumpUrl(item.processNode, "density.html")}">${esc(item.processNode)} ↗</a>`, rawHtml: true },
+        { labelEn: "Stated Block Area", labelZh: "标定模块面积", val: `${fmt(item.areaMm2, 2)} mm2` },
+        { labelEn: "Normalized Efficiency", labelZh: "归一化效率", val: item.unitMetric },
+        { labelEn: "Scale / Bandwidth", labelZh: "规模与带宽", val: item.bandwidthOrScale },
+      ],
+      noteEn: item.verifyNoteEn,
+      noteZh: item.verifyNoteZh,
+      sourceText: item.source,
+    });
   }
 
   function initSiliconPage() {
@@ -1608,6 +2298,7 @@
       document.querySelectorAll("[data-ip-cat]").forEach((b) => b.classList.toggle("active", b.dataset.ipCat === "gpu_unit"));
     }
 
+    setupBboxVerifierControls();
     render();
     window.addEventListener("insightslake:langchange", render);
   }
@@ -1654,11 +2345,11 @@
         const pct = clamp((val / max) * 100, 4, 100);
         const decimals = val < 0.2 ? 3 : 2;
         return `
-          <article class="rank-row" style="cursor:default">
+          <article class="rank-row" data-verify-ip="${esc(item.id)}" title="${zh ? "点击查看芯片实拍框选验证" : "Click to inspect bounding-box verification on die shot"}" style="cursor:pointer">
             <div class="rank-index">#${idx + 1}</div>
             <div class="rank-main">
               <strong>${esc(item.chip)} | ${esc(zh ? item.blockZh : item.block)}</strong>
-              <span>${esc(item.processNode)} | ${esc(item.bandwidthOrScale)}</span>
+              <span>${esc(item.processNode)} | ${esc(item.bandwidthOrScale)} | <em style="color:var(--accent);font-style:normal">${zh ? "点击框选验证 ↗" : "Verify Box ↗"}</em></span>
             </div>
             <div class="rank-value">
               <strong>${fmt(val, decimals)}</strong>
@@ -1669,6 +2360,11 @@
         `;
       })
       .join("");
+
+    const byId = new Map(sorted.map((it) => [it.id, it]));
+    wrap.querySelectorAll("[data-verify-ip]").forEach((row) => {
+      row.addEventListener("click", () => openIpBboxVerifier(byId.get(row.dataset.verifyIp)));
+    });
   }
 
   function renderSiliconTable(tbody, items, zh) {
@@ -1676,7 +2372,7 @@
     if (countEl) countEl.textContent = zh ? `${items.length} 项实测记录` : `${items.length} measured blocks`;
 
     if (!items.length) {
-      tbody.innerHTML = `<tr><td colspan="7">${zh ? "没有匹配的硅片 IP 记录" : "No matching IP records"}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8">${zh ? "没有匹配的硅片 IP 记录" : "No matching IP records"}</td></tr>`;
       return;
     }
 
@@ -1693,11 +2389,14 @@
         (i) => `
         <tr>
           <td><span class="badge">${esc(catMap[i.category] || i.category)}</span></td>
-          <td><strong>${esc(i.chip)}</strong><div style="font-size:11.5px;color:var(--muted)">${esc(i.processNode)}</div></td>
+          <td><strong>${esc(i.chip)}</strong><div style="font-size:11.5px;color:var(--muted)"><a class="node-jump-link" href="${processJumpUrl(i.processNode, "density.html")}">${esc(i.processNode)} ↗</a></div></td>
           <td>${esc(zh ? i.blockZh : i.block)}</td>
           <td class="numeric"><strong>${fmt(i.areaMm2, 2)}</strong></td>
           <td class="numeric"><span class="badge badge-accent">${esc(i.unitMetric)}</span></td>
           <td style="font-size:12.5px" class="mono">${esc(i.bandwidthOrScale)}</td>
+          <td>
+            <button type="button" class="verify-btn" data-verify-ip="${esc(i.id)}">${zh ? (i.isExactDie ? "框选验证" : "参考框选") : i.isExactDie ? "Verify Box" : "Ref Box"}</button>
+          </td>
           <td style="font-size:12.5px;color:var(--text-secondary);min-width:220px">
             ${esc(zh ? i.notesZh : i.notesEn)}
             <div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(i.source)}</div>
@@ -1706,6 +2405,11 @@
       `,
       )
       .join("");
+
+    const byId = new Map(items.map((it) => [it.id, it]));
+    tbody.querySelectorAll("[data-verify-ip]").forEach((btn) => {
+      btn.addEventListener("click", () => openIpBboxVerifier(byId.get(btn.dataset.verifyIp)));
+    });
   }
 
   /* =========================================================================
@@ -1738,10 +2442,11 @@
 
   function renderArticleIndex(root) {
     const zh = isZh();
+    const totalCount = window.INSIGHTS_ARTICLES.length;
     const cats = [
-      ["all", zh ? "全部专栏 (5)" : "All Essays (5)"],
-      ["ppa", zh ? "CPU PPA" : "CPU PPA"],
-      ["ip", zh ? "高速 IP 与互连" : "Silicon IP"],
+      ["all", zh ? `全部专栏 (${totalCount})` : `All Essays (${totalCount})`],
+      ["ppa", zh ? "CPU PPA 与微架构" : "CPU PPA & Arch"],
+      ["ip", zh ? "高速 IP 与存储硅片" : "Silicon IP & Memory"],
       ["process", zh ? "先进制程" : "Process"],
       ["gpu", zh ? "GPU 架构" : "GPU"],
       ["yield", zh ? "良率与 3D" : "Yield & 3D"],
