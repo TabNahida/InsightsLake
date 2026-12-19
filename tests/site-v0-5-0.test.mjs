@@ -190,11 +190,36 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   }
 });
 
-test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, nm_tier, calibrated boxes, and explicit AMD Zen 4c provenance", () => {
+function polygonArea(pts) {
+  let acc = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[(i + 1) % pts.length];
+    acc += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(acc) / 2;
+}
+
+function assertValidContour(b, ctxLabel) {
+  if (Array.isArray(b.points) && b.points.length >= 3) {
+    for (const pt of b.points) {
+      assert.ok(
+        Array.isArray(pt) && pt.length === 2 && pt[0] >= 0 && pt[0] <= 1.01 && pt[1] >= 0 && pt[1] <= 1.01,
+        `out-of-bounds polygon vertex in ${ctxLabel}`,
+      );
+    }
+    assert.ok(polygonArea(b.points) > 0.0001, `zero-area polygon in ${ctxLabel}`);
+    return;
+  }
+  assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.01 && b.y + b.h <= 1.01, `out-of-bounds rect in ${ctxLabel}`);
+}
+
+test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen 4c/5c, and polygon contours", () => {
   const env = loadAppEnv();
   const cores = env.INSIGHTS_SILICON.cpuPpa;
   const shotSlugs = new Set(env.INSIGHTS_SILICON.dieshots.map((d) => d.slug));
   assert.equal(cores.length, 65);
+  let nonRectCoreCount = 0;
   for (const c of cores) {
     assert.ok(c.area_only_l1_mm2 > 0, `invalid Only L1 for ${c.core_id}`);
     assert.ok(c.area_with_l2_mm2 >= c.area_only_l1_mm2, `With L2 < Only L1 for ${c.core_id}`);
@@ -205,10 +230,19 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, nm_tier, c
     assert.ok(c.clock_ghz > 0 && c.core_power_w > 0 && c.node_logic_density > 0 && c.node_sram_density > 0, `invalid clock/power/density for ${c.core_id}`);
     assert.ok(c.arch_group && c.implementer && c.area_source && c.spec_source && c.process_link_query && c.nm_tier, `missing metadata for ${c.core_id}`);
     assert.ok(shotSlugs.has(c.die_shot_slug), `invalid CPU die_shot_slug ${c.die_shot_slug} for ${c.core_id}`);
-    assert.ok(Array.isArray(c.bboxes) && c.bboxes.length >= 2, `missing bounding boxes for ${c.core_id}`);
-    for (const b of c.bboxes) {
-      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.01 && b.y + b.h <= 1.01, `out-of-bounds CPU box for ${c.core_id}`);
+    assert.ok(Array.isArray(c.bboxes) && c.bboxes.length >= 2, `missing bounding contours for ${c.core_id}`);
+    assert.notEqual(c.core_type, "Dense", `Zen 4c/5c must not use Dense bucket (${c.core_id})`);
+    if (c.bboxes.some((b) => Array.isArray(b.points) && b.points.length > 4)) {
+      nonRectCoreCount += 1;
     }
+    for (const b of c.bboxes) {
+      assertValidContour(b, c.core_id);
+    }
+  }
+  assert.ok(nonRectCoreCount >= 15, `expected >= 15 CPU rows with non-rectangular polygon contours, got ${nonRectCoreCount}`);
+  for (const denseId of ["amd_zen4c_phoenix2", "amd_zen5c_h350", "amd_zen5c_hx370"]) {
+    const row = cores.find((c) => c.core_id === denseId);
+    assert.equal(row?.core_type, "E-Core", `${denseId} must be classified as E-Core`);
   }
   const c1uBest = cores.find((c) => c.arch_group === "ARM C1-Ultra" && c.is_best_for_arch);
   assert.equal(c1uBest?.core_id, "arm_c1u_xring_o3", "Xiaomi XRING O3 should lead ARM C1-Ultra");
@@ -227,13 +261,15 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, nm_tier, c
   assert.ok(zen5Variants.length >= 3, "expected >= 3 AMD Zen 5 cache variants");
 });
 
-test("Die Shots has compact multi-select sidebar + nm-tier strip, PPA has left multi-select sidebar + box verifier, Silicon has box verifier", () => {
+test("Die Shots has compact multi-select sidebar + polygon ruler, PPA has left multi-select sidebar + polygon verifier, Silicon has polygon verifier", () => {
   const dieshotsHtml = readDoc("dieshots.html");
   assert.match(dieshotsHtml, /id="dieVendorSidebar"/);
   assert.match(dieshotsHtml, /id="dieNmTierChips"/);
   assert.match(dieshotsHtml, /class="vendor-sidebar"/);
+  assert.match(dieshotsHtml, /data-die-mode="polygon"/);
   assert.match(siliconPagesJs, /VENDOR_LOGOS/);
   assert.match(siliconPagesJs, /dieMoreVendorsBtn/);
+  assert.match(siliconPagesJs, /function polygonAreaNorm/);
   const ppaHtml = readDoc("ppa.html");
   assert.match(ppaHtml, /class="ppa-layout"/);
   assert.match(ppaHtml, /class="ppa-sidebar"/);
@@ -244,6 +280,7 @@ test("Die Shots has compact multi-select sidebar + nm-tier strip, PPA has left m
   assert.match(ppaHtml, /id="ppaVendorPills"/);
   assert.match(ppaHtml, /id="ppaHoverBar"/);
   assert.match(ppaHtml, /id="bboxVerifierModal"/);
+  assert.match(ppaHtml, /data-bbox-mode="polygon"/);
   assert.doesNotMatch(ppaHtml, /id="ppaTooltip"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2006"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2017"/);
@@ -252,6 +289,7 @@ test("Die Shots has compact multi-select sidebar + nm-tier strip, PPA has left m
   const siliconHtml = readDoc("silicon.html");
   assert.match(siliconHtml, /id="bboxVerifierModal"/);
   assert.match(siliconHtml, /id="bboxVerifierCanvas"/);
+  assert.match(siliconHtml, /data-bbox-mode="polygon"/);
   assert.match(appJs, /function applyNodeQueryToDensity/);
   assert.match(appJs, /function applyNodeQueryToRanking/);
   assert.match(logicFoldingHtml, /data-lf-view="stack3d"/);
@@ -260,7 +298,7 @@ test("Die Shots has compact multi-select sidebar + nm-tier strip, PPA has left m
   assert.match(appJs, /function drawLogicFoldingCompositeView/);
 });
 
-test("all 35 GPU and Silicon IP measurements have calibrated bounding boxes on existing local die shots", () => {
+test("all 35 GPU and Silicon IP measurements have calibrated polygon/rect contours on existing local die shots", () => {
   const env = loadAppEnv();
   const ips = env.INSIGHTS_SILICON.siliconIp;
   const shotSlugs = new Set(env.INSIGHTS_SILICON.dieshots.map((d) => d.slug));
@@ -271,20 +309,29 @@ test("all 35 GPU and Silicon IP measurements have calibrated bounding boxes on e
   }
   for (const ip of ips) {
     assert.ok(shotSlugs.has(ip.die_shot_slug), `invalid IP die_shot_slug ${ip.die_shot_slug} for ${ip.id}`);
-    assert.ok(Array.isArray(ip.bboxes) && ip.bboxes.length >= 1, `missing bounding box for IP ${ip.id}`);
+    assert.ok(Array.isArray(ip.bboxes) && ip.bboxes.length >= 1, `missing bounding contour for IP ${ip.id}`);
     for (const b of ip.bboxes) {
-      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.01 && b.y + b.h <= 1.01, `out-of-bounds IP box for ${ip.id}`);
+      assertValidContour(b, ip.id);
     }
+  }
+  for (const polyIpId of ["mem_ad102_g6x", "mem_gb202_g7", "mem_adl_ddr5"]) {
+    const ip = ips.find((i) => i.id === polyIpId);
+    assert.ok(
+      ip && ip.bboxes.some((b) => Array.isArray(b.points) && b.points.length > 4),
+      `${polyIpId} must use a true non-rectangular polygon contour (> 4 vertices)`,
+    );
   }
   const hbm3 = ips.find((i) => i.id === "mem_gh100_hbm3");
   const ddr5 = ips.find((i) => i.id === "mem_genoa_ddr5");
   assert.ok(hbm3 && ddr5 && ddr5.normalized_metric / hbm3.normalized_metric > 9, "HBM3 should be ~10x denser per bit than DDR5");
 });
 
-test("all 9 bilingual technical articles have valid cover/figure images and EN/ZH content", () => {
+test("all 15 bilingual technical articles (incl. 6 single-chip teardowns) have valid cover/figure images and EN/ZH content", () => {
   const env = loadAppEnv();
   const articles = env.INSIGHTS_ARTICLES;
-  assert.equal(articles.length, 9);
+  assert.equal(articles.length, 15);
+  const chipEssays = articles.filter((a) => a.category === "chip");
+  assert.equal(chipEssays.length, 6, "expected 6 single-chip deep-dive essays");
   for (const a of articles) {
     assert.ok(a.titleEn && a.titleZh && a.excerptEn && a.excerptZh);
     assert.ok(existsSync(new URL(a.coverImage, docsRoot)), `missing cover image: ${a.coverImage}`);

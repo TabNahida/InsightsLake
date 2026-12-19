@@ -107,6 +107,80 @@
     else setObj.add(val);
   }
 
+  function shapeToPoints(b) {
+    if (Array.isArray(b?.points) && b.points.length >= 3) return b.points;
+    const x = Number(b?.x) || 0;
+    const y = Number(b?.y) || 0;
+    const w = Number(b?.w) || 0;
+    const h = Number(b?.h) || 0;
+    return [
+      [x, y],
+      [x + w, y],
+      [x + w, y + h],
+      [x, y + h],
+    ];
+  }
+
+  function polygonAreaNorm(pts) {
+    if (!Array.isArray(pts) || pts.length < 3) return 0;
+    let sum = 0;
+    for (let i = 0; i < pts.length; i += 1) {
+      const [x1, y1] = pts[i];
+      const [x2, y2] = pts[(i + 1) % pts.length];
+      sum += x1 * y2 - x2 * y1;
+    }
+    return Math.abs(sum) * 0.5;
+  }
+
+  function shapeBounds(pts) {
+    let minX = 1;
+    let minY = 1;
+    let maxX = 0;
+    let maxY = 0;
+    for (const [x, y] of pts) {
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+    return { minX, minY, maxX, maxY, w: Math.max(0, maxX - minX), h: Math.max(0, maxY - minY) };
+  }
+
+  function drawUserPolygonOverlay(ctx, pts, closed, box) {
+    if (!Array.isArray(pts) || pts.length === 0 || !box) return;
+    const { dx, dy, dw, dh } = box;
+    ctx.save();
+    ctx.beginPath();
+    pts.forEach(([px, py], i) => {
+      const cx = dx + px * dw;
+      const cy = dy + py * dh;
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    });
+    if (pts.length >= 3) {
+      if (closed) ctx.closePath();
+      ctx.fillStyle = "rgba(34, 211, 238, 0.22)";
+      ctx.fill();
+    }
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = "#22d3ee";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    pts.forEach(([px, py], i) => {
+      const cx = dx + px * dw;
+      const cy = dy + py * dh;
+      ctx.beginPath();
+      ctx.arc(cx, cy, i === 0 ? 5.2 : 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = i === 0 ? "#fbbf24" : "#22d3ee";
+      ctx.fill();
+      ctx.strokeStyle = "#060a0f";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
   /* Crisp geometric SVG vendor logo marks for Kurnal-style sidebar & PPA filter pills */
   const VENDOR_LOGOS = {
     __all: '<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2.5" width="7" height="6" rx="1.2"/><rect x="14" y="2.5" width="7" height="6" rx="1.2"/><rect x="3" y="11.5" width="7" height="6" rx="1.2"/><rect x="14" y="11.5" width="7" height="6" rx="1.2"/></svg>',
@@ -171,6 +245,8 @@
     dragging: false,
     dragStart: null,
     measureRect: null,
+    measurePoly: [],
+    measurePolyClosed: false,
     panStart: null,
     lastDrawBox: null,
   };
@@ -500,6 +576,8 @@
       dieState.panX = 0;
       dieState.panY = 0;
       dieState.measureRect = null;
+      dieState.measurePoly = [];
+      dieState.measurePolyClosed = false;
       updateRulerReadout();
       drawInspectorCanvas();
     });
@@ -515,6 +593,8 @@
         dieState.mode = btn.dataset.dieMode;
         document.querySelectorAll("[data-die-mode]").forEach((b) => b.classList.toggle("active", b === btn));
         canvas.style.cursor = dieState.mode === "pan" ? "grab" : "crosshair";
+        updateRulerReadout();
+        drawInspectorCanvas();
       });
     });
 
@@ -533,14 +613,57 @@
     canvas.addEventListener("pointerdown", (evt) => {
       const pt = pointerToNorm(evt);
       if (!pt) return;
+      if (dieState.mode === "polygon") {
+        if (evt.button === 2) return;
+        dieState.measureRect = null;
+        if (dieState.measurePolyClosed) {
+          dieState.measurePoly = [];
+          dieState.measurePolyClosed = false;
+        }
+        if (dieState.measurePoly.length >= 3) {
+          const [fx, fy] = dieState.measurePoly[0];
+          const box = dieState.lastDrawBox;
+          const distPx = Math.hypot((pt.nx - fx) * box.dw, (pt.ny - fy) * box.dh);
+          if (distPx < 14) {
+            dieState.measurePolyClosed = true;
+            updateRulerReadout();
+            drawInspectorCanvas();
+            return;
+          }
+        }
+        dieState.measurePoly.push([pt.nx, pt.ny]);
+        updateRulerReadout();
+        drawInspectorCanvas();
+        return;
+      }
       canvas.setPointerCapture(evt.pointerId);
       dieState.dragging = true;
       if (dieState.mode === "pan") {
         dieState.panStart = { x: evt.clientX, y: evt.clientY, ox: dieState.panX, oy: dieState.panY };
         canvas.style.cursor = "grabbing";
       } else {
+        dieState.measurePoly = [];
+        dieState.measurePolyClosed = false;
         dieState.dragStart = pt;
         dieState.measureRect = { x1: pt.nx, y1: pt.ny, x2: pt.nx, y2: pt.ny };
+        drawInspectorCanvas();
+      }
+    });
+
+    canvas.addEventListener("dblclick", () => {
+      if (dieState.mode === "polygon" && dieState.measurePoly.length >= 3) {
+        dieState.measurePolyClosed = true;
+        updateRulerReadout();
+        drawInspectorCanvas();
+      }
+    });
+
+    canvas.addEventListener("contextmenu", (evt) => {
+      if (dieState.mode === "polygon" && dieState.measurePoly.length > 0) {
+        evt.preventDefault();
+        dieState.measurePoly.pop();
+        dieState.measurePolyClosed = false;
+        updateRulerReadout();
         drawInspectorCanvas();
       }
     });
@@ -600,6 +723,8 @@
     dieState.panX = 0;
     dieState.panY = 0;
     dieState.measureRect = null;
+    dieState.measurePoly = [];
+    dieState.measurePolyClosed = false;
     dieState.showOverlay = Array.isArray(shot.regions) && shot.regions.length > 0;
     const overlayToggle = document.getElementById("dieOverlayToggle");
     if (overlayToggle) {
@@ -699,14 +824,43 @@
     const shot = dieState.activeShot;
     const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm) && Number.isFinite(shot.dieAreaMm2);
 
+    if (dieState.measurePoly.length > 0) {
+      const n = dieState.measurePoly.length;
+      if (n < 3) {
+        out.textContent = zh
+          ? `多边形描边中（已点选 ${n} 个顶点）：继续左键点选轮廓顶点（至少 3 点自动计算鞋带面积，右键撤销，点起点或双击闭合）。`
+          : `Tracing polygon (${n} vertex${n > 1 ? "es" : ""}): click >=3 vertices along any L/U-shaped block (right-click undo, click start or double-click to close).`;
+        return;
+      }
+      const normArea = polygonAreaNorm(dieState.measurePoly);
+      if (hasCal) {
+        const areaMm2 = normArea * shot.dieWidthMm * shot.dieHeightMm;
+        const diePct = (areaMm2 / shot.dieAreaMm2) * 100;
+        out.textContent = zh
+          ? `多边形实测 (${n} 顶点${dieState.measurePolyClosed ? "已闭合" : ""})：鞋带面积 = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%，右键撤销 / Reset 清空）`
+          : `Polygon measure (${n} vertices${dieState.measurePolyClosed ? ", closed" : ""}): Shoelace area = ${fmt(areaMm2, 2)} mm2 (${fmt(diePct, 1)}% of die; right-click undo)`;
+      } else {
+        out.textContent = zh
+          ? `多边形选区 (${n} 顶点)：占画面面积 ${fmt(normArea * 100, 1)}%`
+          : `Polygon frame share (${n} vertices): ${fmt(normArea * 100, 1)}% of image`;
+      }
+      return;
+    }
+
     if (!dieState.measureRect) {
+      if (dieState.mode === "polygon") {
+        out.textContent = zh
+          ? "多边形标尺已就绪：沿任意非矩形核心/IP 轮廓依次左键点选顶点，自动按鞋带公式计算 mm2 面积（右键撤销，双击闭合）。"
+          : "Polygon ruler ready: click vertices around any L-shaped or irregular core/IP to compute exact Shoelace mm2 area (right-click undo, double-click close).";
+        return;
+      }
       out.textContent = hasCal
         ? zh
-          ? `标尺已就绪 (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm)：在图像上按住鼠标左键拖选任意矩形即可实时测算 mm2 面积。`
-          : `Ruler calibrated (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm): drag any rectangle on the die image to measure real mm2 area.`
+          ? `标尺已就绪 (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm)：在图像上按住左键拖选矩形，或切换到“多边形标尺”描边非矩形区域。`
+          : `Ruler calibrated (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm): drag a rectangle or switch to Polygon mm2 to trace irregular blocks.`
         : zh
-          ? "该图未提供绝对物理宽长标定；仍可框选查看相对像素占比 (%)。"
-          : "No linear mm calibration bound; drag to inspect relative area share (%).";
+          ? "该图未提供绝对物理宽长标定；仍可框选或描边查看相对面积占比 (%)。"
+          : "No linear mm calibration bound; drag rect or trace polygon to inspect relative share (%).";
       return;
     }
 
@@ -791,12 +945,16 @@
       ctx.restore();
     }
 
+    if (dieState.measurePoly.length > 0) {
+      drawUserPolygonOverlay(ctx, dieState.measurePoly, dieState.measurePolyClosed, dieState.lastDrawBox);
+    }
+
     const zoomBadge = document.getElementById("dieZoomLabel");
     if (zoomBadge) zoomBadge.textContent = `${fmt(dieState.zoom, 1)}x`;
   }
 
   /* =========================================================================
-   * 1B. SHARED INTERACTIVE BOUNDING-BOX VERIFICATION MODAL (SILICON IP + CPU PPA)
+   * 1B. SHARED INTERACTIVE POLYGON & BOX VERIFICATION MODAL (SILICON IP + CPU PPA)
    * ========================================================================= */
   const bboxState = {
     initialized: false,
@@ -811,6 +969,8 @@
     dragging: false,
     dragStart: null,
     measureRect: null,
+    measurePoly: [],
+    measurePolyClosed: false,
     panStart: null,
     lastDrawBox: null,
   };
@@ -850,6 +1010,8 @@
       bboxState.panX = 0;
       bboxState.panY = 0;
       bboxState.measureRect = null;
+      bboxState.measurePoly = [];
+      bboxState.measurePolyClosed = false;
       updateBboxRulerReadout();
       drawBboxCanvas();
     });
@@ -865,6 +1027,8 @@
         bboxState.mode = btn.dataset.bboxMode;
         document.querySelectorAll("[data-bbox-mode]").forEach((b) => b.classList.toggle("active", b === btn));
         canvas.style.cursor = bboxState.mode === "pan" ? "grab" : "crosshair";
+        updateBboxRulerReadout();
+        drawBboxCanvas();
       });
     });
 
@@ -883,14 +1047,57 @@
     canvas.addEventListener("pointerdown", (evt) => {
       const pt = pointerToNorm(evt);
       if (!pt) return;
+      if (bboxState.mode === "polygon") {
+        if (evt.button === 2) return;
+        bboxState.measureRect = null;
+        if (bboxState.measurePolyClosed) {
+          bboxState.measurePoly = [];
+          bboxState.measurePolyClosed = false;
+        }
+        if (bboxState.measurePoly.length >= 3) {
+          const [fx, fy] = bboxState.measurePoly[0];
+          const box = bboxState.lastDrawBox;
+          const distPx = Math.hypot((pt.nx - fx) * box.dw, (pt.ny - fy) * box.dh);
+          if (distPx < 14) {
+            bboxState.measurePolyClosed = true;
+            updateBboxRulerReadout();
+            drawBboxCanvas();
+            return;
+          }
+        }
+        bboxState.measurePoly.push([pt.nx, pt.ny]);
+        updateBboxRulerReadout();
+        drawBboxCanvas();
+        return;
+      }
       canvas.setPointerCapture(evt.pointerId);
       bboxState.dragging = true;
       if (bboxState.mode === "pan") {
         bboxState.panStart = { x: evt.clientX, y: evt.clientY, ox: bboxState.panX, oy: bboxState.panY };
         canvas.style.cursor = "grabbing";
       } else {
+        bboxState.measurePoly = [];
+        bboxState.measurePolyClosed = false;
         bboxState.dragStart = pt;
         bboxState.measureRect = { x1: pt.nx, y1: pt.ny, x2: pt.nx, y2: pt.ny };
+        drawBboxCanvas();
+      }
+    });
+
+    canvas.addEventListener("dblclick", () => {
+      if (bboxState.mode === "polygon" && bboxState.measurePoly.length >= 3) {
+        bboxState.measurePolyClosed = true;
+        updateBboxRulerReadout();
+        drawBboxCanvas();
+      }
+    });
+
+    canvas.addEventListener("contextmenu", (evt) => {
+      if (bboxState.mode === "polygon" && bboxState.measurePoly.length > 0) {
+        evt.preventDefault();
+        bboxState.measurePoly.pop();
+        bboxState.measurePolyClosed = false;
+        updateBboxRulerReadout();
         drawBboxCanvas();
       }
     });
@@ -960,6 +1167,8 @@
     bboxState.panX = 0;
     bboxState.panY = 0;
     bboxState.measureRect = null;
+    bboxState.measurePoly = [];
+    bboxState.measurePolyClosed = false;
     bboxState.showBoxes = true;
     const toggle = document.getElementById("bboxOverlayToggle");
     if (toggle) toggle.checked = true;
@@ -983,14 +1192,43 @@
     const shot = bboxState.shot;
     const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm) && Number.isFinite(shot.dieAreaMm2);
 
+    if (bboxState.measurePoly.length > 0) {
+      const n = bboxState.measurePoly.length;
+      if (n < 3) {
+        out.textContent = zh
+          ? `多边形描边复测中（已点选 ${n} 个顶点）：继续沿 L/U/异形轮廓点选（>=3 点自动计算鞋带 mm2 面积，右键撤销，双击或点起点闭合）。`
+          : `Polygon trace (${n} vertex${n > 1 ? "es" : ""}): click >=3 vertices along any L/U/irregular silhouette (right-click undo, double-click or click start to close).`;
+        return;
+      }
+      const normArea = polygonAreaNorm(bboxState.measurePoly);
+      if (hasCal) {
+        const areaMm2 = normArea * shot.dieWidthMm * shot.dieHeightMm;
+        const diePct = (areaMm2 / shot.dieAreaMm2) * 100;
+        out.textContent = zh
+          ? `多边形复测 (${n} 顶点${bboxState.measurePolyClosed ? "已闭合" : ""})：鞋带公式面积 = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%，右键撤销 / Reset 清空）`
+          : `Polygon re-measure (${n} vertices${bboxState.measurePolyClosed ? ", closed" : ""}): Shoelace area = ${fmt(areaMm2, 2)} mm2 (${fmt(diePct, 1)}% of die; right-click undo)`;
+      } else {
+        out.textContent = zh
+          ? `多边形选区 (${n} 顶点)：占画面 ${fmt(normArea * 100, 1)}%`
+          : `Polygon share (${n} vertices): ${fmt(normArea * 100, 1)}% of image`;
+      }
+      return;
+    }
+
     if (!bboxState.measureRect) {
+      if (bboxState.mode === "polygon") {
+        out.textContent = zh
+          ? "多边形描边模式已就绪：点击任意非矩形核心/IP 的拐角顶点即可按鞋带公式精确计算 mm2 面积（右键撤销，双击闭合）。"
+          : "Polygon trace ready: click vertices around any L-shaped, U-shaped, or stepped silicon block to verify exact Shoelace mm2 area (right-click undo, double-click close).";
+        return;
+      }
       out.textContent = hasCal
         ? zh
-          ? `标尺已就绪 (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm = ${fmt(shot.dieAreaMm2, 1)} mm2)：可直接在图上按住拖选任意框自行复测 mm2 面积。`
-          : `Calibrated (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm = ${fmt(shot.dieAreaMm2, 1)} mm2): drag your own rectangle anywhere on the die shot to independently re-measure mm2.`
+          ? `标尺已就绪 (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm = ${fmt(shot.dieAreaMm2, 1)} mm2)：可拖拽矩形，或切换“多边形标尺”沿非矩形轮廓描边复测。`
+          : `Calibrated (${fmt(shot.dieWidthMm, 2)} x ${fmt(shot.dieHeightMm, 2)} mm = ${fmt(shot.dieAreaMm2, 1)} mm2): drag a rect or switch to Polygon mm2 to trace non-rectangular blocks.`
         : zh
-          ? "可在图上拖选任意矩形查看占比 (%)。"
-          : "Drag any rectangle on the die shot to inspect area share (%).";
+          ? "可在图上拖选矩形或切换多边形描边查看占比 (%)。"
+          : "Drag rect or trace polygon on the die shot to inspect area share (%).";
       return;
     }
 
@@ -1003,8 +1241,8 @@
       const areaMm2 = wMm * hMm;
       const diePct = (areaMm2 / shot.dieAreaMm2) * 100;
       out.textContent = zh
-        ? `自定义复测选区：${fmt(wMm, 2)} mm x ${fmt(hMm, 2)} mm = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%）`
-        : `Custom re-measure: ${fmt(wMm, 2)} mm x ${fmt(hMm, 2)} mm = ${fmt(areaMm2, 2)} mm2 (${fmt(diePct, 1)}% of die)`;
+        ? `矩形复测选区：${fmt(wMm, 2)} mm x ${fmt(hMm, 2)} mm = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%）`
+        : `Rect re-measure: ${fmt(wMm, 2)} mm x ${fmt(hMm, 2)} mm = ${fmt(areaMm2, 2)} mm2 (${fmt(diePct, 1)}% of die)`;
     } else {
       out.textContent = zh
         ? `选区占比：宽 ${fmt(fracW * 100, 1)}% x 高 ${fmt(fracH * 100, 1)}% = ${fmt(fracW * fracH * 100, 1)}%`
@@ -1025,8 +1263,8 @@
 
     const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm);
     const statusBadge = p.isExactDie
-      ? `<div class="bbox-status-badge bbox-status-exact">${zh ? "本芯片实拍直接框选核验" : "Exact Die Measurement Box"}</div>`
-      : `<div class="bbox-status-badge bbox-status-ref">${zh ? "同系参考芯片等效结构框选" : "Reference Sibling Die Illustration"}</div>`;
+      ? `<div class="bbox-status-badge bbox-status-exact">${zh ? "本芯片实拍轮廓核验" : "Exact Die Contour Verification"}</div>`
+      : `<div class="bbox-status-badge bbox-status-ref">${zh ? "同系参考芯片等效轮廓" : "Reference Sibling Die Contour"}</div>`;
 
     const specRowsHtml = (p.specs || [])
       .map((s) => `<div class="spec-item"><span>${esc(zh ? s.labelZh : s.labelEn)}</span><strong>${s.rawHtml ? s.val : esc(s.val)}</strong></div>`)
@@ -1035,12 +1273,20 @@
     let totalBoxMm2 = 0;
     const boxesHtml = (p.bboxes || [])
       .map((b) => {
-        const boxMm2 = hasCal ? b.w * shot.dieWidthMm * b.h * shot.dieHeightMm : null;
+        const pts = shapeToPoints(b);
+        const normArea = polygonAreaNorm(pts);
+        const isPoly = pts.length > 4;
+        const boxMm2 = hasCal ? normArea * shot.dieWidthMm * shot.dieHeightMm : null;
         if (boxMm2 !== null) totalBoxMm2 += boxMm2;
+        const shapeTag = isPoly
+          ? zh
+            ? `多边形 ${pts.length}点`
+            : `Poly ${pts.length}v`
+          : zh
+            ? "矩形"
+            : "Rect";
         const boxDimTxt =
-          boxMm2 !== null
-            ? `${fmt(b.w * shot.dieWidthMm, 2)}x${fmt(b.h * shot.dieHeightMm, 2)}mm (~${fmt(boxMm2, 2)} mm2)`
-            : `${fmt(b.w * b.h * 100, 1)}%`;
+          boxMm2 !== null ? `${shapeTag} | ~${fmt(boxMm2, 2)} mm2` : `${shapeTag} | ${fmt(normArea * 100, 1)}%`;
         return `
           <div class="bbox-legend-row">
             <span style="display:flex;align-items:center;gap:7px">
@@ -1055,13 +1301,13 @@
 
     const multiSumNote =
       p.kind === "ip" && (p.bboxes || []).length > 1 && hasCal
-        ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:8px" class="mono">${zh ? `合计框选总面积：~${fmt(totalBoxMm2, 2)} mm2 vs 表称 ${fmt(p.statedAreaMm2, 2)} mm2` : `Sum of drawn strips: ~${fmt(totalBoxMm2, 2)} mm2 vs stated ${fmt(p.statedAreaMm2, 2)} mm2`}</div>`
+        ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:8px" class="mono">${zh ? `合计轮廓面积：~${fmt(totalBoxMm2, 2)} mm2 vs 表称 ${fmt(p.statedAreaMm2, 2)} mm2` : `Sum of contours: ~${fmt(totalBoxMm2, 2)} mm2 vs stated ${fmt(p.statedAreaMm2, 2)} mm2`}</div>`
         : "";
 
     sideEl.innerHTML = `
       ${statusBadge}
       <div class="spec-list">${specRowsHtml}</div>
-      <h4 style="margin:10px 0 6px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">${zh ? "图中标注框明细" : "Calibrated Boxes Shown on Die"}</h4>
+      <h4 style="margin:10px 0 6px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">${zh ? "图中多边形/轮廓明细 (鞋带面积)" : "Calibrated Contours (Shoelace Area)"}</h4>
       <div class="bbox-legend-list">${boxesHtml}</div>
       ${multiSumNote}
       <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">${esc(zh ? p.noteZh : p.noteEn)}</p>
@@ -1101,30 +1347,53 @@
 
     if (bboxState.showBoxes && Array.isArray(bboxState.payload.bboxes)) {
       const zh = isZh();
-      // Draw outer boxes first so inner nested CPU rings stay crisp on top
       const boxes = [...bboxState.payload.bboxes].reverse();
+      const placedTagYs = [];
       boxes.forEach((b) => {
-        const rx = dx + b.x * dw;
-        const ry = dy + b.y * dh;
-        const rw = b.w * dw;
-        const rh = b.h * dh;
+        const pts = shapeToPoints(b);
+        const bounds = shapeBounds(pts);
         const color = b.color || "#2dd4bf";
 
         ctx.save();
+        ctx.beginPath();
+        pts.forEach(([px, py], i) => {
+          const cx = dx + px * dw;
+          const cy = dy + py * dh;
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        });
+        ctx.closePath();
         ctx.fillStyle = `${color}2b`;
-        ctx.fillRect(rx, ry, rw, rh);
+        ctx.fill();
+        ctx.lineJoin = "round";
         ctx.strokeStyle = "#060a0f";
         ctx.lineWidth = 5;
-        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.stroke();
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.6;
-        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.stroke();
 
+        if (pts.length > 4) {
+          pts.forEach(([px, py]) => {
+            ctx.beginPath();
+            ctx.arc(dx + px * dw, dy + py * dh, 2.8, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+          });
+        }
+
+        const rx = dx + bounds.minX * dw;
+        const ry = dy + bounds.minY * dh;
         const lbl = zh ? b.labelZh || b.label : b.label;
         ctx.font = "700 11.5px 'Plus Jakarta Sans', sans-serif";
         const tw = ctx.measureText(lbl).width + 12;
         const lx = clamp(rx, 6, cw - tw - 6);
-        const ly = ry > 26 ? ry - 22 : ry + 4;
+        let ly = ry > 26 ? ry - 22 : ry + 4;
+        while (placedTagYs.some((py) => Math.abs(py - ly) < 22)) {
+          ly = clamp(ly + 22, 6, ch - 26);
+          if (ly >= ch - 26) break;
+        }
+        placedTagYs.push(ly);
         ctx.fillStyle = "rgba(6, 10, 15, 0.88)";
         ctx.fillRect(lx, ly, tw, 20);
         ctx.strokeStyle = color;
@@ -1150,6 +1419,10 @@
       ctx.lineWidth = 2.4;
       ctx.strokeRect(rx, ry, rw, rh);
       ctx.restore();
+    }
+
+    if (bboxState.measurePoly.length > 0) {
+      drawUserPolygonOverlay(ctx, bboxState.measurePoly, bboxState.measurePolyClosed, bboxState.lastDrawBox);
     }
 
     const zoomBadge = document.getElementById("bboxZoomLabel");
@@ -1409,8 +1682,7 @@
     const foundryOrder = ["TSMC", "Intel Foundry", "Samsung Foundry", "SMIC / Mature"];
     const coreTypeOrder = [
       { key: "P-Core", en: "P-Core", zh: "大核 P-Core" },
-      { key: "E-Core", en: "E-Core", zh: "小核 E-Core" },
-      { key: "Dense", en: "Dense (4c/5c)", zh: "高密核 4c/5c" },
+      { key: "E-Core", en: "E-Core (incl. Zen 4c/5c)", zh: "小核 E-Core (含 Zen 4c/5c)" },
     ];
 
     const matchesPpaFilters = (c, skip = {}) => {
@@ -2445,6 +2717,7 @@
     const totalCount = window.INSIGHTS_ARTICLES.length;
     const cats = [
       ["all", zh ? `全部专栏 (${totalCount})` : `All Essays (${totalCount})`],
+      ["chip", zh ? "单芯深度解剖" : "Chip Teardowns"],
       ["ppa", zh ? "CPU PPA 与微架构" : "CPU PPA & Arch"],
       ["ip", zh ? "高速 IP 与存储硅片" : "Silicon IP & Memory"],
       ["process", zh ? "先进制程" : "Process"],

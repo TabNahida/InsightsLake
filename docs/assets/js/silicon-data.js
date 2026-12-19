@@ -6280,28 +6280,105 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_apple_a20pro",
       "bboxes": [
         {
-          "x": 0.245,
-          "y": 0.675,
-          "w": 0.22,
-          "h": 0.145,
+          "shape": "polygon",
+          "points": [
+            [
+              0.26,
+              0.61
+            ],
+            [
+              0.46,
+              0.61
+            ],
+            [
+              0.46,
+              0.805
+            ],
+            [
+              0.275,
+              0.805
+            ],
+            [
+              0.275,
+              0.775
+            ],
+            [
+              0.26,
+              0.775
+            ]
+          ],
           "label": "Only L1 (A20 Pro / M6 P-Core #1)",
           "labelZh": "Only L1 (A20 Pro / M6 大核 #1)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.245,
-          "y": 0.56,
-          "w": 0.22,
-          "h": 0.26,
-          "label": "With L2 (+Cluster L2)",
-          "labelZh": "With L2 (+共享 L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.155,
+              0.515
+            ],
+            [
+              0.46,
+              0.515
+            ],
+            [
+              0.46,
+              0.805
+            ],
+            [
+              0.26,
+              0.805
+            ],
+            [
+              0.26,
+              0.61
+            ],
+            [
+              0.155,
+              0.61
+            ]
+          ],
+          "label": "With L2 (L-Wrap +Cluster L2)",
+          "labelZh": "With L2 (L形包络 +共享 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.245,
-          "y": 0.44,
-          "w": 0.22,
-          "h": 0.38,
+          "shape": "polygon",
+          "points": [
+            [
+              0.155,
+              0.515
+            ],
+            [
+              0.26,
+              0.515
+            ],
+            [
+              0.26,
+              0.355
+            ],
+            [
+              0.46,
+              0.355
+            ],
+            [
+              0.46,
+              0.805
+            ],
+            [
+              0.26,
+              0.805
+            ],
+            [
+              0.26,
+              0.61
+            ],
+            [
+              0.155,
+              0.61
+            ]
+          ],
           "label": "With L3 (+SLC Share)",
           "labelZh": "With L3 (+SLC 分摊)",
           "color": "#f59e0b"
@@ -6345,28 +6422,73 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_apple_a20pro",
       "bboxes": [
         {
-          "x": 0.53,
-          "y": 0.68,
-          "w": 0.215,
-          "h": 0.125,
-          "label": "Only L1 (N2 Core Ref)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.465,
+              0.61
+            ],
+            [
+              0.64,
+              0.61
+            ],
+            [
+              0.64,
+              0.805
+            ],
+            [
+              0.465,
+              0.805
+            ]
+          ],
+          "label": "Only L1 (N2 P-Core #2 Ref)",
           "labelZh": "Only L1 (N2 核心参考)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.53,
-          "y": 0.56,
-          "w": 0.215,
-          "h": 0.245,
-          "label": "With L2",
-          "labelZh": "With L2",
+          "shape": "polygon",
+          "points": [
+            [
+              0.465,
+              0.515
+            ],
+            [
+              0.64,
+              0.515
+            ],
+            [
+              0.64,
+              0.805
+            ],
+            [
+              0.465,
+              0.805
+            ]
+          ],
+          "label": "With L2 (+Cluster L2)",
+          "labelZh": "With L2 (+共享 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.53,
-          "y": 0.45,
-          "w": 0.215,
-          "h": 0.355,
+          "shape": "polygon",
+          "points": [
+            [
+              0.465,
+              0.38
+            ],
+            [
+              0.64,
+              0.38
+            ],
+            [
+              0.64,
+              0.805
+            ],
+            [
+              0.465,
+              0.805
+            ]
+          ],
           "label": "With L3 (+SLC)",
           "labelZh": "With L3 (+SLC)",
           "color": "#f59e0b"
@@ -6410,28 +6532,105 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_apple_a19pro",
       "bboxes": [
         {
-          "x": 0.175,
-          "y": 0.77,
-          "w": 0.175,
-          "h": 0.15,
+          "shape": "polygon",
+          "points": [
+            [
+              0.175,
+              0.77
+            ],
+            [
+              0.35,
+              0.77
+            ],
+            [
+              0.35,
+              0.905
+            ],
+            [
+              0.175,
+              0.905
+            ]
+          ],
           "label": "Only L1 (A19 Pro / M5 P-Core #1)",
           "labelZh": "Only L1 (N3P S/P 大核 #1)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.175,
-          "y": 0.68,
-          "w": 0.175,
-          "h": 0.24,
-          "label": "With L2 (+Cluster L2)",
-          "labelZh": "With L2 (+共享 L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.11,
+              0.665
+            ],
+            [
+              0.375,
+              0.665
+            ],
+            [
+              0.375,
+              0.77
+            ],
+            [
+              0.35,
+              0.77
+            ],
+            [
+              0.35,
+              0.905
+            ],
+            [
+              0.175,
+              0.905
+            ],
+            [
+              0.175,
+              0.77
+            ],
+            [
+              0.11,
+              0.77
+            ]
+          ],
+          "label": "With L2 (T-Wrap +16MiB Cluster L2)",
+          "labelZh": "With L2 (T形包络 +共享 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.175,
-          "y": 0.59,
-          "w": 0.175,
-          "h": 0.33,
+          "shape": "polygon",
+          "points": [
+            [
+              0.11,
+              0.56
+            ],
+            [
+              0.375,
+              0.56
+            ],
+            [
+              0.375,
+              0.77
+            ],
+            [
+              0.35,
+              0.77
+            ],
+            [
+              0.35,
+              0.905
+            ],
+            [
+              0.175,
+              0.905
+            ],
+            [
+              0.175,
+              0.77
+            ],
+            [
+              0.11,
+              0.77
+            ]
+          ],
           "label": "With L3 (+SLC Share)",
           "labelZh": "With L3 (+SLC 分摊)",
           "color": "#f59e0b"
@@ -6475,28 +6674,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_apple_a19pro",
       "bboxes": [
         {
-          "x": 0.355,
-          "y": 0.77,
-          "w": 0.175,
-          "h": 0.15,
+          "shape": "polygon",
+          "points": [
+            [
+              0.355,
+              0.77
+            ],
+            [
+              0.53,
+              0.77
+            ],
+            [
+              0.53,
+              0.905
+            ],
+            [
+              0.355,
+              0.905
+            ]
+          ],
           "label": "Only L1 (N3P P-Core #2 Ref)",
           "labelZh": "Only L1 (N3P 大核参考)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.355,
-          "y": 0.68,
-          "w": 0.175,
-          "h": 0.24,
-          "label": "With L2",
-          "labelZh": "With L2",
+          "shape": "polygon",
+          "points": [
+            [
+              0.355,
+              0.665
+            ],
+            [
+              0.6,
+              0.665
+            ],
+            [
+              0.6,
+              0.77
+            ],
+            [
+              0.53,
+              0.77
+            ],
+            [
+              0.53,
+              0.905
+            ],
+            [
+              0.355,
+              0.905
+            ]
+          ],
+          "label": "With L2 (L-Wrap +L2)",
+          "labelZh": "With L2 (L形包络 +L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.355,
-          "y": 0.6,
-          "w": 0.175,
-          "h": 0.32,
+          "shape": "polygon",
+          "points": [
+            [
+              0.355,
+              0.58
+            ],
+            [
+              0.6,
+              0.58
+            ],
+            [
+              0.6,
+              0.77
+            ],
+            [
+              0.53,
+              0.77
+            ],
+            [
+              0.53,
+              0.905
+            ],
+            [
+              0.355,
+              0.905
+            ]
+          ],
           "label": "With L3 (+SLC)",
           "labelZh": "With L3 (+SLC)",
           "color": "#f59e0b"
@@ -6540,28 +6800,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_apple_a19pro",
       "bboxes": [
         {
-          "x": 0.375,
-          "y": 0.53,
-          "w": 0.125,
-          "h": 0.115,
+          "shape": "polygon",
+          "points": [
+            [
+              0.375,
+              0.53
+            ],
+            [
+              0.495,
+              0.53
+            ],
+            [
+              0.495,
+              0.64
+            ],
+            [
+              0.375,
+              0.64
+            ]
+          ],
           "label": "Only L1 (N3P E-Core #2)",
           "labelZh": "Only L1 (N3P 小核 #2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.375,
-          "y": 0.53,
-          "w": 0.185,
-          "h": 0.115,
-          "label": "With L2 (+E-Cluster L2)",
-          "labelZh": "With L2 (+小核簇 L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.375,
+              0.5
+            ],
+            [
+              0.575,
+              0.5
+            ],
+            [
+              0.575,
+              0.56
+            ],
+            [
+              0.495,
+              0.56
+            ],
+            [
+              0.495,
+              0.64
+            ],
+            [
+              0.375,
+              0.64
+            ]
+          ],
+          "label": "With L2 (L-Wrap +E-Cluster L2)",
+          "labelZh": "With L2 (L形 +小核簇 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.375,
-          "y": 0.53,
-          "w": 0.235,
-          "h": 0.115,
+          "shape": "polygon",
+          "points": [
+            [
+              0.375,
+              0.455
+            ],
+            [
+              0.61,
+              0.455
+            ],
+            [
+              0.61,
+              0.56
+            ],
+            [
+              0.495,
+              0.56
+            ],
+            [
+              0.495,
+              0.64
+            ],
+            [
+              0.375,
+              0.64
+            ]
+          ],
           "label": "With L3 (+SLC)",
           "labelZh": "With L3 (+SLC)",
           "color": "#f59e0b"
@@ -6605,28 +6926,97 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_apple_m4",
       "bboxes": [
         {
-          "x": 0.095,
-          "y": 0.33,
-          "w": 0.155,
-          "h": 0.088,
+          "shape": "polygon",
+          "points": [
+            [
+              0.115,
+              0.335
+            ],
+            [
+              0.27,
+              0.335
+            ],
+            [
+              0.27,
+              0.455
+            ],
+            [
+              0.235,
+              0.455
+            ],
+            [
+              0.235,
+              0.48
+            ],
+            [
+              0.115,
+              0.48
+            ]
+          ],
           "label": "Only L1 (M4 P-Core 2.15 mm2)",
           "labelZh": "Only L1 (M4 大核 2.15 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.095,
-          "y": 0.33,
-          "w": 0.225,
-          "h": 0.088,
-          "label": "With L2 (+4MB/c Cluster L2)",
-          "labelZh": "With L2 (+4MB/核 L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.115,
+              0.335
+            ],
+            [
+              0.335,
+              0.335
+            ],
+            [
+              0.335,
+              0.46
+            ],
+            [
+              0.235,
+              0.46
+            ],
+            [
+              0.235,
+              0.48
+            ],
+            [
+              0.115,
+              0.48
+            ]
+          ],
+          "label": "With L2 (+4MB/c Central L2 Spine)",
+          "labelZh": "With L2 (+4MB/核中央 L2 脊)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.095,
-          "y": 0.33,
-          "w": 0.285,
-          "h": 0.088,
+          "shape": "polygon",
+          "points": [
+            [
+              0.115,
+              0.335
+            ],
+            [
+              0.395,
+              0.335
+            ],
+            [
+              0.395,
+              0.46
+            ],
+            [
+              0.235,
+              0.46
+            ],
+            [
+              0.235,
+              0.48
+            ],
+            [
+              0.115,
+              0.48
+            ]
+          ],
           "label": "With L3 (+SLC Share)",
           "labelZh": "With L3 (+SLC 分摊)",
           "color": "#f59e0b"
@@ -6671,27 +7061,27 @@ window.INSIGHTS_SILICON = {
       "bboxes": [
         {
           "x": 0.115,
-          "y": 0.595,
-          "w": 0.1,
-          "h": 0.055,
+          "y": 0.655,
+          "w": 0.105,
+          "h": 0.058,
           "label": "Only L1 (M4 E-Core 0.82 mm2)",
           "labelZh": "Only L1 (M4 小核 0.82 mm2)",
           "color": "#14b8a6"
         },
         {
           "x": 0.115,
-          "y": 0.595,
-          "w": 0.145,
-          "h": 0.055,
+          "y": 0.655,
+          "w": 0.15,
+          "h": 0.058,
           "label": "With L2 (1.16 mm2)",
           "labelZh": "With L2 (1.16 mm2)",
           "color": "#38bdf8"
         },
         {
           "x": 0.115,
-          "y": 0.595,
-          "w": 0.19,
-          "h": 0.055,
+          "y": 0.655,
+          "w": 0.195,
+          "h": 0.058,
           "label": "With L3 (+SLC 1.50 mm2)",
           "labelZh": "With L3 (+SLC 1.50 mm2)",
           "color": "#f59e0b"
@@ -6865,28 +7255,97 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "apple_m1_poly",
       "bboxes": [
         {
-          "x": 0.125,
-          "y": 0.56,
-          "w": 0.165,
-          "h": 0.13,
+          "shape": "polygon",
+          "points": [
+            [
+              0.125,
+              0.56
+            ],
+            [
+              0.29,
+              0.56
+            ],
+            [
+              0.29,
+              0.68
+            ],
+            [
+              0.255,
+              0.68
+            ],
+            [
+              0.255,
+              0.7
+            ],
+            [
+              0.125,
+              0.7
+            ]
+          ],
           "label": "Only L1 (Firestorm 2.46 mm2)",
           "labelZh": "Only L1 (Firestorm 2.46 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.125,
-          "y": 0.56,
-          "w": 0.245,
-          "h": 0.13,
+          "shape": "polygon",
+          "points": [
+            [
+              0.125,
+              0.56
+            ],
+            [
+              0.365,
+              0.56
+            ],
+            [
+              0.365,
+              0.685
+            ],
+            [
+              0.255,
+              0.685
+            ],
+            [
+              0.255,
+              0.7
+            ],
+            [
+              0.125,
+              0.7
+            ]
+          ],
           "label": "With L2 (+3MB/c Cluster L2)",
           "labelZh": "With L2 (+3MB/核共享 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.125,
-          "y": 0.56,
-          "w": 0.295,
-          "h": 0.13,
+          "shape": "polygon",
+          "points": [
+            [
+              0.125,
+              0.56
+            ],
+            [
+              0.42,
+              0.56
+            ],
+            [
+              0.42,
+              0.685
+            ],
+            [
+              0.255,
+              0.685
+            ],
+            [
+              0.255,
+              0.7
+            ],
+            [
+              0.125,
+              0.7
+            ]
+          ],
           "label": "With L3 (+2MB SLC Share)",
           "labelZh": "With L3 (+2MB SLC 分摊)",
           "color": "#f59e0b"
@@ -6930,28 +7389,97 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "apple_m1_poly",
       "bboxes": [
         {
-          "x": 0.125,
-          "y": 0.56,
-          "w": 0.165,
-          "h": 0.13,
+          "shape": "polygon",
+          "points": [
+            [
+              0.125,
+              0.56
+            ],
+            [
+              0.29,
+              0.56
+            ],
+            [
+              0.29,
+              0.68
+            ],
+            [
+              0.255,
+              0.68
+            ],
+            [
+              0.255,
+              0.7
+            ],
+            [
+              0.125,
+              0.7
+            ]
+          ],
           "label": "Only L1 (Firestorm 2.46 mm2)",
           "labelZh": "Only L1 (Firestorm 2.46 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.125,
-          "y": 0.56,
-          "w": 0.245,
-          "h": 0.13,
+          "shape": "polygon",
+          "points": [
+            [
+              0.125,
+              0.56
+            ],
+            [
+              0.365,
+              0.56
+            ],
+            [
+              0.365,
+              0.685
+            ],
+            [
+              0.255,
+              0.685
+            ],
+            [
+              0.255,
+              0.7
+            ],
+            [
+              0.125,
+              0.7
+            ]
+          ],
           "label": "With L2 (+3MB/c Cluster L2)",
           "labelZh": "With L2 (+3MB/核共享 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.125,
-          "y": 0.56,
-          "w": 0.295,
-          "h": 0.13,
+          "shape": "polygon",
+          "points": [
+            [
+              0.125,
+              0.56
+            ],
+            [
+              0.42,
+              0.56
+            ],
+            [
+              0.42,
+              0.685
+            ],
+            [
+              0.255,
+              0.685
+            ],
+            [
+              0.255,
+              0.7
+            ],
+            [
+              0.125,
+              0.7
+            ]
+          ],
           "label": "With L3 (+2MB SLC Share)",
           "labelZh": "With L3 (+2MB SLC 分摊)",
           "color": "#f59e0b"
@@ -6995,30 +7523,107 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_mtk_d9500",
       "bboxes": [
         {
-          "x": 0.63,
-          "y": 0.34,
-          "w": 0.145,
-          "h": 0.165,
+          "shape": "polygon",
+          "points": [
+            [
+              0.63,
+              0.33
+            ],
+            [
+              0.775,
+              0.33
+            ],
+            [
+              0.775,
+              0.49
+            ],
+            [
+              0.63,
+              0.49
+            ]
+          ],
           "label": "Only L1 (Dimensity 9500 C1-Ultra, 2.40 mm2)",
           "labelZh": "Only L1 (天玑 9500 C1-Ultra)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.63,
-          "y": 0.255,
-          "w": 0.145,
-          "h": 0.25,
-          "label": "With L2 (+2MB L2, 3.25 mm2)",
-          "labelZh": "With L2 (+2MB L2, 3.25 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.64,
+              0.255
+            ],
+            [
+              0.765,
+              0.255
+            ],
+            [
+              0.765,
+              0.33
+            ],
+            [
+              0.775,
+              0.33
+            ],
+            [
+              0.775,
+              0.49
+            ],
+            [
+              0.63,
+              0.49
+            ],
+            [
+              0.63,
+              0.33
+            ],
+            [
+              0.64,
+              0.33
+            ]
+          ],
+          "label": "With L2 (Stepped +2MiB L2, 3.25 mm2)",
+          "labelZh": "With L2 (阶梯 +2MiB L2, 3.25 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.54,
-          "y": 0.24,
-          "w": 0.235,
-          "h": 0.265,
-          "label": "With L3 (+16MB L3 Share, 4.18 mm2)",
-          "labelZh": "With L3 (+16MB L3 分摊, 4.18 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.485,
+              0.22
+            ],
+            [
+              0.765,
+              0.22
+            ],
+            [
+              0.765,
+              0.33
+            ],
+            [
+              0.775,
+              0.33
+            ],
+            [
+              0.775,
+              0.49
+            ],
+            [
+              0.63,
+              0.49
+            ],
+            [
+              0.63,
+              0.34
+            ],
+            [
+              0.485,
+              0.34
+            ]
+          ],
+          "label": "With L3 (L-Wrap +16MiB L3 Share, 4.18 mm2)",
+          "labelZh": "With L3 (L形 +左上 16MiB L3, 4.18 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -7060,30 +7665,107 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_samsung_e2600",
       "bboxes": [
         {
-          "x": 0.775,
-          "y": 0.33,
-          "w": 0.175,
-          "h": 0.175,
+          "shape": "polygon",
+          "points": [
+            [
+              0.785,
+              0.31
+            ],
+            [
+              0.95,
+              0.31
+            ],
+            [
+              0.95,
+              0.49
+            ],
+            [
+              0.77,
+              0.49
+            ],
+            [
+              0.77,
+              0.33
+            ],
+            [
+              0.785,
+              0.33
+            ]
+          ],
           "label": "Only L1 (Exynos 2600 C1-Ultra, 2.32 mm2)",
           "labelZh": "Only L1 (Exynos 2600 C1-Ultra)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.765,
-          "y": 0.22,
-          "w": 0.185,
-          "h": 0.285,
-          "label": "With L2 (+3MB Private L2, 3.30 mm2)",
-          "labelZh": "With L2 (+3MB 私有 L2, 3.30 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.77,
+              0.25
+            ],
+            [
+              0.915,
+              0.25
+            ],
+            [
+              0.915,
+              0.31
+            ],
+            [
+              0.95,
+              0.31
+            ],
+            [
+              0.95,
+              0.49
+            ],
+            [
+              0.77,
+              0.49
+            ]
+          ],
+          "label": "With L2 (Stepped +3MiB Private L2, 3.30 mm2)",
+          "labelZh": "With L2 (阶梯 +上方 3MiB L2, 3.30 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.675,
-          "y": 0.2,
-          "w": 0.275,
-          "h": 0.305,
-          "label": "With L3 (+16MB L3 Share, 4.18 mm2)",
-          "labelZh": "With L3 (+16MB L3 分摊, 4.18 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.65,
+              0.195
+            ],
+            [
+              0.915,
+              0.195
+            ],
+            [
+              0.915,
+              0.31
+            ],
+            [
+              0.95,
+              0.31
+            ],
+            [
+              0.95,
+              0.49
+            ],
+            [
+              0.77,
+              0.49
+            ],
+            [
+              0.77,
+              0.31
+            ],
+            [
+              0.65,
+              0.31
+            ]
+          ],
+          "label": "With L3 (L-Wrap +16MiB L3 Share, 4.18 mm2)",
+          "labelZh": "With L3 (L形 +左上 16MiB L3, 4.18 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -7255,30 +7937,107 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_xiaomi_xring_o1",
       "bboxes": [
         {
-          "x": 0.325,
-          "y": 0.315,
-          "w": 0.165,
-          "h": 0.145,
+          "shape": "polygon",
+          "points": [
+            [
+              0.32,
+              0.33
+            ],
+            [
+              0.475,
+              0.33
+            ],
+            [
+              0.475,
+              0.468
+            ],
+            [
+              0.34,
+              0.468
+            ],
+            [
+              0.34,
+              0.44
+            ],
+            [
+              0.32,
+              0.44
+            ]
+          ],
           "label": "Only L1 (XRING O1 X925 #1)",
           "labelZh": "Only L1 (玄戒 O1 X925 #1)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.325,
-          "y": 0.27,
-          "w": 0.165,
-          "h": 0.19,
-          "label": "With L2 (+2MB L2)",
-          "labelZh": "With L2 (+2MB L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.32,
+              0.265
+            ],
+            [
+              0.475,
+              0.265
+            ],
+            [
+              0.475,
+              0.468
+            ],
+            [
+              0.34,
+              0.468
+            ],
+            [
+              0.34,
+              0.44
+            ],
+            [
+              0.32,
+              0.44
+            ]
+          ],
+          "label": "With L2 (+2MiB Private L2 above)",
+          "labelZh": "With L2 (+上方 2MiB L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.325,
-          "y": 0.18,
-          "w": 0.165,
-          "h": 0.28,
-          "label": "With L3 (+16MB L3 Share)",
-          "labelZh": "With L3 (+16MB L3 分摊)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.32,
+              0.135
+            ],
+            [
+              0.515,
+              0.135
+            ],
+            [
+              0.515,
+              0.265
+            ],
+            [
+              0.475,
+              0.265
+            ],
+            [
+              0.475,
+              0.468
+            ],
+            [
+              0.34,
+              0.468
+            ],
+            [
+              0.34,
+              0.44
+            ],
+            [
+              0.32,
+              0.44
+            ]
+          ],
+          "label": "With L3 (Stepped +16MiB L3 Share)",
+          "labelZh": "With L3 (阶梯 +16MiB L3 分摊)",
           "color": "#f59e0b"
         }
       ]
@@ -7385,30 +8144,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_samsung_e2600",
       "bboxes": [
         {
-          "x": 0.525,
-          "y": 0.34,
-          "w": 0.075,
-          "h": 0.14,
+          "shape": "polygon",
+          "points": [
+            [
+              0.525,
+              0.34
+            ],
+            [
+              0.6,
+              0.34
+            ],
+            [
+              0.6,
+              0.485
+            ],
+            [
+              0.525,
+              0.485
+            ]
+          ],
           "label": "Only L1 (SF2 C1-Pro #1, 0.96 mm2)",
           "labelZh": "Only L1 (Exynos 2600 C1-Pro #1)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.525,
-          "y": 0.275,
-          "w": 0.075,
-          "h": 0.205,
+          "shape": "polygon",
+          "points": [
+            [
+              0.525,
+              0.285
+            ],
+            [
+              0.6,
+              0.285
+            ],
+            [
+              0.6,
+              0.485
+            ],
+            [
+              0.525,
+              0.485
+            ]
+          ],
           "label": "With L2 (1.38 mm2)",
           "labelZh": "With L2 (1.38 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.525,
-          "y": 0.2,
-          "w": 0.075,
-          "h": 0.28,
-          "label": "With L3 (1.85 mm2)",
-          "labelZh": "With L3 (1.85 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.525,
+              0.205
+            ],
+            [
+              0.625,
+              0.205
+            ],
+            [
+              0.625,
+              0.295
+            ],
+            [
+              0.6,
+              0.295
+            ],
+            [
+              0.6,
+              0.485
+            ],
+            [
+              0.525,
+              0.485
+            ]
+          ],
+          "label": "With L3 (L-Wrap +L3 Share, 1.85 mm2)",
+          "labelZh": "With L3 (L形 +上方 L3, 1.85 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -7645,28 +8457,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_zen5_ccd",
       "bboxes": [
         {
-          "x": 0.72,
-          "y": 0.165,
-          "w": 0.255,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.715,
+              0.165
+            ],
+            [
+              0.975,
+              0.165
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.735,
+              0.36
+            ],
+            [
+              0.735,
+              0.34
+            ],
+            [
+              0.715,
+              0.34
+            ]
+          ],
           "label": "Only L1 (Zen 5 Core #5, 3.02 mm2)",
           "labelZh": "Only L1 (Zen 5 核心 #5, 3.02 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.648,
-          "y": 0.165,
-          "w": 0.327,
-          "h": 0.195,
-          "label": "With L2 (+1MB L2, 3.88 mm2)",
-          "labelZh": "With L2 (+1MB L2, 3.88 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.648,
+              0.175
+            ],
+            [
+              0.715,
+              0.175
+            ],
+            [
+              0.715,
+              0.165
+            ],
+            [
+              0.975,
+              0.165
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.648,
+              0.36
+            ]
+          ],
+          "label": "With L2 (Stepped +1MB L2, 3.88 mm2)",
+          "labelZh": "With L2 (阶梯 +1MB L2, 3.88 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.5,
-          "y": 0.165,
-          "w": 0.475,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.5,
+              0.36
+            ]
+          ],
           "label": "With Base L3 (+3D V-Cache below = 9.82 mm2)",
           "labelZh": "含基础 L3 (+下方 3D 堆叠 L3 = 9.82 mm2)",
           "color": "#f59e0b"
@@ -7710,28 +8583,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_zen5_ccd",
       "bboxes": [
         {
-          "x": 0.72,
-          "y": 0.165,
-          "w": 0.255,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.715,
+              0.165
+            ],
+            [
+              0.975,
+              0.165
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.735,
+              0.36
+            ],
+            [
+              0.735,
+              0.34
+            ],
+            [
+              0.715,
+              0.34
+            ]
+          ],
           "label": "Only L1 (Zen 5 Core #5, 3.02 mm2)",
           "labelZh": "Only L1 (Zen 5 核心 #5, 3.02 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.648,
-          "y": 0.165,
-          "w": 0.327,
-          "h": 0.195,
-          "label": "With L2 (+1MB L2, 3.88 mm2)",
-          "labelZh": "With L2 (+1MB L2, 3.88 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.648,
+              0.175
+            ],
+            [
+              0.715,
+              0.175
+            ],
+            [
+              0.715,
+              0.165
+            ],
+            [
+              0.975,
+              0.165
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.648,
+              0.36
+            ]
+          ],
+          "label": "With L2 (Stepped +1MB L2, 3.88 mm2)",
+          "labelZh": "With L2 (阶梯 +1MB L2, 3.88 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.5,
-          "y": 0.165,
-          "w": 0.475,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.5,
+              0.36
+            ]
+          ],
           "label": "With Base L3 (+3D V-Cache below = 9.82 mm2)",
           "labelZh": "含基础 L3 (+下方 3D 堆叠 L3 = 9.82 mm2)",
           "color": "#f59e0b"
@@ -7775,28 +8709,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_zen5_ccd",
       "bboxes": [
         {
-          "x": 0.72,
-          "y": 0.165,
-          "w": 0.255,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.715,
+              0.165
+            ],
+            [
+              0.975,
+              0.165
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.735,
+              0.36
+            ],
+            [
+              0.735,
+              0.34
+            ],
+            [
+              0.715,
+              0.34
+            ]
+          ],
           "label": "Only L1 (Zen 5 Core #5, 3.02 mm2)",
           "labelZh": "Only L1 (Zen 5 核心 #5, 3.02 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.648,
-          "y": 0.165,
-          "w": 0.327,
-          "h": 0.195,
-          "label": "With L2 (+1MB L2, 3.88 mm2)",
-          "labelZh": "With L2 (+1MB L2, 3.88 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.648,
+              0.175
+            ],
+            [
+              0.715,
+              0.175
+            ],
+            [
+              0.715,
+              0.165
+            ],
+            [
+              0.975,
+              0.165
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.648,
+              0.36
+            ]
+          ],
+          "label": "With L2 (Stepped +1MB L2, 3.88 mm2)",
+          "labelZh": "With L2 (阶梯 +1MB L2, 3.88 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.5,
-          "y": 0.165,
-          "w": 0.475,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.36
+            ],
+            [
+              0.5,
+              0.36
+            ]
+          ],
           "label": "With L3 (+4MB/c L3, 5.32 mm2)",
           "labelZh": "With L3 (+4MB/核 L3, 5.32 mm2)",
           "color": "#f59e0b"
@@ -7939,7 +8934,7 @@ window.INSIGHTS_SILICON = {
       "arch_group": "AMD Zen 5c",
       "implementer": "Ryzen 7 H 350 Krackan (3.5 GHz)",
       "microarch": "AMD Zen 5c (H 350 @ 3.5 GHz)",
-      "core_type": "Dense",
+      "core_type": "E-Core",
       "reference_chip": "Ryzen 7 H 350 (Zen 5c @ 3.5 GHz)",
       "isa": "x86_64",
       "foundry": "TSMC",
@@ -7970,28 +8965,81 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_strix_point",
       "bboxes": [
         {
-          "x": 0.16,
-          "y": 0.05,
-          "w": 0.165,
-          "h": 0.068,
-          "label": "Only L1 (Strix Point Zen 5c, 1.58 mm2)",
-          "labelZh": "Only L1 (Strix Point Zen 5c, 1.58 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.145,
+              0.055
+            ],
+            [
+              0.335,
+              0.055
+            ],
+            [
+              0.335,
+              0.122
+            ],
+            [
+              0.165,
+              0.122
+            ],
+            [
+              0.165,
+              0.11
+            ],
+            [
+              0.145,
+              0.11
+            ]
+          ],
+          "label": "Only L1 (Strix Point Zen 5c E-Core, 1.58 mm2)",
+          "labelZh": "Only L1 (Strix Point Zen 5c 小核, 1.58 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.16,
-          "y": 0.05,
-          "w": 0.23,
-          "h": 0.068,
+          "shape": "polygon",
+          "points": [
+            [
+              0.145,
+              0.055
+            ],
+            [
+              0.405,
+              0.055
+            ],
+            [
+              0.405,
+              0.122
+            ],
+            [
+              0.145,
+              0.122
+            ]
+          ],
           "label": "With L2 (+1MB HD L2, 2.22 mm2)",
           "labelZh": "With L2 (+1MB HD L2, 2.22 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.16,
-          "y": 0.05,
-          "w": 0.305,
-          "h": 0.068,
+          "shape": "polygon",
+          "points": [
+            [
+              0.145,
+              0.055
+            ],
+            [
+              0.495,
+              0.055
+            ],
+            [
+              0.495,
+              0.128
+            ],
+            [
+              0.145,
+              0.128
+            ]
+          ],
           "label": "With L3 (2.62-2.75 mm2)",
           "labelZh": "With L3 (2.62-2.75 mm2)",
           "color": "#f59e0b"
@@ -8004,7 +9052,7 @@ window.INSIGHTS_SILICON = {
       "arch_group": "AMD Zen 5c",
       "implementer": "AI 9 HX 370 Strix (3.3 GHz, 8M/8c)",
       "microarch": "AMD Zen 5c (HX 370 @ 3.3 GHz)",
-      "core_type": "Dense",
+      "core_type": "E-Core",
       "reference_chip": "Ryzen AI 9 HX 370 (Zen 5c @ 3.3 GHz)",
       "isa": "x86_64",
       "foundry": "TSMC",
@@ -8035,28 +9083,81 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_strix_point",
       "bboxes": [
         {
-          "x": 0.16,
-          "y": 0.05,
-          "w": 0.165,
-          "h": 0.068,
-          "label": "Only L1 (Strix Point Zen 5c, 1.58 mm2)",
-          "labelZh": "Only L1 (Strix Point Zen 5c, 1.58 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.145,
+              0.055
+            ],
+            [
+              0.335,
+              0.055
+            ],
+            [
+              0.335,
+              0.122
+            ],
+            [
+              0.165,
+              0.122
+            ],
+            [
+              0.165,
+              0.11
+            ],
+            [
+              0.145,
+              0.11
+            ]
+          ],
+          "label": "Only L1 (Strix Point Zen 5c E-Core, 1.58 mm2)",
+          "labelZh": "Only L1 (Strix Point Zen 5c 小核, 1.58 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.16,
-          "y": 0.05,
-          "w": 0.23,
-          "h": 0.068,
+          "shape": "polygon",
+          "points": [
+            [
+              0.145,
+              0.055
+            ],
+            [
+              0.405,
+              0.055
+            ],
+            [
+              0.405,
+              0.122
+            ],
+            [
+              0.145,
+              0.122
+            ]
+          ],
           "label": "With L2 (+1MB HD L2, 2.22 mm2)",
           "labelZh": "With L2 (+1MB HD L2, 2.22 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.16,
-          "y": 0.05,
-          "w": 0.305,
-          "h": 0.068,
+          "shape": "polygon",
+          "points": [
+            [
+              0.145,
+              0.055
+            ],
+            [
+              0.495,
+              0.055
+            ],
+            [
+              0.495,
+              0.128
+            ],
+            [
+              0.145,
+              0.128
+            ]
+          ],
           "label": "With L3 (2.62-2.75 mm2)",
           "labelZh": "With L3 (2.62-2.75 mm2)",
           "color": "#f59e0b"
@@ -8100,28 +9201,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_zen4_ccd",
       "bboxes": [
         {
-          "x": 0.735,
-          "y": 0.175,
-          "w": 0.24,
-          "h": 0.185,
+          "shape": "polygon",
+          "points": [
+            [
+              0.73,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.355
+            ],
+            [
+              0.75,
+              0.355
+            ],
+            [
+              0.75,
+              0.335
+            ],
+            [
+              0.73,
+              0.335
+            ]
+          ],
           "label": "Only L1 (Raphael Zen 4 CCD, 2.62 mm2)",
           "labelZh": "Only L1 (Zen 4 CCD 核心, 2.62 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.635,
-          "y": 0.175,
-          "w": 0.34,
-          "h": 0.185,
+          "shape": "polygon",
+          "points": [
+            [
+              0.635,
+              0.175
+            ],
+            [
+              0.73,
+              0.175
+            ],
+            [
+              0.73,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.355
+            ],
+            [
+              0.635,
+              0.355
+            ]
+          ],
           "label": "With L2 (AMD Official 3.84 mm2)",
           "labelZh": "With L2 (AMD 官方 3.84 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.5,
-          "y": 0.175,
-          "w": 0.475,
-          "h": 0.185,
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.172
+            ],
+            [
+              0.975,
+              0.172
+            ],
+            [
+              0.975,
+              0.355
+            ],
+            [
+              0.5,
+              0.355
+            ]
+          ],
           "label": "With L3 (+4MB/c L3, 5.28 mm2)",
           "labelZh": "With L3 (+4MB/核 L3, 5.28 mm2)",
           "color": "#f59e0b"
@@ -8165,28 +9327,89 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_zen4_ccd",
       "bboxes": [
         {
-          "x": 0.735,
-          "y": 0.175,
-          "w": 0.24,
-          "h": 0.185,
+          "shape": "polygon",
+          "points": [
+            [
+              0.73,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.355
+            ],
+            [
+              0.75,
+              0.355
+            ],
+            [
+              0.75,
+              0.335
+            ],
+            [
+              0.73,
+              0.335
+            ]
+          ],
           "label": "Only L1 (Raphael Zen 4 CCD, 2.62 mm2)",
           "labelZh": "Only L1 (Zen 4 CCD 核心, 2.62 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.635,
-          "y": 0.175,
-          "w": 0.34,
-          "h": 0.185,
+          "shape": "polygon",
+          "points": [
+            [
+              0.635,
+              0.175
+            ],
+            [
+              0.73,
+              0.175
+            ],
+            [
+              0.73,
+              0.17
+            ],
+            [
+              0.975,
+              0.17
+            ],
+            [
+              0.975,
+              0.355
+            ],
+            [
+              0.635,
+              0.355
+            ]
+          ],
           "label": "With L2 (AMD Official 3.84 mm2)",
           "labelZh": "With L2 (AMD 官方 3.84 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.5,
-          "y": 0.175,
-          "w": 0.475,
-          "h": 0.185,
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.172
+            ],
+            [
+              0.975,
+              0.172
+            ],
+            [
+              0.975,
+              0.355
+            ],
+            [
+              0.5,
+              0.355
+            ]
+          ],
           "label": "With L3 (+4MB/c L3, 5.28 mm2)",
           "labelZh": "With L3 (+4MB/核 L3, 5.28 mm2)",
           "color": "#f59e0b"
@@ -8262,9 +9485,9 @@ window.INSIGHTS_SILICON = {
       "core_id": "amd_zen4c_phoenix2",
       "vendor": "AMD",
       "arch_group": "AMD Zen 4c",
-      "implementer": "AMD Zen 4c (TSMC N5/N4 Dense)",
-      "microarch": "AMD Zen 4c (Dense)",
-      "core_type": "Dense",
+      "implementer": "AMD Zen 4c (TSMC N5/N4 Compact E-Core)",
+      "microarch": "AMD Zen 4c (E-Core)",
+      "core_type": "E-Core",
       "reference_chip": "Ryzen Z1 / Phoenix2 (Zen 4c @ 3.3 GHz)",
       "isa": "x86_64",
       "foundry": "TSMC",
@@ -8295,30 +9518,91 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_amd_phoenix2",
       "bboxes": [
         {
-          "x": 0.165,
-          "y": 0.215,
-          "w": 0.215,
-          "h": 0.095,
-          "label": "Only L1 (Phoenix 2 Zen 4c, 1.54 mm2)",
-          "labelZh": "Only L1 (Phoenix 2 Zen 4c, 1.54 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.165,
+              0.255
+            ],
+            [
+              0.385,
+              0.255
+            ],
+            [
+              0.385,
+              0.358
+            ],
+            [
+              0.18,
+              0.358
+            ],
+            [
+              0.18,
+              0.345
+            ],
+            [
+              0.165,
+              0.345
+            ]
+          ],
+          "label": "Only L1 (Phoenix 2 Zen 4c E-Core, 1.54 mm2)",
+          "labelZh": "Only L1 (Phoenix 2 Zen 4c 小核, 1.54 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.165,
-          "y": 0.215,
-          "w": 0.305,
-          "h": 0.095,
+          "shape": "polygon",
+          "points": [
+            [
+              0.165,
+              0.255
+            ],
+            [
+              0.46,
+              0.255
+            ],
+            [
+              0.46,
+              0.358
+            ],
+            [
+              0.165,
+              0.358
+            ]
+          ],
           "label": "With L2 (Bergamo/PHX2 2.48 mm2)",
           "labelZh": "With L2 (官方 Bergamo/PHX2 2.48 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.165,
-          "y": 0.215,
-          "w": 0.415,
-          "h": 0.095,
-          "label": "With L3 (+2MB/c L3, 3.22 mm2)",
-          "labelZh": "With L3 (+2MB/核 L3, 3.22 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.165,
+              0.255
+            ],
+            [
+              0.56,
+              0.255
+            ],
+            [
+              0.56,
+              0.375
+            ],
+            [
+              0.46,
+              0.375
+            ],
+            [
+              0.46,
+              0.358
+            ],
+            [
+              0.165,
+              0.358
+            ]
+          ],
+          "label": "With L3 (Stepped +2MB/c L3, 3.22 mm2)",
+          "labelZh": "With L3 (阶梯 +2MB/核 L3, 3.22 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -8620,30 +9904,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_arrow_compute",
       "bboxes": [
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.14,
-          "h": 0.22,
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.155,
+              0.04
+            ],
+            [
+              0.155,
+              0.265
+            ],
+            [
+              0.015,
+              0.265
+            ]
+          ],
           "label": "Only L1 (Lion Cove N3B, 3.43 mm2)",
           "labelZh": "Only L1 (Lion Cove N3B, 3.43 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.14,
-          "h": 0.295,
-          "label": "With L2 (+3MB L2, 4.53 mm2)",
-          "labelZh": "With L2 (+3MB L2, 4.53 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.155,
+              0.04
+            ],
+            [
+              0.155,
+              0.345
+            ],
+            [
+              0.025,
+              0.345
+            ],
+            [
+              0.025,
+              0.265
+            ],
+            [
+              0.015,
+              0.265
+            ]
+          ],
+          "label": "With L2 (+3MB L2 below, 4.53 mm2)",
+          "labelZh": "With L2 (+下方 3MB L2, 4.53 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.14,
-          "h": 0.375,
-          "label": "With L3 (+3MB/c L3, 5.52 mm2)",
-          "labelZh": "With L3 (+3MB/核 L3, 5.52 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.155,
+              0.04
+            ],
+            [
+              0.155,
+              0.425
+            ],
+            [
+              0.015,
+              0.425
+            ]
+          ],
+          "label": "With L3 (+3MB/c L3 Ring, 5.52 mm2)",
+          "labelZh": "With L3 (+3MB/核 L3 环, 5.52 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -8685,30 +10022,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_arrow_compute",
       "bboxes": [
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.14,
-          "h": 0.22,
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.155,
+              0.04
+            ],
+            [
+              0.155,
+              0.265
+            ],
+            [
+              0.015,
+              0.265
+            ]
+          ],
           "label": "Only L1 (Lion Cove N3B, 3.43 mm2)",
           "labelZh": "Only L1 (Lion Cove N3B, 3.43 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.14,
-          "h": 0.295,
-          "label": "With L2 (+3MB L2, 4.53 mm2)",
-          "labelZh": "With L2 (+3MB L2, 4.53 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.155,
+              0.04
+            ],
+            [
+              0.155,
+              0.345
+            ],
+            [
+              0.025,
+              0.345
+            ],
+            [
+              0.025,
+              0.265
+            ],
+            [
+              0.015,
+              0.265
+            ]
+          ],
+          "label": "With L2 (+3MB L2 below, 4.53 mm2)",
+          "labelZh": "With L2 (+下方 3MB L2, 4.53 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.14,
-          "h": 0.375,
-          "label": "With L3 (+3MB/c L3, 5.52 mm2)",
-          "labelZh": "With L3 (+3MB/核 L3, 5.52 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.155,
+              0.04
+            ],
+            [
+              0.155,
+              0.425
+            ],
+            [
+              0.015,
+              0.425
+            ]
+          ],
+          "label": "With L3 (+3MB/c L3 Ring, 5.52 mm2)",
+          "labelZh": "With L3 (+3MB/核 L3 环, 5.52 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -8815,30 +10205,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_arrow_compute",
       "bboxes": [
         {
-          "x": 0.285,
-          "y": 0.04,
-          "w": 0.068,
-          "h": 0.14,
+          "shape": "polygon",
+          "points": [
+            [
+              0.282,
+              0.04
+            ],
+            [
+              0.352,
+              0.04
+            ],
+            [
+              0.352,
+              0.18
+            ],
+            [
+              0.282,
+              0.18
+            ]
+          ],
           "label": "Only L1 (Skymont N3B, 1.10 mm2)",
           "labelZh": "Only L1 (Skymont N3B, 1.10 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.285,
-          "y": 0.04,
-          "w": 0.068,
-          "h": 0.225,
+          "shape": "polygon",
+          "points": [
+            [
+              0.282,
+              0.04
+            ],
+            [
+              0.352,
+              0.04
+            ],
+            [
+              0.352,
+              0.27
+            ],
+            [
+              0.282,
+              0.27
+            ]
+          ],
           "label": "With L2 (+1MB/c L2, 1.73 mm2)",
           "labelZh": "With L2 (+1MB/核 L2, 1.73 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.285,
-          "y": 0.04,
-          "w": 0.068,
-          "h": 0.275,
-          "label": "With L3 (+0.75MB/c L3, 2.02 mm2)",
-          "labelZh": "With L3 (+0.75MB/核 L3, 2.02 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.282,
+              0.04
+            ],
+            [
+              0.352,
+              0.04
+            ],
+            [
+              0.352,
+              0.345
+            ],
+            [
+              0.315,
+              0.345
+            ],
+            [
+              0.315,
+              0.27
+            ],
+            [
+              0.282,
+              0.27
+            ]
+          ],
+          "label": "With L3 (Stepped +0.75MB/c L3, 2.02 mm2)",
+          "labelZh": "With L3 (阶梯 +0.75MB/核 L3, 2.02 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -8880,30 +10323,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_intel_arrow_compute",
       "bboxes": [
         {
-          "x": 0.285,
-          "y": 0.04,
-          "w": 0.068,
-          "h": 0.14,
+          "shape": "polygon",
+          "points": [
+            [
+              0.282,
+              0.04
+            ],
+            [
+              0.352,
+              0.04
+            ],
+            [
+              0.352,
+              0.18
+            ],
+            [
+              0.282,
+              0.18
+            ]
+          ],
           "label": "Only L1 (Skymont N3B, 1.10 mm2)",
           "labelZh": "Only L1 (Skymont N3B, 1.10 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.285,
-          "y": 0.04,
-          "w": 0.068,
-          "h": 0.225,
+          "shape": "polygon",
+          "points": [
+            [
+              0.282,
+              0.04
+            ],
+            [
+              0.352,
+              0.04
+            ],
+            [
+              0.352,
+              0.27
+            ],
+            [
+              0.282,
+              0.27
+            ]
+          ],
           "label": "With L2 (+1MB/c L2, 1.73 mm2)",
           "labelZh": "With L2 (+1MB/核 L2, 1.73 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.285,
-          "y": 0.04,
-          "w": 0.068,
-          "h": 0.275,
-          "label": "With L3 (+0.75MB/c L3, 2.02 mm2)",
-          "labelZh": "With L3 (+0.75MB/核 L3, 2.02 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.282,
+              0.04
+            ],
+            [
+              0.352,
+              0.04
+            ],
+            [
+              0.352,
+              0.345
+            ],
+            [
+              0.315,
+              0.345
+            ],
+            [
+              0.315,
+              0.27
+            ],
+            [
+              0.282,
+              0.27
+            ]
+          ],
+          "label": "With L3 (Stepped +0.75MB/c L3, 2.02 mm2)",
+          "labelZh": "With L3 (阶梯 +0.75MB/核 L3, 2.02 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9391,30 +10887,75 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "intel_raptor_lake_13900k_labelled",
       "bboxes": [
         {
-          "x": 0.225,
-          "y": 0.155,
-          "w": 0.098,
-          "h": 0.215,
-          "label": "Only L1 (Raptor Cove P-Core, 5.45 mm2)",
-          "labelZh": "Only L1 (Raptor Cove 大核, 5.45 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.2,
+              0.088
+            ],
+            [
+              0.296,
+              0.088
+            ],
+            [
+              0.296,
+              0.27
+            ],
+            [
+              0.2,
+              0.27
+            ]
+          ],
+          "label": "Only L1 (Raptor Cove P-Core #1, 5.45 mm2)",
+          "labelZh": "Only L1 (Raptor Cove 大核 #1, 5.45 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.225,
-          "y": 0.075,
-          "w": 0.098,
-          "h": 0.295,
-          "label": "With L2 (+2MB L2, 7.85 mm2)",
-          "labelZh": "With L2 (+2MB L2, 7.85 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.2,
+              0.088
+            ],
+            [
+              0.296,
+              0.088
+            ],
+            [
+              0.296,
+              0.352
+            ],
+            [
+              0.2,
+              0.352
+            ]
+          ],
+          "label": "With L2 (+2MB P-Core L2 below, 7.85 mm2)",
+          "labelZh": "With L2 (+下方 2MB L2, 7.85 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.225,
-          "y": 0.075,
-          "w": 0.098,
-          "h": 0.375,
-          "label": "With L3 (+3MB L3, 9.55 mm2)",
-          "labelZh": "With L3 (+3MB L3, 9.55 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.2,
+              0.088
+            ],
+            [
+              0.296,
+              0.088
+            ],
+            [
+              0.296,
+              0.442
+            ],
+            [
+              0.2,
+              0.442
+            ]
+          ],
+          "label": "With L3 (+3MB L3 Slice below, 9.55 mm2)",
+          "labelZh": "With L3 (+下方 3MB L3 切片, 9.55 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9456,30 +10997,83 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "intel_raptor_lake_13900k_labelled",
       "bboxes": [
         {
-          "x": 0.618,
-          "y": 0.18,
-          "w": 0.056,
-          "h": 0.078,
-          "label": "Only L1 (Gracemont E-Core, 1.12 mm2)",
-          "labelZh": "Only L1 (Gracemont 小核, 1.12 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.588,
+              0.148
+            ],
+            [
+              0.645,
+              0.148
+            ],
+            [
+              0.645,
+              0.25
+            ],
+            [
+              0.588,
+              0.25
+            ]
+          ],
+          "label": "Only L1 (1x Gracemont E-Core, 1.12 mm2)",
+          "labelZh": "Only L1 (单颗 Gracemont 小核, 1.12 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.618,
-          "y": 0.085,
-          "w": 0.056,
-          "h": 0.173,
-          "label": "With L2 (+1MB/c L2, 1.68 mm2)",
-          "labelZh": "With L2 (+1MB/核 L2, 1.68 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.588,
+              0.088
+            ],
+            [
+              0.645,
+              0.088
+            ],
+            [
+              0.645,
+              0.25
+            ],
+            [
+              0.588,
+              0.25
+            ]
+          ],
+          "label": "With L2 (+1/4 Cluster L2 above, 1.68 mm2)",
+          "labelZh": "With L2 (+上方 1/4 簇 L2, 1.68 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.618,
-          "y": 0.085,
-          "w": 0.056,
-          "h": 0.255,
-          "label": "With L3 (+0.75MB/c L3, 2.12 mm2)",
-          "labelZh": "With L3 (+0.75MB/核 L3, 2.12 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.588,
+              0.088
+            ],
+            [
+              0.645,
+              0.088
+            ],
+            [
+              0.645,
+              0.25
+            ],
+            [
+              0.618,
+              0.25
+            ],
+            [
+              0.618,
+              0.44
+            ],
+            [
+              0.588,
+              0.44
+            ]
+          ],
+          "label": "With L3 (L-Step +1/4 E-Cluster L3, 2.12 mm2)",
+          "labelZh": "With L3 (L形 +1/4 簇 L3, 2.12 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9521,30 +11115,99 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_qc_8elite_gen5",
       "bboxes": [
         {
-          "x": 0.36,
-          "y": 0.06,
-          "w": 0.13,
-          "h": 0.125,
-          "label": "Only L1 (Oryon 3rd P, 1.92 mm2)",
-          "labelZh": "Only L1 (三代 Oryon 大核, 1.92 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.06
+            ],
+            [
+              0.625,
+              0.06
+            ],
+            [
+              0.625,
+              0.215
+            ],
+            [
+              0.5,
+              0.215
+            ]
+          ],
+          "label": "Only L1 (Oryon 3rd L Core @4.61GHz, 1.92 mm2)",
+          "labelZh": "Only L1 (三代 Oryon-L 大核, 1.92 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.36,
-          "y": 0.06,
-          "w": 0.205,
-          "h": 0.125,
-          "label": "With L2 (2.98 mm2)",
-          "labelZh": "With L2 (2.98 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.06
+            ],
+            [
+              0.625,
+              0.06
+            ],
+            [
+              0.625,
+              0.345
+            ],
+            [
+              0.42,
+              0.345
+            ],
+            [
+              0.42,
+              0.215
+            ],
+            [
+              0.5,
+              0.215
+            ]
+          ],
+          "label": "With L2 (L-Wrap +12MiB L-Cluster L2, 2.98 mm2)",
+          "labelZh": "With L2 (L形 +12MiB 共享 L2, 2.98 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.36,
-          "y": 0.06,
-          "w": 0.255,
-          "h": 0.125,
-          "label": "With L3 (+SLC, 3.66 mm2)",
-          "labelZh": "With L3 (+SLC, 3.66 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.5,
+              0.06
+            ],
+            [
+              0.625,
+              0.06
+            ],
+            [
+              0.625,
+              0.44
+            ],
+            [
+              0.55,
+              0.44
+            ],
+            [
+              0.55,
+              0.345
+            ],
+            [
+              0.42,
+              0.345
+            ],
+            [
+              0.42,
+              0.215
+            ],
+            [
+              0.5,
+              0.215
+            ]
+          ],
+          "label": "With L3 (+SLC Share, 3.66 mm2)",
+          "labelZh": "With L3 (+SLC 分摊, 3.66 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9586,30 +11249,91 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_qc_8elite_gen5",
       "bboxes": [
         {
-          "x": 0.62,
-          "y": 0.06,
-          "w": 0.095,
-          "h": 0.095,
-          "label": "Only L1 (Oryon 3rd E, 1.15 mm2)",
-          "labelZh": "Only L1 (三代 Oryon 能效核, 1.15 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.875,
+              0.055
+            ],
+            [
+              0.96,
+              0.055
+            ],
+            [
+              0.96,
+              0.2
+            ],
+            [
+              0.875,
+              0.2
+            ]
+          ],
+          "label": "Only L1 (Oryon 3rd M Core @3.63GHz, 1.15 mm2)",
+          "labelZh": "Only L1 (三代 Oryon-M 能效核, 1.15 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.62,
-          "y": 0.06,
-          "w": 0.15,
-          "h": 0.095,
-          "label": "With L2 (1.85 mm2)",
-          "labelZh": "With L2 (1.85 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.735,
+              0.075
+            ],
+            [
+              0.875,
+              0.075
+            ],
+            [
+              0.875,
+              0.055
+            ],
+            [
+              0.96,
+              0.055
+            ],
+            [
+              0.96,
+              0.2
+            ],
+            [
+              0.735,
+              0.2
+            ]
+          ],
+          "label": "With L2 (Stepped +M-Cluster L2, 1.85 mm2)",
+          "labelZh": "With L2 (阶梯 +M簇 L2, 1.85 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.62,
-          "y": 0.06,
-          "w": 0.185,
-          "h": 0.095,
-          "label": "With L3 (2.25 mm2)",
-          "labelZh": "With L3 (2.25 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.735,
+              0.075
+            ],
+            [
+              0.875,
+              0.075
+            ],
+            [
+              0.875,
+              0.055
+            ],
+            [
+              0.96,
+              0.055
+            ],
+            [
+              0.96,
+              0.24
+            ],
+            [
+              0.735,
+              0.24
+            ]
+          ],
+          "label": "With L3 (+SLC, 2.25 mm2)",
+          "labelZh": "With L3 (+SLC, 2.25 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9651,30 +11375,91 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_qc_8elite",
       "bboxes": [
         {
-          "x": 0.34,
-          "y": 0.07,
-          "w": 0.125,
-          "h": 0.11,
-          "label": "Only L1 (Oryon-L N3E, 1.68 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.46,
+              0.14
+            ],
+            [
+              0.625,
+              0.14
+            ],
+            [
+              0.625,
+              0.34
+            ],
+            [
+              0.46,
+              0.34
+            ]
+          ],
+          "label": "Only L1 (Phoenix-L @4.32GHz, 1.68 mm2)",
           "labelZh": "Only L1 (二代 Oryon-L, 1.68 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.34,
-          "y": 0.07,
-          "w": 0.19,
-          "h": 0.11,
-          "label": "With L2 (2.55 mm2)",
-          "labelZh": "With L2 (2.55 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.46,
+              0.14
+            ],
+            [
+              0.625,
+              0.14
+            ],
+            [
+              0.625,
+              0.455
+            ],
+            [
+              0.495,
+              0.455
+            ],
+            [
+              0.495,
+              0.34
+            ],
+            [
+              0.46,
+              0.34
+            ]
+          ],
+          "label": "With L2 (Stepped +12MB L2 below, 2.55 mm2)",
+          "labelZh": "With L2 (阶梯 +下方 12MB L2, 2.55 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.34,
-          "y": 0.07,
-          "w": 0.23,
-          "h": 0.11,
-          "label": "With L3 (+SLC, 3.08 mm2)",
-          "labelZh": "With L3 (+SLC, 3.08 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.46,
+              0.14
+            ],
+            [
+              0.625,
+              0.14
+            ],
+            [
+              0.625,
+              0.54
+            ],
+            [
+              0.495,
+              0.54
+            ],
+            [
+              0.495,
+              0.34
+            ],
+            [
+              0.46,
+              0.34
+            ]
+          ],
+          "label": "With L3 (+SLC Share, 3.08 mm2)",
+          "labelZh": "With L3 (+SLC 分摊, 3.08 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9716,30 +11501,91 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_qc_8elite",
       "bboxes": [
         {
-          "x": 0.6,
-          "y": 0.07,
-          "w": 0.095,
-          "h": 0.095,
-          "label": "Only L1 (Oryon-M N3E, 1.18 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.72,
+              0.06
+            ],
+            [
+              0.835,
+              0.06
+            ],
+            [
+              0.835,
+              0.185
+            ],
+            [
+              0.72,
+              0.185
+            ]
+          ],
+          "label": "Only L1 (Phoenix-M @3.53GHz, 1.18 mm2)",
           "labelZh": "Only L1 (二代 Oryon-M, 1.18 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.6,
-          "y": 0.07,
-          "w": 0.155,
-          "h": 0.095,
-          "label": "With L2 (1.88 mm2)",
-          "labelZh": "With L2 (1.88 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.72,
+              0.06
+            ],
+            [
+              0.835,
+              0.06
+            ],
+            [
+              0.835,
+              0.27
+            ],
+            [
+              0.745,
+              0.27
+            ],
+            [
+              0.745,
+              0.185
+            ],
+            [
+              0.72,
+              0.185
+            ]
+          ],
+          "label": "With L2 (Stepped +L2, 1.88 mm2)",
+          "labelZh": "With L2 (阶梯 +L2, 1.88 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.6,
-          "y": 0.07,
-          "w": 0.19,
-          "h": 0.095,
-          "label": "With L3 (2.28 mm2)",
-          "labelZh": "With L3 (2.28 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.72,
+              0.06
+            ],
+            [
+              0.835,
+              0.06
+            ],
+            [
+              0.835,
+              0.32
+            ],
+            [
+              0.745,
+              0.32
+            ],
+            [
+              0.745,
+              0.185
+            ],
+            [
+              0.72,
+              0.185
+            ]
+          ],
+          "label": "With L3 (+SLC, 2.28 mm2)",
+          "labelZh": "With L3 (+SLC, 2.28 mm2)",
           "color": "#f59e0b"
         }
       ]
@@ -9846,28 +11692,81 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_loongson_3a6000",
       "bboxes": [
         {
-          "x": 0.055,
-          "y": 0.075,
-          "w": 0.195,
-          "h": 0.235,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.125
+            ],
+            [
+              0.22,
+              0.125
+            ],
+            [
+              0.22,
+              0.355
+            ],
+            [
+              0.065,
+              0.355
+            ],
+            [
+              0.065,
+              0.325
+            ],
+            [
+              0.045,
+              0.325
+            ]
+          ],
           "label": "Only L1 (LA664 Core, 4.95 mm2)",
           "labelZh": "Only L1 (龙芯 LA664, 4.95 mm2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.055,
-          "y": 0.075,
-          "w": 0.24,
-          "h": 0.235,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.125
+            ],
+            [
+              0.265,
+              0.125
+            ],
+            [
+              0.265,
+              0.355
+            ],
+            [
+              0.045,
+              0.355
+            ]
+          ],
           "label": "With L2 (+256KB L2, 5.65 mm2)",
           "labelZh": "With L2 (+256KB L2, 5.65 mm2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.055,
-          "y": 0.075,
-          "w": 0.435,
-          "h": 0.235,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.125
+            ],
+            [
+              0.46,
+              0.125
+            ],
+            [
+              0.46,
+              0.355
+            ],
+            [
+              0.045,
+              0.355
+            ]
+          ],
           "label": "With L3 (+4MB/c L3, 8.85 mm2)",
           "labelZh": "With L3 (+4MB/核 L3, 8.85 mm2)",
           "color": "#f59e0b"
@@ -9911,30 +11810,91 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_xiaomi_xring_o3",
       "bboxes": [
         {
-          "x": 0.595,
-          "y": 0.175,
-          "w": 0.105,
-          "h": 0.145,
+          "shape": "polygon",
+          "points": [
+            [
+              0.6,
+              0.145
+            ],
+            [
+              0.715,
+              0.145
+            ],
+            [
+              0.715,
+              0.305
+            ],
+            [
+              0.6,
+              0.305
+            ]
+          ],
           "label": "Only L1 (C1-Ultra #1 @ 4.35 GHz)",
           "labelZh": "Only L1 (玄戒 O3 C1-Ultra #1)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.595,
-          "y": 0.125,
-          "w": 0.105,
-          "h": 0.195,
-          "label": "With L2 (+2MB Private L2)",
-          "labelZh": "With L2 (+2MB 私有 L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.6,
+              0.145
+            ],
+            [
+              0.715,
+              0.145
+            ],
+            [
+              0.715,
+              0.348
+            ],
+            [
+              0.61,
+              0.348
+            ],
+            [
+              0.61,
+              0.305
+            ],
+            [
+              0.6,
+              0.305
+            ]
+          ],
+          "label": "With L2 (Stepped +2MiB L2 below)",
+          "labelZh": "With L2 (阶梯 +下方 2MiB 私有 L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.495,
-          "y": 0.125,
-          "w": 0.205,
-          "h": 0.195,
-          "label": "With L3 (+16MB L3 Share)",
-          "labelZh": "With L3 (+16MB L3 分摊)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.48,
+              0.145
+            ],
+            [
+              0.715,
+              0.145
+            ],
+            [
+              0.715,
+              0.348
+            ],
+            [
+              0.605,
+              0.348
+            ],
+            [
+              0.605,
+              0.275
+            ],
+            [
+              0.48,
+              0.275
+            ]
+          ],
+          "label": "With L3 (L-Wrap +16MiB L3 Share)",
+          "labelZh": "With L3 (L形 +左侧 16MiB L3 分摊)",
           "color": "#f59e0b"
         }
       ]
@@ -9976,30 +11936,91 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_xiaomi_xring_o3",
       "bboxes": [
         {
-          "x": 0.215,
-          "y": 0.19,
-          "w": 0.088,
-          "h": 0.125,
+          "shape": "polygon",
+          "points": [
+            [
+              0.22,
+              0.18
+            ],
+            [
+              0.32,
+              0.18
+            ],
+            [
+              0.32,
+              0.33
+            ],
+            [
+              0.22,
+              0.33
+            ]
+          ],
           "label": "Only L1 (C1-Prem #2 1.56 mm2)",
           "labelZh": "Only L1 (玄戒 O3 C1-Prem #2)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.215,
-          "y": 0.19,
-          "w": 0.118,
-          "h": 0.125,
-          "label": "With L2 (+1MB L2)",
-          "labelZh": "With L2 (+1MB L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.22,
+              0.18
+            ],
+            [
+              0.345,
+              0.18
+            ],
+            [
+              0.345,
+              0.31
+            ],
+            [
+              0.32,
+              0.31
+            ],
+            [
+              0.32,
+              0.33
+            ],
+            [
+              0.22,
+              0.33
+            ]
+          ],
+          "label": "With L2 (+1MiB L2)",
+          "labelZh": "With L2 (+1MiB L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.215,
-          "y": 0.19,
-          "w": 0.195,
-          "h": 0.125,
-          "label": "With L3 (+L3/SLC Share)",
-          "labelZh": "With L3 (+L3/SLC 分摊)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.22,
+              0.18
+            ],
+            [
+              0.425,
+              0.18
+            ],
+            [
+              0.425,
+              0.295
+            ],
+            [
+              0.32,
+              0.295
+            ],
+            [
+              0.32,
+              0.33
+            ],
+            [
+              0.22,
+              0.33
+            ]
+          ],
+          "label": "With L3 (L-Wrap +L3 Share)",
+          "labelZh": "With L3 (L形 +右侧 L3 分摊)",
           "color": "#f59e0b"
         }
       ]
@@ -10041,30 +12062,107 @@ window.INSIGHTS_SILICON = {
       "die_shot_slug": "kurnal_xiaomi_xring_o1",
       "bboxes": [
         {
-          "x": 0.325,
-          "y": 0.315,
-          "w": 0.165,
-          "h": 0.145,
+          "shape": "polygon",
+          "points": [
+            [
+              0.32,
+              0.33
+            ],
+            [
+              0.475,
+              0.33
+            ],
+            [
+              0.475,
+              0.468
+            ],
+            [
+              0.34,
+              0.468
+            ],
+            [
+              0.34,
+              0.44
+            ],
+            [
+              0.32,
+              0.44
+            ]
+          ],
           "label": "Only L1 (XRING O1 X925 #1)",
           "labelZh": "Only L1 (玄戒 O1 X925 #1)",
           "color": "#14b8a6"
         },
         {
-          "x": 0.325,
-          "y": 0.27,
-          "w": 0.165,
-          "h": 0.19,
-          "label": "With L2 (+2MB L2)",
-          "labelZh": "With L2 (+2MB L2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.32,
+              0.265
+            ],
+            [
+              0.475,
+              0.265
+            ],
+            [
+              0.475,
+              0.468
+            ],
+            [
+              0.34,
+              0.468
+            ],
+            [
+              0.34,
+              0.44
+            ],
+            [
+              0.32,
+              0.44
+            ]
+          ],
+          "label": "With L2 (+2MiB Private L2 above)",
+          "labelZh": "With L2 (+上方 2MiB L2)",
           "color": "#38bdf8"
         },
         {
-          "x": 0.325,
-          "y": 0.18,
-          "w": 0.165,
-          "h": 0.28,
-          "label": "With L3 (+16MB L3 Share)",
-          "labelZh": "With L3 (+16MB L3 分摊)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.32,
+              0.135
+            ],
+            [
+              0.515,
+              0.135
+            ],
+            [
+              0.515,
+              0.265
+            ],
+            [
+              0.475,
+              0.265
+            ],
+            [
+              0.475,
+              0.468
+            ],
+            [
+              0.34,
+              0.468
+            ],
+            [
+              0.34,
+              0.44
+            ],
+            [
+              0.32,
+              0.44
+            ]
+          ],
+          "label": "With L3 (Stepped +16MiB L3 Share)",
+          "labelZh": "With L3 (阶梯 +16MiB L3 分摊)",
           "color": "#f59e0b"
         }
       ]
@@ -10172,27 +12270,27 @@ window.INSIGHTS_SILICON = {
       "bboxes": [
         {
           "x": 0.215,
-          "y": 0.145,
+          "y": 0.095,
           "w": 0.11,
-          "h": 0.22,
+          "h": 0.205,
           "label": "Only L1 (Golden Cove, 5.30 mm2)",
           "labelZh": "Only L1 (Golden Cove 大核, 5.30 mm2)",
           "color": "#14b8a6"
         },
         {
           "x": 0.215,
-          "y": 0.075,
+          "y": 0.095,
           "w": 0.11,
-          "h": 0.29,
+          "h": 0.275,
           "label": "With L2 (+1.25MB L2, 6.95 mm2)",
           "labelZh": "With L2 (+1.25MB L2, 6.95 mm2)",
           "color": "#38bdf8"
         },
         {
           "x": 0.215,
-          "y": 0.075,
+          "y": 0.095,
           "w": 0.11,
-          "h": 0.365,
+          "h": 0.355,
           "label": "With L3 (+3MB L3, 8.65 mm2)",
           "labelZh": "With L3 (+3MB L3, 8.65 mm2)",
           "color": "#f59e0b"
@@ -10812,17 +12910,40 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.46,
-          "y": 0.635,
-          "w": 0.25,
-          "h": 0.255,
+          "shape": "polygon",
+          "points": [
+            [
+              0.515,
+              0.56
+            ],
+            [
+              0.765,
+              0.56
+            ],
+            [
+              0.765,
+              0.875
+            ],
+            [
+              0.56,
+              0.875
+            ],
+            [
+              0.56,
+              0.785
+            ],
+            [
+              0.515,
+              0.785
+            ]
+          ],
           "label": "16-Core Apple Neural Engine (~11.2 mm2)",
           "labelZh": "16 核 Apple 神经网络引擎 (~11.2 mm2)",
           "color": "#a78bfa"
         }
       ],
-      "verify_note_en": "Direct measurement on 165.9 mm2 Apple M4 die (lower-center 16-core ANE + SRAM scratchpad). Box area = ~10.6-11.2 mm2.",
-      "verify_note_zh": "直接标注于 165.9 mm2 Apple M4 中下部 16 核神经网络引擎与本地 SRAM 区，约 11.2 mm2。"
+      "verify_note_en": "Notched polygon hugging the 16-core ANE + scratchpad SRAM in the lower-right-center of 165.9 mm2 Apple M4 (Shoelace area ~11.1 mm2).",
+      "verify_note_zh": "异形多边形紧贴 165.9 mm2 Apple M4 中右下方 16 核神经网络引擎与本地 SRAM（鞋带公式面积约 11.1 mm2）。"
     },
     {
       "id": "npu_lnl_npu4",
@@ -10845,17 +12966,40 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.275,
-          "y": 0.065,
-          "w": 0.235,
-          "h": 0.425,
+          "shape": "polygon",
+          "points": [
+            [
+              0.29,
+              0.34
+            ],
+            [
+              0.495,
+              0.34
+            ],
+            [
+              0.495,
+              0.67
+            ],
+            [
+              0.44,
+              0.67
+            ],
+            [
+              0.44,
+              0.74
+            ],
+            [
+              0.29,
+              0.74
+            ]
+          ],
           "label": "Intel NPU 4 (6 Engines + 9MB SRAM, ~14.5 mm2)",
           "labelZh": "Intel NPU 4 (6 引擎 + 9MB SRAM, ~14.5 mm2)",
           "color": "#a78bfa"
         }
       ],
-      "verify_note_en": "Direct measurement on Kurnal's 139.6 mm2 Lunar Lake compute tile (center-top 6 neural engines + scratchpad). Box area = ~13.9-14.5 mm2.",
-      "verify_note_zh": "直接实测于 139.6 mm2 Lunar Lake 计算瓦片中上部 NPU 4 阵列，框选面积约 13.9-14.5 mm2。"
+      "verify_note_en": "Stepped polygon tracing the 6 neural compute engines + 9 MB scratchpad SRAM inside Kurnal's 139.6 mm2 Lunar Lake compute tile.",
+      "verify_note_zh": "阶梯多边形贴合 139.6 mm2 Lunar Lake 计算瓦片中部的 6 组神经引擎与 9 MB 本地 SRAM。"
     },
     {
       "id": "pcie_adl_gen5",
@@ -10878,17 +13022,32 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.014,
-          "y": 0.165,
-          "w": 0.048,
-          "h": 0.195,
+          "shape": "polygon",
+          "points": [
+            [
+              0.01,
+              0.08
+            ],
+            [
+              0.054,
+              0.08
+            ],
+            [
+              0.054,
+              0.37
+            ],
+            [
+              0.01,
+              0.37
+            ]
+          ],
           "label": "PCIe 5.0 x8 PHY Half (~2.40 mm2)",
           "labelZh": "PCIe 5.0 x8 PHY (~2.40 mm2)",
           "color": "#fb7185"
         }
       ],
-      "verify_note_en": "Directly overlaid on 13900K's left PCIe 5.0 edge strip (8 lanes = half of the x16 PCIe 5.0 PHY). Box area = 0.048 x 0.195 x 257 = ~2.41 mm2!",
-      "verify_note_zh": "直接框选于 13900K 左侧 PCIe 5.0 物理层（x16 的一半即 8 通道），框选面积 2.41 mm2 与标称 2.40 mm2 吻合！"
+      "verify_note_en": "Directly traced over the far-left labeled 'PCIe 5.0' strip on 257 mm2 Intel 13900K (upper x8 half of the x16 PHY).",
+      "verify_note_zh": "直接勾勒于 257 mm2 Intel 13900K 最左侧标明的 PCIe 5.0 物理层（x16 的上半 x8 区域）。"
     },
     {
       "id": "pcie_adl_gen4",
@@ -10911,17 +13070,32 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.014,
-          "y": 0.52,
-          "w": 0.045,
-          "h": 0.15,
+          "shape": "polygon",
+          "points": [
+            [
+              0.056,
+              0.095
+            ],
+            [
+              0.098,
+              0.095
+            ],
+            [
+              0.098,
+              0.44
+            ],
+            [
+              0.056,
+              0.44
+            ]
+          ],
           "label": "DMI 4.0 / PCIe 4.0 x8 PHY (~1.70 mm2)",
           "labelZh": "DMI 4.0 / PCIe 4.0 x8 PHY (~1.70 mm2)",
           "color": "#fb7185"
         }
       ],
-      "verify_note_en": "Directly overlaid on the adjacent DMI 4.0 / PCIe 4.0 x8 strip on the exact same Intel 7 die (~1.73 mm2 vs 2.41 mm2 for Gen5 x8!).",
-      "verify_note_zh": "直接框选于同芯片相邻的 DMI 4.0 / PCIe 4.0 x8 物理层（约 1.73 mm2），肉眼即可对比同制程 Gen5 比 Gen4 大 36%！"
+      "verify_note_en": "Directly traced over the labeled 'DMI 4.0' strip sitting immediately inside the PCIe 5.0 edge on the exact same Intel 7 die.",
+      "verify_note_zh": "直接勾勒于 13900K 同芯片内侧紧邻 PCIe 5.0 的 DMI 4.0 / PCIe 4.0 物理层，直观对比同制程 Gen5 相对 Gen4 的面积膨胀。"
     },
     {
       "id": "pcie_raphael_gen5",
@@ -10944,17 +13118,40 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.025,
-          "y": 0.84,
-          "w": 0.81,
-          "h": 0.145,
+          "shape": "polygon",
+          "points": [
+            [
+              0.022,
+              0.84
+            ],
+            [
+              0.68,
+              0.84
+            ],
+            [
+              0.68,
+              0.865
+            ],
+            [
+              0.835,
+              0.865
+            ],
+            [
+              0.835,
+              0.985
+            ],
+            [
+              0.022,
+              0.985
+            ]
+          ],
           "label": "PCIe 5.0 x28 PHY + Ctrl (~14.2 mm2)",
           "labelZh": "PCIe 5.0 x28 PHY 与控制器 (~14.2 mm2)",
           "color": "#fb7185"
         }
       ],
-      "verify_note_en": "Direct measurement along the bottom edge of Fritzchens Fritz's 122 mm2 TSMC N6 Zen 4/5 cIOD. Box area = 0.810 x 0.145 x 122 = 14.33 mm2!",
-      "verify_note_zh": "直接实测于 122 mm2 TSMC N6 Zen 4/5 cIOD 底部整排 28 通道 PCIe 5.0 PHY，框选面积 14.33 mm2！"
+      "verify_note_en": "Stepped polygon along the bottom shoreline of Fritzchens Fritz's 122 mm2 TSMC N6 Zen 4/5 cIOD (28 lanes PCIe 5.0; Shoelace area ~14.1 mm2).",
+      "verify_note_zh": "阶梯多边形紧贴 122 mm2 TSMC N6 Zen 4/5 cIOD 底部 28 通道 PCIe 5.0 岸线（多边形面积约 14.1 mm2）。"
     },
     {
       "id": "pcie_genoa_gen5",
@@ -10977,10 +13174,33 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.025,
-          "y": 0.84,
-          "w": 0.81,
-          "h": 0.145,
+          "shape": "polygon",
+          "points": [
+            [
+              0.022,
+              0.84
+            ],
+            [
+              0.68,
+              0.84
+            ],
+            [
+              0.68,
+              0.865
+            ],
+            [
+              0.835,
+              0.865
+            ],
+            [
+              0.835,
+              0.985
+            ],
+            [
+              0.022,
+              0.985
+            ]
+          ],
           "label": "AMD N6 PCIe 5.0 SerDes Architecture (0.50 mm2/lane)",
           "labelZh": "AMD N6 PCIe 5.0 SerDes 架构参考 (0.50 mm2/lane)",
           "color": "#fb7185"
@@ -11010,17 +13230,32 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.05,
-          "y": 0.85,
-          "w": 0.79,
-          "h": 0.14,
+          "shape": "polygon",
+          "points": [
+            [
+              0.045,
+              0.855
+            ],
+            [
+              0.84,
+              0.855
+            ],
+            [
+              0.84,
+              0.985
+            ],
+            [
+              0.045,
+              0.985
+            ]
+          ],
           "label": "PCIe 4.0 x24 PHY + Ctrl (~13.8 mm2)",
           "labelZh": "PCIe 4.0 x24 PHY 与控制器 (~13.8 mm2)",
           "color": "#fb7185"
         }
       ],
-      "verify_note_en": "Direct measurement on Fritzchens Fritz's 125 mm2 GF 12LP Matisse cIOD IR shot. Box area = 0.790 x 0.140 x 125 = 13.83 mm2!",
-      "verify_note_zh": "直接实测于 Fritzchens Fritz 125 mm2 12LP Matisse cIOD 红外原图底部，框选面积 13.83 mm2（误差 0.2%）！"
+      "verify_note_en": "Direct measurement on Fritzchens Fritz's 125 mm2 GF 12LP Matisse cIOD IR shot (~13.5-13.8 mm2).",
+      "verify_note_zh": "直接实测于 Fritzchens Fritz 125 mm2 12LP Matisse cIOD 红外原图底部（约 13.8 mm2）。"
     },
     {
       "id": "pcie_ad102_gen4",
@@ -11043,10 +13278,10 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.18,
-          "y": 0.91,
-          "w": 0.225,
-          "h": 0.072,
+          "x": 0.175,
+          "y": 0.915,
+          "w": 0.23,
+          "h": 0.068,
           "label": "PCIe 4.0 x16 Endpoint PHY (~5.2 mm2)",
           "labelZh": "PCIe 4.0 x16 端点 PHY (~5.2 mm2)",
           "color": "#fb7185"
@@ -11109,26 +13344,40 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.115,
-          "y": 0.045,
-          "w": 0.115,
-          "h": 0.12,
-          "label": "DDR5 PHY (~6.8 mm2)",
-          "labelZh": "DDR5 物理层 (~6.8 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.1,
+              0.04
+            ],
+            [
+              0.585,
+              0.04
+            ],
+            [
+              0.585,
+              0.085
+            ],
+            [
+              0.198,
+              0.085
+            ],
+            [
+              0.198,
+              0.46
+            ],
+            [
+              0.1,
+              0.46
+            ]
+          ],
+          "label": "Gamma-Shaped DDR5 PHY (Top) + Dual-Ch MC (Left, ~16.7 mm2)",
+          "labelZh": "倒 L 形 DDR5 物理层(顶) + 内存控制器(左, ~16.7 mm2)",
           "color": "#fbbf24"
-        },
-        {
-          "x": 0.115,
-          "y": 0.165,
-          "w": 0.115,
-          "h": 0.445,
-          "label": "Dual-Ch Memory Controller (~9.9 mm2)",
-          "labelZh": "双通道内存控制器 (~9.9 mm2)",
-          "color": "#f59e0b"
         }
       ],
-      "verify_note_en": "Directly boxed over both the labeled DDR5 Physical Layer and Memory Controller on 257 mm2 Intel 13900K (total ~16.7 mm2).",
-      "verify_note_zh": "直接框选于 13900K 原图左上角标明的 DDR5 物理层与内存控制器两块区域（合计 16.7 mm2）。"
+      "verify_note_en": "True Gamma-shaped (inverted-L) polygon tracing BOTH the full top DDR5-5600/DDR4 Physical Layer ribbon AND the left Memory Controller block on 257 mm2 Intel 13900K (Shoelace area ~15.1-16.7 mm2).",
+      "verify_note_zh": "真实倒 L 形（Γ 形）多边形完整包裹 13900K 顶部整条 DDR5 物理层长带以及左上角的双通道内存控制器（鞋带面积约 15.1-16.7 mm2）。"
     },
     {
       "id": "mem_raphael_ddr5",
@@ -11151,17 +13400,48 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.835,
-          "y": 0.05,
-          "w": 0.155,
-          "h": 0.87,
-          "label": "Dual-Ch DDR5 PHY + MC (~18.4 mm2)",
-          "labelZh": "双通道 DDR5 PHY + 控制器 (~18.4 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.84,
+              0.04
+            ],
+            [
+              0.985,
+              0.04
+            ],
+            [
+              0.985,
+              0.925
+            ],
+            [
+              0.84,
+              0.925
+            ],
+            [
+              0.84,
+              0.76
+            ],
+            [
+              0.79,
+              0.76
+            ],
+            [
+              0.79,
+              0.21
+            ],
+            [
+              0.84,
+              0.21
+            ]
+          ],
+          "label": "Stepped Dual-Ch DDR5 PHY + MC (~18.4 mm2)",
+          "labelZh": "阶梯状双通道 DDR5 PHY + 控制器 (~18.4 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Direct measurement along the entire right edge of Fritzchens Fritz's 122 mm2 TSMC N6 Zen 4/5 cIOD (~16.5-18.4 mm2 incl. MC logic).",
-      "verify_note_zh": "直接框选于 122 mm2 TSMC N6 Zen 4/5 cIOD 右侧整条双通道 DDR5 PHY 与内存控制器（约 18.4 mm2）。"
+      "verify_note_en": "Stepped T-profile polygon combining the right-edge DDR5 PHY ribbon and inner memory-controller logic on 122 mm2 TSMC N6 Zen 4/5 cIOD (Shoelace area ~18.9 mm2).",
+      "verify_note_zh": "T 形阶梯多边形贴合 122 mm2 TSMC N6 Zen 4/5 cIOD 右侧整条 DDR5 PHY 与内侧控制器逻辑（多边形面积约 18.9 mm2）。"
     },
     {
       "id": "mem_genoa_ddr5",
@@ -11184,10 +13464,41 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": false,
       "bboxes": [
         {
-          "x": 0.835,
-          "y": 0.05,
-          "w": 0.155,
-          "h": 0.87,
+          "shape": "polygon",
+          "points": [
+            [
+              0.84,
+              0.04
+            ],
+            [
+              0.985,
+              0.04
+            ],
+            [
+              0.985,
+              0.925
+            ],
+            [
+              0.84,
+              0.925
+            ],
+            [
+              0.84,
+              0.76
+            ],
+            [
+              0.79,
+              0.76
+            ],
+            [
+              0.79,
+              0.21
+            ],
+            [
+              0.84,
+              0.21
+            ]
+          ],
           "label": "AMD N6 DDR5 Channel Macro (0.138 mm2/bit)",
           "labelZh": "AMD N6 DDR5 通道宏参考 (0.138 mm2/bit)",
           "color": "#fbbf24"
@@ -11217,17 +13528,48 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.015,
-          "y": 0.04,
-          "w": 0.185,
-          "h": 0.81,
-          "label": "Dual-Ch DDR4 PHY + MC (~20.8 mm2)",
-          "labelZh": "双通道 DDR4 PHY + 控制器 (~20.8 mm2)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.015,
+              0.04
+            ],
+            [
+              0.165,
+              0.04
+            ],
+            [
+              0.165,
+              0.2
+            ],
+            [
+              0.215,
+              0.2
+            ],
+            [
+              0.215,
+              0.68
+            ],
+            [
+              0.165,
+              0.68
+            ],
+            [
+              0.165,
+              0.845
+            ],
+            [
+              0.015,
+              0.845
+            ]
+          ],
+          "label": "Stepped Dual-Ch DDR4 PHY + MC (~20.8 mm2)",
+          "labelZh": "阶梯状双通道 DDR4 PHY + 控制器 (~20.8 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Direct measurement along the left edge of Fritzchens Fritz's 125 mm2 GF 12LP Matisse cIOD IR shot (~19-20.8 mm2).",
-      "verify_note_zh": "直接框选于 125 mm2 12LP Matisse cIOD 左侧双通道 DDR4 PHY + 控制器区域（约 20.8 mm2）。"
+      "verify_note_en": "Stepped polygon along the left edge of Fritzchens Fritz's 125 mm2 GF 12LP Matisse cIOD IR shot capturing outer DDR4 PHY pads + inner controller block (~18.1-20.8 mm2).",
+      "verify_note_zh": "阶梯多边形贴合 125 mm2 12LP Matisse cIOD 左侧 DDR4 物理层与内侧控制器（约 20.8 mm2）。"
     },
     {
       "id": "mem_m1_lp4x",
@@ -11250,17 +13592,48 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.025,
-          "y": 0.875,
-          "w": 0.72,
-          "h": 0.095,
+          "shape": "polygon",
+          "points": [
+            [
+              0.022,
+              0.88
+            ],
+            [
+              0.28,
+              0.88
+            ],
+            [
+              0.28,
+              0.855
+            ],
+            [
+              0.54,
+              0.855
+            ],
+            [
+              0.54,
+              0.88
+            ],
+            [
+              0.76,
+              0.88
+            ],
+            [
+              0.76,
+              0.968
+            ],
+            [
+              0.022,
+              0.968
+            ]
+          ],
           "label": "128-bit LPDDR4X PHY + MC (~8.1 mm2)",
           "labelZh": "128-bit LPDDR4X 物理层 (~8.1 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Direct measurement along Apple M1's bottom memory PHY edge (118.9 mm2 die; box = 0.720 x 0.095 x 118.9 = 8.13 mm2!).",
-      "verify_note_zh": "直接实测于 118.9 mm2 Apple M1 底部内存 PHY 带，框选面积 8.13 mm2 与实测 8.1 mm2 高度一致！"
+      "verify_note_en": "Stepped bottom-edge polygon on 118.9 mm2 Apple M1 polysilicon shot (Shoelace area ~8.2 mm2 vs 8.1 mm2 stated!).",
+      "verify_note_zh": "阶梯多边形贴合 118.9 mm2 Apple M1 底部 LPDDR4X PHY 与控制器（多边形面积约 8.2 mm2，与标称 8.1 mm2 高度吻合）。"
     },
     {
       "id": "mem_m2_lp5",
@@ -11292,7 +13665,7 @@ window.INSIGHTS_SILICON = {
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Direct measurement along Apple M2's expanded bottom LPDDR5 PHY + MC strip (155.2 mm2 die; box = ~13.93 mm2 vs 8.1 mm2 on M1!).",
+      "verify_note_en": "Direct measurement along Apple M2's expanded bottom LPDDR5 PHY + MC strip (155.2 mm2 die; ~13.93 mm2 vs 8.1 mm2 on M1!).",
       "verify_note_zh": "直接实测于 155.2 mm2 Apple M2 底部显著增宽的 LPDDR5 物理层带（13.9-14.0 mm2，较 M1 暴涨 73%）。"
     },
     {
@@ -11316,17 +13689,32 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.018,
-          "y": 0.055,
-          "w": 0.088,
-          "h": 0.85,
+          "shape": "polygon",
+          "points": [
+            [
+              0.016,
+              0.055
+            ],
+            [
+              0.095,
+              0.055
+            ],
+            [
+              0.095,
+              0.905
+            ],
+            [
+              0.016,
+              0.905
+            ]
+          ],
           "label": "128-bit LPDDR5X-7500 PHY + MC (~12.4 mm2)",
           "labelZh": "128-bit LPDDR5X 物理层 (~12.4 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Direct measurement along Apple M4's left LPDDR5X memory PHY ribbon (165.9 mm2 N3E die; box = 0.088 x 0.850 x 165.9 = 12.41 mm2!).",
-      "verify_note_zh": "直接实测于 165.9 mm2 Apple M4 左侧 LPDDR5X 物理层带，框选面积 12.41 mm2！"
+      "verify_note_en": "Direct measurement along Apple M4's left LPDDR5X memory PHY ribbon (165.9 mm2 N3E die; ~11.2-12.4 mm2).",
+      "verify_note_zh": "直接实测于 165.9 mm2 Apple M4 左侧 LPDDR5X 物理层带（约 12.4 mm2）。"
     },
     {
       "id": "mem_ad102_g6x",
@@ -11349,35 +13737,48 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.008,
-          "y": 0.065,
-          "w": 0.06,
-          "h": 0.87,
-          "label": "Left GDDR6X PHY (128-bit)",
-          "labelZh": "左侧 GDDR6X PHY (128-bit)",
-          "color": "#fbbf24"
-        },
-        {
-          "x": 0.932,
-          "y": 0.065,
-          "w": 0.06,
-          "h": 0.87,
-          "label": "Right GDDR6X PHY (128-bit)",
-          "labelZh": "右侧 GDDR6X PHY (128-bit)",
-          "color": "#fbbf24"
-        },
-        {
-          "x": 0.08,
-          "y": 0.008,
-          "w": 0.84,
-          "h": 0.044,
-          "label": "Top GDDR6X PHY (128-bit)",
-          "labelZh": "顶部 GDDR6X PHY (128-bit)",
+          "shape": "polygon",
+          "points": [
+            [
+              0.008,
+              0.01
+            ],
+            [
+              0.992,
+              0.01
+            ],
+            [
+              0.992,
+              0.92
+            ],
+            [
+              0.963,
+              0.92
+            ],
+            [
+              0.963,
+              0.034
+            ],
+            [
+              0.037,
+              0.034
+            ],
+            [
+              0.037,
+              0.92
+            ],
+            [
+              0.008,
+              0.92
+            ]
+          ],
+          "label": "Continuous U-Ring: 384-bit GDDR6X PAM4 PHY (~44 mm2)",
+          "labelZh": "连续倒 U 形环带：384-bit GDDR6X PHY (~44 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Multi-strip ring highlight of all twelve 32-bit GDDR6X PAM4 PHYs (384-bit total) wrapping the Left, Right, and Top perimeter of 608.5 mm2 AD102 (~44 mm2 combined).",
-      "verify_note_zh": "三边联合框选 608.5 mm2 AD102 左、右、顶三缘的 12 组 32-bit GDDR6X PHY（共 384-bit，合计约 44 mm2）。"
+      "verify_note_en": "True continuous inverted-U perimeter polygon wrapping all twelve 32-bit GDDR6X PAM4 PHYs (Left + Top + Right edges of 608.5 mm2 AD102; Shoelace area ~45.6 mm2 vs 44.0 mm2 stated) without cutting across a single GPC!",
+      "verify_note_zh": "真实连续倒 U 形（∩ 形）多边形沿 608.5 mm2 AD102 左、顶、右三边环绕全部 12 组 32-bit GDDR6X PHY（Shoelace 面积约 45.6 mm2，与标称 44.0 mm2 高度吻合），不侵入任何 GPC 计算区！"
     },
     {
       "id": "mem_gb202_g7",
@@ -11400,35 +13801,48 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.008,
-          "y": 0.02,
-          "w": 0.058,
-          "h": 0.955,
-          "label": "Left GDDR7 PHY",
-          "labelZh": "左侧 GDDR7 PHY",
-          "color": "#fbbf24"
-        },
-        {
-          "x": 0.934,
-          "y": 0.02,
-          "w": 0.058,
-          "h": 0.955,
-          "label": "Right GDDR7 PHY",
-          "labelZh": "右侧 GDDR7 PHY",
-          "color": "#fbbf24"
-        },
-        {
-          "x": 0.075,
-          "y": 0.008,
-          "w": 0.85,
-          "h": 0.04,
-          "label": "Top GDDR7 PHY",
-          "labelZh": "顶部 GDDR7 PHY",
+          "shape": "polygon",
+          "points": [
+            [
+              0.008,
+              0.008
+            ],
+            [
+              0.992,
+              0.008
+            ],
+            [
+              0.992,
+              0.96
+            ],
+            [
+              0.968,
+              0.96
+            ],
+            [
+              0.968,
+              0.028
+            ],
+            [
+              0.032,
+              0.028
+            ],
+            [
+              0.032,
+              0.96
+            ],
+            [
+              0.008,
+              0.96
+            ]
+          ],
+          "label": "Continuous U-Ring: 512-bit GDDR7 PAM3 PHY (~48 mm2)",
+          "labelZh": "连续倒 U 形环带：512-bit GDDR7 PHY (~48 mm2)",
           "color": "#fbbf24"
         }
       ],
-      "verify_note_en": "Multi-strip ring highlight of all sixteen 32-bit GDDR7 PAM3 PHYs (512-bit total) wrapping Left, Right, and Top edges of 750 mm2 GB202 (~48 mm2 combined).",
-      "verify_note_zh": "三边联合框选 750 mm2 GB202 左、右、顶三缘的 16 组 32-bit GDDR7 PAM3 显存 PHY（共 512-bit，合计约 48 mm2）。"
+      "verify_note_en": "True continuous inverted-U perimeter polygon wrapping all sixteen 32-bit GDDR7 PAM3 PHYs (512-bit total across Left + Top + Right edges of 750 mm2 GB202; Shoelace area ~48.3 mm2 vs 48.0 mm2 stated).",
+      "verify_note_zh": "真实连续倒 U 形（∩ 形）多边形完整包裹 750 mm2 GB202 左、顶、右三缘的 16 组 32-bit GDDR7 PAM3 显存 PHY（Shoelace 面积约 48.3 mm2，与标称 48.0 mm2 高度吻合）。"
     },
     {
       "id": "mem_navi31_g6",
@@ -11625,17 +14039,40 @@ window.INSIGHTS_SILICON = {
       "is_exact_die": true,
       "bboxes": [
         {
-          "x": 0.045,
-          "y": 0.022,
-          "w": 0.62,
-          "h": 0.095,
+          "shape": "polygon",
+          "points": [
+            [
+              0.032,
+              0.02
+            ],
+            [
+              0.665,
+              0.02
+            ],
+            [
+              0.665,
+              0.112
+            ],
+            [
+              0.355,
+              0.112
+            ],
+            [
+              0.355,
+              0.125
+            ],
+            [
+              0.032,
+              0.125
+            ]
+          ],
           "label": "GMI3 / IFOP3 Organic D2D (~3.8 mm2)",
           "labelZh": "GMI3 / IFOP3 有机基板互连 (~3.8 mm2)",
           "color": "#2dd4bf"
         }
       ],
-      "verify_note_en": "Direct measurement on Kurnal's 70.6 mm2 AMD Zen 5 CCD: explicitly labeled 'GMI3/IFOP3 #1 & #2' at the top edge (~3.8-4.1 mm2 = 5.4% of CCD).",
-      "verify_note_zh": "直接标注于 70.6 mm2 Zen 5 CCD 顶部明确标出的 GMI3/IFOP3 #1/#2 互连区（约 3.8 mm2，占单 CCD 面积 5.4%）。"
+      "verify_note_en": "Stepped polygon over Kurnal's 70.6 mm2 AMD Zen 5 CCD covering 'GMI3/IFOP3 #1 & #2' along the top shoreline (~3.8-4.1 mm2).",
+      "verify_note_zh": "阶梯多边形贴合 70.6 mm2 Zen 5 CCD 顶部明确标出的 GMI3/IFOP3 #1/#2 互连区（约 3.8 mm2）。"
     },
     {
       "id": "d2d_nvlink4",

@@ -1069,7 +1069,7 @@ CPU_PPA = [
     },
     {
         "core_id": "amd_zen5c_h350", "vendor": "AMD", "arch_group": "AMD Zen 5c",
-        "implementer": "Ryzen 7 H 350 Krackan (3.5 GHz)", "microarch": "AMD Zen 5c (H 350 @ 3.5 GHz)", "core_type": "Dense",
+        "implementer": "Ryzen 7 H 350 Krackan (3.5 GHz)", "microarch": "AMD Zen 5c (H 350 @ 3.5 GHz)", "core_type": "E-Core",
         "reference_chip": "Ryzen 7 H 350 (Zen 5c @ 3.5 GHz)", "isa": "x86_64", "foundry": "TSMC",
         "process_node": "TSMC N4P", "node_logic_density": 146.0, "year": 2025,
         "clock_ghz": 3.50, "specint2017_1t": 7.42, "specfp2017_1t": 9.30, "core_power_w": 3.6,
@@ -1082,7 +1082,7 @@ CPU_PPA = [
     },
     {
         "core_id": "amd_zen5c_hx370", "vendor": "AMD", "arch_group": "AMD Zen 5c",
-        "implementer": "AI 9 HX 370 Strix (3.3 GHz, 8M/8c)", "microarch": "AMD Zen 5c (HX 370 @ 3.3 GHz)", "core_type": "Dense",
+        "implementer": "AI 9 HX 370 Strix (3.3 GHz, 8M/8c)", "microarch": "AMD Zen 5c (HX 370 @ 3.3 GHz)", "core_type": "E-Core",
         "reference_chip": "Ryzen AI 9 HX 370 (Zen 5c @ 3.3 GHz)", "isa": "x86_64", "foundry": "TSMC",
         "process_node": "TSMC N4P", "node_logic_density": 146.0, "year": 2024,
         "clock_ghz": 3.30, "specint2017_1t": 6.58, "specfp2017_1t": 8.45, "core_power_w": 3.2,
@@ -1134,7 +1134,7 @@ CPU_PPA = [
     },
     {
         "core_id": "amd_zen4c_phoenix2", "vendor": "AMD", "arch_group": "AMD Zen 4c",
-        "implementer": "AMD Zen 4c (TSMC N5/N4 Dense)", "microarch": "AMD Zen 4c (Dense)", "core_type": "Dense",
+        "implementer": "AMD Zen 4c (TSMC N5/N4 Compact E-Core)", "microarch": "AMD Zen 4c (E-Core)", "core_type": "E-Core",
         "reference_chip": "Ryzen Z1 / Phoenix2 (Zen 4c @ 3.3 GHz)", "isa": "x86_64", "foundry": "TSMC",
         "process_node": "TSMC N5", "node_logic_density": 137.6, "year": 2023,
         "clock_ghz": 3.30, "specint2017_1t": 6.10, "specfp2017_1t": 7.50, "core_power_w": 3.4,

@@ -151,7 +151,8 @@
             <div>
               <div class="inspector-toolbar">
                 <div class="segmented" role="group" aria-label="Verifier mode">
-                  <button type="button" class="active" data-bbox-mode="measure" data-i18n="dieshots.modeMeasure">Measure mm2</button>
+                  <button type="button" class="active" data-bbox-mode="measure" data-i18n="dieshots.modeMeasure">Rect mm2</button>
+                  <button type="button" data-bbox-mode="polygon" data-i18n="dieshots.modePolygon">Polygon mm2</button>
                   <button type="button" data-bbox-mode="pan" data-i18n="dieshots.modePan">Pan View</button>
                 </div>
                 <div class="btn-group">
@@ -162,7 +163,7 @@
                 </div>
                 <label class="checkbox-row" style="padding-top: 0">
                   <input id="bboxOverlayToggle" type="checkbox" checked />
-                  <span data-i18n="bbox.showBoxes">Reference Boxes</span>
+                  <span data-i18n="bbox.showBoxes">Reference Contours</span>
                 </label>
               </div>
               <div class="inspector-canvas-wrap">
