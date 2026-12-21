@@ -222,6 +222,7 @@
     gpu: { fill: "rgba(74, 222, 128, 0.24)", stroke: "#4ade80" },
     npu: { fill: "rgba(167, 139, 250, 0.26)", stroke: "#a78bfa" },
     cache: { fill: "rgba(251, 191, 36, 0.26)", stroke: "#fbbf24" },
+    mem: { fill: "rgba(249, 115, 22, 0.24)", stroke: "#f97316" },
     io: { fill: "rgba(251, 113, 133, 0.24)", stroke: "#fb7185" },
   };
 
@@ -241,7 +242,8 @@
     panX: 0,
     panY: 0,
     mode: "polygon",
-    showOverlay: true,
+    showOverlay: false,
+    activeRegionIdx: -1,
     dragging: false,
     dragStart: null,
     measureRect: null,
@@ -449,12 +451,17 @@
           const title = zh ? shot.nameZh : shot.name;
           const areaLabel = Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : shot.shotType;
           const altCount = shot.chipGroup ? (groupCounts[shot.chipGroup] || 1) : 1;
+          const hasAnn = Array.isArray(shot.regions) && shot.regions.length > 0;
           const tagText =
             altCount > 1
               ? zh
-                ? `${altCount} 源对比`
-                : `${altCount} sources`
-              : Array.isArray(shot.regions) && shot.regions.length
+                ? hasAnn
+                  ? `${altCount} 源 | 含标注`
+                  : `${altCount} 源对比`
+                : hasAnn
+                  ? `${altCount} src | Annotated`
+                  : `${altCount} sources`
+              : hasAnn
                 ? zh
                   ? "含区划标注"
                   : "Annotated"
@@ -587,6 +594,8 @@
     const overlayToggle = document.getElementById("dieOverlayToggle");
     overlayToggle?.addEventListener("change", () => {
       dieState.showOverlay = overlayToggle.checked;
+      if (!dieState.showOverlay) dieState.activeRegionIdx = -1;
+      if (dieState.activeShot) renderInspectorSidebar(dieState.activeShot);
       drawInspectorCanvas();
     });
 
@@ -740,11 +749,13 @@
     dieState.measureRect = null;
     dieState.measurePoly = [];
     dieState.measurePolyClosed = false;
-    dieState.showOverlay = Array.isArray(shot.regions) && shot.regions.length > 0;
+    const hasRegions = Array.isArray(shot.regions) && shot.regions.length > 0;
+    dieState.showOverlay = false;
+    dieState.activeRegionIdx = -1;
     const overlayToggle = document.getElementById("dieOverlayToggle");
     if (overlayToggle) {
-      overlayToggle.checked = dieState.showOverlay;
-      overlayToggle.disabled = !dieState.showOverlay;
+      overlayToggle.checked = false;
+      overlayToggle.disabled = !hasRegions;
     }
 
     renderInspectorSidebar(shot);
@@ -797,12 +808,21 @@
     const regionsHtml =
       Array.isArray(shot.regions) && shot.regions.length
         ? `
-          <h4 style="margin:12px 0 6px;font-size:13px">${zh ? "已标定功能区块" : "Calibrated Floorplan Regions"}</h4>
+          <div class="region-header-row">
+            <h4>${zh ? `功能分区标注 (${shot.regions.length})` : `Floorplan Regions (${shot.regions.length})`}</h4>
+            <button type="button" class="btn btn-sm ${dieState.showOverlay ? "btn-primary" : ""}" data-toggle-die-overlay>
+              ${dieState.showOverlay ? (zh ? "隐藏标注" : "Hide Overlay") : (zh ? "显示标注" : "Show Overlay")}
+            </button>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">
+            ${zh ? "默认展示无遮挡原图，点击上方按钮或任意分区即可显示并高亮对应轮廓。" : "Clean raw die shown by default. Click the toggle or any region below to reveal and spotlight."}
+          </div>
           <div class="region-list">
             ${shot.regions
-              .map((r) => {
+              .map((r, idx) => {
                 const c = (REGION_COLORS[r.type] || REGION_COLORS.cpu).stroke;
-                return `<div class="region-row"><span><span class="swatch" style="background:${c};margin-right:6px"></span>${esc(zh ? r.labelZh : r.label)}</span><strong class="mono">${fmt(r.areaMm2, 1)} mm2</strong></div>`;
+                const active = dieState.showOverlay && dieState.activeRegionIdx === idx;
+                return `<button type="button" class="region-row${active ? " active" : ""}" data-region-idx="${idx}"><span><span class="swatch" style="background:${c};margin-right:6px"></span>${esc(zh ? r.labelZh : r.label)}</span><strong class="mono">${fmt(r.areaMm2, 1)} mm2</strong></button>`;
               })
               .join("")}
           </div>
@@ -837,6 +857,32 @@
 
     sideEl.querySelectorAll("[data-switch-die]").forEach((btn) => {
       btn.addEventListener("click", () => openDieInspector(btn.dataset.switchDie));
+    });
+    const quickToggle = sideEl.querySelector("[data-toggle-die-overlay]");
+    if (quickToggle) {
+      quickToggle.addEventListener("click", () => {
+        dieState.showOverlay = !dieState.showOverlay;
+        if (!dieState.showOverlay) dieState.activeRegionIdx = -1;
+        const cb = document.getElementById("dieOverlayToggle");
+        if (cb) cb.checked = dieState.showOverlay;
+        renderInspectorSidebar(shot);
+        drawInspectorCanvas();
+      });
+    }
+    sideEl.querySelectorAll("[data-region-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.regionIdx);
+        if (!dieState.showOverlay) {
+          dieState.showOverlay = true;
+          dieState.activeRegionIdx = idx;
+        } else {
+          dieState.activeRegionIdx = dieState.activeRegionIdx === idx ? -1 : idx;
+        }
+        const cb = document.getElementById("dieOverlayToggle");
+        if (cb) cb.checked = dieState.showOverlay;
+        renderInspectorSidebar(shot);
+        drawInspectorCanvas();
+      });
     });
   }
 
@@ -947,12 +993,15 @@
     if (dieState.showOverlay && Array.isArray(shot.regions) && shot.regions.length) {
       const zh = isZh();
       const placedLabels = [];
-      shot.regions.forEach((r) => {
+      shot.regions.forEach((r, idx) => {
         const style = REGION_COLORS[r.type] || REGION_COLORS.cpu;
         const pts = shapeToPoints(r);
         const bounds = shapeBounds(pts);
+        const dimmed = dieState.activeRegionIdx >= 0 && dieState.activeRegionIdx !== idx;
+        const spotlight = dieState.activeRegionIdx === idx;
 
         ctx.save();
+        if (dimmed) ctx.globalAlpha = 0.22;
         ctx.beginPath();
         pts.forEach(([px, py], i) => {
           const cx = dx + px * dw;
@@ -965,10 +1014,10 @@
         ctx.fill();
         ctx.lineJoin = "round";
         ctx.strokeStyle = "#060a0f";
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = spotlight ? 5.2 : 4.2;
         ctx.stroke();
         ctx.strokeStyle = style.stroke;
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = spotlight ? 3.0 : 2.2;
         ctx.stroke();
 
         if (pts.length >= 3) {
@@ -1587,6 +1636,9 @@
       nmTier: rawCore.nm_tier || "classic",
       processLinkQuery: rawCore.process_link_query || rawCore.process_node || rawCore.processNode,
       dieShotSlug: rawCore.die_shot_slug || "",
+      isExactDie: rawCore.is_exact_die !== undefined ? Boolean(rawCore.is_exact_die) : true,
+      verifyNoteEn: rawCore.verify_note_en || "",
+      verifyNoteZh: rawCore.verify_note_zh || "",
       bboxes: Array.isArray(rawCore.bboxes) ? rawCore.bboxes : [],
       areaSource: rawCore.area_source || "",
       nodeLogicDensity: Number(rawCore.node_logic_density ?? rawCore.nodeLogicDensity) || 146.0,
@@ -1718,7 +1770,7 @@
     openBboxVerifier({
       kind: "cpu",
       dieShotSlug: row.dieShotSlug,
-      isExactDie: true,
+      isExactDie: row.isExactDie,
       bboxes: row.bboxes,
       titleEn: `${row.microarch} (${row.implementer}) | 3-Boundary Core Verification`,
       titleZh: `${row.microarch} (${row.implementer}) | 三档单核边界框选验证`,
@@ -1728,8 +1780,8 @@
         { labelEn: "Clock & Cache Config", labelZh: "主频与缓存配置", val: `${fmt(row.clockGhz, 2)} GHz | ${row.cacheConfig}` },
         { labelEn: "SPEC Score & Perf/mm2", labelZh: "SPEC 得分与面积效率", val: `${fmt(row.score, 2)} (${fmt(row.perfPerMm2, 2)} /mm2)` },
       ],
-      noteEn: row.notesEn,
-      noteZh: row.notesZh,
+      noteEn: row.verifyNoteEn || row.notesEn,
+      noteZh: row.verifyNoteZh || row.notesZh,
       sourceText: row.areaSource || row.activeSource,
     });
   }

@@ -760,6 +760,49 @@ for row in BATCH4_DIESHOTS:
 
 DIESHOT_BY_SLUG = {d["slug"]: d for d in DIESHOTS}
 
+# Attach visually verified floorplan regions for 18 flagship dies + full-library audited regions
+from flagship_regions_18 import FLAGSHIP_REGIONS_18  # noqa: E402
+
+def _poly_area_norm(pts):
+    acc = 0.0
+    for i in range(len(pts)):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + 1) % len(pts)]
+        acc += x1 * y2 - x2 * y1
+    return abs(acc) / 2.0
+
+def _attach_regions(slug_map, overwrite=False):
+    for slug, regs in slug_map.items():
+        shot = DIESHOT_BY_SLUG.get(slug)
+        if not shot or not regs:
+            continue
+        if shot.get("regions") and not overwrite:
+            continue
+        da = float(shot.get("dieAreaMm2") or 0)
+        norm_regs = []
+        for r in regs:
+            pts = [[round(max(0.0, min(1.0, float(p[0]))), 3), round(max(0.0, min(1.0, float(p[1]))), 3)] for p in r.get("points", [])]
+            if len(pts) < 3:
+                continue
+            area_mm2 = r.get("areaMm2")
+            if area_mm2 is None and da > 0:
+                area_mm2 = round(_poly_area_norm(pts) * da, 1)
+            norm_regs.append({
+                "label": str(r["label"]).replace("\u2014", "-").replace("\u2013", "-"),
+                "labelZh": str(r["labelZh"]).replace("\u2014", "-").replace("\u2013", "-"),
+                "type": r.get("type", "cpu"),
+                "areaMm2": round(float(area_mm2 or 0), 1),
+                "shape": "polygon",
+                "points": pts,
+            })
+        if norm_regs:
+            shot["regions"] = norm_regs
+
+_attach_regions(FLAGSHIP_REGIONS_18, overwrite=True)
+ALL_DIE_REGIONS_JSON = Path(__file__).resolve().parent / "all_die_regions.json"
+if ALL_DIE_REGIONS_JSON.exists():
+    _attach_regions(json.loads(ALL_DIE_REGIONS_JSON.read_text(encoding="utf-8")), overwrite=False)
+
 # ==============================================================================
 # 2. EXPANDED 49-VARIANT CPU SINGLE-CORE PPA DATASET (ALL REAL BACKEND & CACHE CONFIGS)
 # ==============================================================================

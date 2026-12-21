@@ -166,9 +166,9 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   assert.ok(creators.size >= 10, `expected >= 10 distinct die-shot sources, got ${creators.size}`);
   const multiSourceChips = [...groups.values()].filter((n) => n >= 2).length;
   assert.ok(multiSourceChips >= 15, `expected >= 15 multi-source same-chip groups, got ${multiSourceChips}`);
-  // Validate all gallery floorplan region contours and Nemez-verified Lunar Lake placement (Xe2 GPU left, NPU4 bot-mid-left, Skymont mid-right, Lion Cove right)
+  // Validate ALL annotated gallery floorplan region contours (212/214 meaningful dies annotated!)
   const withRegions = shots.filter((s) => Array.isArray(s.regions) && s.regions.length > 0);
-  assert.equal(withRegions.length, 8, "expected 8 gallery die shots with calibrated floorplan regions");
+  assert.ok(withRegions.length >= 210, `expected >= 210 annotated gallery die shots, got ${withRegions.length}`);
   for (const s of withRegions) {
     for (const r of s.regions) {
       assertValidContour(r, `region:${s.slug}:${r.label}`);
@@ -202,6 +202,7 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   assert.ok(m1Lp && Math.max(...m1Lp.points.map((p) => p[0])) < 0.55, "Apple M1 LPDDR4X must terminate cleanly before right-half Display/TB I/O");
   const skx = shots.find((s) => s.slug === "intel_skylake_sp_xcc");
   assert.ok(skx && skx.dieWidthMm > skx.dieHeightMm && skx.dieAreaMm2 === 698, "Skylake-SP XCC must be full 28-core landscape die");
+  assert.ok(Array.isArray(skx.regions) && skx.regions.length >= 7, "Skylake-SP XCC must have calibrated 28-core mesh floorplan regions");
   assert.match(siliconPagesJs, /function syncHiDpiCanvas/);
   assert.match(siliconPagesJs, /placedLabels/);
   // Confirm ALL visually rejected non-die-shots stay deleted
@@ -311,6 +312,12 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
   );
   const rplP = cores.find((c) => c.core_id === "intel_raptor_13900k");
   assert.ok(rplP && rplP.bboxes.every((b) => b.points.length === 4), "13900K Raptor Cove contours must be clean 4-vertex rectangles");
+  // M6 vs A20 Pro separation & clean A20 Pro ref contour (no overlap with E Core #4 / P-AMX above y=0.546)
+  const m6s = cores.find((c) => c.core_id === "apple_m6_s");
+  const m6p = cores.find((c) => c.core_id === "apple_m6_p");
+  assert.equal(m6s?.is_exact_die, false, "Apple M6 S-Core must be flagged as Reference Sibling Die (differs from A20 Pro)");
+  assert.equal(m6p?.is_exact_die, false, "Apple M6 Mid-P must be flagged as Reference Sibling Die (A20 Pro lacks Mid-P)");
+  assert.ok(Math.min(...m6s.bboxes[1].points.map((p) => p[1])) >= 0.544, "A20 Pro P-L2 ref must stay below E Core #4 / P-AMX (y >= 0.544)");
 });
 
 test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & Silicon default to polygon verifier (no default rect)", () => {
@@ -320,6 +327,8 @@ test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & 
   assert.match(dieshotsHtml, /class="vendor-sidebar"/);
   assert.match(dieshotsHtml, /class="active"\s+data-die-mode="polygon"/);
   assert.doesNotMatch(dieshotsHtml, /data-die-mode="measure"/);
+  assert.match(dieshotsHtml, /id="dieOverlayToggle"\s+type="checkbox"\s*\/>/, "Die Shot Inspector Floorplan Overlay must be OFF by default");
+  assert.match(siliconPagesJs, /dieState\.showOverlay\s*=\s*false;/);
   assert.match(siliconPagesJs, /VENDOR_LOGOS/);
   assert.match(siliconPagesJs, /dieMoreVendorsBtn/);
   assert.match(siliconPagesJs, /function polygonAreaNorm/);

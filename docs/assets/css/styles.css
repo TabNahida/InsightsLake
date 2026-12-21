@@ -1937,11 +1937,24 @@ table.data-table {
   font-family: var(--font-mono);
 }
 
+.region-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.region-header-row h4 {
+  margin: 0;
+  font-size: 13px;
+}
+
 .region-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin: 12px 0;
+  margin: 6px 0 12px;
 }
 
 .region-row {
@@ -1949,11 +1962,27 @@ table.data-table {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  width: 100%;
+  text-align: left;
   padding: 7px 10px;
   border-radius: var(--radius-sm);
   background: var(--bg-subtle);
   border: 1px solid var(--border);
+  color: var(--text);
   font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.region-row:hover {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+}
+
+.region-row.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
 }
 
 .attribution-box {
