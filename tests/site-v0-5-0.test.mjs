@@ -176,6 +176,7 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   }
   const lnl = shots.find((s) => s.slug === "intel_lunar_lake_poly");
   assert.ok(lnl && lnl.regions.length >= 10, "Lunar Lake full package must have >= 10 Nemez-verified regions");
+  assert.ok(lnl.dieAreaMm2 > 700, "Lunar Lake full BGA package must be calibrated to full-frame 27.4x28.0 mm (~767 mm2)");
   const lnlXe2 = lnl.regions.find((r) => /Xe2/i.test(r.label));
   const lnlLion = lnl.regions.find((r) => /Lion Cove/i.test(r.label));
   const lnlNpu = lnl.regions.find((r) => /NPU 4/i.test(r.label));
@@ -184,7 +185,25 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   assert.ok(lnlLion && Math.min(...lnlLion.points.map((p) => p[0])) > 0.60, "Lunar Lake full package Lion Cove must be on right of compute tile (Nemez-verified)");
   assert.ok(lnlNpu && lnlNpu.points.length > 4, "Lunar Lake NPU 4 must be a stepped non-rectangular polygon");
   assert.ok(lnlSkymont && Math.min(...lnlSkymont.points.map((p) => p[0])) > 0.50, "Lunar Lake Skymont LP-E must be center-right");
+  // Regression guards from full 9-subagent audit: 13900K Gracemont/UHD770, Apple M1 ground truth, Skylake-SP XCC full die
+  const rpl = shots.find((s) => s.slug === "intel_raptor_lake_13900k_labelled");
+  const rplE = rpl?.regions?.find((r) => /Top 8x Gracemont/i.test(r.label));
+  const rplGpu = rpl?.regions?.find((r) => /UHD 770/i.test(r.label));
+  assert.ok(rplE && Math.max(...rplE.points.map((p) => p[0])) >= 0.835, "13900K Top Gracemont must span all 4 columns (maxX >= 0.835)");
+  assert.ok(rplGpu && Math.min(...rplGpu.points.map((p) => p[0])) >= 0.840, "13900K UHD 770 must start cleanly at x >= 0.840 without clipping Gracemont");
+  const m1 = shots.find((s) => s.slug === "apple_m1_poly");
+  const m1Gpu = m1?.regions?.find((r) => /AGX G13 GPU/i.test(r.label));
+  const m1Ice = m1?.regions?.find((r) => /Icestorm/i.test(r.label));
+  const m1Ane = m1?.regions?.find((r) => /Neural Engine/i.test(r.label));
+  const m1Lp = m1?.regions?.find((r) => /LPDDR4X/i.test(r.label));
+  assert.ok(m1Gpu && m1Gpu.points.length === 6, "Apple M1 8-core GPU must be a 6-vertex inverted-L polygon");
+  assert.ok(m1Ice && Math.min(...m1Ice.points.map((p) => p[1])) > 0.75, "Apple M1 Icestorm E-cores must be at bottom-left (minY > 0.75)");
+  assert.ok(m1Ane && Math.max(...m1Ane.points.map((p) => p[0])) < 0.50, "Apple M1 16-Core ANE must sit in center (maxX < 0.50)");
+  assert.ok(m1Lp && Math.max(...m1Lp.points.map((p) => p[0])) < 0.55, "Apple M1 LPDDR4X must terminate cleanly before right-half Display/TB I/O");
+  const skx = shots.find((s) => s.slug === "intel_skylake_sp_xcc");
+  assert.ok(skx && skx.dieWidthMm > skx.dieHeightMm && skx.dieAreaMm2 === 698, "Skylake-SP XCC must be full 28-core landscape die");
   assert.match(siliconPagesJs, /function syncHiDpiCanvas/);
+  assert.match(siliconPagesJs, /placedLabels/);
   // Confirm ALL visually rejected non-die-shots stay deleted
   for (const banned of [
     "nvidia_ad102_rtx4090.jpg",
@@ -282,6 +301,16 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
   assert.ok(lnlLionCpu.bboxes[0].points.length === 8, "Lion Cove Only L1 must be an 8-vertex T-polygon around split L2");
   const lnlSkyCpu = cores.find((c) => c.core_id === "intel_skymont_258v_lpe");
   assert.ok(lnlSkyCpu && Math.min(...lnlSkyCpu.bboxes[0].points.map((p) => p[0])) > 0.28 && Math.max(...lnlSkyCpu.bboxes[0].points.map((p) => p[0])) < 0.48, "Kurnal LNL Compute Tile Skymont must be center-left");
+  // Audit regression guards: GB10 A725 die link, XRING O3 C1-Prem orientation, 13900K Raptor Cove rectangular contours
+  const gb10A725 = cores.find((c) => c.core_id === "arm_a725_gb10_16m");
+  assert.equal(gb10A725?.die_shot_slug, "kurnal_nvidia_gb10", "GB10 A725 must point to kurnal_nvidia_gb10");
+  const o3Prem = cores.find((c) => c.core_id === "arm_c1prem_xring_o3");
+  assert.ok(
+    o3Prem && Math.max(...o3Prem.bboxes[0].points.map((p) => p[1])) < Math.max(...o3Prem.bboxes[1].points.map((p) => p[1])),
+    "XRING O3 C1-Prem Only L1 sits above 1MiB L2 (not vertically inverted)",
+  );
+  const rplP = cores.find((c) => c.core_id === "intel_raptor_13900k");
+  assert.ok(rplP && rplP.bboxes.every((b) => b.points.length === 4), "13900K Raptor Cove contours must be clean 4-vertex rectangles");
 });
 
 test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & Silicon default to polygon verifier (no default rect)", () => {

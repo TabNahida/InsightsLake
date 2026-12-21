@@ -27,120 +27,136 @@
         "shape": "polygon",
         "points": [
           [
-            0.025,
-            0.305
+            0.02,
+            0.295
           ],
           [
-            0.285,
-            0.305
+            0.28,
+            0.295
           ],
           [
-            0.285,
-            0.785
+            0.28,
+            0.788
           ],
           [
-            0.025,
-            0.785
+            0.02,
+            0.788
           ]
         ]
       },
       {
         "label": "4x Icestorm E-Cores + 4MB L2",
-        "labelZh": "4x Icestorm 小核 + 4MB L2",
+        "labelZh": "4x Icestorm 小核 + 4MB L2 (左下)",
         "type": "ecore",
         "areaMm2": 5.3,
         "shape": "polygon",
         "points": [
           [
-            0.295,
-            0.415
+            0.018,
+            0.792
           ],
           [
-            0.515,
-            0.415
+            0.29,
+            0.792
           ],
           [
-            0.515,
-            0.755
+            0.29,
+            0.892
           ],
           [
-            0.295,
-            0.755
+            0.018,
+            0.892
           ]
         ]
       },
       {
-        "label": "8-Core Apple AGX G13 GPU",
-        "labelZh": "8 核 Apple AGX G13 GPU",
+        "label": "8-Core Apple AGX G13 GPU (Stepped L)",
+        "labelZh": "8 核 Apple AGX G13 GPU (倒 L 形含 7/8 核)",
         "type": "gpu",
         "areaMm2": 24.8,
         "shape": "polygon",
         "points": [
           [
-            0.065,
-            0.055
+            0.055,
+            0.052
           ],
           [
-            0.725,
-            0.055
+            0.71,
+            0.052
           ],
           [
-            0.725,
-            0.285
+            0.71,
+            0.402
           ],
           [
-            0.065,
-            0.285
+            0.28,
+            0.402
+          ],
+          [
+            0.28,
+            0.29
+          ],
+          [
+            0.055,
+            0.29
           ]
         ]
       },
       {
-        "label": "16-Core Neural Engine (ANE)",
-        "labelZh": "16 核神经网络引擎 (ANE)",
+        "label": "16-Core Neural Engine (ANE, Center)",
+        "labelZh": "16 核神经网络引擎 ANE (中央双列 16 阵)",
         "type": "npu",
         "areaMm2": 7.8,
         "shape": "polygon",
         "points": [
           [
-            0.56,
-            0.515
+            0.278,
+            0.512
           ],
           [
-            0.745,
-            0.515
+            0.478,
+            0.512
           ],
           [
-            0.745,
-            0.755
+            0.478,
+            0.756
           ],
           [
-            0.56,
-            0.755
+            0.278,
+            0.756
           ]
         ]
       },
       {
-        "label": "128-bit LPDDR4X PHY + MC",
-        "labelZh": "128-bit LPDDR4X 物理层与控制器",
+        "label": "128-bit LPDDR4X PHY + MC (Bottom)",
+        "labelZh": "底部 LPDDR4X 物理层与控制器 (避开雷电/显示)",
         "type": "io",
         "areaMm2": 8.1,
         "shape": "polygon",
         "points": [
           [
-            0.03,
-            0.895
+            0.058,
+            0.88
           ],
           [
-            0.765,
-            0.895
+            0.275,
+            0.88
           ],
           [
-            0.765,
-            0.98
+            0.275,
+            0.855
           ],
           [
-            0.03,
-            0.98
+            0.515,
+            0.855
+          ],
+          [
+            0.515,
+            0.968
+          ],
+          [
+            0.058,
+            0.968
           ]
         ]
       }
@@ -156,7 +172,7 @@
   {
     "slug": "intel_lunar_lake_poly",
     "chipGroup": "Intel Lunar Lake",
-    "name": "Intel Lunar Lake Full Package (Polysilicon, Fritzchens Fritz)",
+    "name": "Intel Lunar Lake Full Package (Polysilicon, 27.4x28.0 mm, Fritzchens Fritz)",
     "nameZh": "Intel Lunar Lake 全封装多晶硅俯视图 (Fritzchens Fritz)",
     "vendor": "Intel",
     "category": "cpu",
@@ -164,14 +180,14 @@
     "processNode": "TSMC N3B + N6",
     "nmTier": "3nm",
     "year": 2024,
-    "dieAreaMm2": 140.4,
-    "dieWidthMm": 14.5,
-    "dieHeightMm": 9.7,
+    "dieAreaMm2": 767.2,
+    "dieWidthMm": 27.4,
+    "dieHeightMm": 28.0,
     "transistorsB": 17.8,
     "shotType": "Polysilicon 5x",
     "featured": true,
-    "summaryEn": "Full-package polysilicon capture showing both on-package Micron LPDDR5X-8533 stacks, the N3B Compute Tile (4 Lion Cove + 8 Xe2 + NPU4 + 4 Skymont), and the N6 Platform Controller Tile.",
-    "summaryZh": "Lunar Lake 封装级多晶硅俯视图，顶部为两颗在封美光 LPDDR5X-8533 颗粒，下方为 TSMC N3B 计算砖与 N6 平台控制砖。",
+    "summaryEn": "Full-package polysilicon capture (calibrated to full 27.4 x 28.0 mm BGA frame so tracing any die or block yields exact physical mm2!) showing 2x Micron LPDDR5X-8533 PoP stacks, the 140.4 mm2 N3B Compute Tile (Xe2 left, Media/SLC/NPU4/Skymont/Display center, Lion Cove/IPU right), and the 47.6 mm2 N6 Platform Controller Tile.",
+    "summaryZh": "Lunar Lake 封装级多晶硅俯视图（按完整 27.4 x 28.0 mm 封装帧标定，直接描边任意芯片或功能区即可测得真实物理 mm2！），顶部为双在封 LPDDR5X，下方为 140.4 mm2 N3B 计算砖与 47.6 mm2 N6 平台控制砖。",
     "regions": [
       {
         "label": "2x Micron LPDDR5X-8533 PoP (32 GB)",
@@ -207,19 +223,19 @@
         "points": [
           [
             0.305,
-            0.376
+            0.372
           ],
           [
             0.798,
-            0.376
+            0.372
           ],
           [
             0.798,
-            0.4
+            0.398
           ],
           [
             0.305,
-            0.4
+            0.398
           ]
         ]
       },
@@ -231,7 +247,7 @@
         "shape": "polygon",
         "points": [
           [
-            0.205,
+            0.206,
             0.398
           ],
           [
@@ -240,11 +256,11 @@
           ],
           [
             0.38,
-            0.676
+            0.674
           ],
           [
-            0.205,
-            0.676
+            0.206,
+            0.674
           ]
         ]
       },
@@ -257,19 +273,19 @@
         "points": [
           [
             0.382,
-            0.402
+            0.4
           ],
           [
             0.542,
-            0.402
+            0.4
           ],
           [
             0.542,
-            0.488
+            0.486
           ],
           [
             0.382,
-            0.488
+            0.486
           ]
         ]
       },
@@ -282,19 +298,19 @@
         "points": [
           [
             0.544,
-            0.402
+            0.4
           ],
           [
-            0.648,
-            0.402
+            0.646,
+            0.4
           ],
           [
-            0.648,
-            0.488
+            0.646,
+            0.486
           ],
           [
             0.544,
-            0.488
+            0.486
           ]
         ]
       },
@@ -307,27 +323,27 @@
         "points": [
           [
             0.382,
-            0.495
+            0.488
           ],
           [
             0.518,
-            0.495
+            0.488
           ],
           [
             0.518,
-            0.598
+            0.595
           ],
           [
             0.494,
-            0.598
+            0.595
           ],
           [
             0.494,
-            0.675
+            0.674
           ],
           [
             0.382,
-            0.675
+            0.674
           ]
         ]
       },
@@ -340,19 +356,19 @@
         "points": [
           [
             0.52,
-            0.502
+            0.495
           ],
           [
-            0.628,
-            0.502
+            0.625,
+            0.495
           ],
           [
-            0.628,
-            0.598
+            0.625,
+            0.595
           ],
           [
             0.52,
-            0.598
+            0.595
           ]
         ]
       },
@@ -365,14 +381,14 @@
         "points": [
           [
             0.496,
-            0.6
+            0.598
           ],
           [
-            0.626,
-            0.6
+            0.625,
+            0.598
           ],
           [
-            0.626,
+            0.625,
             0.672
           ],
           [
@@ -390,11 +406,11 @@
         "points": [
           [
             0.646,
-            0.402
+            0.4
           ],
           [
             0.8,
-            0.402
+            0.4
           ],
           [
             0.8,
@@ -468,22 +484,22 @@
   {
     "slug": "intel_arrow_lake",
     "chipGroup": "Intel Arrow Lake",
-    "name": "Intel Arrow Lake-S Multi-Tile Package (Optical, Fritzchens Fritz)",
-    "nameZh": "Intel Arrow Lake-S 多小芯片封装实拍 (Fritzchens Fritz)",
+    "name": "Intel Arrow Lake-S LGA1851 Full Package (Optical, 45.0x37.5 mm, Fritzchens Fritz)",
+    "nameZh": "Intel Arrow Lake-S LGA1851 全封装实拍 (Fritzchens Fritz)",
     "vendor": "Intel",
     "category": "cpu",
     "architecture": "Lion Cove (8P) + Skymont (16E) + N3B/N5P/N6 Foveros",
     "processNode": "TSMC N3B + N5P + N6",
     "nmTier": "3nm",
     "year": 2024,
-    "dieAreaMm2": 114.5,
-    "dieWidthMm": 15.0,
-    "dieHeightMm": 7.8,
+    "dieAreaMm2": 1687.5,
+    "dieWidthMm": 45.0,
+    "dieHeightMm": 37.5,
     "transistorsB": 17.8,
     "shotType": "Delidded Package Optical",
     "featured": false,
-    "summaryEn": "Delidded top-down optical view of Core Ultra 200S showing all four active Foveros tiles (N3B Compute Tile, N5P Graphics Tile, N6 SoC Tile, N6 I/O Tile) plus filler tiles.",
-    "summaryZh": "开盖顶视 Arrow Lake-S 桌面处理器，清晰展示 Foveros 基底上的 N3B 计算砖、N5P 核显砖、N6 SoC 砖与 I/O 砖排布。",
+    "summaryEn": "Delidded top-down optical view of the full 45.0 x 37.5 mm Core Ultra 200S LGA1851 substrate showing all four active Foveros tiles (114.5 mm2 N3B Compute Tile, N5P Graphics Tile, N6 SoC Tile, N6 I/O Tile) plus filler tiles.",
+    "summaryZh": "开盖顶视完整 45.0 x 37.5 mm Arrow Lake-S LGA1851 封装基板，清晰展示 Foveros 基底上的 114.5 mm2 N3B 计算砖、N5P 核显砖、N6 SoC 砖与 I/O 砖排布。",
     "regions": [],
     "image": "assets/img/dieshots/intel_arrow_lake.jpg",
     "bytes": 779407,
@@ -521,20 +537,20 @@
         "shape": "polygon",
         "points": [
           [
-            0.202,
-            0.072
+            0.2,
+            0.068
           ],
           [
-            0.586,
-            0.072
+            0.585,
+            0.068
           ],
           [
-            0.586,
-            0.36
+            0.585,
+            0.358
           ],
           [
-            0.202,
-            0.36
+            0.2,
+            0.358
           ]
         ]
       },
@@ -546,20 +562,20 @@
         "shape": "polygon",
         "points": [
           [
-            0.202,
+            0.2,
             0.655
           ],
           [
-            0.586,
+            0.585,
             0.655
           ],
           [
-            0.586,
-            0.945
+            0.585,
+            0.95
           ],
           [
-            0.202,
-            0.945
+            0.2,
+            0.95
           ]
         ]
       },
@@ -571,19 +587,19 @@
         "shape": "polygon",
         "points": [
           [
-            0.202,
-            0.365
+            0.2,
+            0.362
           ],
           [
-            0.805,
-            0.365
+            0.84,
+            0.362
           ],
           [
-            0.805,
+            0.84,
             0.65
           ],
           [
-            0.202,
+            0.2,
             0.65
           ]
         ]
@@ -596,20 +612,20 @@
         "shape": "polygon",
         "points": [
           [
-            0.59,
-            0.072
+            0.588,
+            0.068
           ],
           [
-            0.805,
-            0.072
+            0.84,
+            0.068
           ],
           [
-            0.805,
-            0.36
+            0.84,
+            0.358
           ],
           [
-            0.59,
-            0.36
+            0.588,
+            0.358
           ]
         ]
       },
@@ -621,53 +637,61 @@
         "shape": "polygon",
         "points": [
           [
-            0.59,
+            0.588,
             0.655
           ],
           [
-            0.805,
+            0.84,
             0.655
           ],
           [
-            0.805,
-            0.945
+            0.84,
+            0.955
           ],
           [
-            0.59,
-            0.945
+            0.588,
+            0.955
           ]
         ]
       },
       {
-        "label": "Gamma-Shaped DDR5/4 PHY + Dual-Ch MC",
-        "labelZh": "倒 L 形 DDR5/4 PHY + 双通道内存控制器",
+        "label": "T-Gamma DDR5/4 PHY + Dual-Ch MC",
+        "labelZh": "T/倒 L 形 DDR5/4 PHY + 双通道内存控制器",
         "type": "io",
         "areaMm2": 16.7,
         "shape": "polygon",
         "points": [
           [
-            0.102,
-            0.025
+            0.008,
+            0.014
           ],
           [
-            0.585,
-            0.025
+            0.562,
+            0.014
           ],
           [
-            0.585,
-            0.068
+            0.562,
+            0.057
           ],
           [
-            0.198,
-            0.068
+            0.199,
+            0.057
           ],
           [
-            0.198,
-            0.452
+            0.199,
+            0.454
           ],
           [
-            0.102,
-            0.452
+            0.098,
+            0.454
+          ],
+          [
+            0.098,
+            0.057
+          ],
+          [
+            0.008,
+            0.057
           ]
         ]
       },
@@ -680,14 +704,14 @@
         "points": [
           [
             0.008,
-            0.08
+            0.064
           ],
           [
-            0.098,
-            0.08
+            0.096,
+            0.064
           ],
           [
-            0.098,
+            0.096,
             0.708
           ],
           [
@@ -704,20 +728,20 @@
         "shape": "polygon",
         "points": [
           [
-            0.815,
-            0.072
+            0.843,
+            0.068
           ],
           [
-            0.985,
-            0.072
+            0.988,
+            0.068
           ],
           [
-            0.985,
-            0.945
+            0.988,
+            0.955
           ],
           [
-            0.815,
-            0.945
+            0.843,
+            0.955
           ]
         ]
       }
@@ -751,12 +775,12 @@
     "summaryZh": "逼近光罩极限的 698 mm2 单芯片 28 核至强处理器，是单芯片良率损耗与 Chiplet 路线对比的经典样本。",
     "regions": [],
     "image": "assets/img/dieshots/intel_skylake_sp_xcc.jpg",
-    "bytes": 1040626,
-    "artist": "Fritzchens Fritz from Berlin",
+    "bytes": 1447106,
+    "artist": "Fritzchens Fritz",
     "artistGroup": "Fritzchens Fritz",
-    "license": "CC0",
+    "license": "CC0 1.0",
     "sourcePlatform": "Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel@14nm@Skylake@Skylake-SP(XCC)@Xeon(ES)@QJW5_DSCx8_poly@20x_-_Flickr_-_FritzchensFritz.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel@14nm@Skylake@Skylake-SP(XCC)@Xeon(ES)@QJW5_DSCx10@5x.jpg"
   },
   {
     "slug": "intel_rocket_lake_cypress",
@@ -807,12 +831,12 @@
     "summaryZh": "经典 8 核环形总线 14nm++ 桌面处理器，左右对称排列 8 颗核心与大型核显区块。",
     "regions": [],
     "image": "assets/img/dieshots/intel_coffee_lake_9900k.jpg",
-    "bytes": 1380200,
+    "bytes": 975338,
     "artist": "Fritzchens Fritz",
     "artistGroup": "Fritzchens Fritz",
-    "license": "CC0",
+    "license": "CC0 1.0",
     "sourcePlatform": "Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel@14nm%2B%2B@CoffeeLake@Coffee_Lake-R@i9-9900K@SRG19_DSCx04_poly@20xPOL.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel@14nm%2B%2B@CoffeeLake@Coffee_Lake-R@i9-9900K@SRG19_DSCx03_poly@5x.jpg"
   },
   {
     "slug": "intel_cannon_lake_10nm",
@@ -826,8 +850,8 @@
     "nmTier": "7nm",
     "year": 2018,
     "dieAreaMm2": 70.5,
-    "dieWidthMm": 9.2,
-    "dieHeightMm": 7.7,
+    "dieWidthMm": 8.2,
+    "dieHeightMm": 8.6,
     "transistorsB": 2.0,
     "shotType": "Polysilicon Optical",
     "featured": false,
@@ -1183,8 +1207,8 @@
   {
     "slug": "amd_ps5_oberon_apu",
     "chipGroup": "AMD PS5 Oberon",
-    "name": "Sony PlayStation 5 Oberon APU (Optical, Fritzchens Fritz)",
-    "nameZh": "索尼 PS5 Oberon APU 光学原图 (Fritzchens Fritz)",
+    "name": "Sony PlayStation 5 Oberon APU (Polysilicon 5xLED, Fritzchens Fritz)",
+    "nameZh": "索尼 PS5 Oberon APU 光学全芯片原图 (Fritzchens Fritz)",
     "vendor": "AMD",
     "category": "apu",
     "architecture": "Zen 2 (8C) + RDNA 2 (36 CU) + 256-bit GDDR6",
@@ -1192,21 +1216,21 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 308.0,
-    "dieWidthMm": 21.4,
-    "dieHeightMm": 14.4,
+    "dieWidthMm": 23.5,
+    "dieHeightMm": 13.1,
     "transistorsB": 10.6,
-    "shotType": "Polysilicon Optical",
+    "shotType": "Polysilicon 5xLED",
     "featured": false,
-    "summaryEn": "Visible-light silicon capture of the PS5 custom APU showing 8 Zen 2 cores on the left and 36 RDNA 2 CUs (40 physical with 4 harvested) filling the right.",
-    "summaryZh": "PS5 定制 APU 可见光实拍，左侧为 8 核 Zen 2，右侧密集排布 40 组物理 RDNA 2 CU（屏蔽 4 组冗余提升良率）。",
+    "summaryEn": "Full-die 5xLED polysilicon capture of the PS5 custom APU showing 8 Zen 2 cores on the left and 36 RDNA 2 CUs (40 physical with 4 harvested) filling the center.",
+    "summaryZh": "PS5 定制 APU 完整 5xLED 多晶硅全芯片实拍，左侧为 8 核 Zen 2，中央密集排布 40 组物理 RDNA 2 CU（屏蔽 4 组冗余提升良率）。",
     "regions": [],
     "image": "assets/img/dieshots/amd_ps5_oberon_apu.jpg",
-    "bytes": 707614,
-    "artist": "Fritzchens Fritz from Berlin",
+    "bytes": 1304136,
+    "artist": "Fritzchens Fritz",
     "artistGroup": "Fritzchens Fritz",
-    "license": "CC0",
+    "license": "CC0 1.0",
     "sourcePlatform": "Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD@7nm@Zen2_RDNA_APU@Oberon@PlayStation5@CXD90060GG_100-000000189_WM33440U00089_S_DSCx6_poly@50xDICL_-_Flickr_-_FritzchensFritz.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD@7nm@Zen2_RDNA_APU@Oberon@PlayStation5@CXD90060GG_100-000000189_WM33440U00089_S_DSCx9_poly@5xLED.jpg"
   },
   {
     "slug": "amd_ps5_oberon_ir",
@@ -1220,8 +1244,8 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 308.0,
-    "dieWidthMm": 21.4,
-    "dieHeightMm": 14.4,
+    "dieWidthMm": 23.5,
+    "dieHeightMm": 13.1,
     "transistorsB": 10.6,
     "shotType": "Through-Silicon IR",
     "featured": false,
@@ -1440,11 +1464,11 @@
   {
     "slug": "nvidia_tu106_rtx2060",
     "chipGroup": "NVIDIA TU106",
-    "name": "NVIDIA TU106 (RTX 2060, Polysilicon 5x)",
-    "nameZh": "NVIDIA TU106 (RTX 2060 多晶硅原图)",
+    "name": "NVIDIA TU106 (RTX 2060 / 2070, Polysilicon 5x)",
+    "nameZh": "NVIDIA TU106 (RTX 2060/2070 多晶硅原图)",
     "vendor": "NVIDIA",
     "category": "gpu",
-    "architecture": "Turing (36 SM / 3 GPC + 3MB L2 + 256-bit GDDR6)",
+    "architecture": "Turing (36 SM / 3 GPC + 4MB L2 + 256-bit GDDR6)",
     "processNode": "TSMC 12FFN",
     "nmTier": "12/14nm",
     "year": 2019,
@@ -1505,10 +1529,10 @@
     "nmTier": "12/14nm",
     "year": 2020,
     "dieAreaMm2": 42.0,
-    "dieWidthMm": 6.6,
-    "dieHeightMm": 6.4,
+    "dieWidthMm": 6.4,
+    "dieHeightMm": 6.6,
     "transistorsB": 1.0,
-    "shotType": "Polysilicon Optical",
+    "shotType": "Top-Metal Brightfield",
     "featured": false,
     "summaryEn": "Custom 12-channel NVMe flash controller with hardware Kraken decompression engines enabling 5.5 GB/s raw throughput.",
     "summaryZh": "集成硬件 Kraken 解压引擎的 12 通道定制 NVMe 主控芯片。",
@@ -1523,31 +1547,31 @@
   },
   {
     "slug": "samsung_qddr3_sdram",
-    "chipGroup": "Samsung Memory",
-    "name": "Samsung High-Speed SRAM / DRAM Die (Decapped)",
-    "nameZh": "三星高速存储芯片开盖实拍",
-    "vendor": "Samsung",
+    "chipGroup": "ZMD U2164C DRAM",
+    "name": "ZMD U2164C 64Kbit DRAM Full Die (Nikon 20x, infosecdj)",
+    "nameZh": "ZMD U2164C 64Kbit DRAM 完整裸片实拍 (infosecdj)",
+    "vendor": "ZMD",
     "category": "memory",
-    "architecture": "Multi-Bank High-Speed Memory Array",
-    "processNode": "Mature CMOS",
+    "architecture": "64Kbit (64Kx1) 1T-1C NMOS Dynamic RAM (8 Sub-Arrays)",
+    "processNode": "2um NMOS DRAM",
     "nmTier": "classic",
-    "year": 2015,
-    "dieAreaMm2": 36.0,
-    "dieWidthMm": 6.5,
-    "dieHeightMm": 5.5,
-    "transistorsB": 0.2,
-    "shotType": "Decapped Die Optical",
+    "year": 1988,
+    "dieAreaMm2": 22.8,
+    "dieWidthMm": 7.0,
+    "dieHeightMm": 3.25,
+    "transistorsB": 0.00014,
+    "shotType": "Optical 20x Stitched",
     "featured": false,
-    "summaryEn": "Decapped memory die clearly exhibiting ultra-regular 8-bank capacitive memory mats and central sense-amplifier spines.",
-    "summaryZh": "开盖显微视角下高度规整的存储阵列与灵敏放大器走线。",
+    "summaryEn": "Razor-sharp full-die 20x stitched micrograph of a classic ZMD U2164C 64Kbit DRAM displaying 8 uniform capacitor sub-arrays, central row decoders, and left/right perimeter bond pads.",
+    "summaryZh": "极其清晰的高倍拼接 ZMD U2164C 64Kbit DRAM 完整裸片实拍，8 组均匀电容存储子阵列、中央译码带与左右焊盘清晰可辨。",
     "regions": [],
     "image": "assets/img/dieshots/samsung_qddr3_sdram.jpg",
-    "bytes": 691310,
-    "artist": "Fritzchens Fritz",
-    "artistGroup": "Fritzchens Fritz",
-    "license": "CC0",
+    "bytes": 988686,
+    "artist": "infosecdj (Wikimedia Commons)",
+    "artistGroup": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
     "sourcePlatform": "Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG@QDDR3-SDRAM@256MBit@K5J55323QF-GC16_Stack-DSC01340-DSC01367_-_ZS-retouched.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zentrum-mikroelektronik-dresden_u2164c_infosecdj_mz_nikon20x.jpg"
   },
   {
     "slug": "amd_zen5_ccd_poly_ff",
@@ -1645,26 +1669,26 @@
         ]
       },
       {
-        "label": "GMI3 Die-to-Die PHY (Bottom)",
-        "labelZh": "底部 GMI3 封装互连物理层",
+        "label": "GMI3 Die-to-Die PHY (Bottom-Right)",
+        "labelZh": "底部右侧 GMI3 封装互连物理层",
         "type": "io",
         "areaMm2": 3.8,
         "shape": "polygon",
         "points": [
           [
-            0.065,
+            0.325,
             0.875
           ],
           [
-            0.935,
+            0.955,
             0.875
           ],
           [
-            0.935,
+            0.955,
             0.972
           ],
           [
-            0.065,
+            0.325,
             0.972
           ]
         ]
@@ -1706,35 +1730,35 @@
         "shape": "polygon",
         "points": [
           [
-            0.825,
-            0.018
+            0.818,
+            0.022
           ],
           [
-            0.99,
-            0.018
+            0.978,
+            0.022
           ],
           [
-            0.99,
-            0.835
+            0.978,
+            0.822
           ],
           [
-            0.825,
-            0.835
+            0.818,
+            0.822
           ],
           [
-            0.825,
-            0.505
+            0.818,
+            0.498
           ],
           [
-            0.66,
-            0.505
+            0.662,
+            0.498
           ],
           [
-            0.66,
+            0.662,
             0.175
           ],
           [
-            0.825,
+            0.818,
             0.175
           ]
         ]
@@ -1751,19 +1775,19 @@
             0.68
           ],
           [
-            0.095,
+            0.088,
             0.68
           ],
           [
-            0.095,
+            0.088,
             0.835
           ],
           [
-            0.505,
+            0.502,
             0.835
           ],
           [
-            0.505,
+            0.502,
             0.985
           ],
           [
@@ -1781,19 +1805,19 @@
         "points": [
           [
             0.285,
-            0.015
+            0.018
           ],
           [
-            0.82,
-            0.015
+            0.818,
+            0.018
           ],
           [
-            0.82,
-            0.115
+            0.818,
+            0.112
           ],
           [
             0.285,
-            0.115
+            0.112
           ]
         ]
       }
@@ -1818,8 +1842,8 @@
     "nmTier": "4/5nm",
     "year": 2022,
     "dieAreaMm2": 608.5,
-    "dieWidthMm": 25.4,
-    "dieHeightMm": 24.0,
+    "dieWidthMm": 23.2,
+    "dieHeightMm": 26.2,
     "transistorsB": 76.3,
     "shotType": "Through-Silicon IR",
     "featured": false,
@@ -1846,8 +1870,8 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 628.4,
-    "dieWidthMm": 25.7,
-    "dieHeightMm": 24.4,
+    "dieWidthMm": 23.4,
+    "dieHeightMm": 26.8,
     "transistorsB": 28.3,
     "shotType": "Through-Silicon IR",
     "featured": false,
@@ -1930,8 +1954,8 @@
     "nmTier": "22-32nm",
     "year": 2015,
     "dieAreaMm2": 118.0,
-    "dieWidthMm": 11.2,
-    "dieHeightMm": 10.5,
+    "dieWidthMm": 10.5,
+    "dieHeightMm": 11.2,
     "transistorsB": 1.5,
     "shotType": "Annotated Polysilicon",
     "featured": false,
@@ -1949,22 +1973,22 @@
   {
     "slug": "intel_13900k_ecore_poly_ff",
     "chipGroup": "Intel Raptor Lake-S",
-    "name": "Intel Raptor Lake Gracemont E-Core Cluster (20x DIC Polysilicon)",
-    "nameZh": "Intel 13900K Gracemont 小核簇 20x 微分干涉显微图",
+    "name": "Intel Raptor Lake Single Gracemont E-Core (20x DIC Polysilicon Close-Up)",
+    "nameZh": "Intel 13900K 单颗 Gracemont 小核 20x 显微特写",
     "vendor": "Intel",
     "category": "cpu",
-    "architecture": "4x Gracemont E-Core Cluster + 4MB Shared L2",
+    "architecture": "1x Gracemont E-Core + Adjacent L2/L3 Cache Column (20x Close-Up)",
     "processNode": "Intel 7",
     "nmTier": "7nm",
     "year": 2022,
-    "dieAreaMm2": 6.72,
-    "dieWidthMm": 2.7,
-    "dieHeightMm": 2.5,
+    "dieAreaMm2": 2.77,
+    "dieWidthMm": 1.7,
+    "dieHeightMm": 1.63,
     "transistorsB": null,
     "shotType": "Polysilicon 20x DIC",
     "featured": false,
-    "summaryEn": "Ultra-high magnification 20x DIC polysilicon close-up of a single 4-core Gracemont cluster + 4 MB L2 (~6.72 mm2) inside Core i9-13900K.",
-    "summaryZh": "20 倍微分干涉显微下的单组 4 核 Gracemont 小核簇与 4 MB 共享 L2，细粒度 SRAM 阵列清晰可见。",
+    "summaryEn": "Ultra-high magnification 20x DIC polysilicon close-up of a single Gracemont E-core (~1.12-1.50 mm2) and adjacent cache edge inside Core i9-13900K.",
+    "summaryZh": "20 倍微分干涉显微下的单颗 Gracemont 能效核与相邻缓存边缘特写，细粒度 SRAM 阵列与标准单元纹理清晰可见。",
     "regions": [],
     "image": "assets/img/dieshots/intel_13900k_ecore_poly_ff.jpg",
     "bytes": 1699435,
@@ -2350,8 +2374,8 @@
     "nmTier": "3nm",
     "year": 2024,
     "dieAreaMm2": 165.9,
-    "dieWidthMm": 13.0,
-    "dieHeightMm": 12.8,
+    "dieWidthMm": 12.7,
+    "dieHeightMm": 13.1,
     "transistorsB": 28.0,
     "shotType": "Color-Enhanced Die Shot",
     "featured": true,
@@ -2378,8 +2402,8 @@
     "nmTier": "3nm",
     "year": 2023,
     "dieAreaMm2": 103.8,
-    "dieWidthMm": 12.4,
-    "dieHeightMm": 8.4,
+    "dieWidthMm": 8.2,
+    "dieHeightMm": 12.7,
     "transistorsB": 19.0,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -2406,8 +2430,8 @@
     "nmTier": "3nm",
     "year": 2024,
     "dieAreaMm2": 105.0,
-    "dieWidthMm": 12.4,
-    "dieHeightMm": 8.5,
+    "dieWidthMm": 8.3,
+    "dieHeightMm": 12.7,
     "transistorsB": 20.0,
     "shotType": "Color-Enhanced Die Shot",
     "featured": false,
@@ -2546,12 +2570,12 @@
     "nmTier": "4/5nm",
     "year": 2025,
     "dieAreaMm2": 307.6,
-    "dieWidthMm": 16.02,
-    "dieHeightMm": 19.2,
+    "dieWidthMm": 19.2,
+    "dieHeightMm": 16.02,
     "transistorsB": 30.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 16.02 x 19.20 mm (307.6 mm2) giant I/O + 40-CU RDNA 3.5 GPU die paired with two Zen 5 CCDs in Ryzen AI Max+ 395.",
+    "summaryEn": "Calibrated 19.20 x 16.02 mm (307.6 mm2) giant I/O + 40-CU RDNA 3.5 GPU die paired with two Zen 5 CCDs in Ryzen AI Max+ 395.",
     "summaryZh": "307.6 mm2 巨型核显与 I/O 主芯片，集成 40 组 RDNA 3.5 CU、32 MB MALL 缓存与 256-bit LPDDR5X 控制器。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_amd_strix_halo_igpu.webp",
@@ -2574,13 +2598,13 @@
     "nmTier": "4/5nm",
     "year": 2023,
     "dieAreaMm2": 176.8,
-    "dieWidthMm": 15.91,
-    "dieHeightMm": 11.11,
+    "dieWidthMm": 11.11,
+    "dieHeightMm": 15.91,
     "transistorsB": 25.0,
     "shotType": "Color-Enhanced Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 15.91 x 11.11 mm (176.8 mm2) monolithic Zen 4 APU demonstrating 16 MB L3 mobile cache sizing versus desktop 32 MB CCD.",
-    "summaryZh": "15.91 x 11.11 mm 的单芯片 Zen 4 APU，采用 16 MB L3 缓存配置。",
+    "summaryEn": "Calibrated 11.11 x 15.91 mm (176.8 mm2) monolithic Zen 4 APU demonstrating 16 MB L3 mobile cache sizing versus desktop 32 MB CCD.",
+    "summaryZh": "11.11 x 15.91 mm 的单芯片 Zen 4 APU，采用 16 MB L3 缓存配置。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_amd_phoenix1.webp",
     "bytes": 1136436,
@@ -2630,8 +2654,8 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 520.0,
-    "dieWidthMm": 29.0,
-    "dieHeightMm": 17.9,
+    "dieWidthMm": 18.3,
+    "dieHeightMm": 28.4,
     "transistorsB": 26.8,
     "shotType": "Color-Enhanced Die Shot",
     "featured": false,
@@ -2882,8 +2906,8 @@
     "nmTier": "4/5nm",
     "year": 2025,
     "dieAreaMm2": 750.0,
-    "dieWidthMm": 31.0,
-    "dieHeightMm": 24.2,
+    "dieWidthMm": 24.2,
+    "dieHeightMm": 31.0,
     "transistorsB": 92.2,
     "shotType": "Annotated Die Shot",
     "featured": true,
@@ -2910,8 +2934,8 @@
     "nmTier": "4/5nm",
     "year": 2022,
     "dieAreaMm2": 608.5,
-    "dieWidthMm": 25.4,
-    "dieHeightMm": 24.0,
+    "dieWidthMm": 24.0,
+    "dieHeightMm": 25.4,
     "transistorsB": 76.3,
     "shotType": "Annotated Die Shot",
     "featured": true,
@@ -2966,8 +2990,8 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 628.4,
-    "dieWidthMm": 25.7,
-    "dieHeightMm": 24.4,
+    "dieWidthMm": 24.4,
+    "dieHeightMm": 25.7,
     "transistorsB": 28.3,
     "shotType": "Color-Enhanced Die Shot",
     "featured": false,
@@ -2994,8 +3018,8 @@
     "nmTier": "3nm",
     "year": 2025,
     "dieAreaMm2": 290.0,
-    "dieWidthMm": 24.0,
-    "dieHeightMm": 12.1,
+    "dieWidthMm": 25.75,
+    "dieHeightMm": 11.26,
     "transistorsB": 50.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
@@ -3022,8 +3046,8 @@
     "nmTier": "12/14nm",
     "year": 2018,
     "dieAreaMm2": 754.0,
-    "dieWidthMm": 28.5,
-    "dieHeightMm": 26.5,
+    "dieWidthMm": 24.5,
+    "dieHeightMm": 30.8,
     "transistorsB": 18.6,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -3321,8 +3345,8 @@
   {
     "slug": "kurnal_huawei_k9030",
     "chipGroup": "Kirin 9030",
-    "name": "HiSilicon Kirin 9030 (12.95x10.94 mm Annotated, Kurnal)",
-    "nameZh": "华为麒麟 9030 标注实拍 (12.95x10.94 mm, Kurnal)",
+    "name": "HiSilicon Kirin 9030 (10.94x12.95 mm Annotated, Kurnal)",
+    "nameZh": "华为麒麟 9030 标注实拍 (10.94x12.95 mm, Kurnal)",
     "vendor": "Huawei",
     "category": "cpu",
     "architecture": "TaiShan Next + 12MB L3 + 12MB SLC + Maleoon 935",
@@ -3330,13 +3354,13 @@
     "nmTier": "7nm",
     "year": 2025,
     "dieAreaMm2": 141.7,
-    "dieWidthMm": 12.95,
-    "dieHeightMm": 10.94,
+    "dieWidthMm": 10.94,
+    "dieHeightMm": 12.95,
     "transistorsB": 18.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 12.95 x 10.94 mm (141.7 mm2) next-gen Kirin SoC with 12 MB L3, 12 MB SLC, Ascend NPU, and Maleoon 935 GPU.",
-    "summaryZh": "精确尺寸 12.95 x 10.94 mm 的新一代麒麟旗舰 SoC，配备 12 MB L3、12 MB SLC 与马良 935 GPU。",
+    "summaryEn": "Calibrated 10.94 x 12.95 mm (141.7 mm2) next-gen Kirin SoC with 12 MB L3, 12 MB SLC, Ascend NPU, and Maleoon 935 GPU.",
+    "summaryZh": "精确尺寸 10.94 x 12.95 mm 的新一代麒麟旗舰 SoC，配备 12 MB L3、12 MB SLC 与马良 935 GPU。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_huawei_k9030.webp",
     "bytes": 663632,
@@ -3377,8 +3401,8 @@
   {
     "slug": "kurnal_loongson_3a6000",
     "chipGroup": "Loongson 3A6000",
-    "name": "Loongson 3A6000 (4x LA664, 9.98x11.59 mm, Kurnal)",
-    "nameZh": "龙芯 3A6000 实拍 (9.98x11.59 mm, Kurnal)",
+    "name": "Loongson 3A6000 (4x LA664, 11.59x9.98 mm, Kurnal)",
+    "nameZh": "龙芯 3A6000 实拍 (11.59x9.98 mm, Kurnal)",
     "vendor": "Loongson",
     "category": "cpu",
     "architecture": "4x LA664 6-Wide LoongArch (SMT) + 16MB L3 + DDR4",
@@ -3386,13 +3410,13 @@
     "nmTier": "12/14nm",
     "year": 2023,
     "dieAreaMm2": 115.7,
-    "dieWidthMm": 9.98,
-    "dieHeightMm": 11.59,
+    "dieWidthMm": 11.59,
+    "dieHeightMm": 9.98,
     "transistorsB": 4.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 9.98 x 11.59 mm (115.7 mm2) die shot of Loongson 3A6000! Four giant symmetric LA664 cores + 16 MB L3 dominate the die.",
-    "summaryZh": "精确标定 9.98 x 11.59 mm（115.7 mm2）的龙芯 3A6000 实拍，四颗对称 6 发射 LA664 核心与 16 MB 共享 L3 极其工整。",
+    "summaryEn": "Calibrated 11.59 x 9.98 mm (115.7 mm2) die shot of Loongson 3A6000! Four giant symmetric LA664 cores + 16 MB L3 dominate the die.",
+    "summaryZh": "精确标定 11.59 x 9.98 mm（115.7 mm2）的龙芯 3A6000 实拍，四颗对称 6 发射 LA664 核心与 16 MB 共享 L3 极其工整。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_loongson_3a6000.webp",
     "bytes": 1332454,
@@ -3405,13 +3429,13 @@
   {
     "slug": "kurnal_tesla_fsd",
     "chipGroup": "Tesla FSD",
-    "name": "Tesla FSD Hardware 3/4 Autonomous AI SoC (Dual NPU, Kurnal)",
-    "nameZh": "特斯拉 FSD 自动驾驶芯片实拍 (双 NPU 巨阵, Kurnal)",
+    "name": "Tesla FSD Hardware 3 (HW3) Autonomous AI SoC (Dual NPU, Kurnal)",
+    "nameZh": "特斯拉 FSD HW3 自动驾驶芯片实拍 (双 NPU 巨阵, Kurnal)",
     "vendor": "Tesla",
     "category": "gpu",
-    "architecture": "Dual 96x96 MAC NPUs (32MB SRAM each) + 12x ARM CPU",
-    "processNode": "Samsung 14nm/7nm",
-    "nmTier": "7nm",
+    "architecture": "Dual 96x96 MAC NPUs (32MB SRAM each) + 12x ARM Cortex-A72 CPU",
+    "processNode": "Samsung 14nm LPC",
+    "nmTier": "12/14nm",
     "year": 2019,
     "dieAreaMm2": 260.0,
     "dieWidthMm": 20.5,
@@ -3419,8 +3443,8 @@
     "transistorsB": 6.0,
     "shotType": "Color-Enhanced Die Shot",
     "featured": false,
-    "summaryEn": "Textbook AI inference floorplan: two enormous symmetric NPU MAC + 32 MB SRAM arrays fill over 60% of the entire die.",
-    "summaryZh": "极具代表性的专用 AI 推理布局：两组对称巨型 MAC 阵列与各 32 MB 本地 SRAM 占据全芯超 60% 面积。",
+    "summaryEn": "Textbook AI inference floorplan on Samsung 14nm: two enormous symmetric NPU MAC + 32 MB SRAM arrays fill over 60% of the entire 260 mm2 HW3 die.",
+    "summaryZh": "极具代表性的三星 14nm 专用 AI 推理布局：两组对称巨型 MAC 阵列与各 32 MB 本地 SRAM 占据 260 mm2 HW3 全芯超 60% 面积。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_tesla_fsd.webp",
     "bytes": 580498,
@@ -3442,8 +3466,8 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 560.0,
-    "dieWidthMm": 25.0,
-    "dieHeightMm": 22.4,
+    "dieWidthMm": 22.4,
+    "dieHeightMm": 25.0,
     "transistorsB": 32.0,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -3498,8 +3522,8 @@
     "nmTier": "4/5nm",
     "year": 2025,
     "dieAreaMm2": 22.0,
-    "dieWidthMm": 4.9,
-    "dieHeightMm": 4.5,
+    "dieWidthMm": 5.33,
+    "dieHeightMm": 4.13,
     "transistorsB": 2.5,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -3634,7 +3658,7 @@
     "vendor": "Intel",
     "category": "classic",
     "architecture": "Dual-Issue Superscalar P55C + MMX SIMD + 32KB L1",
-    "processNode": "Intel 350nm BiCMOS",
+    "processNode": "Intel 350nm CMOS",
     "nmTier": "classic",
     "year": 1997,
     "dieAreaMm2": 141.0,
@@ -3797,22 +3821,22 @@
   {
     "slug": "kurnal_intel_sandy_bridge_e",
     "chipGroup": "Intel Sandy Bridge-E",
-    "name": "Intel Core i7-3960X Sandy Bridge-E (6C, 283 mm2, Kurnal)",
-    "nameZh": "Intel Sandy Bridge-E 六核 HEDT 实拍 (283 mm2, Kurnal)",
+    "name": "Intel Core i7-3820 / Xeon E5 Sandy Bridge-E M1 (4C, 283.2 mm2, Kurnal)",
+    "nameZh": "Intel Sandy Bridge-E M1 四核 HEDT 实拍 (283.2 mm2, Kurnal)",
     "vendor": "Intel",
     "category": "cpu",
-    "architecture": "6x Sandy Bridge Cores + 15MB L3 + Quad-Channel DDR3 + AVX",
+    "architecture": "4x Sandy Bridge Cores + 10MB L3 + Quad-Channel DDR3 + AVX",
     "processNode": "Intel 32nm HKMG",
     "nmTier": "22-32nm",
     "year": 2011,
     "dieAreaMm2": 283.2,
-    "dieWidthMm": 13.86,
-    "dieHeightMm": 20.43,
+    "dieWidthMm": 20.43,
+    "dieHeightMm": 13.86,
     "transistorsB": 1.27,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 13.86 x 20.43 mm (283.2 mm2) classic Sandy Bridge-E die introducing AVX 256-bit SIMD, micro-op cache, and ring bus.",
-    "summaryZh": "精确标定 13.86 x 20.43 mm 的传奇二代酷睿 Sandy Bridge-E，确立了微指令缓存、环形总线与 AVX 的现代范式。",
+    "summaryEn": "Calibrated 20.43 x 13.86 mm (283.2 mm2) native 4-core M1 Sandy Bridge-E die (Core i7-3820 / Xeon E5-1620) introducing AVX 256-bit SIMD, micro-op cache, and ring bus.",
+    "summaryZh": "精确标定 20.43 x 13.86 mm 的原生四核 M1 版 Sandy Bridge-E 芯片（i7-3820 / E5-1620），确立了微指令缓存、环形总线与 AVX 的现代范式。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_sandy_bridge_e.webp",
     "bytes": 872050,
@@ -3946,13 +3970,13 @@
     "nmTier": "22-32nm",
     "year": 2014,
     "dieAreaMm2": 660.5,
-    "dieWidthMm": 20.7,
-    "dieHeightMm": 31.91,
+    "dieWidthMm": 31.91,
+    "dieHeightMm": 20.7,
     "transistorsB": 5.56,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 20.70 x 31.91 mm (660.5 mm2, 5.56B Tr) monolithic 18-core Haswell HCC server giant with 3 columns of cores and 45 MB L3.",
-    "summaryZh": "精确标定 20.70 x 31.91 mm（660.5 mm2）的 18 核至强巨型单芯片，三列核心夹带 45 MB 巨型三级缓存。",
+    "summaryEn": "Calibrated 31.91 x 20.70 mm (660.5 mm2, 5.56B Tr) monolithic 18-core Haswell HCC server giant with 3 columns of cores and 45 MB L3.",
+    "summaryZh": "精确标定 31.91 x 20.70 mm（660.5 mm2）的 18 核至强巨型单芯片，三列核心夹带 45 MB 巨型三级缓存。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_haswell_18c.webp",
     "bytes": 930800,
@@ -4002,13 +4026,13 @@
     "nmTier": "22-32nm",
     "year": 2013,
     "dieAreaMm2": 45.8,
-    "dieWidthMm": 3.95,
-    "dieHeightMm": 11.59,
+    "dieWidthMm": 11.59,
+    "dieHeightMm": 3.95,
     "transistorsB": 0.55,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 3.95 x 11.59 mm (45.8 mm2) dedicated 22nm eDRAM L4 cache companion die: roughly 2.5x denser per MB than 22nm 6T SRAM.",
-    "summaryZh": "精确标定 3.95 x 11.59 mm 的独立 64 MB eDRAM L4 缓存芯片，单位面积容量可达同期 22nm 6T SRAM 的约 2.5 倍。",
+    "summaryEn": "Calibrated 11.59 x 3.95 mm (45.8 mm2) dedicated 22nm eDRAM L4 cache companion die: roughly 2.5x denser per MB than 22nm 6T SRAM.",
+    "summaryZh": "精确标定 11.59 x 3.95 mm 的独立 64 MB eDRAM L4 缓存芯片，单位面积容量可达同期 22nm 6T SRAM 的约 2.5 倍。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_edram_64mb.webp",
     "bytes": 497026,
@@ -4114,8 +4138,8 @@
     "nmTier": "12/14nm",
     "year": 2017,
     "dieAreaMm2": 126.0,
-    "dieWidthMm": 16.5,
-    "dieHeightMm": 7.6,
+    "dieWidthMm": 15.27,
+    "dieHeightMm": 8.25,
     "transistorsB": 1.75,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -4142,13 +4166,13 @@
     "nmTier": "12/14nm",
     "year": 2018,
     "dieAreaMm2": 176.3,
-    "dieWidthMm": 9.09,
-    "dieHeightMm": 19.39,
+    "dieWidthMm": 19.39,
+    "dieHeightMm": 9.09,
     "transistorsB": 3.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 9.09 x 19.39 mm (176.3 mm2) Kurnal top-down capture of Coffee Lake-S 8C GT2. Pairs directly with Fritzchens Fritz's 9900K polysilicon shot.",
-    "summaryZh": "精确标定 9.09 x 19.39 mm 的 Kurnal 9900K 实拍，可与本站 Fritzchens Fritz 9900K 多晶硅版一键跨源对比。",
+    "summaryEn": "Calibrated 19.39 x 9.09 mm (176.3 mm2) Kurnal top-down capture of Coffee Lake-S 8C GT2. Pairs directly with Fritzchens Fritz's 9900K polysilicon shot.",
+    "summaryZh": "精确标定 19.39 x 9.09 mm 的 Kurnal 9900K 实拍，可与本站 Fritzchens Fritz 9900K 多晶硅版一键跨源对比。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_coffee_lake_8c.webp",
     "bytes": 833296,
@@ -4198,13 +4222,13 @@
     "nmTier": "12/14nm",
     "year": 2019,
     "dieAreaMm2": 677.2,
-    "dieWidthMm": 21.31,
-    "dieHeightMm": 31.78,
+    "dieWidthMm": 31.78,
+    "dieHeightMm": 21.31,
     "transistorsB": 8.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 21.31 x 31.78 mm (677.2 mm2) reticle-edge 28-core Xeon server giant adding AVX-512 VNNI AI inference instructions.",
-    "summaryZh": "精确标定 21.31 x 31.78 mm（677.2 mm2）接近光罩极限的 28 核至强旗舰，新增 AVX-512 VNNI 深度学习加速。",
+    "summaryEn": "Calibrated 31.78 x 21.31 mm (677.2 mm2) reticle-edge 28-core Xeon server giant adding AVX-512 VNNI AI inference instructions.",
+    "summaryZh": "精确标定 31.78 x 21.31 mm（677.2 mm2）接近光罩极限的 28 核至强旗舰，新增 AVX-512 VNNI 深度学习加速。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_cascade_lake_sp.webp",
     "bytes": 1154502,
@@ -4254,13 +4278,13 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 141.0,
-    "dieWidthMm": 10.59,
-    "dieHeightMm": 13.31,
+    "dieWidthMm": 13.31,
+    "dieHeightMm": 10.59,
     "transistorsB": 5.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 10.59 x 13.31 mm (141.0 mm2) 10nm SuperFin laptop SoC uniting 4 Willow Cove cores (1.25 MB L2 each) with 96-EU Xe graphics.",
-    "summaryZh": "精确标定 10.59 x 13.31 mm 的 10nm SuperFin 轻薄本芯片，集齐 4 颗 Willow Cove 核心与 96 EU 锐炬 Xe 核显。",
+    "summaryEn": "Calibrated 13.31 x 10.59 mm (141.0 mm2) 10nm SuperFin laptop SoC uniting 4 Willow Cove cores (1.25 MB L2 each) with 96-EU Xe graphics.",
+    "summaryZh": "精确标定 13.31 x 10.59 mm 的 10nm SuperFin 轻薄本芯片，集齐 4 颗 Willow Cove 核心与 96 EU 锐炬 Xe 核显。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_tiger_lake_4c.webp",
     "bytes": 1466858,
@@ -4282,13 +4306,13 @@
     "nmTier": "7nm",
     "year": 2021,
     "dieAreaMm2": 200.5,
-    "dieWidthMm": 10.58,
-    "dieHeightMm": 18.95,
+    "dieWidthMm": 18.95,
+    "dieHeightMm": 10.58,
     "transistorsB": 6.8,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 10.58 x 18.95 mm (200.5 mm2) high-performance 8-core Willow Cove laptop die with doubled 24 MB L3 cache.",
-    "summaryZh": "精确标定 10.58 x 18.95 mm 的 11 代八核标压移动芯片，L3 缓存倍增至 24 MB 并原生支持 PCIe 4.0。",
+    "summaryEn": "Calibrated 18.95 x 10.58 mm (200.5 mm2) high-performance 8-core Willow Cove laptop die with doubled 24 MB L3 cache.",
+    "summaryZh": "精确标定 18.95 x 10.58 mm 的 11 代八核标压移动芯片，L3 缓存倍增至 24 MB 并原生支持 PCIe 4.0。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_tiger_lake_8c.webp",
     "bytes": 811306,
@@ -4332,19 +4356,19 @@
     "name": "Intel Xeon Phi Knights Landing (72-Core Manycore, 656 mm2, Kurnal)",
     "nameZh": "Intel 至强融核 Knights Landing 72 核众核实拍 (656 mm2, Kurnal)",
     "vendor": "Intel",
-    "category": "gpu",
+    "category": "cpu",
     "architecture": "36x Dual-Core Silvermont-AVX512 Tiles (72C/288T) + 16GB MCDRAM",
     "processNode": "Intel 14nm FinFET",
     "nmTier": "12/14nm",
     "year": 2016,
     "dieAreaMm2": 656.0,
-    "dieWidthMm": 20.82,
-    "dieHeightMm": 31.51,
+    "dieWidthMm": 31.51,
+    "dieHeightMm": 20.82,
     "transistorsB": 8.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 20.82 x 31.51 mm (656.0 mm2) iconic 6x6 tile grid of 72 AVX-512 cores (288 hardware threads) built for supercomputers.",
-    "summaryZh": "精确标定 20.82 x 31.51 mm 的传奇 6x6 网格 72 核超算众核芯片（288 线程 + AVX-512），极具工业对称美感。",
+    "summaryEn": "Calibrated 31.51 x 20.82 mm (656.0 mm2) iconic 6x6 tile grid of 72 AVX-512 cores (288 hardware threads) built for supercomputers.",
+    "summaryZh": "精确标定 31.51 x 20.82 mm 的传奇 6x6 网格 72 核超算众核芯片（288 线程 + AVX-512），极具工业对称美感。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_knights_landing.webp",
     "bytes": 1048744,
@@ -4357,22 +4381,22 @@
   {
     "slug": "kurnal_intel_quark_x1000",
     "chipGroup": "Intel Quark X1000",
-    "name": "Intel Quark X1000 (32nm IoT Pentium-Class SoC, Kurnal)",
-    "nameZh": "Intel Quark X1000 32nm 物联网微处理器实拍 (Kurnal)",
+    "name": "Intel Quark X1000 (32nm IoT Pentium-Class SoC, 31.3 mm2, Kurnal)",
+    "nameZh": "Intel Quark X1000 32nm 物联网微处理器实拍 (31.3 mm2, Kurnal)",
     "vendor": "Intel",
     "category": "classic",
     "architecture": "Single-Core Lakemont (i586 ISA) + 512KB eSRAM + PCIe",
     "processNode": "Intel 32nm",
     "nmTier": "22-32nm",
     "year": 2013,
-    "dieAreaMm2": 21.0,
-    "dieWidthMm": 4.4,
-    "dieHeightMm": 4.8,
+    "dieAreaMm2": 31.3,
+    "dieWidthMm": 5.36,
+    "dieHeightMm": 5.84,
     "transistorsB": 0.045,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Ultra-tiny 32nm IoT SoC shrinking an original Pentium-class in-order x86 core into a fraction of a square millimeter.",
-    "summaryZh": "32nm 物联网微型 SoC 实拍，将初代奔腾级顺序 x86 核心微缩至不到 1 mm2。",
+    "summaryEn": "Calibrated 5.36 x 5.84 mm (31.3 mm2) 32nm IoT SoC shrinking an original Pentium-class in-order x86 core into a fraction of a square millimeter.",
+    "summaryZh": "精确标定 5.36 x 5.84 mm（31.3 mm2）的 32nm 物联网微型 SoC 实拍，将初代奔腾级顺序 x86 核心微缩至不到 1 mm2。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_quark_x1000.webp",
     "bytes": 1032186,
@@ -4394,13 +4418,13 @@
     "nmTier": "7nm",
     "year": 2022,
     "dieAreaMm2": 155.8,
-    "dieWidthMm": 12.18,
-    "dieHeightMm": 12.79,
+    "dieWidthMm": 12.79,
+    "dieHeightMm": 12.18,
     "transistorsB": 7.2,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 12.18 x 12.79 mm (155.8 mm2) mainstream Arc A380 GPU die on TSMC N6, with 8 symmetric Xe-Cores and dual media engines.",
-    "summaryZh": "精确标定 12.18 x 12.79 mm 的 TSMC N6 入门独显 Arc A380 芯片实拍，集成 8 组 Xe 核心与双 AV1 媒体引擎。",
+    "summaryEn": "Calibrated 12.79 x 12.18 mm (155.8 mm2) mainstream Arc A380 GPU die on TSMC N6, with 8 symmetric Xe-Cores and dual media engines.",
+    "summaryZh": "精确标定 12.79 x 12.18 mm 的 TSMC N6 入门独显 Arc A380 芯片实拍，集成 8 组 Xe 核心与双 AV1 媒体引擎。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_dg2_128.webp",
     "bytes": 754454,
@@ -4581,17 +4605,17 @@
   {
     "slug": "kurnal_apple_a15",
     "chipGroup": "Apple A15",
-    "name": "Apple A15 Bionic (Avalanche + 32MB SLC, 107.7 mm2, Kurnal)",
-    "nameZh": "Apple A15 仿生实拍 (32MB 巨型系统缓存, 107.7 mm2, Kurnal)",
+    "name": "Apple A15 Bionic (Avalanche + 32MB SLC, 110.1 mm2, Kurnal)",
+    "nameZh": "Apple A15 仿生实拍 (32MB 巨型系统缓存, 110.1 mm2, Kurnal)",
     "vendor": "Apple",
     "category": "cpu",
     "architecture": "2x Avalanche P + 4x Blizzard E + 32MB SLC + 5-Core GPU",
     "processNode": "TSMC N5P",
     "nmTier": "4/5nm",
     "year": 2021,
-    "dieAreaMm2": 107.7,
-    "dieWidthMm": 8.8,
-    "dieHeightMm": 12.2,
+    "dieAreaMm2": 110.1,
+    "dieWidthMm": 8.62,
+    "dieHeightMm": 12.77,
     "transistorsB": 15.0,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -4609,17 +4633,17 @@
   {
     "slug": "kurnal_apple_a16",
     "chipGroup": "Apple A16",
-    "name": "Apple A16 Bionic (Everest Core on TSMC N4P, 113 mm2, Kurnal)",
-    "nameZh": "Apple A16 仿生实拍 (TSMC N4P, 113 mm2, Kurnal)",
+    "name": "Apple A16 Bionic (Everest Core on TSMC N4P, 115.4 mm2, Kurnal)",
+    "nameZh": "Apple A16 仿生实拍 (TSMC N4P, 115.4 mm2, Kurnal)",
     "vendor": "Apple",
     "category": "cpu",
     "architecture": "2x Everest P + 4x Sawtooth E + 24MB SLC + 5-Core GPU",
     "processNode": "TSMC N4P",
     "nmTier": "4/5nm",
     "year": 2022,
-    "dieAreaMm2": 113.0,
-    "dieWidthMm": 8.8,
-    "dieHeightMm": 12.8,
+    "dieAreaMm2": 115.4,
+    "dieWidthMm": 8.47,
+    "dieHeightMm": 13.62,
     "transistorsB": 16.0,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -4641,7 +4665,7 @@
     "nameZh": "Apple A20 Pro 首批 2nm TSMC N2 标注实拍 (98.8 mm2, Kurnal)",
     "vendor": "Apple",
     "category": "cpu",
-    "architecture": "2x N2 P-Cores (16MB L2) + 4x E-Cores + 36MB SLC + 6-Core GPU",
+    "architecture": "2x N2 P-Cores (16MB Shared + 2x8MB Private L2) + 4x E-Cores (8MB L2) + 1x LPE + 36MB SLC + 7-Core Physical GPU (6 Active) + Dual ANE",
     "processNode": "TSMC N2",
     "nmTier": "2nm",
     "year": 2026,
@@ -4651,8 +4675,8 @@
     "transistorsB": 32.0,
     "shotType": "Annotated Die Shot",
     "featured": true,
-    "summaryEn": "Calibrated 8.00 x 12.35 mm (98.8 mm2) landmark TSMC N2 (2nm Nanosheet GAA) flagship SoC! Packs 16 MB P-core L2, three 12 MB SLC slices (36 MB total!), and 6 next-gen GPU cores.",
-    "summaryZh": "精确标定 8.00 x 12.35 mm（98.8 mm2）的 TSMC N2（2nm GAA）里程碑手机芯片，集成 16 MB 大核 L2 与高达 36 MB（3x12 MB）SLC 系统缓存！",
+    "summaryEn": "Calibrated 8.00 x 12.35 mm (98.8 mm2) landmark TSMC N2 (2nm Nanosheet GAA) flagship SoC! Packs 2 P-cores with 16 MB shared + 2x8 MB private L2, 4 E-cores + 1 LPE core, 36 MB SLC, 7 physical GPU cores (6 active), and Dual ANE.",
+    "summaryZh": "精确标定 8.00 x 12.35 mm（98.8 mm2）的 TSMC N2（2nm GAA）里程碑手机芯片，集成 16 MB 共享 + 双 8 MB 私有大核 L2、4 小核 + 1 LPE、36 MB SLC、物理 7 核 GPU 与双 ANE！",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_apple_a20pro.webp",
     "bytes": 1090016,
@@ -4693,17 +4717,17 @@
   {
     "slug": "kurnal_apple_m3pro",
     "chipGroup": "Apple M3 Pro",
-    "name": "Apple M3 Pro (6P+6E + 18-Core Ray-Tracing GPU, Kurnal)",
-    "nameZh": "Apple M3 Pro 实拍 (TSMC N3B 光追 GPU, Kurnal)",
+    "name": "Apple M3 Pro (6P+6E + 18-Core Ray-Tracing GPU, 219.2 mm2, Kurnal)",
+    "nameZh": "Apple M3 Pro 实拍 (TSMC N3B 光追 GPU, 219.2 mm2, Kurnal)",
     "vendor": "Apple",
     "category": "cpu",
     "architecture": "6x Everest P + 6x Sawtooth E + 18-Core Dynamic Caching GPU",
     "processNode": "TSMC N3B",
     "nmTier": "3nm",
     "year": 2023,
-    "dieAreaMm2": 240.0,
-    "dieWidthMm": 15.0,
-    "dieHeightMm": 16.0,
+    "dieAreaMm2": 219.2,
+    "dieWidthMm": 13.77,
+    "dieHeightMm": 15.92,
     "transistorsB": 37.0,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -4758,13 +4782,13 @@
     "nmTier": "12/14nm",
     "year": 2018,
     "dieAreaMm2": 211.7,
-    "dieWidthMm": 9.65,
-    "dieHeightMm": 21.94,
+    "dieWidthMm": 21.94,
+    "dieHeightMm": 9.65,
     "transistorsB": 4.8,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 9.65 x 21.94 mm (211.7 mm2) Kurnal die shot of Zen+ Pinnacle Ridge. Pairs directly with Fritzchens Fritz's Pinnacle Ridge capture.",
-    "summaryZh": "精确标定 9.65 x 21.94 mm 的 Kurnal Zen+ 实拍，可与本站 Fritzchens Fritz 同芯片版本跨源对比。",
+    "summaryEn": "Calibrated 21.94 x 9.65 mm (211.7 mm2) Kurnal die shot of Zen+ Pinnacle Ridge. Pairs directly with Fritzchens Fritz's Pinnacle Ridge capture.",
+    "summaryZh": "精确标定 21.94 x 9.65 mm 的 Kurnal Zen+ 实拍，可与本站 Fritzchens Fritz 同芯片版本跨源对比。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_amd_pinnacle_ridge.webp",
     "bytes": 744732,
@@ -5001,14 +5025,14 @@
   {
     "slug": "kurnal_nvidia_g200",
     "chipGroup": "NVIDIA G200",
-    "name": "NVIDIA G200 GTX 280 (Tesla 2.0 Giant, 485.3 mm2, Kurnal)",
-    "nameZh": "NVIDIA G200 (GTX 280 Tesla 架构巨芯) 实拍 (Kurnal)",
+    "name": "NVIDIA GT200b GTX 285 (Tesla 2.0 55nm Shrink, 485.3 mm2, Kurnal)",
+    "nameZh": "NVIDIA GT200b (GTX 285 55nm Tesla 巨芯) 实拍 (Kurnal)",
     "vendor": "NVIDIA",
     "category": "gpu",
     "architecture": "30x Tesla SMs (240 CUDA) + 512-bit GDDR3 + FP64",
-    "processNode": "TSMC 65nm/55nm",
+    "processNode": "TSMC 55nm",
     "nmTier": "classic",
-    "year": 2008,
+    "year": 2009,
     "dieAreaMm2": 485.3,
     "dieWidthMm": 22.05,
     "dieHeightMm": 22.01,
@@ -5122,13 +5146,13 @@
     "nmTier": "4/5nm",
     "year": 2022,
     "dieAreaMm2": 386.0,
-    "dieWidthMm": 15.59,
-    "dieHeightMm": 24.76,
+    "dieWidthMm": 24.76,
+    "dieHeightMm": 15.59,
     "transistorsB": 45.9,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 15.59 x 24.76 mm (386.0 mm2, 45.9B Tr) Ada Lovelace die showing the giant central 64 MB L2 SRAM band that supercharged 256-bit bandwidth.",
-    "summaryZh": "精确标定 15.59 x 24.76 mm（459 亿晶体管）的 RTX 4080 芯片，中央宽大的 64 MB 二级缓存带清晰可见。",
+    "summaryEn": "Calibrated 24.76 x 15.59 mm (386.0 mm2, 45.9B Tr) Ada Lovelace die showing the giant central 64 MB L2 SRAM band that supercharged 256-bit bandwidth.",
+    "summaryZh": "精确标定 24.76 x 15.59 mm（459 亿晶体管）的 RTX 4080 芯片，中央宽大的 64 MB 二级缓存带清晰可见。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_nvidia_ad103.webp",
     "bytes": 980978,
@@ -5150,13 +5174,13 @@
     "nmTier": "7nm",
     "year": 2020,
     "dieAreaMm2": 406.2,
-    "dieWidthMm": 20.11,
-    "dieHeightMm": 20.2,
+    "dieWidthMm": 20.2,
+    "dieHeightMm": 20.11,
     "transistorsB": 17.4,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 20.11 x 20.20 mm (406.2 mm2, 17.4B Tr) nearly square Samsung 8N Ampere die powering the RTX 3070 & 3070 Ti.",
-    "summaryZh": "精确标定 20.11 x 20.20 mm 的近正方形三星 8N Ampere 核心，六组对称 GPC 排布极其工整。",
+    "summaryEn": "Calibrated 20.20 x 20.11 mm (406.2 mm2, 17.4B Tr) nearly square Samsung 8N Ampere die powering the RTX 3070 & 3070 Ti.",
+    "summaryZh": "精确标定 20.20 x 20.11 mm 的近正方形三星 8N Ampere 核心，六组对称 GPC 排布极其工整。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_nvidia_ga104.webp",
     "bytes": 1477030,
@@ -5169,8 +5193,8 @@
   {
     "slug": "kurnal_nvidia_nvlink2",
     "chipGroup": "NVIDIA NVSwitch",
-    "name": "NVIDIA NVSwitch 2.0 SV10 (18-Port High-Speed SerDes, 114.5 mm2, Kurnal)",
-    "nameZh": "NVIDIA NVSwitch 2.0 (SV10 18 端口互连交换芯片 114.5 mm2, Kurnal)",
+    "name": "NVIDIA NVSwitch 1.0 SV10 (18-Port NVLink 2.0 SerDes, 114.5 mm2, Kurnal)",
+    "nameZh": "NVIDIA NVSwitch 1.0 SV10 (18 端口 NVLink 2.0 交换芯片 114.5 mm2, Kurnal)",
     "vendor": "NVIDIA",
     "category": "io",
     "architecture": "18x NVLink 2.0 Ports (900 GB/s Non-Blocking Crossbar)",
@@ -5178,13 +5202,13 @@
     "nmTier": "12/14nm",
     "year": 2018,
     "dieAreaMm2": 114.5,
-    "dieWidthMm": 4.84,
-    "dieHeightMm": 23.65,
+    "dieWidthMm": 23.65,
+    "dieHeightMm": 4.84,
     "transistorsB": 2.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 4.84 x 23.65 mm (114.5 mm2) extreme-aspect-ratio SerDes crossbar die built to maximize perimeter beach-front for 18 NVLink ports.",
-    "summaryZh": "精确标定 4.84 x 23.65 mm 的极端狭长互连交换芯片，通过拉长芯片周长最大化布局 18 组高速 NVLink SerDes PHY。",
+    "summaryEn": "Calibrated 23.65 x 4.84 mm (114.5 mm2) extreme-aspect-ratio SerDes crossbar die (Volta DGX-2 NVSwitch 1.0) built to maximize perimeter beach-front for 18 NVLink 2.0 ports.",
+    "summaryZh": "精确标定 23.65 x 4.84 mm 的极端狭长互连交换芯片（Volta DGX-2 NVSwitch 1.0），通过拉长芯片周长最大化布局 18 组高速 NVLink 2.0 SerDes PHY。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_nvidia_nvlink2.webp",
     "bytes": 456300,
@@ -5233,9 +5257,9 @@
     "processNode": "TSMC N7P",
     "nmTier": "7nm",
     "year": 2020,
-    "dieAreaMm2": 83.5,
-    "dieWidthMm": 8.8,
-    "dieHeightMm": 9.5,
+    "dieAreaMm2": 86.9,
+    "dieWidthMm": 8.57,
+    "dieHeightMm": 10.14,
     "transistorsB": 10.3,
     "shotType": "Annotated Die Shot",
     "featured": false,
@@ -5365,7 +5389,7 @@
   {
     "slug": "kurnal_qc_8gen5",
     "chipGroup": "Snapdragon 8 Gen 5",
-    "name": "Qualcomm Snapdragon 8 Gen 5 SM8845 (Oryon 3rd Gen, Kurnal)",
+    "name": "Qualcomm Snapdragon 8 Gen 5 SM8845 (Oryon 3rd Gen, 103.6 mm2, Kurnal)",
     "nameZh": "高通骁龙 8 Gen 5 (SM8845 三代 Oryon) 标注实拍 (Kurnal)",
     "vendor": "Qualcomm",
     "category": "cpu",
@@ -5373,9 +5397,9 @@
     "processNode": "TSMC N3P",
     "nmTier": "3nm",
     "year": 2026,
-    "dieAreaMm2": 112.0,
-    "dieWidthMm": 13.3,
-    "dieHeightMm": 8.4,
+    "dieAreaMm2": 103.6,
+    "dieWidthMm": 12.8,
+    "dieHeightMm": 8.09,
     "transistorsB": 24.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
@@ -5509,18 +5533,18 @@
     "nameZh": "联发科天玑 9600 Pro (双 C2-Ultra 4.55 GHz, 134 mm2, Kurnal)",
     "vendor": "MediaTek",
     "category": "cpu",
-    "architecture": "2x C2-Ultra (4.55 GHz) + C2-Pro + 16MB L3 + 10MB SLC + G2-Ultra MP12",
-    "processNode": "TSMC N2",
+    "architecture": "2x C2-Ultra (4.55 GHz) + 6x C2-Pro (3x 4.35 + 3x 3.1 GHz) + 16MB L3 + 10MB SLC + G2-Ultra MP12",
+    "processNode": "TSMC N2P",
     "nmTier": "2nm",
     "year": 2026,
     "dieAreaMm2": 134.0,
-    "dieWidthMm": 10.47,
-    "dieHeightMm": 12.8,
+    "dieWidthMm": 12.8,
+    "dieHeightMm": 10.47,
     "transistorsB": 34.0,
     "shotType": "Annotated Die Shot",
     "featured": true,
-    "summaryEn": "Calibrated 10.47 x 12.80 mm (134.0 mm2) 2nm TSMC N2 flagship featuring dual ARM C2-Ultra cores up to 4.55 GHz, 16 MB L3, 10 MB SLC, NPU 1090, and Mali G2-Ultra MP12 @ 1.8 GHz.",
-    "summaryZh": "精确标定 10.47 x 12.80 mm（134.0 mm2）的 2nm TSMC N2 旗舰天玑 9600 Pro，集成双 4.55 GHz ARM C2-Ultra、16 MB L3、10 MB SLC 与 G2-Ultra MP12 GPU。",
+    "summaryEn": "Calibrated 12.80 x 10.47 mm (134.0 mm2) 2nm TSMC N2P flagship featuring dual ARM C2-Ultra cores up to 4.55 GHz, 6x C2-Pro, 16 MB L3, 10 MB SLC, NPU 1090, and Mali G2-Ultra MP12 @ 1.8 GHz.",
+    "summaryZh": "精确标定 12.80 x 10.47 mm（134.0 mm2）的 2nm TSMC N2P 旗舰天玑 9600 Pro，集成双 4.55 GHz ARM C2-Ultra、6 颗 C2-Pro、16 MB L3、10 MB SLC 与 G2-Ultra MP12 GPU。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_mtk_d9600pro.webp",
     "bytes": 957992,
@@ -5645,22 +5669,22 @@
   {
     "slug": "kurnal_huawei_k9020",
     "chipGroup": "Kirin 9020",
-    "name": "HiSilicon Kirin 9020 (TaiShan V121 + Maleoon 920, Kurnal)",
-    "nameZh": "华为麒麟 9020 (泰山 V121 + 马良 920) 标注实拍 (Kurnal)",
+    "name": "HiSilicon Kirin 9020 (TaiShan V123 Big + Maleoon 920, 140.5 mm2, Kurnal)",
+    "nameZh": "华为麒麟 9020 (泰山 V123 大核 + 马良 920, 140.5 mm2) 标注实拍 (Kurnal)",
     "vendor": "Huawei",
     "category": "cpu",
-    "architecture": "TaiShan V121 Big + V120 Mid + 10MB L3 + 8MB SLC + Maleoon 920",
+    "architecture": "1x TaiShan V123 Big (2.5 GHz) + 3x V120 Mid + 4x Small + 10MB L3 + 8MB SLC + Maleoon 920",
     "processNode": "SMIC N+2/N+3 class",
     "nmTier": "7nm",
     "year": 2024,
-    "dieAreaMm2": 136.0,
-    "dieWidthMm": 11.2,
-    "dieHeightMm": 12.1,
+    "dieAreaMm2": 140.5,
+    "dieWidthMm": 10.9,
+    "dieHeightMm": 12.89,
     "transistorsB": 17.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
-    "summaryEn": "Next-gen domestic flagship expanding on-die cache to 10 MB L3 + 8 MB SLC with upgraded TaiShan V121 big core and 4-CU Maleoon 920 GPU.",
-    "summaryZh": "国产进阶旗舰麒麟 9020 标注实拍，升级泰山 V121 大核、10 MB L3 + 8 MB SLC 及马良 920 GPU。",
+    "summaryEn": "Calibrated 10.90 x 12.89 mm (140.5 mm2) domestic flagship expanding on-die cache to 10 MB L3 + 8 MB SLC with upgraded TaiShan V123 big core and 4-CU Maleoon 920 GPU.",
+    "summaryZh": "精确标定 10.90 x 12.89 mm（140.5 mm2）的麒麟 9020 标注实拍，升级泰山 V123 大核（2.5 GHz）、10 MB L3 + 8 MB SLC 及马良 920 GPU。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_huawei_k9020.webp",
     "bytes": 1033762,
@@ -5673,22 +5697,22 @@
   {
     "slug": "kurnal_huawei_k9050",
     "chipGroup": "Kirin 9050",
-    "name": "HiSilicon Kirin 9050 Logic Die (Linxi Cores + Maleoon 955, Kurnal)",
-    "nameZh": "华为麒麟 9050 逻辑 Die 标注实拍 (灵犀大核 + 马良 955, Kurnal)",
+    "name": "HiSilicon Kirin 9050 Logic Die (Linxi Cores + Maleoon 955, 120.7 mm2, Kurnal)",
+    "nameZh": "华为麒麟 9050 逻辑 Die 标注实拍 (灵犀大核 + 马良 955, 120.7 mm2, Kurnal)",
     "vendor": "Huawei",
     "category": "cpu",
-    "architecture": "LinXi-Big + LinXi-Mid + 4-Core DaVinci NPU + Maleoon 955 (6 CU)",
+    "architecture": "1x LinXi-Big (3.1 GHz) + 6x LinXi-Mid + 2x Small + 4-Core DaVinci NPU + Maleoon 955 (6 CU)",
     "processNode": "SMIC N+3 class",
     "nmTier": "7nm",
     "year": 2026,
-    "dieAreaMm2": 138.0,
-    "dieWidthMm": 11.9,
-    "dieHeightMm": 11.6,
+    "dieAreaMm2": 120.7,
+    "dieWidthMm": 11.13,
+    "dieHeightMm": 10.84,
     "transistorsB": 20.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
-    "summaryEn": "2026 Kirin 9050 logic die annotated with LinXi next-gen custom CPU cores, 6-CU Maleoon 955 GPU @ 1056 MHz, quad-core DaVinci NPU, and Balong 5G.",
-    "summaryZh": "2026 年麒麟 9050 逻辑芯片实拍，完整呈现灵犀大/中核、6 CU 马良 955 GPU、四核达芬奇 NPU 与巴龙 5G 布局。",
+    "summaryEn": "Calibrated 11.13 x 10.84 mm (120.7 mm2) 2026 Kirin 9050 logic die annotated with LinXi next-gen custom CPU cores, 6-CU Maleoon 955 GPU @ 1056 MHz, quad-core DaVinci NPU, and Balong 5G.",
+    "summaryZh": "精确标定 11.13 x 10.84 mm（120.7 mm2）的 2026 年麒麟 9050 逻辑芯片实拍，完整呈现灵犀大/中核、6 CU 马良 955 GPU、四核达芬奇 NPU 与巴龙 5G 布局。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_huawei_k9050.webp",
     "bytes": 587802,
@@ -5701,22 +5725,22 @@
   {
     "slug": "kurnal_huawei_kunpeng930",
     "chipGroup": "Kunpeng 930",
-    "name": "Huawei Kunpeng 930 Server CPU Compute Die (TaiShan V120, Kurnal)",
-    "nameZh": "华为鲲鹏 930 服务器 CPU 计算芯粒实拍 (Kurnal)",
+    "name": "Huawei Kunpeng 930 Server Compute Die (40x TaiShan V120, 252.3 mm2, Kurnal)",
+    "nameZh": "华为鲲鹏 930 服务器 40 核计算芯粒实拍 (TSMC N5, 252.3 mm2, Kurnal)",
     "vendor": "Huawei",
     "category": "cpu",
-    "architecture": "Multi-Core TaiShan V120 SMT Server Compute Chiplet + Ring/Mesh",
-    "processNode": "7nm-class FinFET",
-    "nmTier": "7nm",
+    "architecture": "40x TaiShan V120 SMT Cores (10x 4C Clusters) + 91MB L3",
+    "processNode": "TSMC N5",
+    "nmTier": "4/5nm",
     "year": 2023,
-    "dieAreaMm2": 290.0,
-    "dieWidthMm": 25.2,
-    "dieHeightMm": 11.5,
+    "dieAreaMm2": 252.3,
+    "dieWidthMm": 23.47,
+    "dieHeightMm": 10.75,
     "transistorsB": 25.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Symmetric chiplet-based ARM server compute die packing clusters of custom SMT-capable TaiShan V120 cores and dense L3 SRAM bands.",
-    "summaryZh": "高对称服务器级芯粒实拍，密集排布支持超线程的自研泰山 V120 服务器核心与共享 L3 阵列。",
+    "summaryEn": "Calibrated 23.47 x 10.75 mm (252.3 mm2) TSMC N5 chiplet-based ARM server compute die packing 10 clusters of 4 SMT-capable TaiShan V120 cores (40 cores total) and 91 MiB L3 SRAM.",
+    "summaryZh": "精确标定 23.47 x 10.75 mm（252.3 mm2）的 TSMC N5 服务器级计算芯粒，集成 10 组 4 核（共 40 核）超线程泰山 V120 与 91 MiB 共享 L3。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_huawei_kunpeng930.webp",
     "bytes": 741046,
@@ -5729,22 +5753,22 @@
   {
     "slug": "kurnal_huawei_ascend310p",
     "chipGroup": "Ascend 310P",
-    "name": "Huawei Ascend 310P AI Inference Processor (DaVinci Cubes, Kurnal)",
-    "nameZh": "华为昇腾 310P AI 推理芯片实拍 (达芬奇核心阵列, Kurnal)",
+    "name": "Huawei Ascend 310P AI Inference Processor (408.7 mm2, Kurnal)",
+    "nameZh": "华为昇腾 310P AI 推理芯片实拍 (408.7 mm2 达芬奇核心阵列, Kurnal)",
     "vendor": "Huawei",
     "category": "gpu",
     "architecture": "10x DaVinci AI Cores + 8x TaiShan CPU + Hardware Video Codec",
     "processNode": "7nm FinFET",
     "nmTier": "7nm",
     "year": 2022,
-    "dieAreaMm2": 185.0,
-    "dieWidthMm": 13.6,
-    "dieHeightMm": 13.6,
+    "dieAreaMm2": 408.7,
+    "dieWidthMm": 20.19,
+    "dieHeightMm": 20.24,
     "transistorsB": 14.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Clean 10-core DaVinci Cube AI inference accelerator layout pairing high-utilization matrix blocks with dedicated media decode engines.",
-    "summaryZh": "规整对称的 10 核达芬奇 AI 推理芯片实拍，中央密集矩阵阵列搭配上方视频编解码与控制核心。",
+    "summaryEn": "Calibrated 20.19 x 20.24 mm (408.7 mm2) 10-core DaVinci Cube AI inference accelerator layout pairing high-utilization matrix blocks with 8 TaiShan CPU cores and media engines.",
+    "summaryZh": "精确标定 20.19 x 20.24 mm（408.7 mm2）的 10 核达芬奇 AI 推理芯片实拍，中央密集矩阵阵列搭配上方 8 核泰山控制核心与视频编解码引擎。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_huawei_ascend310p.webp",
     "bytes": 855448,
@@ -5766,13 +5790,13 @@
     "nmTier": "3nm",
     "year": 2024,
     "dieAreaMm2": 18.0,
-    "dieWidthMm": 3.7,
-    "dieHeightMm": 4.87,
+    "dieWidthMm": 4.87,
+    "dieHeightMm": 3.7,
     "transistorsB": 3.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 3.70 x 4.87 mm (18.0 mm2) historic first consumer product fabricated on Samsung Foundry's 2nd-gen 3nm MBCFET GAA (SF3).",
-    "summaryZh": "精确标定 3.70 x 4.87 mm（18.0 mm2）的全球首款量产三星第二代 3nm GAA（SF3）消费级芯片。",
+    "summaryEn": "Calibrated 4.87 x 3.70 mm (18.0 mm2) historic first consumer product fabricated on Samsung Foundry's 2nd-gen 3nm MBCFET GAA (SF3).",
+    "summaryZh": "精确标定 4.87 x 3.70 mm（18.0 mm2）的全球首款量产三星第二代 3nm GAA（SF3）消费级芯片。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_samsung_w1000.webp",
     "bytes": 879130,
@@ -5906,13 +5930,13 @@
     "nmTier": "7nm",
     "year": 2024,
     "dieAreaMm2": 223.9,
-    "dieWidthMm": 12.7,
-    "dieHeightMm": 17.63,
+    "dieWidthMm": 17.63,
+    "dieHeightMm": 12.7,
     "transistorsB": 6.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 12.70 x 17.63 mm (223.9 mm2) 8-core desktop ARM CPU from Phytium with striking green/blue symmetric core-and-cache quadrants.",
-    "summaryZh": "精确标定 12.70 x 17.63 mm（223.9 mm2）的国产飞腾八核自研 FTC862 桌面芯片，四象限对称核心与缓存极易辨识。",
+    "summaryEn": "Calibrated 17.63 x 12.70 mm (223.9 mm2) 8-core desktop ARM CPU from Phytium with striking green/blue symmetric core-and-cache quadrants.",
+    "summaryZh": "精确标定 17.63 x 12.70 mm（223.9 mm2）的国产飞腾八核自研 FTC862 桌面芯片，四象限对称核心与缓存极易辨识。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_phytium_d3000.webp",
     "bytes": 1128016,
@@ -5953,11 +5977,11 @@
   {
     "slug": "kurnal_xpeng_turing",
     "chipGroup": "XPENG Turing",
-    "name": "XPENG Turing AI Automotive SoC (Dual NPU + 40C, 423.9 mm2, Kurnal)",
+    "name": "XPENG Turing AI Automotive SoC (Dual NPU + 20x A78AE, 423.9 mm2, Kurnal)",
     "nameZh": "小鹏图灵自研智驾 AI 芯片标注实拍 (423.9 mm2, Kurnal)",
     "vendor": "XPENG",
     "category": "gpu",
-    "architecture": "Dual 4-Slice NPU Arrays + 40-Core CPU + Dual ISP + LPDDR5X",
+    "architecture": "Dual 4-Slice NPU Arrays + 20x Cortex-A78AE CPU + 12x DSP + 12x VPU + Dual ISP + LPDDR5X",
     "processNode": "TSMC N4/N5 class",
     "nmTier": "4/5nm",
     "year": 2025,
@@ -5967,8 +5991,8 @@
     "transistorsB": 30.0,
     "shotType": "Annotated Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 25.85 x 16.40 mm (423.9 mm2) automaker-designed AI chip dedicating two giant 4-slice NPU arrays for 30B-parameter on-vehicle models.",
-    "summaryZh": "精确标定 25.85 x 16.40 mm（423.9 mm2）的小鹏自研图灵 AI 芯片，两组 4-Slice 巨型 NPU 占据硅片核心。",
+    "summaryEn": "Calibrated 25.85 x 16.40 mm (423.9 mm2) automaker-designed AI chip combining two giant 4-slice NPU arrays, 20x Arm Cortex-A78AE CPU cores, 12x DSP, 12x VPU, and Dual ISP.",
+    "summaryZh": "精确标定 25.85 x 16.40 mm（423.9 mm2）的小鹏自研图灵 AI 芯片，集成两组 4-Slice 巨型 NPU、20 核 Cortex-A78AE CPU、12x DSP 与 12x VPU。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_xpeng_turing.webp",
     "bytes": 746252,
@@ -6023,8 +6047,8 @@
     "transistorsB": 37.0,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 17.72 x 25.42 mm (450.4 mm2, 37B Tr) adaptive compute SoC exhibiting razor-regular FPGA programmable columns and top AI Engine array.",
-    "summaryZh": "精确标定 17.72 x 25.42 mm（370 亿晶体管）的自适应计算加速平台，规整的 FPGA 可编程阵列与顶部 AI 引擎极富视觉冲击。",
+    "summaryEn": "Calibrated 17.72 x 25.42 mm (450.4 mm2, 37B Tr) adaptive compute SoC exhibiting razor-regular FPGA programmable columns and right-edge AI Engine array.",
+    "summaryZh": "精确标定 17.72 x 25.42 mm（370 亿晶体管）的自适应计算加速平台，规整的 FPGA 可编程阵列与右侧边缘 AI 引擎极富视觉冲击。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_xilinx_versal.webp",
     "bytes": 673716,
@@ -6041,18 +6065,18 @@
     "nameZh": "高通骁龙 8 Elite Extreme Gen 6 (SM8975 / 8EE6, TSMC N2P 2nm) 标注实拍 (Kurnal)",
     "vendor": "Qualcomm",
     "category": "cpu",
-    "architecture": "2x Oryon-L (5.01 GHz) + 6x Oryon-M (3.74 GHz) + 16MB L2 + 8MB SLC + Adreno 850 + X105 5G",
+    "architecture": "2x Oryon-L (5.01 GHz) + 3x Oryon-M (4.03 GHz) + 3x Oryon-M (3.74 GHz) + 16MB L2 + 8MB SLC + Adreno 850 + X105 5G",
     "processNode": "TSMC N2P",
     "nmTier": "2nm",
     "year": 2026,
     "dieAreaMm2": 133.2,
-    "dieWidthMm": 10.75,
-    "dieHeightMm": 12.39,
+    "dieWidthMm": 12.39,
+    "dieHeightMm": 10.75,
     "transistorsB": 35.0,
     "shotType": "Annotated Die Shot",
     "featured": true,
-    "summaryEn": "Calibrated 10.75 x 12.39 mm (133.2 mm2) 2026 TSMC N2P (2nm) mobile flagship pushing dual Oryon-L prime cores past 5.01 GHz with 16 MB L2, 8 MB SLC, 3-slice Adreno 850 @ 1.45 GHz, dual Hexagon V83 NPU, and LPDDR5X/6 PHYs.",
-    "summaryZh": "精确标定 10.75 x 12.39 mm（133.2 mm2）的 2026 年 TSMC N2P 2nm 旗舰 8EE6（SM8975），双 Oryon-L 大核突破 5.01 GHz，配备 16 MB L2、8 MB SLC、三切片 Adreno 850（1.45 GHz）与 X105 5G 基带。",
+    "summaryEn": "Calibrated 12.39 x 10.75 mm (133.2 mm2) 2026 TSMC N2P (2nm) mobile flagship pushing dual Oryon-L prime cores past 5.01 GHz with 3+3 Oryon-M (4.03/3.74 GHz), 16 MB L2, 8 MB SLC, 3-slice Adreno 850 @ 1.45 GHz, dual Hexagon V83 NPU, and LPDDR5X/6 PHYs.",
+    "summaryZh": "精确标定 12.39 x 10.75 mm（133.2 mm2）的 2026 年 TSMC N2P 2nm 旗舰 8EE6（SM8975），双 Oryon-L 大核突破 5.01 GHz，搭配 3+3 Oryon-M（4.03/3.74 GHz）、16 MB L2、8 MB SLC、三切片 Adreno 850（1.45 GHz）与 X105 5G 基带。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_qc_8ee6.webp",
     "bytes": 733784,
@@ -6065,22 +6089,22 @@
   {
     "slug": "commons_amd_interlagos_core",
     "chipGroup": "AMD Bulldozer Interlagos",
-    "name": "AMD Opteron 6212 Interlagos (Bulldozer 32nm CMT Module Die Shot, cole8888)",
-    "nameZh": "AMD 推土机 Bulldozer (Opteron 6212 Interlagos 32nm) 实拍 (cole8888)",
+    "name": "AMD Opteron 6212 Interlagos Single Bulldozer CMT Module (32nm, 30.9 mm2, cole8888)",
+    "nameZh": "AMD 推土机 Bulldozer 单 CMT 双核模块特写 (Opteron 6212, 30.9 mm2, cole8888)",
     "vendor": "AMD",
     "category": "classic",
-    "architecture": "Bulldozer CMT Modules (Shared Fetch/Decode/FPU + 2x Int Cores + 2MB L2)",
+    "architecture": "1x Bulldozer CMT Module (Shared Fetch/Decode/FPU + 2x Int Cores + 2MB L2)",
     "processNode": "GF 32nm SOI",
     "nmTier": "22-32nm",
     "year": 2011,
-    "dieAreaMm2": 315.0,
-    "dieWidthMm": 17.5,
-    "dieHeightMm": 18.0,
-    "transistorsB": 1.2,
+    "dieAreaMm2": 30.9,
+    "dieWidthMm": 6.1,
+    "dieHeightMm": 5.06,
+    "transistorsB": 0.213,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Classic 32nm SOI Bulldozer ('Construction Equipment' gen 1) Orochi/Interlagos die showing clustered multi-thread (CMT) dual-integer modules sharing a front-end and 256-bit FlexFP unit.",
-    "summaryZh": "AMD 经典“农具系列”初代推土机（Bulldozer 32nm SOI）硅片实拍，完整展现双整数核共享前端与浮点单元的 CMT 模块化结构。",
+    "summaryEn": "High-magnification close-up of ONE complete 30.9 mm2 32nm SOI Bulldozer CMT module (~213M transistors) from the 315 mm2 Orochi/Interlagos die, isolating the dual integer schedulers, shared 256-bit FlexFP unit, and 2 MB L2 SRAM.",
+    "summaryZh": "315 mm2 推土机 Orochi/Interlagos 芯片中单组 30.9 mm2 CMT 双核模块（约 2.13 亿晶体管）高倍显微特写，完整呈现双整数核、共享 256-bit 浮点单元与 2 MB L2 阵列。",
     "regions": [],
     "image": "assets/img/dieshots/commons_amd_interlagos_core.jpg",
     "bytes": 1419856,
@@ -6093,22 +6117,22 @@
   {
     "slug": "commons_amd_interlagos_nb",
     "chipGroup": "AMD Bulldozer Interlagos",
-    "name": "AMD Opteron 6212 Interlagos Northbridge & HyperTransport Slice (Bulldozer, cole8888)",
-    "nameZh": "AMD 推土机 Interlagos 北桥与 HyperTransport 互连区实拍 (cole8888)",
+    "name": "AMD Opteron 6212 Interlagos Northbridge & HT3 Edge Slice (50.9 mm2, cole8888)",
+    "nameZh": "AMD 推土机 Interlagos 北桥与 HT3 边缘切片特写 (50.9 mm2, cole8888)",
     "vendor": "AMD",
     "category": "io",
     "architecture": "Bulldozer Uncore: Dual-Ch DDR3 IMC + 4x HyperTransport 3.1 Links",
     "processNode": "GF 32nm SOI",
     "nmTier": "22-32nm",
     "year": 2011,
-    "dieAreaMm2": 62.0,
+    "dieAreaMm2": 50.9,
     "dieWidthMm": 17.5,
-    "dieHeightMm": 3.5,
+    "dieHeightMm": 2.91,
     "transistorsB": 0.25,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Dedicated high-magnification strip of the Bulldozer Interlagos memory controller and HyperTransport 3.1 uncore edge.",
-    "summaryZh": "推土机 Interlagos 芯片边缘内存控制器与四路 HyperTransport 3.1 高速总线的高倍显微实拍。",
+    "summaryEn": "Dedicated high-magnification strip (~50.9 mm2) of the Bulldozer Interlagos memory controller and HyperTransport 3.1 uncore edge.",
+    "summaryZh": "推土机 Interlagos 芯片边缘内存控制器与四路 HyperTransport 3.1 高速总线的高倍显微切片（约 50.9 mm2）。",
     "regions": [],
     "image": "assets/img/dieshots/commons_amd_interlagos_nb.jpg",
     "bytes": 307992,
@@ -6213,9 +6237,9 @@
     "processNode": "AMD 130nm Cu",
     "nmTier": "classic",
     "year": 2003,
-    "dieAreaMm2": 101.0,
-    "dieWidthMm": 12.2,
-    "dieHeightMm": 8.3,
+    "dieAreaMm2": 101.4,
+    "dieWidthMm": 13.7,
+    "dieHeightMm": 7.4,
     "transistorsB": 0.0543,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -6241,9 +6265,9 @@
     "processNode": "AMD 130nm Cu",
     "nmTier": "classic",
     "year": 2002,
-    "dieAreaMm2": 84.0,
-    "dieWidthMm": 10.6,
-    "dieHeightMm": 7.9,
+    "dieAreaMm2": 83.6,
+    "dieWidthMm": 11.3,
+    "dieHeightMm": 7.4,
     "transistorsB": 0.0372,
     "shotType": "Optical Die Shot",
     "featured": false,
@@ -6578,13 +6602,13 @@
     "nmTier": "12/14nm",
     "year": 2016,
     "dieAreaMm2": 314.8,
-    "dieWidthMm": 16.31,
-    "dieHeightMm": 19.3,
+    "dieWidthMm": 19.3,
+    "dieHeightMm": 16.31,
     "transistorsB": 4.7,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 16.31 x 19.30 mm (314.8 mm2) mid-core-count 15-core Broadwell-EP server die sitting cleanly between 10C LCC and 24C HCC.",
-    "summaryZh": "精确标定 16.31 x 19.30 mm 的 15 核中规模 Broadwell 至强硅片，与 10 核、24 核构成完整三挡位家族对比。",
+    "summaryEn": "Calibrated 19.30 x 16.31 mm (314.8 mm2) mid-core-count 15-core Broadwell-EP server die sitting cleanly between 10C LCC and 24C HCC.",
+    "summaryZh": "精确标定 19.30 x 16.31 mm 的 15 核中规模 Broadwell 至强硅片，与 10 核、24 核构成完整三挡位家族对比。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_broadwell_15c.webp",
     "bytes": 1346086,
@@ -6606,13 +6630,13 @@
     "nmTier": "22-32nm",
     "year": 2014,
     "dieAreaMm2": 483.4,
-    "dieWidthMm": 20.14,
-    "dieHeightMm": 24.0,
+    "dieWidthMm": 24.0,
+    "dieHeightMm": 20.14,
     "transistorsB": 3.84,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 20.14 x 24.00 mm (483.4 mm2) classic E5-2680 v3 12-core Xeon die that pioneered DDR4 in data centers.",
-    "summaryZh": "精确标定 20.14 x 24.00 mm 的“洋垃圾神 U”E5-2680 v3 同源 12 核 Haswell-EP 硅片。",
+    "summaryEn": "Calibrated 24.00 x 20.14 mm (483.4 mm2) classic E5-2680 v3 12-core Xeon die that pioneered DDR4 in data centers.",
+    "summaryZh": "精确标定 24.00 x 20.14 mm 的“洋垃圾神 U”E5-2680 v3 同源 12 核 Haswell-EP 硅片。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_haswell_12c.webp",
     "bytes": 1309258,
@@ -6662,13 +6686,13 @@
     "nmTier": "22-32nm",
     "year": 2014,
     "dieAreaMm2": 539.6,
-    "dieWidthMm": 21.26,
-    "dieHeightMm": 25.38,
+    "dieWidthMm": 25.38,
+    "dieHeightMm": 21.26,
     "transistorsB": 4.31,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Calibrated 21.26 x 25.38 mm (539.6 mm2, 4.31B Tr) 22nm 15-core enterprise monster featuring three columns of cores and 37.5 MB L3.",
-    "summaryZh": "精确标定 21.26 x 25.38 mm（43.1 亿晶体管）的 15 核 22nm 企业级巨芯，三列核心夹带 37.5 MB 三级缓存。",
+    "summaryEn": "Calibrated 25.38 x 21.26 mm (539.6 mm2, 4.31B Tr) 22nm 15-core enterprise monster featuring three columns of cores and 37.5 MB L3.",
+    "summaryZh": "精确标定 25.38 x 21.26 mm（43.1 亿晶体管）的 15 核 22nm 企业级巨芯，三列核心夹带 37.5 MB 三级缓存。",
     "regions": [],
     "image": "assets/img/dieshots/kurnal_intel_ivy_bridge_15c.webp",
     "bytes": 1139666,
@@ -6965,7 +6989,7 @@
     "nameZh": "美光/Intel 3D 堆叠 HMC 高带宽 DRAM 内存芯片实拍 (93.9 mm2, Kurnal)",
     "vendor": "Micron",
     "category": "memory",
-    "architecture": "3D-Stacked Hybrid Memory Cube (8-Vault 1T-1C DRAM + TSV Rows)",
+    "architecture": "3D-Stacked Hybrid Memory Cube (16-Vault 1T-1C DRAM + TSV Rows)",
     "processNode": "Micron 20nm-class DRAM",
     "nmTier": "22-32nm",
     "year": 2016,
@@ -7016,26 +7040,26 @@
   },
   {
     "slug": "commons_mem_micron_sdram_16m",
-    "chipGroup": "Micron SDRAM",
-    "name": "Micron MT48LC16M8A2 128Mbit SDRAM Memory Array (John McMaster / Siliconpr0n)",
-    "nameZh": "美光 Micron MT48LC16M8A2 128Mbit SDRAM 内存阵列实拍 (Siliconpr0n)",
-    "vendor": "Micron",
+    "chipGroup": "ZMD DRAM",
+    "name": "ZMD UD61256DC 256Kbit DRAM Full Die (Pauli Rautakorpi)",
+    "nameZh": "ZMD UD61256DC 256Kbit DRAM 全芯片实拍 (Pauli Rautakorpi)",
+    "vendor": "ZMD",
     "category": "memory",
-    "architecture": "128Mbit (16Mx8) Synchronous DRAM Bank Checkerboard",
-    "processNode": "Micron 150nm-class DRAM",
+    "architecture": "256Kbit (256Kx1) 1T-1C DRAM (4-Column Symmetric Array)",
+    "processNode": "1.2um CMOS DRAM",
     "nmTier": "classic",
-    "year": 2001,
-    "dieAreaMm2": 42.0,
-    "dieWidthMm": 8.0,
-    "dieHeightMm": 5.2,
-    "transistorsB": 0.134,
+    "year": 1994,
+    "dieAreaMm2": 28.5,
+    "dieWidthMm": 3.9,
+    "dieHeightMm": 7.3,
+    "transistorsB": 0.0003,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Textbook high-magnification Siliconpr0n die photo showcasing DRAM's ultra-regular 1T-1C sub-array checkerboard (~80% array efficiency vs <25% in logic CPUs).",
-    "summaryZh": "教科书级 Siliconpr0n 显微实拍，完整呈现 DRAM 高度规整的 1T-1C 存储子阵列棋盘格结构。",
+    "summaryEn": "Intact full-die portrait optical capture by Pauli Rautakorpi showcasing four ultra-regular vertical 1T-1C DRAM capacitor columns flanked by central row decoders and peripheral bond pads.",
+    "summaryZh": "Pauli Rautakorpi 拍摄的完整竖版 DRAM 全芯片实拍，四列高度规整的 1T-1C 存储电容阵列与中央行译码器、周边键合焊盘清晰可见。",
     "regions": [],
     "image": "assets/img/dieshots/commons_mem_micron_sdram_16m.jpg",
-    "bytes": 268918,
+    "bytes": 442580,
     "artist": "John McMaster (Siliconpr0n)",
     "artistGroup": "Siliconpr0n (John McMaster)",
     "license": "CC BY 4.0",
@@ -7044,26 +7068,26 @@
   },
   {
     "slug": "commons_mem_micron_sdram_4m",
-    "chipGroup": "Micron SDRAM",
-    "name": "Micron MT48LC4M16A2 64Mbit SDRAM Spine & Sense-Amps (John McMaster / Siliconpr0n)",
-    "nameZh": "美光 Micron MT48LC4M16A2 64Mbit SDRAM 中央灵敏放大器与焊盘实拍 (Siliconpr0n)",
-    "vendor": "Micron",
+    "chipGroup": "Cypress 6T SRAM",
+    "name": "Cypress CY62127VLL 1Mbit Low-Power 6T SRAM Full Die (Pauli Rautakorpi)",
+    "nameZh": "赛普拉斯 Cypress CY62127VLL 1Mbit 低功耗 6T SRAM 全芯片实拍 (Pauli Rautakorpi)",
+    "vendor": "Cypress",
     "category": "memory",
-    "architecture": "64Mbit (4Mx16) SDRAM Center Bond-Pad Spine + Sense Amplifiers",
-    "processNode": "Micron 180nm-class DRAM",
+    "architecture": "1Mbit (64Kx16) Low-Power 6T CMOS Static RAM",
+    "processNode": "250nm CMOS SRAM",
     "nmTier": "classic",
     "year": 2000,
-    "dieAreaMm2": 34.0,
-    "dieWidthMm": 7.6,
-    "dieHeightMm": 4.5,
-    "transistorsB": 0.067,
+    "dieAreaMm2": 18.2,
+    "dieWidthMm": 3.9,
+    "dieHeightMm": 4.7,
+    "transistorsB": 0.0065,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Close-up of Micron SDRAM's Lead-On-Chip (LOC) central bond-pad spine running straight down the middle between left and right DRAM bank halves to minimize trace inductance.",
-    "summaryZh": "清晰展示现代 DRAM 标志性的中央焊盘脊（LOC）与左右对称灵敏放大器阵列，用于大幅缩短内部字线/位线延迟。",
+    "summaryEn": "Complete full-die capture of Cypress's 1 Mbit (~6.5M-transistor) 6T CMOS SRAM with eight symmetric sub-array banks surrounding the central decoder and peripheral I/O bond ring.",
+    "summaryZh": "赛普拉斯 1 Mbit（约 650 万晶体管）6T CMOS 静态随机存储器完整全芯片实拍，八组对称存储子阵列环绕中央译码通道。",
     "regions": [],
     "image": "assets/img/dieshots/commons_mem_micron_sdram_4m.jpg",
-    "bytes": 281514,
+    "bytes": 464351,
     "artist": "John McMaster (Siliconpr0n)",
     "artistGroup": "Siliconpr0n (John McMaster)",
     "license": "CC BY 4.0",
@@ -7073,22 +7097,22 @@
   {
     "slug": "commons_mem_micron_mt4c1024",
     "chipGroup": "Micron MT4C1024",
-    "name": "Micron MT4C1024 4Mbit Fast-Page DRAM Full Die (ZeptoBars)",
-    "nameZh": "美光 Micron MT4C1024 4Mbit 经典 DRAM 全芯片实拍 (ZeptoBars)",
+    "name": "Micron MT4C1024 1Mbit Fast-Page DRAM Full Die (ZeptoBars)",
+    "nameZh": "美光 Micron MT4C1024 1Mbit 经典 DRAM 全芯片实拍 (ZeptoBars)",
     "vendor": "Micron",
     "category": "memory",
-    "architecture": "4Mbit (1Mx4) Fast-Page Mode DRAM (32 Sub-Arrays)",
+    "architecture": "1Mbit (1Mx1) Fast-Page Mode DRAM (32 Sub-Arrays)",
     "processNode": "Micron 0.5um DRAM",
     "nmTier": "classic",
     "year": 1994,
-    "dieAreaMm2": 48.0,
-    "dieWidthMm": 10.2,
-    "dieHeightMm": 4.7,
-    "transistorsB": 0.0042,
+    "dieAreaMm2": 34.4,
+    "dieWidthMm": 8.66,
+    "dieHeightMm": 3.97,
+    "transistorsB": 0.0011,
     "shotType": "Optical Die Shot",
     "featured": false,
-    "summaryEn": "Crystal-clear full-die ZeptoBars capture showing 32 rectangular DRAM capacitor sub-arrays divided by horizontal/vertical row decoders and central bond pads.",
-    "summaryZh": "ZeptoBars 高清全芯片实拍，32 块规整的 DRAM 电容子阵列被行列译码器与中央焊盘脊整齐切分。",
+    "summaryEn": "Crystal-clear full-die ZeptoBars capture showing 32 rectangular DRAM capacitor sub-arrays divided by horizontal/vertical row decoders and outer left/right bond-pad columns.",
+    "summaryZh": "ZeptoBars 高清全芯片实拍，32 块规整的 DRAM 电容子阵列被行列译码器整齐切分，键合焊盘分布于芯片左右两端。",
     "regions": [],
     "image": "assets/img/dieshots/commons_mem_micron_mt4c1024.jpg",
     "bytes": 682215,

@@ -946,6 +946,7 @@
     const shot = dieState.activeShot;
     if (dieState.showOverlay && Array.isArray(shot.regions) && shot.regions.length) {
       const zh = isZh();
+      const placedLabels = [];
       shot.regions.forEach((r) => {
         const style = REGION_COLORS[r.type] || REGION_COLORS.cpu;
         const pts = shapeToPoints(r);
@@ -984,14 +985,23 @@
         const rw = (bounds.maxX - bounds.minX) * dw;
         const text = `${zh ? r.labelZh : r.label} (${fmt(r.areaMm2, 1)} mm2)`;
         ctx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
-        const tw = Math.min(ctx.measureText(text).width + 10, Math.max(90, rw - 4));
+        const tw = Math.min(ctx.measureText(text).width + 10, Math.max(84, rw - 4));
+        const th = 19;
         const lx = clamp(rx + 2, 4, cw - tw - 4);
-        const ly = clamp(ry + 2, 4, ch - 24);
-        ctx.fillStyle = "rgba(6, 10, 15, 0.86)";
-        ctx.fillRect(lx, ly, tw, 19);
+        let ly = clamp(ry + 2, 4, ch - th - 4);
+        const overlaps = (x, y) =>
+          placedLabels.some((b) => x < b.x + b.w + 2 && x + tw + 2 > b.x && y < b.y + b.h + 2 && y + th + 2 > b.y);
+        let tries = 0;
+        while (overlaps(lx, ly) && tries < 10) {
+          ly = clamp(ly + th + 3, 4, ch - th - 4);
+          tries += 1;
+        }
+        placedLabels.push({ x: lx, y: ly, w: tw, h: th });
+        ctx.fillStyle = "rgba(6, 10, 15, 0.88)";
+        ctx.fillRect(lx, ly, tw, th);
         ctx.strokeStyle = style.stroke;
         ctx.lineWidth = 1;
-        ctx.strokeRect(lx, ly, tw, 19);
+        ctx.strokeRect(lx, ly, tw, th);
         ctx.fillStyle = "#eef2f6";
         ctx.fillText(text, lx + 5, ly + 13.5, Math.max(40, tw - 10));
         ctx.restore();
