@@ -410,7 +410,8 @@
     const artistSel = document.getElementById("dieArtistFilter");
     const searchInput = document.getElementById("dieSearchInput");
 
-    const allShots = window.INSIGHTS_SILICON.dieshots;
+    // ppaOnly photos are cited in the PPA verifier and never shown in the gallery.
+    const allShots = window.INSIGHTS_SILICON.dieshots.filter((d) => !d.ppaOnly);
     const totalByVendor = allShots.reduce((acc, d) => {
       acc[d.vendor] = (acc[d.vendor] || 0) + 1;
       return acc;
@@ -913,7 +914,7 @@
   function openDieInspector(slug) {
     const shot = window.INSIGHTS_SILICON?.dieshots?.find((d) => d.slug === slug);
     const modal = document.getElementById("dieInspectorModal");
-    if (!shot || !modal) return;
+    if (!shot || shot.ppaOnly || !modal) return;
 
     dieState.activeShot = shot;
     dieState.activeImg = null;
@@ -966,7 +967,7 @@
 
     // Find sibling captures of the same chip from other creators/layers
     const siblings = shot.chipGroup
-      ? window.INSIGHTS_SILICON.dieshots.filter((d) => d.chipGroup === shot.chipGroup && d.slug !== shot.slug)
+      ? window.INSIGHTS_SILICON.dieshots.filter((d) => d.chipGroup === shot.chipGroup && d.slug !== shot.slug && !d.ppaOnly)
       : [];
     const siblingsHtml = siblings.length
       ? `
@@ -1677,8 +1678,9 @@
         <div>${zh ? "底图芯片：" : "Die Shot: "}<strong>${esc(zh ? shot.nameZh : shot.name)}</strong> (${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"})</div>
         <div>${zh ? "底图分辨率：" : "Resolution: "}<span class="mono">${bboxState.img && bboxState.img.naturalWidth ? `${bboxState.img.naturalWidth} x ${bboxState.img.naturalHeight} px` : "--"}</span></div>
         <div>${zh ? "摄影师：" : "Creator: "}<strong>${esc(shot.artist)}</strong> (${esc(shot.license)})</div>
+        ${shot.ppaOnly ? `<div>${zh ? "该图版权归作者所有，此处仅为核对面积而引用。" : "Copyright remains with the creator. Cited here only to verify the areas."}</div>` : ""}
         <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
-          <a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>
+          ${shot.ppaOnly ? "" : `<a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>`}
           <a class="btn btn-sm" href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${zh ? "原始图源" : "Original Source"}</a>
         </div>
       </div>

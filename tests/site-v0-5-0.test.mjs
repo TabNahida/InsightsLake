@@ -117,8 +117,19 @@ test("SRAM comparison uses comparable macro density and excludes non-comparable 
 
 test("all 233 visually audited multi-source die shots exist locally with mandatory creator, 8EE6, XRING O3, AMD Bulldozer, Intel classics & 9 memory dies", () => {
   const env = loadAppEnv();
-  const shots = env.INSIGHTS_SILICON.dieshots;
+  const shots = env.INSIGHTS_SILICON.dieshots.filter((s) => !s.ppaOnly);
   assert.equal(shots.length, 233);
+  // Photos cited only for PPA verification: credited, used by a core, and absent from the gallery exports.
+  const cited = env.INSIGHTS_SILICON.dieshots.filter((s) => s.ppaOnly);
+  assert.equal(cited.map((s) => s.slug).join(), "kurnal_intel_panther_lake_h");
+  for (const s of cited) {
+    assert.match(s.artist, /Kurnal/);
+    assert.match(s.sourceUrl, /^https:\/\/kurnal-insights\.com\//);
+    assert.ok(env.INSIGHTS_SILICON.cpuPpa.some((c) => c.die_shot_slug === s.slug), `${s.slug} is not used by any core`);
+    for (const f of ["assets/data/dieshots_v0_5_0.csv", "assets/data/dieshots_v0_5_0.json"]) assert.ok(!readDoc(f).includes(s.slug), `${s.slug} leaked into ${f}`);
+  }
+  assert.match(siliconPagesJs, /dieshots\.filter\(\(d\) => !d\.ppaOnly\)/);
+  assert.match(siliconPagesJs, /shot\.ppaOnly \|\| !modal/);
   // A photo and its credit must belong together: these two once pointed at a different chip's page.
   for (const slug of ["commons_mem_micron_sdram_16m", "commons_mem_micron_sdram_4m"]) {
     assert.equal(shots.find((s) => s.slug === slug)?.artist, "Epop", `${slug} is by Epop`);

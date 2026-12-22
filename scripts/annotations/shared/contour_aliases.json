@@ -7,6 +7,5 @@
  "cpu:intel_lion_265k": "cpu:intel_lion_270k_plus",
  "cpu:intel_skymont_265k": "cpu:intel_skymont_270k_plus",
  "cpu:intel_cougar_386h": "cpu:intel_cougar_358h",
- "cpu:intel_darkmont_358h_lpe": "cpu:intel_darkmont_358h_e",
  "cpu:arm_x925_xring_o1_peak": "cpu:arm_x925_xring_o1"
 }

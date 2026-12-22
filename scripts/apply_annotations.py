@@ -103,11 +103,13 @@ def main():
     parts = [f'"version": {row(data["version"])}']
     for k in ("dieshots", "cpuPpa", "siliconIp"):
         parts.append(f'"{k}": [\n' + ",\n".join(row(v) for v in data[k]) + "\n]")
+    # Photos cited only in the PPA verifier (ppaOnly) stay out of the gallery exports.
+    gallery = [s for s in data["dieshots"] if not s.get("ppaOnly")]
     JS.write_text("window.INSIGHTS_SILICON = {\n" + ",\n".join(parts) + "\n};\n", encoding="utf-8")
-    DIE_JSON.write_text("[\n" + ",\n".join(row(v) for v in data["dieshots"]) + "\n]\n", encoding="utf-8")
+    DIE_JSON.write_text("[\n" + ",\n".join(row(v) for v in gallery) + "\n]\n", encoding="utf-8")
     rewrite_csv("cpu_ppa_v0_5_0.csv", data["cpuPpa"], "core_id")
     rewrite_csv("silicon_ip_gpu_v0_5_0.csv", data["siliconIp"], "id")
-    rewrite_csv("dieshots_v0_5_0.csv", data["dieshots"], "slug")
+    rewrite_csv("dieshots_v0_5_0.csv", gallery, "slug")
     if REPORT.exists():
         for name in ("cpu_ppa_v0_5_0.csv", "silicon_ip_gpu_v0_5_0.csv", "dieshots_v0_5_0.csv", "dieshots_v0_5_0.json"):
             shutil.copy2(DATA / name, REPORT / name)

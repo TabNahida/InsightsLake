@@ -1273,7 +1273,7 @@ function renderKpis() {
   if (els.kpiBestLogic) els.kpiBestLogic.textContent = bestLogic ? formatNumber(bestLogic.logic, 1) : "--";
   if (els.kpiBestSram) els.kpiBestSram.textContent = bestSram ? formatNumber(bestSram.sram, 1) : "--";
   if (els.kpiDieshots && window.INSIGHTS_SILICON?.dieshots) {
-    els.kpiDieshots.textContent = formatNumber(window.INSIGHTS_SILICON.dieshots.length, 0);
+    els.kpiDieshots.textContent = formatNumber(window.INSIGHTS_SILICON.dieshots.filter((d) => !d.ppaOnly).length, 0);
   }
   if (els.kpiCpuCores && window.INSIGHTS_SILICON?.cpuPpa) {
     els.kpiCpuCores.textContent = formatNumber(window.INSIGHTS_SILICON.cpuPpa.length, 0);

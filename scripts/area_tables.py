@@ -31,10 +31,6 @@ EXTERNAL = "external"  # traced on a photo of the real chip that the site links 
 CPU = {
     # The core is not on any die in the gallery: the published estimate stays.
     "apple_m5pro_p_mid": {"basis": ESTIMATE},
-    "intel_cougar_358h": {"basis": ESTIMATE},
-    "intel_cougar_386h": {"basis": ESTIMATE},
-    "intel_darkmont_358h_e": {"basis": ESTIMATE},
-    "intel_darkmont_358h_lpe": {"basis": ESTIMATE},
     # Contours not yet retraced, so the earlier figures stay.
     "huawei_tsv120": {"basis": ESTIMATE},
     # Traced on SemiAnalysis' M6 photo, see annotations/external/.
@@ -207,6 +203,8 @@ CPU_NOTES = {
                            "首发版 265K 小核，纯核面积效率达 {eff} SPECint/mm2。"),
     "intel_skymont_258v_lpe": ("Identical Skymont microarchitecture without L3 access (With L3 = With L2 = {l2} mm2): IPC drops from 2.00 to 1.72/GHz (-14%) while power drops to 2.1W.",
                                "同为 Skymont 核心但无 L3 缓存（With L3 = With L2 = {l2} mm2）：IPC 从 2.00 降至 1.72/GHz（-14%），功耗降至 2.1W。"),
+    "intel_darkmont_358h_e": ("Intel 18A evolution of Skymont hitting 2.04 SPECint/GHz at 2.6W ({eff} SPECint/mm2 Only-L1).",
+                              "Intel 18A 工艺 Darkmont 小核，3.5 GHz 实现 2.04/GHz 与 {eff} SPECint/mm2 纯核效率。"),
     "intel_redwood_155h": ("Intel 4 shrink of Raptor Cove (-{vs}% With-L2 by our contours), though cross-tile SoC memory latency penalized SPECint.",
                            "Raptor Cove 的 Intel 4 微缩版，按本站轮廓含 L2 面积缩小 {vs}%，但跨 Tile 内存延迟拖累了 SPECint。"),
     "intel_crestmont_155h": ("Small {l1} mm2 Only-L1 core on Intel 4.", "Intel 4 上的紧凑小核，纯核 {l1} mm2。"),

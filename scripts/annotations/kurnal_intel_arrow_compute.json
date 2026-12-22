@@ -5,7 +5,7 @@
   "dieAreaMm2": 117.4,
   "dieBox": [0, 0, 2048, 1066],
   "dieSizeMm": [15.01, 7.82],
-  "notes": {"cpu:intel_lion_270k_plus": {"en": "Lion Cove P-core 0 (top left) on the Arrow Lake-S N3B compute tile. The first outline leaves out the two L2 banks at the bottom corners, the second includes them, the third adds the 3MB L3 data slice below the core.", "zh": "Arrow Lake-S N3B 计算模块左上角的 Lion Cove 性能核 0。第一条轮廓不含底部两角的 L2 阵列，第二条将其包含，第三条再加上核心下方的 3MB L3 数据切片。"}, "cpu:intel_skymont_270k_plus": {"en": "Top left Skymont core of E-cluster 0 on the Arrow Lake-S N3B compute tile. The second outline is one quarter of the cluster and so includes a quarter of the shared 4MB L2; the third is a separate block showing a quarter of the 3MB L3 slice below the cluster.", "zh": "Arrow Lake-S N3B 计算模块能效核簇 0 左上角的 Skymont 核心。第二条轮廓为整簇的四分之一，因此包含共享 4MB L2 的四分之一；第三条是独立区块，表示该簇下方 3MB L3 切片的四分之一。"}, "cpu:intel_cougar_358h": {"en": "Reference die only: this is not Panther Lake. Cougar Cove is represented by its predecessor on Arrow Lake. Lion Cove P-core 0 (top left) on the Arrow Lake-S N3B compute tile. The first outline leaves out the two L2 banks at the bottom corners, the second includes them, the third adds the 3MB L3 data slice below the core.", "zh": "仅为参考芯片，并非 Panther Lake：以 Arrow Lake 上的前代核心代替 Cougar Cove。Arrow Lake-S N3B 计算模块左上角的 Lion Cove 性能核 0。第一条轮廓不含底部两角的 L2 阵列，第二条将其包含，第三条再加上核心下方的 3MB L3 数据切片。"}, "cpu:intel_darkmont_358h_e": {"en": "Reference die only: this is not Panther Lake. Darkmont is represented by its predecessor on Arrow Lake. Top left Skymont core of E-cluster 0 on the Arrow Lake-S N3B compute tile. The second outline is one quarter of the cluster and so includes a quarter of the shared 4MB L2; the third is a separate block showing a quarter of the 3MB L3 slice below the cluster.", "zh": "仅为参考芯片，并非 Panther Lake：以 Arrow Lake 上的前代核心代替 Darkmont。Arrow Lake-S N3B 计算模块能效核簇 0 左上角的 Skymont 核心。第二条轮廓为整簇的四分之一，因此包含共享 4MB L2 的四分之一；第三条是独立区块，表示该簇下方 3MB L3 切片的四分之一。"}},
+  "notes": {"cpu:intel_lion_270k_plus": {"en": "Lion Cove P-core 0 (top left) on the Arrow Lake-S N3B compute tile. The first outline leaves out the two L2 banks at the bottom corners, the second includes them, the third adds the 3MB L3 data slice below the core.", "zh": "Arrow Lake-S N3B 计算模块左上角的 Lion Cove 性能核 0。第一条轮廓不含底部两角的 L2 阵列，第二条将其包含，第三条再加上核心下方的 3MB L3 数据切片。"}, "cpu:intel_skymont_270k_plus": {"en": "Top left Skymont core of E-cluster 0 on the Arrow Lake-S N3B compute tile. The second outline is one quarter of the cluster and so includes a quarter of the shared 4MB L2; the third is a separate block showing a quarter of the 3MB L3 slice below the cluster.", "zh": "Arrow Lake-S N3B 计算模块能效核簇 0 左上角的 Skymont 核心。第二条轮廓为整簇的四分之一，因此包含共享 4MB L2 的四分之一；第三条是独立区块，表示该簇下方 3MB L3 切片的四分之一。"}},
   "regions": [
     {"label": "Lion Cove P-Core 0 (incl. L2)", "labelZh": "Lion Cove 性能核 0 (含 L2)", "type": "cpu", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [61, 365]]},
     {"label": "P-Core 0 L2, Left Bank", "labelZh": "性能核 0 L2 左侧阵列", "type": "cache", "points": [[61, 258], [170, 258], [170, 365], [61, 365]]},
@@ -50,16 +50,6 @@
       {"label": "Core incl. L1", "labelZh": "核心 (含 L1)", "color": "#14b8a6", "points": [[361, 14], [514, 14], [514, 148], [361, 148]]},
       {"label": "+ 1/4 of cluster L2", "labelZh": "+ 1/4 簇共享 L2", "color": "#38bdf8", "points": [[361, 14], [540, 14], [540, 192], [361, 192]]},
       {"label": "1/4 of a 3MB L3 slice (separate block)", "labelZh": "3MB L3 切片的 1/4 (独立区块)", "color": "#f59e0b", "points": [[637, 387], [689, 387], [689, 487], [637, 487]]}
-    ],
-    "cpu:intel_cougar_358h": [
-      {"label": "Core incl. L1 (reference)", "labelZh": "核心 (含 L1) (参考)", "color": "#14b8a6", "points": [[61, 42], [317, 42], [317, 204], [236, 204], [236, 220], [223, 220], [223, 327], [330, 327], [330, 365], [170, 365], [170, 258], [61, 258]]},
-      {"label": "+ 3MB private L2 (reference)", "labelZh": "+ 3MB 私有 L2 (参考)", "color": "#38bdf8", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [61, 365]]},
-      {"label": "+ 3MB L3 slice (reference)", "labelZh": "+ 3MB L3 切片 (参考)", "color": "#f59e0b", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [306, 365], [306, 487], [69, 487], [69, 408], [133, 408], [133, 365], [61, 365]]}
-    ],
-    "cpu:intel_darkmont_358h_e": [
-      {"label": "Core incl. L1 (reference)", "labelZh": "核心 (含 L1) (参考)", "color": "#14b8a6", "points": [[361, 14], [514, 14], [514, 148], [361, 148]]},
-      {"label": "+ 1/4 of cluster L2 (reference)", "labelZh": "+ 1/4 簇共享 L2 (参考)", "color": "#38bdf8", "points": [[361, 14], [540, 14], [540, 192], [361, 192]]},
-      {"label": "1/4 of a 3MB L3 slice (separate block) (reference)", "labelZh": "3MB L3 切片的 1/4 (独立区块) (参考)", "color": "#f59e0b", "points": [[637, 387], [689, 387], [689, 487], [637, 487]]}
     ]
   }
 }

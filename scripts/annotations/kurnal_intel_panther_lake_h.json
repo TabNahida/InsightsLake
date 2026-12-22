@@ -1,0 +1,37 @@
+{
+  "slug": "kurnal_intel_panther_lake_h",
+  "image": "kurnal_intel_panther_lake_h.webp",
+  "imageSize": [2048, 1149],
+  "dieAreaMm2": 115.1,
+  "dieBox": [0, 0, 2048, 1149],
+  "dieSizeMm": [14.32, 8.04],
+  "notes": {"cpu:intel_cougar_358h": {"en": "Cougar Cove P-core 1 on the Panther Lake-H compute tile (Intel 18A), traced along the block borders Kurnal drew. The first outline leaves out the two L2 arrays, the second is the whole core block with its power gates, the third adds one sixth of the 18MB L3 below it.", "zh": "Panther Lake-H 计算模块（Intel 18A）上的 Cougar Cove 性能核 1，按 Kurnal 标注的模块边界描绘。第一条轮廓不含两块 L2 阵列，第二条为整个核心模块（含电源门控），第三条再加上其下方 18MB L3 的六分之一。"}, "cpu:intel_darkmont_358h_e": {"en": "Top left Darkmont core of E-cluster 1 on the Panther Lake-H compute tile. The second outline is one quarter of the whole cluster, so the shared L2 with its tags and control is included. The third is a separate block marking 0.75MB of the 18MB L3.", "zh": "Panther Lake-H 计算模块能效核簇 1 左上角的 Darkmont 核心。第二条轮廓为整簇的四分之一，因此包含共享 L2 及其标签与控制逻辑。第三条是独立区块，表示 18MB L3 中的 0.75MB。"}, "cpu:intel_darkmont_358h_lpe": {"en": "Top left core of the separate LP-E cluster on the Panther Lake-H compute tile. The second outline is one quarter of that cluster with its shared L2. This cluster has no L3; the memory side cache is not counted.", "zh": "Panther Lake-H 计算模块上独立的低功耗能效核簇左上角核心。第二条轮廓为该簇的四分之一（含共享 L2）。该簇没有 L3，内存侧缓存不计入。"}},
+  "regions": [
+    {"label": "Cougar Cove P-Core 1 (incl. 3MB L2)", "labelZh": "Cougar Cove 性能核 1（含 3MB L2）", "type": "cpu", "points": [[396, 113], [667, 113], [667, 449], [396, 449]]},
+    {"label": "Cougar Cove P-Core 2 (incl. 3MB L2)", "labelZh": "Cougar Cove 性能核 2（含 3MB L2）", "type": "cpu", "points": [[667, 113], [947, 113], [947, 449], [667, 449]]},
+    {"label": "Cougar Cove P-Core 3 (incl. 3MB L2)", "labelZh": "Cougar Cove 性能核 3（含 3MB L2）", "type": "cpu", "points": [[396, 686], [667, 686], [667, 1023], [396, 1023]]},
+    {"label": "Cougar Cove P-Core 4 (incl. 3MB L2)", "labelZh": "Cougar Cove 性能核 4（含 3MB L2）", "type": "cpu", "points": [[667, 686], [947, 686], [947, 1023], [667, 1023]]},
+    {"label": "L3 Cache (18MB)", "labelZh": "L3 缓存 (18MB)", "type": "cache", "points": [[115, 449], [947, 449], [947, 686], [115, 686]]},
+    {"label": "Darkmont E-Cluster 1 (4 cores, 4MB L2)", "labelZh": "Darkmont 能效核簇 1（4 核，4MB L2）", "type": "ecore", "points": [[22, 58], [387, 58], [387, 446], [22, 446]]},
+    {"label": "Darkmont E-Cluster 2 (4 cores, 4MB L2)", "labelZh": "Darkmont 能效核簇 2（4 核，4MB L2）", "type": "ecore", "points": [[22, 689], [387, 689], [387, 1077], [22, 1077]]},
+    {"label": "Darkmont LP-E Cluster (4 cores, 4MB L2)", "labelZh": "Darkmont 低功耗能效核簇（4 核，4MB L2）", "type": "ecore", "points": [[1047, 549], [1414, 549], [1414, 919], [1047, 919]]},
+    {"label": "Intel NPU 5", "labelZh": "英特尔第五代 NPU", "type": "npu", "points": [[1355, 117], [1915, 117], [1915, 479], [1355, 479]]},
+    {"label": "128-bit LPDDR5X / DDR5 PHY", "labelZh": "128-bit LPDDR5X / DDR5 物理层", "type": "mem", "points": [[396, 13], [1777, 13], [1777, 112], [396, 112]]}
+  ],
+  "contours": {
+    "cpu:intel_cougar_358h": [
+      {"label": "Core incl. L1", "labelZh": "核心（含 L1）", "color": "#14b8a6", "points": [[396, 113], [667, 113], [667, 449], [658, 449], [658, 431], [658, 351], [561, 351], [561, 431], [658, 431], [658, 449], [396, 449], [396, 403], [493, 403], [493, 293], [396, 293]]},
+      {"label": "+ 3MB private L2", "labelZh": "+ 3MB 私有 L2", "color": "#38bdf8", "points": [[396, 113], [667, 113], [667, 449], [396, 449]]},
+      {"label": "+ 3MB L3 share (1/6)", "labelZh": "+ 3MB L3 分摊（1/6）", "color": "#f59e0b", "points": [[396, 113], [667, 113], [667, 568], [390, 568], [390, 449], [396, 449]]}
+    ],
+    "cpu:intel_darkmont_358h_e": [
+      {"label": "Core incl. L1", "labelZh": "核心（含 L1）", "color": "#14b8a6", "points": [[25, 60], [180, 60], [180, 207], [25, 207]]},
+      {"label": "+ 1/4 of the cluster (L2 incl. tags)", "labelZh": "+ 整簇的 1/4（L2 含标签）", "color": "#38bdf8", "points": [[22, 58], [204, 58], [204, 252], [22, 252]]},
+      {"label": "0.75MB L3 share (separate block)", "labelZh": "0.75MB L3 分摊（独立区块）", "color": "#f59e0b", "points": [[115, 449], [252, 449], [252, 509], [115, 509]]}
+    ],
+    "cpu:intel_darkmont_358h_lpe": [
+      {"label": "LP-E core incl. L1", "labelZh": "低功耗能效核（含 L1）", "color": "#14b8a6", "points": [[1050, 552], [1203, 552], [1203, 693], [1050, 693]]},
+      {"label": "+ 1/4 of the cluster (L2 incl. tags, no L3)", "labelZh": "+ 整簇的 1/4（L2 含标签，无 L3）", "color": "#38bdf8", "points": [[1047, 549], [1230, 549], [1230, 734], [1047, 734]]}
+    ]
+  }
+}
