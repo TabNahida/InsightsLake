@@ -1511,7 +1511,8 @@
   function openBboxVerifier(payload) {
     setupBboxVerifierControls();
     const modal = document.getElementById("bboxVerifierModal");
-    const shot = window.INSIGHTS_SILICON?.dieshots?.find((d) => d.slug === payload.dieShotSlug);
+    const bySlug = (d) => d.slug === payload.dieShotSlug;
+    const shot = window.INSIGHTS_SILICON?.dieshots?.find(bySlug) || window.INSIGHTS_SILICON?.outlines?.find(bySlug);
     if (!modal || !shot) return;
 
     bboxState.payload = payload;
@@ -1633,7 +1634,9 @@
     if (!sideEl) return;
 
     const hasCal = Number.isFinite(shot.dieAreaMm2);
-    const statusBadge = p.isExactDie
+    const statusBadge = shot.isDrawing
+      ? `<div class="bbox-status-badge bbox-status-exact">${zh ? "本芯片等比轮廓图（非照片）" : "Scale Drawing of This Die (Not a Photo)"}</div>`
+      : p.isExactDie
       ? `<div class="bbox-status-badge bbox-status-exact">${zh ? "本芯片实拍轮廓核验" : "Exact Die Contour Verification"}</div>`
       : `<div class="bbox-status-badge bbox-status-ref">${zh ? "同系参考芯片等效轮廓" : "Reference Sibling Die Contour"}</div>`;
 
@@ -1681,13 +1684,13 @@
       <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">${esc(zh ? p.noteZh : p.noteEn)}</p>
       ${p.sourceText ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:10px"><strong>${zh ? "面积/数据来源：" : "Area / Provenance: "}</strong>${esc(p.sourceText)}</div>` : ""}
       <div class="attribution-box">
-        <div style="font-weight:600;color:var(--text);margin-bottom:4px">${zh ? "核验底图与原始出处" : "Verification Die Shot & Credit"}</div>
-        <div>${zh ? "底图芯片：" : "Die Shot: "}<strong>${esc(zh ? shot.nameZh : shot.name)}</strong> (${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"})</div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:4px">${shot.isDrawing ? (zh ? "轮廓图与照片出处" : "Drawing & Photo Credit") : zh ? "核验底图与原始出处" : "Verification Die Shot & Credit"}</div>
+        <div>${shot.isDrawing ? (zh ? "图纸：" : "Drawing: ") : zh ? "底图芯片：" : "Die Shot: "}<strong>${esc(zh ? shot.nameZh : shot.name)}</strong> (${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"})</div>
         <div>${zh ? "底图分辨率：" : "Resolution: "}<span class="mono">${bboxState.img && bboxState.img.naturalWidth ? `${bboxState.img.naturalWidth} x ${bboxState.img.naturalHeight} px` : "--"}</span></div>
         <div>${zh ? "摄影师：" : "Creator: "}<strong>${esc(shot.artist)}</strong> (${esc(shot.license)})</div>
         <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
-          <a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>
-          <a class="btn btn-sm" href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${zh ? "原始图源" : "Original Source"}</a>
+          ${shot.isDrawing ? "" : `<a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>`}
+          <a class="btn btn-sm${shot.isDrawing ? " btn-primary" : ""}" href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${shot.isDrawing ? (zh ? "查看 M6 原始照片" : "View the original photo") : zh ? "原始图源" : "Original Source"}</a>
         </div>
       </div>
     `;
@@ -1861,6 +1864,8 @@
       matrixBlockMm2: Number(rawCore.matrix_block_mm2) || 0,
       matrixBlockCores: Number(rawCore.matrix_block_cores) || 0,
       scoresTraced: Array.isArray(rawCore.scores_traced) ? rawCore.scores_traced : [],
+      spec2017Env: rawCore.spec2017_env || "",
+      spec2026Env: rawCore.spec2026_env || "",
       notesEn: rawCore.notes_en || rawCore.notesEn || "",
       notesZh: rawCore.notes_zh || rawCore.notesZh || "",
     };
@@ -1981,7 +1986,7 @@
         { labelEn: "Process Node", labelZh: "制程工艺", val: `<a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "density.html")}">${esc(row.processNode)} ↗</a>`, rawHtml: true },
         { labelEn: "Only L1 / With L2 / With L3", labelZh: "Only L1 / L2 / L3", val: `${fmt(row.areaOnlyL1Mm2, 2)} / ${fmt(row.areaWithL2Mm2, 2)} / ${fmt(row.areaWithL3Mm2, 2)} mm2` },
         { labelEn: "Clock & Cache Config", labelZh: "主频与缓存配置", val: `${fmt(row.clockGhz, 2)} GHz | ${row.cacheConfig}` },
-        { labelEn: "SPEC Score & Perf/mm2", labelZh: "SPEC 得分与面积效率", val: `${fmt(row.score, 2)} (${fmt(row.perfPerMm2, 2)} /mm2)` },
+        { labelEn: "SPEC Score & Perf/mm2", labelZh: "SPEC 得分与面积效率", val: row.score > 0 ? `${fmt(row.score, 2)} (${fmt(row.perfPerMm2, 2)} /mm2)` : "--" },
       ],
       noteEn: row.verifyNoteEn || row.notesEn,
       noteZh: row.verifyNoteZh || row.notesZh,
@@ -2006,7 +2011,7 @@
     const targetSel = document.getElementById("ppaTargetNode");
 
     const allRaw = window.INSIGHTS_SILICON.cpuPpa;
-    const allPreComputed = () => allRaw.map(computeCoreMetrics).filter((c) => c.score > 0);
+    const allPreComputed = () => allRaw.map(computeCoreMetrics);
 
     const vendorCounts = allRaw.reduce((acc, c) => {
       acc[c.vendor] = (acc[c.vendor] || 0) + 1;
@@ -2216,7 +2221,8 @@
         activeCountBadge.textContent = `${allFiltered.length}/${computedAll.length}`;
       }
 
-      const chartRows = selectChartRows(allFiltered);
+      /* A core without a published score in this suite keeps its table row and area bar but is not plotted. */
+      const chartRows = selectChartRows(allFiltered.filter((c) => c.score > 0));
 
       const scoreCol = document.getElementById("ppaColScore");
       if (scoreCol) {
@@ -2227,7 +2233,8 @@
       renderPpaKpis(chartRows, allFiltered, zh);
       drawPpaScatter(canvas, chartRows, zh);
       renderPpaHoverBar(chartRows, zh);
-      renderStackedCacheBars(chartRows, zh);
+      renderStackedCacheBars(selectChartRows(allFiltered), zh);
+      renderSuiteNote(allFiltered, zh);
       renderPpaTable(allFiltered, chartRows, zh);
       renderCustomPpaCalc(zh);
     };
@@ -2345,12 +2352,45 @@
 
   /* Only benchview results are checked one by one; every other score is shown with a warning. */
   function scoreCaveat(row, zh) {
+    if (!(row.score > 0)) {
+      return zh
+        ? { tag: "无公开成绩", title: "这颗核心没有公开的该套件成绩" }
+        : { tag: "No published score", title: "No published result for this core in this suite" };
+    }
     const year = ppaState.suite === "spec2026" ? "2026" : ppaState.suite === "spec2006" ? "2006" : "2017";
     const key = `${ppaState.metric === "fp" && year !== "2006" ? "fp" : "int"}${year}`;
     if (row.scoresTraced.includes(key)) return null;
     return zh
       ? { tag: "分数未核实", title: "在 benchview 上找不到这项成绩，可能是折算值或来自其他来源" }
       : { tag: "Unverified score", title: "Not found on benchview: may be scaled or from another source" };
+  }
+
+  /* Compiler, flags and OS behind the active suite's score; empty when the result cannot be traced. */
+  function scoreEnv(row) {
+    return ppaState.suite === "spec2026" ? row.spec2026Env : ppaState.suite === "spec2017" ? row.spec2017Env : "";
+  }
+
+  /* One line under the chart: how the suite was compiled, and which cores have no result in it. */
+  function renderSuiteNote(rows, zh) {
+    const el = document.getElementById("ppaSuiteNote");
+    if (!el) return;
+    const base = {
+      spec2017: zh
+        ? "实心点来自 benchview，统一用 GCC 12 -Ofast -flto 编译；macOS 的系统库和页面大小与 Linux 不同，benchview 注明仅供参考。"
+        : "Solid points are benchview results, all built with GCC 12 -Ofast -flto. macOS uses other system libraries and page sizes than Linux, and benchview gives those results for reference only.",
+      spec2026: zh
+        ? "实心点来自 benchview，统一用 LLVM 22 -O3 -flto 编译，但目标指令集因芯片而异（AVX-512、SVE 或基线），详见表格。"
+        : "Solid points are benchview results, all built with LLVM 22 -O3 -flto. The target instruction set differs by chip (AVX-512, SVE or baseline), see the table.",
+      spec2006: zh
+        ? "SPEC2006 成绩均未能核实，编译环境不明，不同芯片之间不宜直接比较。"
+        : "None of the SPEC2006 scores could be verified and their compilers are unknown, so do not compare chips directly.",
+    }[ppaState.suite];
+    const hollow = zh
+      ? "空心点的成绩未核实，编译环境不明。不同套件的编译器不同，不能互相换算。功耗均未核实。"
+      : "Hollow points are unverified and their compiler is unknown. The suites use different compilers, so scores cannot be converted between them. No power figure has been verified.";
+    const missing = rows.filter((r) => !(r.score > 0)).map((r) => r.microarch);
+    const gone = missing.length ? (zh ? `没有公开成绩、未画入图中：${missing.join("、")}。` : `No published result, not plotted: ${missing.join(", ")}.`) : "";
+    el.textContent = [base, hollow, gone].filter(Boolean).join(zh ? "" : " ");
   }
 
   /* AMX / SME blocks shared by a cluster are shown for reference and never added to a core. */
@@ -2455,7 +2495,7 @@
       getX = (r) => r.effPowerW;
       getY = (r) => r.score;
     } else if (ppaState.chartMode === "efficiency") {
-      xLabel = zh ? `每瓦性能 (${getSuiteLabel(zh)} / W)` : `Power Efficiency (${getSuiteLabel(zh)} / W)`;
+      xLabel = zh ? `每瓦性能 (${getSuiteLabel(zh)} / W，功耗未核实)` : `Power Efficiency (${getSuiteLabel(zh)} / W, power unverified)`;
       yLabel = zh ? `每平方毫米性能 (${metricName} / mm2)` : `Area Efficiency (${metricName} / mm2)`;
       getX = (r) => r.perfPerW;
       getY = (r) => r.perfPerMm2;
@@ -2599,6 +2639,11 @@
       ctx.fillStyle = color;
       ctx.strokeStyle = isActive ? "#ffffff" : "#070708";
       ctx.lineWidth = isActive ? 2 : 1.6;
+      if (scoreCaveat(row, zh)) {
+        ctx.fillStyle = "#070708";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+      }
       if (row.coreType === "E-Core") {
         ctx.beginPath();
         ctx.moveTo(px, py - 7);
@@ -2770,6 +2815,7 @@
     const tbody = document.getElementById("ppaTableBody");
     if (!tbody) return;
     const plottedSet = new Set(chartRows.map((r) => r.coreId));
+    const scored = (r, v) => (r.score > 0 ? fmt(v, 2) : "--");
     const sorted = [...allFiltered].sort((a, b) => {
       const av = a[ppaState.sortKey];
       const bv = b[ppaState.sortKey];
@@ -2804,17 +2850,17 @@
           <td class="numeric">${fmt(r.areaWithL2Mm2, 2)}</td>
           <td class="numeric">${fmt(r.areaWithL3Mm2, 2)}</td>
           <td class="numeric"><strong>${fmt(r.effArea, 2)}</strong>${scaleSub}</td>
-          <td class="numeric">${fmt(r.activeIntScore, 2)}</td>
-          <td class="numeric">${fmt(r.ipcInt, 2)}</td>
+          <td class="numeric">${scored(r, r.activeIntScore)}</td>
+          <td class="numeric">${scored(r, r.ipcInt)}</td>
           <td class="numeric">${fmt(r.effPowerW, 1)}</td>
-          <td class="numeric"><span class="badge badge-accent">${fmt(r.perfPerMm2, 2)}</span></td>
-          <td class="numeric">${fmt(r.perfPerW, 2)}</td>
+          <td class="numeric"><span class="badge badge-accent">${scored(r, r.perfPerMm2)}</span></td>
+          <td class="numeric">${scored(r, r.perfPerW)}</td>
           <td>
             <button type="button" class="verify-btn" data-verify-cpu="${esc(r.coreId)}">${zh ? "核框选" : "Verify"}</button>
           </td>
           <td style="font-size:12px;color:var(--text-secondary);min-width:220px">
             ${esc(zh ? r.notesZh : r.notesEn)}
-            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${zh ? "面积" : "Area"}: ${esc(r.areaSource)}${matrixText(r, zh)}<br>${zh ? "跑分" : "Score"}: ${esc(r.activeSource)}</div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${zh ? "面积" : "Area"}: ${esc(r.areaSource)}${matrixText(r, zh)}<br>${zh ? "跑分" : "Score"}: ${esc(r.activeSource)}${r.score > 0 ? `<br>${zh ? "编译环境" : "Build"}: ${esc(scoreEnv(r) || (zh ? "不明" : "unknown"))}` : ""}</div>
           </td>
         </tr>
       `;
@@ -2844,7 +2890,7 @@
 
     const nearest = window.INSIGHTS_SILICON.cpuPpa
       .map(computeCoreMetrics)
-      .filter((c) => c.isBestForArch)
+      .filter((c) => c.isBestForArch && c.specInt2017 > 0)
       .reduce((best, core) => {
         const dist = Math.abs(core.specInt2017 / core.areaOnlyL1Mm2 - spec / aL1);
         return !best || dist < best.dist ? { core, dist } : best;

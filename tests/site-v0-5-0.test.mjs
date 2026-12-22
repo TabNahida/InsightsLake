@@ -264,16 +264,19 @@ function assertValidContour(b, ctxLabel) {
 test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen 4c/5c, and polygon contours", () => {
   const env = loadAppEnv();
   const cores = env.INSIGHTS_SILICON.cpuPpa;
-  const shotSlugs = new Set(env.INSIGHTS_SILICON.dieshots.map((d) => d.slug));
+  const shotSlugs = new Set([...env.INSIGHTS_SILICON.dieshots, ...env.INSIGHTS_SILICON.outlines].map((d) => d.slug));
   assert.equal(cores.length, 65);
   let nonRectCoreCount = 0;
   for (const c of cores) {
     assert.ok(c.area_only_l1_mm2 > 0, `invalid Only L1 for ${c.core_id}`);
     assert.ok(c.area_with_l2_mm2 >= c.area_only_l1_mm2, `With L2 < Only L1 for ${c.core_id}`);
     assert.ok(c.area_with_l3_mm2 >= c.area_with_l2_mm2, `With L3 < With L2 for ${c.core_id}`);
-    assert.ok(c.specint2017_1t > 0 && c.specfp2017_1t > 0, `invalid SPEC 2017 scores for ${c.core_id}`);
+    // M6 has only SPECrate2026 results; the other suites must stay empty rather than be extrapolated.
+    const unpublished = /^apple_m6_/.test(c.core_id);
+    for (const k of ["specint2017_1t", "specfp2017_1t", "spec2006_int"]) {
+      assert.ok(unpublished ? c[k] === null : c[k] > 0, `invalid ${k} for ${c.core_id}`);
+    }
     assert.ok(c.spec2026_int > 0 && c.spec2026_fp > 0, `invalid SPEC 2026 scores for ${c.core_id}`);
-    assert.ok(c.spec2006_int > 0, `invalid SPEC 2006 score for ${c.core_id}`);
     assert.ok(c.clock_ghz > 0 && c.core_power_w > 0 && c.node_logic_density > 0 && c.node_sram_density > 0, `invalid clock/power/density for ${c.core_id}`);
     assert.ok(c.arch_group && c.implementer && c.area_source && c.spec_source && c.process_link_query && c.nm_tier, `missing metadata for ${c.core_id}`);
     assert.ok(shotSlugs.has(c.die_shot_slug), `invalid CPU die_shot_slug ${c.die_shot_slug} for ${c.core_id}`);
@@ -325,15 +328,26 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
   // M6 vs A20 Pro separation & clean A20 Pro ref contour (no overlap with E Core #4 / P-AMX above y=0.546)
   const m6s = cores.find((c) => c.core_id === "apple_m6_s");
   const m6p = cores.find((c) => c.core_id === "apple_m6_p");
-  assert.equal(m6s?.is_exact_die, false, "Apple M6 S-Core must be flagged as Reference Sibling Die (differs from A20 Pro)");
-  assert.equal(m6p?.is_exact_die, false, "Apple M6 Mid-P must be flagged as Reference Sibling Die (A20 Pro lacks Mid-P)");
+  const outline = env.INSIGHTS_SILICON.outlines.find((o) => o.slug === "apple_m6_outline");
+  assert.ok(outline.isDrawing && existsSync(new URL(`../docs/${outline.image}`, import.meta.url)), "M6 drawing must exist and be marked as a drawing");
+  for (const m of [m6s, m6p]) {
+    assert.equal(m.die_shot_slug, outline.slug, "M6 must be verified on the M6 drawing, not on another chip");
+    assert.doesNotMatch(JSON.stringify([m.bboxes, m.verify_note_en]), /A20 Pro/);
+    m.bboxes.forEach((b, i) => {
+      const mm2 = polygonArea(b.points) * outline.dieAreaMm2;
+      const want = [m.area_only_l1_mm2, m.area_with_l2_mm2][i];
+      assert.ok(Math.abs(mm2 - want) < 0.02, `${m.core_id} contour ${i} is ${mm2.toFixed(2)} mm2, table says ${want}`);
+    });
+  }
+  for (const c of cores) {
+    assert.equal(c.is_exact_die, ["measured", "external"].includes(c.area_basis), `${c.core_id}: only this chip's own die may be called exact`);
+  }
   // M6 areas come from outlines on SemiAnalysis' photo and must agree with the independent forum measurement
   assert.equal(m6s.area_basis, "external");
   assert.equal(m6p.area_basis, "external");
   assert.ok(Math.abs(m6s.area_only_l1_mm2 - 2.8) < 0.15, "M6 S-core without private L2 is about 2.8 mm2");
   assert.ok(Math.abs(m6p.area_only_l1_mm2 - 1.4) < 0.15, "M6 P-core is about 1.4 mm2");
   assert.match(m6s.area_source, /SemiAnalysis.*https:/);
-  assert.ok(Math.min(...m6s.bboxes[1].points.map((p) => p[1])) >= 0.544, "A20 Pro P-L2 ref must stay below E Core #4 / P-AMX (y >= 0.544)");
 });
 
 test("scores marked as traced match the benchview snapshot, and unmatched rows do not claim benchview", () => {
@@ -342,10 +356,16 @@ test("scores marked as traced match the benchview snapshot, and unmatched rows d
   for (const c of loadAppEnv().INSIGHTS_SILICON.cpuPpa) {
     assert.ok(Array.isArray(c.scores_traced), `missing scores_traced for ${c.core_id}`);
     for (const s of c.scores_traced) {
-      assert.ok(Object.values(snap[s]).some(([total]) => Math.abs(total - c[field[s]]) < 0.0062), `${c.core_id} ${s} is not on benchview`);
+      assert.ok(
+        Object.values(snap[s]).some(([total, mhz]) => Math.abs(total - c[field[s]]) < 0.0062 && Math.abs(mhz / 1000 - c.clock_ghz) < 0.0601),
+        `${c.core_id} ${s} is not on benchview at this clock`,
+      );
     }
+    // A verified score states its compiler; an unverified one must not claim to know it.
+    assert.equal(/^GCC 12 .*benchview entry: /.test(c.spec2017_env), c.scores_traced.includes("int2017"), `${c.core_id} spec2017_env`);
+    assert.equal(/^LLVM 22 .*benchview entry: /.test(c.spec2026_env), c.scores_traced.includes("int2026"), `${c.core_id} spec2026_env`);
     if (!c.scores_traced.includes("int2026") && /benchview/i.test(c.spec2026_source)) {
-      assert.match(c.spec2026_source, /^Not on benchview|386H/, `${c.core_id} claims a benchview score it does not have`);
+      assert.match(c.spec2026_source, /^Not on benchview|386H|proxy/, `${c.core_id} claims a benchview score it does not have`);
     }
   }
 });
@@ -460,6 +480,7 @@ test("published contours match scripts/annotations and lie inside a calibrated d
   const aliases = read("shared/contour_aliases.json");
   for (const [kind, rows, id] of [["cpu", cpuPpa, "core_id"], ["ip", siliconIp, "id"]]) {
     for (const row of rows) {
+      if (row.area_basis === "external") continue; // drawn from annotations/external, checked in the M6 test
       const key = `${kind}:${row[id]}`;
       const ann = read(`${row.die_shot_slug}.json`);
       const source = ann.contours[aliases[key] || key];

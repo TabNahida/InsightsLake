@@ -5,7 +5,6 @@
   "dieAreaMm2": 98.8,
   "dieBox": [0, 0, 1324, 2048],
   "dieSizeMm": [8.0, 12.35],
-  "notes": {"cpu:apple_m6_s": {"en": "Reference only: this is the A20 Pro die, a sibling of M6 on the same N2 process, not M6 itself. The contours show P Core #1, then the core with its private 8MiB L2 block.", "zh": "仅供参考: 图中是同为 N2 工艺的 A20 Pro, 并非 M6 本身。轮廓依次为性能核 #1, 该核加其私有 8MiB L2。"}, "cpu:apple_m6_p": {"en": "Reference only: the A20 Pro die has no M6 middle-tier P-core, so P Core #2 is shown as the nearest N2 equivalent. The contours show that core, then the core with its private 8MiB L2 block.", "zh": "仅供参考: A20 Pro 上没有 M6 的中间档 P 核, 这里用性能核 #2 作为最接近的 N2 对照。轮廓依次为该核, 该核加其私有 8MiB L2。"}},
   "regions": [
     {"label": "GPU Core #1", "labelZh": "GPU 核心 #1", "type": "gpu", "points": [[19, 63], [47, 63], [47, 48], [322, 48], [322, 61], [344, 61], [344, 234], [330, 234], [330, 249], [318, 249], [318, 261], [19, 261]]},
     {"label": "GPU Core #2", "labelZh": "GPU 核心 #2", "type": "gpu", "points": [[344, 61], [369, 61], [369, 48], [641, 48], [641, 61], [666, 61], [666, 233], [653, 233], [653, 248], [639, 248], [639, 261], [344, 261]]},
@@ -42,14 +41,5 @@
     {"label": "ASDCI + PCIe I/O", "labelZh": "ASDCI 与 PCIe 高速接口", "type": "io", "points": [[920, 1877], [1029, 1877], [1029, 1870], [1320, 1870], [1320, 1956], [1302, 1956], [1302, 2033], [855, 2033], [855, 2020], [882, 2020], [882, 1950], [920, 1950]]},
     {"label": "SoC Fabric + Unlabelled Logic", "labelZh": "片上总线与未标注逻辑", "type": "other", "points": [[384, 686], [683, 686], [683, 665], [712, 665], [712, 565], [719, 565], [719, 541], [809, 541], [809, 614], [813, 614], [813, 713], [843, 713], [843, 757], [813, 757], [813, 854], [809, 854], [809, 941], [875, 941], [875, 989], [1186, 989], [1186, 1053], [1233, 1053], [1233, 1090], [1285, 1090], [1285, 1257], [1003, 1257], [1003, 1119], [773, 1119], [773, 1051], [758, 1051], [758, 1026], [680, 1026], [680, 1021], [623, 1021], [623, 979], [555, 979], [555, 805], [384, 805]]}
   ],
-  "contours": {
-    "cpu:apple_m6_s": [
-      {"label": "P Core #1 (A20 Pro reference)", "labelZh": "性能核 #1 (A20 Pro 参考)", "color": "#14b8a6", "points": [[334, 1294], [579, 1294], [579, 1577], [334, 1577]]},
-      {"label": "P Core #1 + private L2 #1", "labelZh": "性能核 #1 + 私有 L2 #1", "color": "#38bdf8", "points": [[155, 1119], [480, 1119], [480, 1294], [579, 1294], [579, 1577], [334, 1577], [334, 1294], [155, 1294]]}
-    ],
-    "cpu:apple_m6_p": [
-      {"label": "P Core #2 (A20 Pro reference)", "labelZh": "性能核 #2 (A20 Pro 参考)", "color": "#14b8a6", "points": [[579, 1294], [825, 1294], [825, 1577], [579, 1577]]},
-      {"label": "P Core #2 + private L2 #2", "labelZh": "性能核 #2 + 私有 L2 #2", "color": "#38bdf8", "points": [[680, 1119], [1003, 1119], [1003, 1294], [825, 1294], [825, 1577], [579, 1577], [579, 1294], [680, 1294]]}
-    ]
-  }
+  "contours": {}
 }

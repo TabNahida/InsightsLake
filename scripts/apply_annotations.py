@@ -17,6 +17,7 @@ from pathlib import Path
 
 import annotate as A
 import area_tables as T
+import outline_maps as O
 import score_sources as S
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +39,7 @@ def rewrite_csv(name, rows, key):
         reader = csv.DictReader(f)
         fields, order = list(reader.fieldnames), [r[key] for r in reader]
     if name.startswith("cpu_ppa"):
-        fields += [c for c in ("area_basis", "l1_split_by_eye", "scores_traced", "matrix_block_mm2", "matrix_block_cores") if c not in fields]
+        fields += [c for c in ("area_basis", "l1_split_by_eye", "scores_traced", "spec2017_env", "spec2026_env", "matrix_block_mm2", "matrix_block_cores") if c not in fields]
     by = {r[key]: r for r in rows}
     assert sorted(by) == sorted(order), name
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -78,6 +79,8 @@ def main():
     areas = {"cpu": {}, "ip": {}}
     for kind, rows, idf in (("cpu", data["cpuPpa"], "core_id"), ("ip", data["siliconIp"], "id")):
         for row in rows:
+            if T.CPU.get(row.get("core_id"), {}).get("basis") == T.EXTERNAL:
+                continue
             key = f"{kind}:{row[idf]}"
             slug, d, boxes = by_id[alias.get(key, key)]
             assert slug == row["die_shot_slug"], (key, slug, row["die_shot_slug"])
@@ -89,6 +92,7 @@ def main():
                 row["verify_note_en"], row["verify_note_zh"] = note["en"], note["zh"]
 
     shots = {s["slug"]: s for s in data["dieshots"]}
+    O.publish(data, T.m6_areas()[0])
     T.publish_cpu(data["cpuPpa"], areas["cpu"], shots)
     S.publish(data["cpuPpa"])
     T.publish_ip(data["siliconIp"], areas["ip"], shots)
@@ -101,7 +105,7 @@ def main():
 
     row = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
     parts = [f'"version": {row(data["version"])}']
-    for k in ("dieshots", "cpuPpa", "siliconIp"):
+    for k in ("dieshots", "outlines", "cpuPpa", "siliconIp"):
         parts.append(f'"{k}": [\n' + ",\n".join(row(v) for v in data[k]) + "\n]")
     JS.write_text("window.INSIGHTS_SILICON = {\n" + ",\n".join(parts) + "\n};\n", encoding="utf-8")
     DIE_JSON.write_text("[\n" + ",\n".join(row(v) for v in data["dieshots"]) + "\n]\n", encoding="utf-8")

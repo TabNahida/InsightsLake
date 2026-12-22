@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3042" height="2662" viewBox="0 0 3042 2662" font-family="Arial, sans-serif">
+<title>Apple M6 block outlines, drawn to scale</title>
+<rect width="3042" height="2662" fill="#15171b"/>
+<rect x="4" y="4" width="3034" height="2654" fill="none" stroke="#5b6472" stroke-width="8"/>
+<polygon points="345,1558 703,1558 703,2003 345,2003" fill="#7f2f2a" stroke="#aab4c2" stroke-width="4"/>
+<text x="524" y="1780.5" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">S-Core 1</text>
+<polygon points="345,1457 703,1457 703,1558 345,1558" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="524" y="1507.5" fill="#eef2f6" font-size="42" text-anchor="middle" dominant-baseline="central">1.5MB L2</text>
+<polygon points="44,811 333,811 333,1099 44,1099" fill="#6d5a1f" stroke="#aab4c2" stroke-width="4"/>
+<text x="188.5" y="955" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">P-Core 1</text>
+<polygon points="44,1099 503,1099 503,1429 44,1429" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="273.5" y="1264" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">Shared L2 10MB</text>
+<polygon points="921,1172 1503,1172 1503,1429 921,1429" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="1212" y="1300.5" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">Shared L2 10MB</text>
+<polygon points="503,1099 921,1099 921,1429 503,1429" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="712" y="1264" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">L2 tags</text>
+<polygon points="622,771 929,771 929,837 955,837 955,969 1036,969 1036,1099 622,1099" fill="#6a3f1d" stroke="#aab4c2" stroke-width="4"/>
+<text x="829" y="935" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">S/P AMX</text>
+<polygon points="703,1558 1062,1558 1062,2003 703,2003" fill="#7f2f2a" stroke="#aab4c2" stroke-width="4"/>
+<text x="882.5" y="1780.5" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">S-Core 2</text>
+<polygon points="703,1457 1062,1457 1062,1558 703,1558" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="882.5" y="1507.5" fill="#eef2f6" font-size="42" text-anchor="middle" dominant-baseline="central">1.5MB L2</text>
+<polygon points="333,780 622,780 622,1070 333,1070" fill="#6d5a1f" stroke="#aab4c2" stroke-width="4"/>
+<text x="477.5" y="925" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">P-Core 2</text>
+<polygon points="53,1429 343,1429 343,1719 53,1719" fill="#6d5a1f" stroke="#aab4c2" stroke-width="4"/>
+<text x="198" y="1574" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">P-Core 3</text>
+<polygon points="1063,1429 1353,1429 1353,1717 1063,1717" fill="#6d5a1f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1208" y="1573" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">P-Core 4</text>
+<polygon points="1065,1718 1525,1718 1525,1973 1065,1973" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="1295" y="1845.5" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E L2 8MB</text>
+<polygon points="1525,1690 1664,1690 1664,1973 1525,1973" fill="#3a4a63" stroke="#aab4c2" stroke-width="4"/>
+<text x="1594.5" y="1831.5" fill="#eef2f6" font-size="26" text-anchor="middle" dominant-baseline="central">E L2 tags</text>
+<polygon points="1355,1506 1514,1506 1514,1717 1355,1717" fill="#6a3f1d" stroke="#aab4c2" stroke-width="4"/>
+<text x="1434.5" y="1611.5" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E AMX</text>
+<polygon points="1664,1576 1908,1576 1908,1774 1664,1774" fill="#24583a" stroke="#aab4c2" stroke-width="4"/>
+<text x="1786" y="1675" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E-Core 1</text>
+<polygon points="1664,1774 1908,1774 1908,1972 1664,1972" fill="#24583a" stroke="#aab4c2" stroke-width="4"/>
+<text x="1786" y="1873" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E-Core 2</text>
+<polygon points="1112,1974 1356,1974 1356,2170 1112,2170" fill="#24583a" stroke="#aab4c2" stroke-width="4"/>
+<text x="1234" y="2072" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E-Core 3</text>
+<polygon points="1356,1986 1600,1986 1600,2184 1356,2184" fill="#24583a" stroke="#aab4c2" stroke-width="4"/>
+<text x="1478" y="2085" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E-Core 4</text>
+<polygon points="1600,1986 1844,1986 1844,2184 1600,2184" fill="#24583a" stroke="#aab4c2" stroke-width="4"/>
+<text x="1722" y="2085" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E-Core 5</text>
+<polygon points="1844,1974 2090,1974 2090,2170 1844,2170" fill="#24583a" stroke="#aab4c2" stroke-width="4"/>
+<text x="1967" y="2072" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">E-Core 6</text>
+<polygon points="967,762 1407,762 1407,948 967,948" fill="#33383f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1187" y="855" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">SLC 4MB</text>
+<polygon points="1049,949 1489,949 1489,1136 1049,1136" fill="#33383f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1269" y="1042.5" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">SLC 4MB</text>
+<polygon points="1602,756 2042,756 2042,944 1602,944" fill="#33383f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1822" y="850" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">SLC 4MB</text>
+<polygon points="1602,944 2042,944 2042,1134 1602,1134" fill="#33383f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1822" y="1039" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">SLC 4MB</text>
+<polygon points="130,116 604,116 604,432 130,432" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="367" y="274" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 1</text>
+<polygon points="604,116 1080,116 1080,432 604,432" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="842" y="274" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 2</text>
+<polygon points="1080,116 1558,116 1558,432 1080,432" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1319" y="274" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 3</text>
+<polygon points="1558,116 2034,116 2034,432 1558,432" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1796" y="274" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 4</text>
+<polygon points="2040,120 2510,120 2510,434 2040,434" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="2275" y="277" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 5</text>
+<polygon points="2510,120 2984,120 2984,434 2510,434" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="2747" y="277" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 6</text>
+<polygon points="40,440 516,440 516,752 40,752" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="278" y="596" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 7</text>
+<polygon points="516,440 990,440 990,752 516,752" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="753" y="596" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 8</text>
+<polygon points="2054,436 2526,436 2526,752 2054,752" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="2290" y="594" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 9</text>
+<polygon points="2526,436 3000,436 3000,752 2526,752" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="2763" y="594" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 10</text>
+<polygon points="2054,752 2526,752 2526,1064 2054,1064" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="2290" y="908" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 11</text>
+<polygon points="2526,752 3000,752 3000,1064 2526,1064" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="2763" y="908" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU 12</text>
+<polygon points="990,434 2054,434 2054,752 990,752" fill="#26324f" stroke="#aab4c2" stroke-width="4"/>
+<text x="1522" y="593" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">GPU shared logic</text>
+<polygon points="10,1730 340,1730 340,2184 10,2184" fill="#553061" stroke="#aab4c2" stroke-width="4"/>
+<text x="175" y="1957" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">ANE 1</text>
+<polygon points="30,2196 360,2196 360,2650 30,2650" fill="#553061" stroke="#aab4c2" stroke-width="4"/>
+<text x="195" y="2423" fill="#eef2f6" font-size="52" text-anchor="middle" dominant-baseline="central">ANE 2</text>
+<text x="2300" y="1500" fill="#8b9bb0" font-size="46" text-anchor="middle">Blank areas were not traced</text>
+</svg>

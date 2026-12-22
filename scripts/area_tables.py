@@ -165,10 +165,10 @@ SPLIT_BY_EYE = {
 # Row notes that quote an area. {l1} {l2} {l3} are the published areas, {eff} is SPECint2017 / Only L1,
 # {iso} is Only L1 scaled to N3E, {dl3} the L3 share, and "x.key" reads the same value from row x.
 CPU_NOTES = {
-    "apple_m6_s": ("Fastest core in the dataset on SPECrate2026: 9.81 INT (2.05/GHz) and 13.38 FP. {l1} mm2 Only-L1 on N2, slightly smaller than the M5 core. Its SPEC CPU 2017 scores are estimates.",
-                   "全库 SPECrate2026 最快的核心：INT 9.81（2.05/GHz）、FP 13.38。N2 工艺下纯核 {l1} mm2，略小于 M5 大核。SPEC CPU 2017 成绩为估算值。"),
-    "apple_m6_p": ("Middle-tier N2 core: SPECrate2026 INT 6.91 is 15.6% above the M5 Pro P-core (5.98), inside {l1} mm2 Only-L1. Its SPEC CPU 2017 scores are estimates.",
-                   "2nm 中间档 P 核：SPECrate2026 INT 6.91，比 M5 Pro 的 P 核（5.98）高 15.6%，纯核 {l1} mm2。SPEC CPU 2017 成绩为估算值。"),
+    "apple_m6_s": ("Fastest core in the dataset on SPECrate2026: 9.81 INT (2.05/GHz) and 13.38 FP. {l1} mm2 Only-L1 on N2, slightly smaller than the M5 core. It has no published SPEC CPU 2017 result.",
+                   "全库 SPECrate2026 最快的核心：INT 9.81（2.05/GHz）、FP 13.38。N2 工艺下纯核 {l1} mm2，略小于 M5 大核。目前没有公开的 SPEC CPU 2017 成绩。"),
+    "apple_m6_p": ("Middle-tier N2 core: SPECrate2026 INT 6.91 is 15.6% above the M5 Pro P-core (5.98), inside {l1} mm2 Only-L1. It has no published SPEC CPU 2017 result.",
+                   "2nm 中间档 P 核：SPECrate2026 INT 6.91，比 M5 Pro 的 P 核（5.98）高 15.6%，纯核 {l1} mm2。目前没有公开的 SPEC CPU 2017 成绩。"),
     "apple_m5_e": ("Huge E-core jump: 6.99 SPECint at 3.05 GHz (~6.08 SPECint/W and {eff} SPECint/mm2 Only-L1).",
                    "苹果小核大跃升：3.05 GHz 跑出 6.99 分，纯核面积效率达 {eff} SPECint/mm2、能效超 6.0/W。"),
     "apple_m4_p": ("10-wide decode on TSMC N3E; {l1} mm2 Only-L1 and {eff} SPECint/mm2. The cluster's SME / AMX unit is a separate block and is not counted.",
@@ -284,6 +284,7 @@ def publish_cpu(rows, contour_areas, shots):
                 src += "; AMD's Bergamo Zen 4c disclosure (2.48 mm2 With-L2) as cross-check, Phoenix 2 as the measured die"
             row["area_source"] = src
         row["area_basis"] = basis
+        row["is_exact_die"] = basis in (MEASURED, EXTERNAL)  # a sibling die is a reference, not this chip
         row["l1_split_by_eye"] = cid in SPLIT_BY_EYE
         l1, l2, l3 = row["area_only_l1_mm2"], row["area_with_l2_mm2"], row["area_with_l3_mm2"]
         iso = l1 * (0.82 * row["node_logic_density"] / 215.6 + 0.18 * row["node_sram_density"] / 31.8)
@@ -301,9 +302,6 @@ def publish_cpu(rows, contour_areas, shots):
         if spec.get("basis") == ESTIMATE and cid != "huawei_tsv120":
             en.append("The table figures for this core are estimates, not taken from these contours.")
             zh.append("该核心的表中面积为估算值，并非取自这些轮廓。")
-        if spec.get("basis") == EXTERNAL:
-            en.append("The table figures were traced on SemiAnalysis' photo of the real M6, which is linked in the area source but not hosted here, so these contours do not match them.")
-            zh.append("表中面积实测自 SemiAnalysis 拍摄的 M6 真实裸片照片，出处见面积来源，本站未转载该图，因此与这里的轮廓不对应。")
         if "l2" in spec:
             en.append(f"The table scales the L2 share by {spec['l2']:.2f} to match this chip's L2 per core.")
             zh.append(f"表中 L2 份额按 {spec['l2']:.2f} 倍折算，以匹配该芯片的每核 L2 容量。")

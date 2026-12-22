@@ -775,11 +775,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "2. Why Apple's Cluster L2 Creates L-Shaped & T-Shaped Floorplan Contours",
         headingZh: "2. 为何苹果的共享 L2 簇在芯片上呈现典型的 L 形与 T 形轮廓？",
         paragraphsEn: [
-          "Open our Polygon Verifier in CPU PPA on Apple M5 (A19 Pro) or M6 (A20 Pro). Unlike x86 desktop cores that bolt a dedicated private L2 box behind every core, Apple pairs two (on iPhone) or four (on Mac) P-cores tightly around a giant shared 16 MB P-Cluster L2 cache with zero L3 layer between L2 and the System-Level Cache (SLC).",
+          "Open our Polygon Verifier in CPU PPA on Apple M5 (shown on the A19 Pro) or M4. Unlike x86 desktop cores that bolt a dedicated private L2 box behind every core, Apple pairs two (on iPhone) or four (on Mac) P-cores tightly around a giant shared 16 MB P-Cluster L2 cache with zero L3 layer between L2 and the System-Level Cache (SLC).",
           "On A19 Pro (98.7 mm2), that 16 MB P-Cluster L2 overhangs both sides of the two 4.26 GHz P-cores in a classic T-shape, while on M4 (169.4 mm2) the 16 MB L2 runs as a horizontal band between the upper and lower P-core pairs. Tracing these real L/T contours with our Shoelace polygon ruler avoids double-counting adjacent E-cores or media blocks."
         ],
         paragraphsZh: [
-          "在 CPU PPA 实验室点开 Apple M5（A19 Pro 底图）或 M6（A20 Pro 底图）的多边形核验弹窗，一眼就能看出苹果与 x86 截然不同的缓存拓扑：苹果砍掉了传统 L3，转而把 2 颗（手机端）或 4 颗（Mac 端）大核紧紧贴在一整块巨型 16 MB 共享 L2 周围。",
+          "在 CPU PPA 实验室点开 Apple M5（A19 Pro 底图）或 M4 的多边形核验弹窗，一眼就能看出苹果与 x86 截然不同的缓存拓扑：苹果砍掉了传统 L3，转而把 2 颗（手机端）或 4 颗（Mac 端）大核紧紧贴在一整块巨型 16 MB 共享 L2 周围。",
           "在 98.7 mm2 的 A19 Pro 上，16 MB 共享 L2 向两颗 4.26 GHz 大核左右上方伸出，形成标志性的 T 形/L 形包络；而在 169.4 mm2 的 M4 上，L2 则是一条横带，夹在上下两对大核之间。只有采用多边形鞋带公式面积测绘，才能准确界定单核含 L2 的真实物理占比。"
         ],
         figure: {
