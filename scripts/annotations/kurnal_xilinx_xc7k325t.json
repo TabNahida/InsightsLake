@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_xilinx_xc7k325t",
+  "image": "kurnal_xilinx_xc7k325t.webp",
+  "imageSize": [1205, 2048],
+  "dieAreaMm2": 164.6,
+  "dieBox": [0, 0, 1205, 2048],
+  "dieSizeMm": [9.83, 16.74],
+  "regions": [
+    {"label": "Programmable Logic Fabric", "labelZh": "可编程逻辑阵列", "type": "other", "points": [[150, 10], [980, 10], [980, 1170], [1036, 1170], [1036, 2036], [150, 2036]]},
+    {"label": "Block RAM Column 0", "labelZh": "块 RAM 列 0", "type": "cache", "points": [[176, 10], [202, 10], [202, 2036], [176, 2036]]},
+    {"label": "Block RAM Column 1", "labelZh": "块 RAM 列 1", "type": "cache", "points": [[301, 10], [327, 10], [327, 2036], [301, 2036]]},
+    {"label": "Block RAM Column 2", "labelZh": "块 RAM 列 2", "type": "cache", "points": [[426, 10], [453, 10], [453, 2036], [426, 2036]]},
+    {"label": "Block RAM Column 3", "labelZh": "块 RAM 列 3", "type": "cache", "points": [[682, 10], [710, 10], [710, 2036], [682, 2036]]},
+    {"label": "Block RAM Column 4", "labelZh": "块 RAM 列 4", "type": "cache", "points": [[808, 10], [833, 10], [833, 2036], [808, 2036]]},
+    {"label": "Block RAM Column 5 (upper part)", "labelZh": "块 RAM 列 5（上段）", "type": "cache", "points": [[878, 10], [904, 10], [904, 1028], [878, 1028]]},
+    {"label": "Block RAM Column 5 (lower part)", "labelZh": "块 RAM 列 5（下段）", "type": "cache", "points": [[878, 1170], [904, 1170], [904, 2036], [878, 2036]]},
+    {"label": "Block RAM Column 6", "labelZh": "块 RAM 列 6", "type": "cache", "points": [[984, 1172], [1010, 1172], [1010, 2036], [984, 2036]]},
+    {"label": "PCI Express Hard Block", "labelZh": "PCI Express 硬核", "type": "io", "points": [[862, 1030], [906, 1030], [906, 1168], [862, 1168]]},
+    {"label": "Clock Column (center, likely global clock buffers)", "labelZh": "时钟列（中央，推测为全局时钟缓冲）", "type": "other", "points": [[583, 10], [599, 10], [599, 2036], [583, 2036]]},
+    {"label": "Configuration and XADC Column (likely)", "labelZh": "配置与 XADC 列（推测）", "type": "other", "points": [[328, 878], [367, 878], [367, 1459], [328, 1459]]},
+    {"label": "HR I/O Banks (left edge, 7 banks)", "labelZh": "HR I/O 组（左缘，7 组）", "type": "io", "points": [[14, 10], [115, 10], [115, 2036], [14, 2036]]},
+    {"label": "Clock Management and I/O Clocking Column (left)", "labelZh": "时钟管理与 I/O 时钟列（左）", "type": "io", "points": [[117, 10], [148, 10], [148, 2036], [117, 2036]]},
+    {"label": "GTX Transceiver Quad 0 (4 channels)", "labelZh": "GTX 收发器四通道组 0（4 通道）", "type": "io", "points": [[985, 10], [1190, 10], [1190, 298], [985, 298]]},
+    {"label": "GTX Transceiver Quad 1 (4 channels)", "labelZh": "GTX 收发器四通道组 1（4 通道）", "type": "io", "points": [[985, 301], [1190, 301], [1190, 588], [985, 588]]},
+    {"label": "GTX Transceiver Quad 2 (4 channels)", "labelZh": "GTX 收发器四通道组 2（4 通道）", "type": "io", "points": [[985, 591], [1190, 591], [1190, 878], [985, 878]]},
+    {"label": "GTX Transceiver Quad 3 (4 channels)", "labelZh": "GTX 收发器四通道组 3（4 通道）", "type": "io", "points": [[985, 881], [1190, 881], [1190, 1168], [985, 1168]]},
+    {"label": "HP I/O Banks (right edge, 3 banks)", "labelZh": "HP I/O 组（右缘，3 组）", "type": "io", "points": [[1075, 1172], [1190, 1172], [1190, 2036], [1075, 2036]]},
+    {"label": "Clock Management and I/O Clocking Column (right)", "labelZh": "时钟管理与 I/O 时钟列（右）", "type": "io", "points": [[1039, 1172], [1070, 1172], [1070, 2036], [1039, 2036]]}
+  ],
+  "contours": {}
+}

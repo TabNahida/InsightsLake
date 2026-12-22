@@ -6,7 +6,23 @@
   "dieBox": [0, 0, 2048, 2042],
   "dieSizeMm": [23.03, 22.97],
   "regions": [
-
+    {"label": "GPC 0 (upper left, 4 SMs)", "labelZh": "GPC 0（左上，4 个 SM）", "type": "gpu", "points": [[110, 110], [1018, 110], [1018, 663], [110, 663]]},
+    {"label": "GPC 1 (upper right, 4 SMs)", "labelZh": "GPC 1（右上，4 个 SM）", "type": "gpu", "points": [[1018, 110], [1927, 110], [1927, 663], [1018, 663]]},
+    {"label": "GPC 2 (lower left, 4 SMs)", "labelZh": "GPC 2（左下，4 个 SM）", "type": "gpu", "points": [[118, 1377], [1018, 1377], [1018, 1932], [118, 1932]]},
+    {"label": "GPC 3 (lower right, 4 SMs)", "labelZh": "GPC 3（右下，4 个 SM）", "type": "gpu", "points": [[1018, 1377], [1927, 1377], [1927, 1932], [1018, 1932]]},
+    {"label": "1x SM (32 CUDA Cores)", "labelZh": "单个 SM（32 个 CUDA 核心）", "type": "gpu", "points": [[110, 110], [430, 110], [430, 387], [110, 387]]},
+    {"label": "GPC 0 Center Logic (raster and geometry, likely)", "labelZh": "GPC 0 中央逻辑（光栅与几何，推测）", "type": "gpu", "points": [[430, 110], [698, 110], [698, 663], [430, 663]]},
+    {"label": "L2 Cache & ROP Partitions (left, likely)", "labelZh": "L2 缓存与 ROP 分区（左，推测）", "type": "cache", "points": [[110, 663], [828, 663], [828, 1020], [110, 1020]]},
+    {"label": "L2 Cache & ROP Partitions (right, likely)", "labelZh": "L2 缓存与 ROP 分区（右，推测）", "type": "cache", "points": [[1212, 663], [1927, 663], [1927, 1377], [1212, 1377]]},
+    {"label": "Crossbar & Central Hub (likely)", "labelZh": "交叉开关与中央枢纽（推测）", "type": "other", "points": [[828, 810], [1212, 810], [1212, 1225], [828, 1225]]},
+    {"label": "Host, Display & Video Logic (likely)", "labelZh": "主机、显示与视频逻辑（推测）", "type": "other", "points": [[205, 1020], [828, 1020], [828, 1377], [205, 1377]]},
+    {"label": "GDDR5 PHY (top)", "labelZh": "GDDR5 PHY（顶部）", "type": "mem", "points": [[100, 8], [1905, 8], [1905, 80], [100, 80]]},
+    {"label": "GDDR5 PHY (right)", "labelZh": "GDDR5 PHY（右侧）", "type": "mem", "points": [[1968, 110], [2038, 110], [2038, 1930], [1968, 1930]]},
+    {"label": "GDDR5 PHY (bottom)", "labelZh": "GDDR5 PHY（底部）", "type": "mem", "points": [[605, 1962], [1905, 1962], [1905, 2036], [605, 2036]]},
+    {"label": "GDDR5 PHY (left)", "labelZh": "GDDR5 PHY（左侧）", "type": "mem", "points": [[10, 110], [80, 110], [80, 600], [10, 600]]},
+    {"label": "PCIe 2.0 x16 PHY", "labelZh": "PCIe 2.0 x16 PHY", "type": "io", "points": [[10, 605], [82, 605], [82, 1222], [10, 1222]]},
+    {"label": "Display Output and Misc I/O (left)", "labelZh": "显示输出与杂项 I/O（左）", "type": "io", "points": [[10, 1225], [60, 1225], [60, 1905], [10, 1905]]},
+    {"label": "I/O Pads (bottom left, function unconfirmed)", "labelZh": "I/O 焊盘（左下，功能未确认）", "type": "io", "points": [[100, 1958], [592, 1958], [592, 2036], [100, 2036]]}
   ],
   "contours": {}
 }

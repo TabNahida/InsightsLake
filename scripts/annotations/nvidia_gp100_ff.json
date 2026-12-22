@@ -6,7 +6,24 @@
   "dieBox": [0, 0, 2048, 1678],
   "dieSizeMm": [27.29, 22.35],
   "regions": [
-
+    {"label": "GPC 0 (top left, 10 SMs)", "labelZh": "GPC 0（左上，10 个 SM）", "type": "gpu", "points": [[240, 130], [948, 130], [948, 355], [918, 355], [918, 588], [240, 588]]},
+    {"label": "GPC 1 (top right, 10 SMs)", "labelZh": "GPC 1（右上，10 个 SM）", "type": "gpu", "points": [[1300, 130], [2022, 130], [2022, 588], [1330, 588], [1330, 355], [1300, 355]]},
+    {"label": "GPC 2 (middle left, 10 SMs)", "labelZh": "GPC 2（左中，10 个 SM）", "type": "gpu", "points": [[240, 632], [918, 632], [918, 865], [948, 865], [948, 1090], [240, 1090]]},
+    {"label": "GPC 3 (middle right, 10 SMs)", "labelZh": "GPC 3（右中，10 个 SM）", "type": "gpu", "points": [[1330, 632], [2022, 632], [2022, 1090], [1300, 1090], [1300, 865], [1330, 865]]},
+    {"label": "GPC 4 (bottom left, 10 SMs)", "labelZh": "GPC 4（左下，10 个 SM）", "type": "gpu", "points": [[240, 1090], [918, 1090], [918, 1325], [948, 1325], [948, 1550], [240, 1550]]},
+    {"label": "GPC 5 (bottom right, 10 SMs)", "labelZh": "GPC 5（右下，10 个 SM）", "type": "gpu", "points": [[1330, 1090], [2022, 1090], [2022, 1550], [1300, 1550], [1300, 1325], [1330, 1325]]},
+    {"label": "L2 Cache & Memory Partitions (upper)", "labelZh": "L2 缓存与存储分区（上）", "type": "cache", "points": [[948, 212], [1300, 212], [1300, 540], [1290, 540], [1290, 745], [958, 745], [958, 540], [948, 540]]},
+    {"label": "L2 Cache & Memory Partitions (lower)", "labelZh": "L2 缓存与存储分区（下）", "type": "cache", "points": [[958, 933], [1290, 933], [1290, 1140], [1300, 1140], [1300, 1468], [948, 1468], [948, 1140], [958, 1140]]},
+    {"label": "Central Crossbar", "labelZh": "中央交叉开关", "type": "other", "points": [[958, 745], [1290, 745], [1290, 933], [958, 933]]},
+    {"label": "HBM2 Controller Logic (top)", "labelZh": "HBM2 控制器逻辑（上）", "type": "mem", "points": [[975, 15], [1275, 15], [1275, 212], [975, 212]]},
+    {"label": "HBM2 Controller Logic (bottom)", "labelZh": "HBM2 控制器逻辑（下）", "type": "mem", "points": [[975, 1468], [1275, 1468], [1275, 1664], [975, 1664]]},
+    {"label": "HBM2 PHY 0 (top left)", "labelZh": "HBM2 PHY 0（左上）", "type": "mem", "points": [[270, 5], [745, 5], [745, 66], [270, 66]]},
+    {"label": "HBM2 PHY 1 (top right)", "labelZh": "HBM2 PHY 1（右上）", "type": "mem", "points": [[1355, 5], [1830, 5], [1830, 66], [1355, 66]]},
+    {"label": "HBM2 PHY 2 (bottom left)", "labelZh": "HBM2 PHY 2（左下）", "type": "mem", "points": [[250, 1612], [722, 1612], [722, 1674], [250, 1674]]},
+    {"label": "HBM2 PHY 3 (bottom right)", "labelZh": "HBM2 PHY 3（右下）", "type": "mem", "points": [[1333, 1612], [1806, 1612], [1806, 1674], [1333, 1674]]},
+    {"label": "NVLink 1.0 SerDes (4 links)", "labelZh": "NVLink 1.0 SerDes（4 条链路）", "type": "io", "points": [[10, 60], [167, 60], [167, 803], [10, 803]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[12, 858], [70, 858], [70, 1322], [12, 1322]]},
+    {"label": "Host, Media & System Logic", "labelZh": "主机、媒体与系统逻辑", "type": "other", "points": [[168, 130], [238, 130], [238, 1550], [222, 1550], [222, 1632], [22, 1632], [22, 1460], [80, 1460], [80, 805], [168, 805]]}
   ],
   "contours": {}
 }

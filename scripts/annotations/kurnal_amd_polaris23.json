@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_amd_polaris23",
+  "image": "kurnal_amd_polaris23.webp",
+  "imageSize": [2048, 1465],
+  "dieAreaMm2": 104.3,
+  "dieBox": [0, 0, 2048, 1465],
+  "dieSizeMm": [12.06, 8.65],
+  "regions": [
+    {"label": "5 GCN Compute Units (left half)", "labelZh": "5 个 GCN 计算单元（左半）", "type": "gpu", "points": [[8, 396], [823, 396], [823, 976], [8, 976]]},
+    {"label": "5 GCN Compute Units (right half)", "labelZh": "5 个 GCN 计算单元（右半）", "type": "gpu", "points": [[823, 396], [1634, 396], [1634, 976], [823, 976]]},
+    {"label": "One GCN Compute Unit (representative)", "labelZh": "单个 GCN 计算单元（代表）", "type": "gpu", "points": [[8, 396], [823, 396], [823, 514], [8, 514]]},
+    {"label": "GPU Logic Strip (top, likely front end and render backends)", "labelZh": "GPU 逻辑带（顶部，推测为前端与渲染后端）", "type": "gpu", "points": [[165, 203], [799, 203], [799, 12], [963, 12], [963, 203], [1480, 203], [1480, 392], [8, 392], [8, 267], [47, 267], [47, 236], [165, 236]]},
+    {"label": "Logic Column (right of the compute units, likely L2 and memory control)", "labelZh": "逻辑列（计算单元右侧，推测为 L2 与内存控制）", "type": "cache", "points": [[1636, 326], [1787, 326], [1787, 976], [1636, 976]]},
+    {"label": "Memory Channel Logic (right)", "labelZh": "内存通道逻辑（右侧）", "type": "mem", "points": [[1790, 430], [1884, 430], [1884, 796], [1790, 796]]},
+    {"label": "GDDR5 PHY (top left)", "labelZh": "GDDR5 PHY（顶部左）", "type": "mem", "points": [[178, 8], [797, 8], [797, 189], [178, 189]]},
+    {"label": "GDDR5 PHY (top right)", "labelZh": "GDDR5 PHY（顶部右）", "type": "mem", "points": [[965, 8], [1583, 8], [1583, 189], [965, 189]]},
+    {"label": "GDDR5 PHY (right)", "labelZh": "GDDR5 PHY（右侧）", "type": "mem", "points": [[1810, 40], [2038, 40], [2038, 1188], [1810, 1188], [1810, 799], [1887, 799], [1887, 428], [1810, 428]]},
+    {"label": "PCIe x8 PHY", "labelZh": "PCIe x8 PHY", "type": "io", "points": [[20, 1238], [468, 1238], [468, 1455], [20, 1455]]},
+    {"label": "PCIe Controller Logic (likely)", "labelZh": "PCIe 控制器逻辑（推测）", "type": "io", "points": [[80, 1128], [466, 1128], [466, 1228], [80, 1228]]},
+    {"label": "Display PHYs (bottom right, 5 units)", "labelZh": "显示 PHY（右下，5 单元）", "type": "io", "points": [[1316, 1315], [2028, 1315], [2028, 1455], [1316, 1455]]},
+    {"label": "Analog Macros (bottom center, function unconfirmed)", "labelZh": "模拟宏单元（底部中央，功能未确认）", "type": "io", "points": [[1040, 1379], [1109, 1379], [1109, 1357], [1297, 1357], [1297, 1455], [1040, 1455]]},
+    {"label": "I/O Strip (bottom)", "labelZh": "I/O 条带（底部）", "type": "io", "points": [[566, 1405], [962, 1405], [962, 1454], [566, 1454]]},
+    {"label": "Analog Macros (right of PCIe, function unconfirmed)", "labelZh": "模拟宏单元（PCIe 右侧，功能未确认）", "type": "other", "points": [[472, 1256], [570, 1256], [570, 1388], [472, 1388]]},
+    {"label": "Repeated Array Macro (bottom, function unconfirmed)", "labelZh": "重复阵列宏单元（底部，功能未确认）", "type": "other", "points": [[592, 1304], [770, 1304], [770, 1404], [592, 1404]]},
+    {"label": "PLL / Analog Block (top right)", "labelZh": "PLL / 模拟模块（右上）", "type": "other", "points": [[1692, 14], [1797, 14], [1797, 150], [1692, 150]]},
+    {"label": "I/O Strip (left, top)", "labelZh": "I/O 条带（左侧上）", "type": "io", "points": [[9, 57], [43, 57], [43, 263], [9, 263]]},
+    {"label": "Analog Macros (left)", "labelZh": "模拟宏单元（左侧）", "type": "other", "points": [[9, 1030], [57, 1030], [57, 1107], [80, 1107], [80, 1183], [9, 1183]]},
+    {"label": "Display, Media and System Logic (bottom band)", "labelZh": "显示、多媒体与系统逻辑（底部带）", "type": "other", "points": [[506, 978], [1797, 978], [1797, 1187], [2030, 1187], [2030, 1266], [1900, 1266], [1900, 1304], [1300, 1304], [1300, 1350], [1040, 1350], [1040, 1400], [870, 1400], [870, 1200], [506, 1200]]},
+    {"label": "Logic Area (upper right, function unconfirmed)", "labelZh": "逻辑区（右上，功能未确认）", "type": "other", "points": [[1587, 12], [1688, 12], [1688, 154], [1793, 154], [1793, 322], [1632, 322], [1632, 392], [1483, 392], [1483, 203], [1587, 203]]},
+    {"label": "System Logic (left)", "labelZh": "系统逻辑（左侧）", "type": "other", "points": [[118, 980], [502, 980], [502, 1126], [118, 1126]]}
+  ],
+  "contours": {}
+}

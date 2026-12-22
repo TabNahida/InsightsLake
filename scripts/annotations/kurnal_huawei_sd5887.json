@@ -1,0 +1,32 @@
+{
+  "slug": "kurnal_huawei_sd5887",
+  "image": "kurnal_huawei_sd5887.webp",
+  "imageSize": [2048, 1754],
+  "dieAreaMm2": 770.9,
+  "dieBox": [0, 0, 2048, 1754],
+  "dieSizeMm": [30.02, 25.68],
+  "regions": [
+    {"label": "SerDes Column (left, 9 repeated macros)", "labelZh": "SerDes 列（左，9 个重复宏单元）", "type": "io", "points": [[5, 128], [263, 128], [263, 1197], [5, 1197]]},
+    {"label": "SerDes Column (right, 12 repeated macros)", "labelZh": "SerDes 列（右，12 个重复宏单元）", "type": "io", "points": [[1786, 127], [2042, 127], [2042, 1627], [1786, 1627]]},
+    {"label": "SerDes Macro (lower left, different type)", "labelZh": "SerDes 宏单元（左下，类型不同）", "type": "io", "points": [[8, 1222], [231, 1222], [231, 1320], [8, 1320]]},
+    {"label": "Parallel Memory PHY (top left, likely HBM)", "labelZh": "并行内存 PHY（左上，推测为 HBM）", "type": "mem", "points": [[250, 11], [665, 11], [665, 104], [250, 104]]},
+    {"label": "Parallel Memory PHY (top right, likely HBM)", "labelZh": "并行内存 PHY（右上，推测为 HBM）", "type": "mem", "points": [[1383, 11], [1798, 11], [1798, 104], [1383, 104]]},
+    {"label": "Parallel Memory PHY (bottom left, likely HBM)", "labelZh": "并行内存 PHY（左下，推测为 HBM）", "type": "mem", "points": [[250, 1649], [665, 1649], [665, 1746], [250, 1746]]},
+    {"label": "Parallel Memory PHY (bottom right, likely HBM)", "labelZh": "并行内存 PHY（右下，推测为 HBM）", "type": "mem", "points": [[1383, 1650], [1798, 1650], [1798, 1746], [1383, 1746]]},
+    {"label": "Large Memory Block (center, function unconfirmed)", "labelZh": "大型存储模块（中央，功能未确认）", "type": "cache", "points": [[761, 288], [1040, 288], [1040, 771], [761, 771]]},
+    {"label": "Denser Memory Arrays (center, function unconfirmed)", "labelZh": "高密度存储阵列（中央，功能未确认）", "type": "cache", "points": [[765, 425], [1040, 425], [1040, 633], [765, 633]]},
+    {"label": "Mirrored Logic Block with SRAM (left, function unconfirmed)", "labelZh": "带 SRAM 的镜像逻辑块（左，功能未确认）", "type": "other", "points": [[305, 180], [620, 180], [620, 905], [305, 905]]},
+    {"label": "Port Logic Column (right, likely)", "labelZh": "端口逻辑列（右，推测）", "type": "other", "points": [[1630, 180], [1782, 180], [1782, 1572], [1630, 1572]]},
+    {"label": "Port Logic Column (left, likely)", "labelZh": "端口逻辑列（左，推测）", "type": "other", "points": [[267, 310], [304, 310], [304, 1130], [267, 1130]]},
+    {"label": "Repeated Logic Tiles (upper right, function unconfirmed)", "labelZh": "重复逻辑单元（右上，功能未确认）", "type": "other", "points": [[1196, 322], [1490, 322], [1490, 855], [1196, 855]]},
+    {"label": "Repeated Logic Tiles (lower right, function unconfirmed)", "labelZh": "重复逻辑单元（右下，功能未确认）", "type": "other", "points": [[1212, 1092], [1552, 1092], [1552, 1108], [1629, 1108], [1629, 1576], [1212, 1576]]},
+    {"label": "SRAM and Logic Column (right, function unconfirmed)", "labelZh": "SRAM 与逻辑列（右，功能未确认）", "type": "other", "points": [[1532, 578], [1629, 578], [1629, 1030], [1532, 1030]]},
+    {"label": "SRAM and Logic Row (top center, function unconfirmed)", "labelZh": "SRAM 与逻辑排（顶部中间，功能未确认）", "type": "other", "points": [[730, 20], [1316, 20], [1316, 131], [730, 131]]},
+    {"label": "Repeated SRAM and Logic Array (lower left center, function unconfirmed)", "labelZh": "重复 SRAM 与逻辑阵列（中下偏左，功能未确认）", "type": "other", "points": [[487, 1174], [822, 1174], [822, 1401], [487, 1401]]},
+    {"label": "SRAM and Logic Block (lower center, function unconfirmed)", "labelZh": "SRAM 与逻辑块（中下，功能未确认）", "type": "other", "points": [[863, 1110], [1210, 1110], [1210, 1505], [863, 1505]]},
+    {"label": "SRAM Arrays (bottom center)", "labelZh": "SRAM 阵列（底部中间）", "type": "cache", "points": [[715, 1488], [888, 1488], [888, 1512], [925, 1512], [925, 1736], [724, 1736], [724, 1617], [715, 1617]]},
+    {"label": "SRAM and Logic Block (bottom left, function unconfirmed)", "labelZh": "SRAM 与逻辑块（左下，功能未确认）", "type": "other", "points": [[22, 1437], [123, 1437], [123, 1338], [438, 1338], [438, 1565], [273, 1565], [273, 1632], [178, 1632], [178, 1711], [22, 1711]]},
+    {"label": "SRAM Arrays (center left lower)", "labelZh": "SRAM 阵列（中央偏左下）", "type": "cache", "points": [[743, 900], [870, 900], [870, 1060], [888, 1060], [888, 1104], [827, 1104], [827, 1007], [749, 1007], [749, 972], [761, 972], [761, 930], [743, 930]]}
+  ],
+  "contours": {}
+}

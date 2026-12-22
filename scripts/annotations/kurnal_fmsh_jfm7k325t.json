@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_fmsh_jfm7k325t",
+  "image": "kurnal_fmsh_jfm7k325t.webp",
+  "imageSize": [1203, 2048],
+  "dieAreaMm2": 165.9,
+  "dieBox": [0, 0, 1203, 2048],
+  "dieSizeMm": [9.86, 16.83],
+  "regions": [
+    {"label": "Programmable Logic Fabric (CLB and DSP columns)", "labelZh": "可编程逻辑阵列（CLB 与 DSP 列）", "type": "other", "points": [[146, 11], [969, 11], [969, 1168], [1026, 1168], [1026, 2035], [146, 2035]]},
+    {"label": "Block RAM Column 1", "labelZh": "Block RAM 列 1", "type": "cache", "points": [[174, 11], [200, 11], [200, 2035], [174, 2035]]},
+    {"label": "Block RAM Column 2", "labelZh": "Block RAM 列 2", "type": "cache", "points": [[299, 11], [325, 11], [325, 2035], [299, 2035]]},
+    {"label": "Block RAM Column 3", "labelZh": "Block RAM 列 3", "type": "cache", "points": [[422, 11], [449, 11], [449, 2035], [422, 2035]]},
+    {"label": "Block RAM Column 4", "labelZh": "Block RAM 列 4", "type": "cache", "points": [[677, 11], [703, 11], [703, 2035], [677, 2035]]},
+    {"label": "Block RAM Column 5", "labelZh": "Block RAM 列 5", "type": "cache", "points": [[801, 11], [828, 11], [828, 2035], [801, 2035]]},
+    {"label": "Block RAM Column 6 (upper part)", "labelZh": "Block RAM 列 6（上段）", "type": "cache", "points": [[869, 11], [896, 11], [896, 1018], [869, 1018]]},
+    {"label": "Block RAM Column 6 (lower part)", "labelZh": "Block RAM 列 6（下段）", "type": "cache", "points": [[869, 1168], [896, 1168], [896, 2035], [869, 2035]]},
+    {"label": "Block RAM Column 7", "labelZh": "Block RAM 列 7", "type": "cache", "points": [[970, 1168], [997, 1168], [997, 2035], [970, 2035]]},
+    {"label": "Clock Spine (center column)", "labelZh": "时钟主干（中央列）", "type": "other", "points": [[579, 11], [593, 11], [593, 2035], [579, 2035]]},
+    {"label": "Configuration and Analog Column (likely)", "labelZh": "配置与模拟列（推测）", "type": "other", "points": [[325, 881], [364, 881], [364, 1456], [325, 1456]]},
+    {"label": "Hard Block (likely PCIe)", "labelZh": "硬核模块（推测为 PCIe）", "type": "io", "points": [[855, 1030], [896, 1030], [896, 1168], [855, 1168]]},
+    {"label": "Transceiver Quad 1 (GTX class)", "labelZh": "收发器组 1（GTX 级）", "type": "io", "points": [[969, 11], [1189, 11], [1189, 303], [969, 303]]},
+    {"label": "Transceiver Quad 2 (GTX class)", "labelZh": "收发器组 2（GTX 级）", "type": "io", "points": [[969, 303], [1189, 303], [1189, 591], [969, 591]]},
+    {"label": "Transceiver Quad 3 (GTX class)", "labelZh": "收发器组 3（GTX 级）", "type": "io", "points": [[969, 591], [1189, 591], [1189, 879], [969, 879]]},
+    {"label": "Transceiver Quad 4 (GTX class)", "labelZh": "收发器组 4（GTX 级）", "type": "io", "points": [[969, 879], [1189, 879], [1189, 1168], [969, 1168]]},
+    {"label": "I/O Bank Column (left)", "labelZh": "I/O 组列（左）", "type": "io", "points": [[14, 11], [108, 11], [108, 2035], [14, 2035]]},
+    {"label": "Clock Management Column (left, likely)", "labelZh": "时钟管理列（左，推测）", "type": "io", "points": [[115, 11], [145, 11], [145, 2035], [115, 2035]]},
+    {"label": "I/O Bank Column (right)", "labelZh": "I/O 组列（右）", "type": "io", "points": [[1066, 1168], [1189, 1168], [1189, 2035], [1066, 2035]]},
+    {"label": "Clock Management Column (right, likely)", "labelZh": "时钟管理列（右，推测）", "type": "io", "points": [[1026, 1168], [1055, 1168], [1055, 2035], [1026, 2035]]}
+  ],
+  "contours": {}
+}

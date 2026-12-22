@@ -1,0 +1,21 @@
+{
+  "slug": "kurnal_infineon_xdps2bf11_center",
+  "image": "kurnal_infineon_xdps2bf11_center.webp",
+  "imageSize": [2048, 1302],
+  "dieAreaMm2": 5.5,
+  "dieBox": [7, 9, 2043, 1290],
+  "dieSizeMm": [2.961, 1.861],
+  "regions": [
+    {"label": "Octagonal Ring Area (pads, analog and routing)", "labelZh": "八角环内区域（焊盘、模拟与走线）", "type": "other", "points": [[502, 36], [1953, 36], [2015, 98], [2015, 1203], [1953, 1265], [502, 1265], [440, 1203], [440, 98]]},
+    {"label": "Striped Metal Block (upper left, function unconfirmed)", "labelZh": "条状金属模块（左上，功能未确认）", "type": "other", "points": [[30, 45], [415, 45], [415, 727], [30, 727]]},
+    {"label": "Repeated Cell Array (lower left, function unconfirmed)", "labelZh": "重复单元阵列（左下，功能未确认）", "type": "other", "points": [[180, 730], [420, 730], [420, 1260], [180, 1260]]},
+    {"label": "Striped Metal Block (center, function unconfirmed)", "labelZh": "条状金属模块（中央，功能未确认）", "type": "other", "points": [[700, 512], [1212, 512], [1212, 1238], [805, 1238], [805, 1022], [700, 1022]]},
+    {"label": "Bond Pads (left, upper group)", "labelZh": "键合焊盘（左侧上组）", "type": "io", "points": [[477, 195], [585, 195], [585, 476], [477, 476]]},
+    {"label": "Bond Pads (left, lower group)", "labelZh": "键合焊盘（左侧下组）", "type": "io", "points": [[477, 762], [585, 762], [585, 1040], [477, 1040]]},
+    {"label": "Bond Pads (top, left group)", "labelZh": "键合焊盘（顶部左组）", "type": "io", "points": [[629, 67], [910, 67], [910, 180], [629, 180]]},
+    {"label": "Bond Pads (top, right group)", "labelZh": "键合焊盘（顶部右组）", "type": "io", "points": [[1500, 65], [1790, 65], [1790, 205], [1500, 205]]},
+    {"label": "Bond Pads (right edge)", "labelZh": "键合焊盘（右缘）", "type": "io", "points": [[1875, 793], [1987, 793], [1987, 1172], [1875, 1172]]},
+    {"label": "Wide Metal Plate (right, likely power routing)", "labelZh": "宽金属板（右侧，推测为电源走线）", "type": "other", "points": [[1622, 520], [1700, 520], [1700, 1070], [1622, 1070]]}
+  ],
+  "contours": {}
+}

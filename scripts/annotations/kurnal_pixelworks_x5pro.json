@@ -1,0 +1,28 @@
+{
+  "slug": "kurnal_pixelworks_x5pro",
+  "image": "kurnal_pixelworks_x5pro.webp",
+  "imageSize": [1794, 2048],
+  "dieAreaMm2": 17.2,
+  "dieBox": [0, 0, 1794, 2048],
+  "dieSizeMm": [3.88, 4.43],
+  "regions": [
+    {"label": "SRAM Array 1 (top)", "labelZh": "SRAM 阵列 1（顶部）", "type": "cache", "points": [[155, 25], [1725, 25], [1725, 470], [917, 470], [917, 322], [817, 322], [817, 600], [686, 600], [686, 903], [155, 903]]},
+    {"label": "SRAM Array 2 (right center)", "labelZh": "SRAM 阵列 2（中部偏右）", "type": "cache", "points": [[863, 488], [1662, 488], [1662, 770], [1398, 770], [1398, 791], [863, 791]]},
+    {"label": "SRAM Array 3 (left center)", "labelZh": "SRAM 阵列 3（中部偏左）", "type": "cache", "points": [[208, 905], [741, 905], [741, 1056], [806, 1056], [806, 1202], [536, 1202], [536, 1060], [208, 1060]]},
+    {"label": "SRAM Array 4 (bottom)", "labelZh": "SRAM 阵列 4（底部）", "type": "cache", "points": [[874, 1828], [1143, 1828], [1143, 1980], [874, 1980]]},
+    {"label": "Logic Block (center, function unconfirmed)", "labelZh": "逻辑块（中央，功能未确认）", "type": "other", "points": [[863, 793], [1400, 793], [1400, 772], [1598, 772], [1598, 862], [1586, 862], [1586, 904], [1562, 904], [1562, 1260], [863, 1260]]},
+    {"label": "Logic Block (left center, function unconfirmed)", "labelZh": "逻辑块（中部偏左，功能未确认）", "type": "other", "points": [[139, 1203], [384, 1203], [384, 1225], [765, 1225], [765, 1521], [575, 1521], [575, 1557], [139, 1557]]},
+    {"label": "Logic Block (lower left, function unconfirmed)", "labelZh": "逻辑块（左下，功能未确认）", "type": "other", "points": [[66, 1578], [139, 1578], [139, 1559], [577, 1559], [577, 1523], [765, 1523], [765, 1511], [922, 1511], [922, 1810], [865, 1810], [865, 1980], [66, 1980]]},
+    {"label": "Logic Block (lower center, function unconfirmed)", "labelZh": "逻辑块（中下，功能未确认）", "type": "other", "points": [[820, 1290], [1580, 1290], [1580, 1353], [1480, 1353], [1480, 1401], [1342, 1401], [1342, 1465], [1228, 1465], [1228, 1798], [1145, 1798], [1145, 1824], [926, 1824], [926, 1475], [820, 1475]]},
+    {"label": "Logic Block (lower right, function unconfirmed)", "labelZh": "逻辑块（右下，功能未确认）", "type": "other", "points": [[1232, 1467], [1344, 1467], [1344, 1403], [1482, 1403], [1482, 1355], [1586, 1355], [1586, 1420], [1722, 1420], [1722, 1798], [1232, 1798]]},
+    {"label": "MIPI PHY (upper left, 5 lanes, likely)", "labelZh": "MIPI PHY（左上，5 条通道，推测）", "type": "io", "points": [[18, 500], [132, 500], [132, 904], [18, 904]]},
+    {"label": "MIPI PHY (lower left, 5 lanes, likely)", "labelZh": "MIPI PHY（左下，5 条通道，推测）", "type": "io", "points": [[18, 1148], [135, 1148], [135, 1574], [18, 1574]]},
+    {"label": "MIPI PHY (right, 5 lanes, likely)", "labelZh": "MIPI PHY（右侧，5 条通道，推测）", "type": "io", "points": [[1666, 492], [1776, 492], [1776, 944], [1666, 944]]},
+    {"label": "Analog Macros (right, 2x, likely PLL)", "labelZh": "模拟宏单元（右侧，2 个，推测为 PLL）", "type": "other", "points": [[1588, 1096], [1714, 1096], [1714, 1390], [1588, 1390]]},
+    {"label": "Analog Macro (bottom, function unconfirmed)", "labelZh": "模拟宏单元（底部，功能未确认）", "type": "other", "points": [[1158, 1822], [1290, 1822], [1290, 2027], [1158, 2027]]},
+    {"label": "Analog Macro (bottom right, likely power management)", "labelZh": "模拟宏单元（右下，推测为电源管理）", "type": "other", "points": [[1313, 1824], [1714, 1824], [1714, 2027], [1313, 2027]]},
+    {"label": "I/O Pads (bottom)", "labelZh": "I/O 焊盘（底部）", "type": "io", "points": [[66, 1986], [1143, 1986], [1143, 2028], [66, 2028]]},
+    {"label": "I/O Pads (right)", "labelZh": "I/O 焊盘（右侧）", "type": "io", "points": [[1727, 1078], [1776, 1078], [1776, 1970], [1727, 1970]]}
+  ],
+  "contours": {}
+}

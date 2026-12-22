@@ -5,7 +5,25 @@
   "dieAreaMm2": null,
   "dieBox": [0, 0, 2048, 1158],
   "regions": [
-
+    {"label": "L1 Cache Array Column (left)", "labelZh": "L1 缓存阵列列（左）", "type": "cache", "points": [[15, 30], [305, 30], [305, 1103], [15, 1103]]},
+    {"label": "L1 Cache Arrays (upper)", "labelZh": "L1 缓存阵列（上）", "type": "cache", "points": [[350, 30], [658, 30], [658, 408], [350, 408]]},
+    {"label": "L1 Cache Array (middle)", "labelZh": "L1 缓存阵列（中）", "type": "cache", "points": [[350, 517], [625, 517], [625, 690], [350, 690]]},
+    {"label": "L1 Cache Array (lower)", "labelZh": "L1 缓存阵列（下）", "type": "cache", "points": [[350, 930], [658, 930], [658, 1103], [350, 1103]]},
+    {"label": "Cache Tag Array (upper, likely)", "labelZh": "缓存标签阵列（上，推测）", "type": "cache", "points": [[328, 410], [492, 410], [492, 517], [328, 517]]},
+    {"label": "Cache Tag Arrays (lower, likely)", "labelZh": "缓存标签阵列（下，推测）", "type": "cache", "points": [[328, 690], [494, 690], [494, 930], [328, 930]]},
+    {"label": "I/O Driver Column (likely)", "labelZh": "I/O 驱动列（推测）", "type": "io", "points": [[702, 30], [845, 30], [845, 1115], [702, 1115], [702, 850], [770, 850], [770, 732], [702, 732]]},
+    {"label": "SRAM Array (top center, function unconfirmed)", "labelZh": "SRAM 阵列（中上，功能未确认）", "type": "cache", "points": [[872, 30], [1202, 30], [1202, 232], [872, 232]]},
+    {"label": "Core Logic (center)", "labelZh": "核心逻辑（中央）", "type": "cpu", "points": [[853, 232], [1200, 232], [1200, 655], [853, 655]]},
+    {"label": "Core Logic and Datapath (lower center)", "labelZh": "核心逻辑与数据通路（中下）", "type": "cpu", "points": [[853, 655], [1200, 655], [1200, 998], [853, 998]]},
+    {"label": "PLL / Analog Block (likely)", "labelZh": "PLL / 模拟模块（推测）", "type": "other", "points": [[1067, 1000], [1183, 1000], [1183, 1108], [1067, 1108]]},
+    {"label": "Core Logic (center right)", "labelZh": "核心逻辑（中右）", "type": "cpu", "points": [[1215, 30], [1398, 30], [1398, 685], [1215, 685]]},
+    {"label": "Microcode ROM (likely)", "labelZh": "微码 ROM（推测）", "type": "cache", "points": [[1215, 688], [1450, 688], [1450, 898], [1215, 898]]},
+    {"label": "Filler Area (no active blocks visible)", "labelZh": "填充区域（未见有源模块）", "type": "other", "points": [[1215, 900], [1450, 900], [1450, 1103], [1215, 1103]]},
+    {"label": "SRAM Array (top right A, function unconfirmed)", "labelZh": "SRAM 阵列（右上 A，功能未确认）", "type": "cache", "points": [[1505, 30], [1702, 30], [1702, 110], [1505, 110]]},
+    {"label": "Execution Datapath (likely)", "labelZh": "执行数据通路（推测）", "type": "cpu", "points": [[1503, 112], [1702, 112], [1702, 1103], [1503, 1103]]},
+    {"label": "Array Block (top right, function unconfirmed)", "labelZh": "阵列模块（右上，功能未确认）", "type": "other", "points": [[1712, 30], [1812, 30], [1812, 288], [1712, 288]]},
+    {"label": "SRAM Array (top right B, function unconfirmed)", "labelZh": "SRAM 阵列（右上 B，功能未确认）", "type": "cache", "points": [[1828, 30], [1995, 30], [1995, 122], [1828, 122]]},
+    {"label": "FP, MMX and 3DNow! Datapath (likely)", "labelZh": "浮点、MMX 与 3DNow! 数据通路（推测）", "type": "cpu", "points": [[1825, 125], [2012, 125], [2012, 1113], [1825, 1113]]}
   ],
   "contours": {}
 }

@@ -6,7 +6,30 @@
   "dieBox": [0, 0, 2030, 2048],
   "dieSizeMm": [23.89, 24.11],
   "regions": [
-
+    {"label": "TPC 0 (3 SMs)", "labelZh": "TPC 0 (3 个 SM)", "type": "gpu", "points": [[85, 125], [848, 125], [848, 399], [85, 399]]},
+    {"label": "TPC 1 (3 SMs)", "labelZh": "TPC 1 (3 个 SM)", "type": "gpu", "points": [[85, 403], [848, 403], [848, 674], [85, 674]]},
+    {"label": "TPC 2 (3 SMs)", "labelZh": "TPC 2 (3 个 SM)", "type": "gpu", "points": [[100, 1090], [865, 1090], [865, 1362], [100, 1362]]},
+    {"label": "TPC 3 (3 SMs)", "labelZh": "TPC 3 (3 个 SM)", "type": "gpu", "points": [[100, 1376], [865, 1376], [865, 1648], [100, 1648]]},
+    {"label": "TPC 4 (3 SMs)", "labelZh": "TPC 4 (3 个 SM)", "type": "gpu", "points": [[100, 1661], [872, 1661], [872, 1935], [100, 1935]]},
+    {"label": "TPC 5 (3 SMs)", "labelZh": "TPC 5 (3 个 SM)", "type": "gpu", "points": [[1145, 112], [1932, 112], [1932, 384], [1145, 384]]},
+    {"label": "TPC 6 (3 SMs)", "labelZh": "TPC 6 (3 个 SM)", "type": "gpu", "points": [[1145, 407], [1932, 407], [1932, 678], [1145, 678]]},
+    {"label": "TPC 7 (3 SMs)", "labelZh": "TPC 7 (3 个 SM)", "type": "gpu", "points": [[1150, 1097], [1930, 1097], [1930, 1368], [1150, 1368]]},
+    {"label": "TPC 8 (3 SMs)", "labelZh": "TPC 8 (3 个 SM)", "type": "gpu", "points": [[1150, 1383], [1930, 1383], [1930, 1652], [1150, 1652]]},
+    {"label": "TPC 9 (3 SMs)", "labelZh": "TPC 9 (3 个 SM)", "type": "gpu", "points": [[1150, 1662], [1930, 1662], [1930, 1935], [1150, 1935]]},
+    {"label": "TPC 0 Stream Processor Arrays", "labelZh": "TPC 0 流处理器阵列", "type": "gpu", "points": [[85, 125], [478, 125], [478, 399], [85, 399]]},
+    {"label": "TPC 0 SM Control Logic (probable)", "labelZh": "TPC 0 SM 控制逻辑 (推测)", "type": "gpu", "points": [[478, 125], [635, 125], [635, 399], [478, 399]]},
+    {"label": "TPC 0 Texture Units (probable)", "labelZh": "TPC 0 纹理单元 (推测)", "type": "gpu", "points": [[642, 125], [848, 125], [848, 399], [642, 399]]},
+    {"label": "Upper Central Logic (function not identified)", "labelZh": "上部中央逻辑 (功能未识别)", "type": "other", "points": [[848, 130], [1145, 130], [1145, 678], [848, 678]]},
+    {"label": "Thread Scheduler and Global Logic (probable)", "labelZh": "线程调度器与全局逻辑 (推测)", "type": "other", "points": [[865, 678], [1225, 678], [1225, 1097], [1150, 1097], [1150, 1380], [865, 1380]]},
+    {"label": "ROP Partitions and L2 (left, probable)", "labelZh": "ROP 分区与 L2 (左, 推测)", "type": "gpu", "points": [[110, 674], [865, 674], [865, 1090], [110, 1090]]},
+    {"label": "ROP Partitions and L2 (right, probable)", "labelZh": "ROP 分区与 L2 (右, 推测)", "type": "gpu", "points": [[1225, 678], [1932, 678], [1932, 1097], [1225, 1097]]},
+    {"label": "Lower Central Logic (function not identified)", "labelZh": "下部中央逻辑 (功能未识别)", "type": "other", "points": [[872, 1380], [1150, 1380], [1150, 1935], [872, 1935]]},
+    {"label": "GDDR3 PHY (top)", "labelZh": "GDDR3 物理层 (上)", "type": "mem", "points": [[48, 10], [1920, 10], [1920, 88], [48, 88]]},
+    {"label": "GDDR3 PHY (left)", "labelZh": "GDDR3 物理层 (左)", "type": "mem", "points": [[12, 1165], [95, 1165], [95, 1930], [12, 1930]]},
+    {"label": "GDDR3 PHY (bottom)", "labelZh": "GDDR3 物理层 (下)", "type": "mem", "points": [[120, 1960], [1935, 1960], [1935, 2035], [120, 2035]]},
+    {"label": "GDDR3 PHY (right)", "labelZh": "GDDR3 物理层 (右)", "type": "mem", "points": [[1940, 90], [2020, 90], [2020, 1900], [1940, 1900]]},
+    {"label": "PCIe 2.0 x16 PHY (probable)", "labelZh": "PCIe 2.0 x16 物理层 (推测)", "type": "io", "points": [[10, 130], [75, 130], [75, 785], [10, 785]]},
+    {"label": "Miscellaneous I/O (left)", "labelZh": "杂项 I/O (左)", "type": "io", "points": [[12, 800], [60, 800], [60, 1160], [12, 1160]]}
   ],
   "contours": {}
 }

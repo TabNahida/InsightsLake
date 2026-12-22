@@ -39,6 +39,14 @@
     Sanyo: "#f43f5e",
     Cypress: "#22d3ee",
     "UCIe Consortium": "#2dd4bf",
+    Infineon: "#38bdf8",
+    Broadcom: "#ef4444",
+    Altera: "#60a5fa",
+    Unisoc: "#22d3ee",
+    Canon: "#f43f5e",
+    Nikon: "#fbbf24",
+    Microsoft: "#22c55e",
+    Allwinner: "#a78bfa",
   };
 
   /* Standardized nm-tier grouping metadata (familiar node generations) */
@@ -410,8 +418,7 @@
     const artistSel = document.getElementById("dieArtistFilter");
     const searchInput = document.getElementById("dieSearchInput");
 
-    // ppaOnly photos are cited in the PPA verifier and never shown in the gallery.
-    const allShots = window.INSIGHTS_SILICON.dieshots.filter((d) => !d.ppaOnly);
+    const allShots = window.INSIGHTS_SILICON.dieshots;
     const totalByVendor = allShots.reduce((acc, d) => {
       acc[d.vendor] = (acc[d.vendor] || 0) + 1;
       return acc;
@@ -545,11 +552,11 @@
         const cats = [
           ["__all", zh ? "全部分类" : "All categories"],
           ["cpu", zh ? "CPU / 移动 SoC" : "CPU & SoC"],
-          ["gpu", zh ? "独立 GPU / AI 芯片" : "GPU & AI Accelerators"],
+          ["gpu", zh ? "GPU / AI 芯片 / FPGA" : "GPU, AI & FPGA"],
           ["apu", zh ? "主机 / 掌机 APU" : "Console & Handheld APU"],
           ["memory", zh ? "内存 / DRAM / HMC / SRAM 芯片" : "Memory / DRAM / HMC / SRAM"],
-          ["io", zh ? "I/O Die 与封装瓦片" : "I/O Die & Tiles"],
-          ["classic", zh ? "经典架构 / 微控制器" : "Historic & MCU Silicon"],
+          ["io", zh ? "I/O 模块 / 芯片组 / 网络 / 射频" : "I/O Tiles, Chipsets, Network & RF"],
+          ["classic", zh ? "经典架构 / 微控制器 / 功率器件" : "Historic, MCU & Power Silicon"],
         ];
         catSel.innerHTML = cats.map(([k, label]) => `<option value="${k}">${esc(label)}</option>`).join("");
         catSel.value = cur;
@@ -914,7 +921,7 @@
   function openDieInspector(slug) {
     const shot = window.INSIGHTS_SILICON?.dieshots?.find((d) => d.slug === slug);
     const modal = document.getElementById("dieInspectorModal");
-    if (!shot || shot.ppaOnly || !modal) return;
+    if (!shot || !modal) return;
 
     dieState.activeShot = shot;
     dieState.activeImg = null;
@@ -967,7 +974,7 @@
 
     // Find sibling captures of the same chip from other creators/layers
     const siblings = shot.chipGroup
-      ? window.INSIGHTS_SILICON.dieshots.filter((d) => d.chipGroup === shot.chipGroup && d.slug !== shot.slug && !d.ppaOnly)
+      ? window.INSIGHTS_SILICON.dieshots.filter((d) => d.chipGroup === shot.chipGroup && d.slug !== shot.slug)
       : [];
     const siblingsHtml = siblings.length
       ? `
@@ -1678,9 +1685,8 @@
         <div>${zh ? "底图芯片：" : "Die Shot: "}<strong>${esc(zh ? shot.nameZh : shot.name)}</strong> (${Number.isFinite(shot.dieAreaMm2) ? `${fmt(shot.dieAreaMm2, 1)} mm2` : "--"})</div>
         <div>${zh ? "底图分辨率：" : "Resolution: "}<span class="mono">${bboxState.img && bboxState.img.naturalWidth ? `${bboxState.img.naturalWidth} x ${bboxState.img.naturalHeight} px` : "--"}</span></div>
         <div>${zh ? "摄影师：" : "Creator: "}<strong>${esc(shot.artist)}</strong> (${esc(shot.license)})</div>
-        ${shot.ppaOnly ? `<div>${zh ? "该图版权归作者所有，此处仅为核对面积而引用。" : "Copyright remains with the creator. Cited here only to verify the areas."}</div>` : ""}
         <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
-          ${shot.ppaOnly ? "" : `<a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>`}
+          <a class="btn btn-sm btn-primary" href="dieshots.html#${esc(shot.slug)}">${zh ? "在 Die Shot 图库打开" : "Open in Die Gallery"}</a>
           <a class="btn btn-sm" href="${esc(shot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${zh ? "原始图源" : "Original Source"}</a>
         </div>
       </div>

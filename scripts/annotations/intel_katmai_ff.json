@@ -6,7 +6,27 @@
   "dieBox": [0, 0, 1723, 2048],
   "dieSizeMm": [10.38, 12.33],
   "regions": [
-
+    {"label": "16KB L1 Instruction Cache", "labelZh": "16KB L1 指令缓存", "type": "cache", "points": [[262, 1645], [770, 1645], [770, 1972], [262, 1972]]},
+    {"label": "16KB L1 Data Cache", "labelZh": "16KB L1 数据缓存", "type": "cache", "points": [[88, 930], [506, 930], [506, 1305], [88, 1305]]},
+    {"label": "Data Cache Tag / TLB Arrays (likely)", "labelZh": "数据缓存标签 / TLB 阵列（推测）", "type": "cache", "points": [[88, 800], [455, 800], [455, 927], [88, 927]]},
+    {"label": "Front-End Tag / Prediction Array A", "labelZh": "前端标签 / 预测阵列 A", "type": "cache", "points": [[88, 1675], [250, 1675], [250, 1972], [88, 1972]]},
+    {"label": "Front-End Tag / Prediction Array B", "labelZh": "前端标签 / 预测阵列 B", "type": "cache", "points": [[610, 1383], [866, 1383], [866, 1610], [610, 1610]]},
+    {"label": "Instruction Decoders", "labelZh": "指令译码器", "type": "cpu", "points": [[900, 1505], [1300, 1505], [1300, 1972], [900, 1972]]},
+    {"label": "Decoder PLA Arrays", "labelZh": "译码器 PLA 阵列", "type": "cpu", "points": [[1000, 1700], [1238, 1700], [1238, 1808], [1000, 1808]]},
+    {"label": "Microcode ROM", "labelZh": "微码 ROM", "type": "cache", "points": [[1400, 1650], [1628, 1650], [1628, 1972], [1400, 1972]]},
+    {"label": "SRAM Array Block (right)", "labelZh": "SRAM 阵列模块（右）", "type": "cache", "points": [[1230, 1318], [1628, 1318], [1628, 1502], [1230, 1502]]},
+    {"label": "Out-of-Order Buffers (ROB & Registers)", "labelZh": "乱序缓冲区（ROB 与寄存器）", "type": "cpu", "points": [[1115, 1052], [1632, 1052], [1632, 1265], [1115, 1265]]},
+    {"label": "Execution Datapaths", "labelZh": "执行数据通路", "type": "cpu", "points": [[1115, 75], [1632, 75], [1632, 720], [1115, 720]]},
+    {"label": "Execution Datapath (lower)", "labelZh": "执行数据通路（下）", "type": "cpu", "points": [[1090, 752], [1632, 752], [1632, 955], [1090, 955]]},
+    {"label": "Datapath Column (upper center)", "labelZh": "数据通路列（中上）", "type": "cpu", "points": [[700, 95], [905, 95], [905, 298], [700, 298]]},
+    {"label": "PLA Array (not present on Deschutes, function unconfirmed)", "labelZh": "PLA 阵列（Deschutes 上没有，功能未确认）", "type": "other", "points": [[933, 125], [1068, 125], [1068, 300], [933, 300]]},
+    {"label": "Load / Store Logic & Arrays", "labelZh": "加载 / 存储逻辑与阵列", "type": "cpu", "points": [[522, 820], [752, 820], [752, 1312], [522, 1312]]},
+    {"label": "Central Control Logic", "labelZh": "中央控制逻辑", "type": "other", "points": [[785, 690], [1015, 690], [1015, 1215], [785, 1215]]},
+    {"label": "Bus Interface Logic", "labelZh": "总线接口逻辑", "type": "io", "points": [[88, 140], [698, 140], [698, 770], [88, 770]]},
+    {"label": "I/O Pad Drivers (top)", "labelZh": "I/O 焊盘驱动（上）", "type": "io", "points": [[100, 15], [1660, 15], [1660, 68], [100, 68]]},
+    {"label": "I/O Pad Drivers (left)", "labelZh": "I/O 焊盘驱动（左）", "type": "io", "points": [[8, 80], [76, 80], [76, 1965], [8, 1965]]},
+    {"label": "I/O Pad Drivers (right)", "labelZh": "I/O 焊盘驱动（右）", "type": "io", "points": [[1650, 68], [1716, 68], [1716, 1985], [1650, 1985]]},
+    {"label": "I/O Pad Drivers (bottom)", "labelZh": "I/O 焊盘驱动（下）", "type": "io", "points": [[135, 1978], [1640, 1978], [1640, 2035], [135, 2035]]}
   ],
   "contours": {}
 }

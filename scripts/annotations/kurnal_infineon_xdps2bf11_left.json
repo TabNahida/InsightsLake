@@ -1,0 +1,22 @@
+{
+  "slug": "kurnal_infineon_xdps2bf11_left",
+  "image": "kurnal_infineon_xdps2bf11_left.webp",
+  "imageSize": [1432, 1352],
+  "dieAreaMm2": 1.5,
+  "dieBox": [18, 18, 1423, 1334],
+  "dieSizeMm": [1.251, 1.18],
+  "regions": [
+    {"label": "Isolation Area (encloses both coils)", "labelZh": "隔离区（包围两个线圈）", "type": "other", "points": [[985, 78], [1170, 78], [1290, 170], [1360, 270], [1382, 380], [1382, 985], [1360, 1090], [1285, 1190], [1170, 1277], [985, 1277], [875, 1195], [795, 1080], [770, 975], [785, 880], [846, 730], [846, 625], [785, 475], [770, 380], [795, 270], [875, 160]]},
+    {"label": "Planar Coil (upper)", "labelZh": "平面线圈（上）", "type": "other", "points": [[1307, 426], [1272, 510], [1208, 574], [1124, 609], [1032, 609], [948, 574], [884, 510], [849, 426], [849, 334], [884, 250], [948, 186], [1032, 151], [1124, 151], [1208, 186], [1272, 250], [1307, 334]]},
+    {"label": "Planar Coil (lower)", "labelZh": "平面线圈（下）", "type": "other", "points": [[1307, 1019], [1272, 1102], [1208, 1166], [1124, 1200], [1032, 1200], [948, 1166], [884, 1102], [849, 1019], [849, 929], [884, 846], [948, 782], [1032, 748], [1124, 748], [1208, 782], [1272, 846], [1307, 929]]},
+    {"label": "Bond Pad (top)", "labelZh": "键合焊盘（顶部）", "type": "io", "points": [[522, 92], [677, 92], [677, 275], [522, 275]]},
+    {"label": "Bond Pad (left, upper)", "labelZh": "键合焊盘（左上）", "type": "io", "points": [[85, 298], [236, 298], [236, 472], [85, 472]]},
+    {"label": "Bond Pad (left, lower)", "labelZh": "键合焊盘（左下）", "type": "io", "points": [[85, 925], [243, 925], [243, 1110], [85, 1110]]},
+    {"label": "Bond Pad (bottom, left)", "labelZh": "键合焊盘（底部左）", "type": "io", "points": [[347, 1140], [474, 1140], [474, 1265], [347, 1265]]},
+    {"label": "Bond Pad (bottom, right)", "labelZh": "键合焊盘（底部右）", "type": "io", "points": [[612, 1140], [737, 1140], [737, 1264], [612, 1264]]},
+    {"label": "Via-Dense Metal Block (upper, likely output transistor)", "labelZh": "密集过孔金属块（上，推测为输出管）", "type": "other", "points": [[405, 372], [564, 372], [564, 580], [405, 580]]},
+    {"label": "Via-Dense Metal Block (middle, likely output transistor)", "labelZh": "密集过孔金属块（中，推测为输出管）", "type": "other", "points": [[420, 718], [597, 718], [597, 891], [420, 891]]},
+    {"label": "Via-Dense Metal Block (lower, likely output transistor)", "labelZh": "密集过孔金属块（下，推测为输出管）", "type": "other", "points": [[430, 922], [603, 922], [603, 1097], [430, 1097]]}
+  ],
+  "contours": {}
+}

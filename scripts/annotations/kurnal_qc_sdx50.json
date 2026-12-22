@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_qc_sdx50",
+  "image": "kurnal_qc_sdx50.webp",
+  "imageSize": [2048, 1517],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 2048, 1517],
+  "regions": [
+    {"label": "Memory PHY (top edge, left, function unconfirmed)", "labelZh": "内存 PHY（上边缘左侧，功能未确认）", "type": "mem", "points": [[55, 28], [660, 28], [660, 124], [55, 124]]},
+    {"label": "Repeated Logic and SRAM Column (left, upper, function unconfirmed)", "labelZh": "重复的逻辑与 SRAM 列（左侧上部，功能未确认）", "type": "other", "points": [[57, 265], [194, 265], [194, 860], [57, 860]]},
+    {"label": "Repeated Logic and SRAM Column (left, lower, function unconfirmed)", "labelZh": "重复的逻辑与 SRAM 列（左侧下部，功能未确认）", "type": "other", "points": [[50, 862], [187, 862], [187, 1463], [50, 1463]]},
+    {"label": "Logic and SRAM Block (upper left, function unconfirmed)", "labelZh": "逻辑与 SRAM 模块（左上，功能未确认）", "type": "other", "points": [[205, 258], [755, 258], [755, 430], [648, 430], [648, 507], [347, 507], [347, 487], [205, 487]]},
+    {"label": "Mirrored Logic and SRAM Block (left center, function unconfirmed)", "labelZh": "镜像的逻辑与 SRAM 模块（左侧中部，功能未确认）", "type": "other", "points": [[205, 635], [640, 635], [640, 690], [817, 690], [817, 862], [810, 862], [810, 1035], [631, 1035], [631, 1090], [197, 1090], [197, 862], [205, 862]]},
+    {"label": "Logic and SRAM Block (lower left, function unconfirmed)", "labelZh": "逻辑与 SRAM 模块（左下，功能未确认）", "type": "other", "points": [[340, 1218], [640, 1218], [640, 1293], [747, 1293], [747, 1467], [195, 1467], [195, 1240], [340, 1240]]},
+    {"label": "SRAM Array (center, function unconfirmed)", "labelZh": "SRAM 阵列（中部，功能未确认）", "type": "cache", "points": [[898, 878], [1255, 878], [1255, 1053], [898, 1053]]},
+    {"label": "SRAM Array (center right, function unconfirmed)", "labelZh": "SRAM 阵列（中部偏右，功能未确认）", "type": "cache", "points": [[1288, 912], [1645, 912], [1645, 1086], [1288, 1086]]},
+    {"label": "Logic and SRAM Block (upper right, function unconfirmed)", "labelZh": "逻辑与 SRAM 模块（右上，功能未确认）", "type": "other", "points": [[1363, 225], [1888, 225], [1888, 390], [1570, 390], [1570, 403], [1363, 403]]},
+    {"label": "SRAM Array (upper right, function unconfirmed)", "labelZh": "SRAM 阵列（右上，功能未确认）", "type": "cache", "points": [[1570, 225], [1888, 225], [1888, 390], [1570, 390]]},
+    {"label": "SRAM-Ringed Logic Block (right, upper, function unconfirmed)", "labelZh": "SRAM 环绕的逻辑模块（右侧上部，功能未确认）", "type": "other", "points": [[1622, 422], [1972, 422], [1972, 685], [1622, 685]]},
+    {"label": "SRAM-Ringed Logic Block (right, lower, function unconfirmed)", "labelZh": "SRAM 环绕的逻辑模块（右侧下部，功能未确认）", "type": "other", "points": [[1645, 912], [1995, 912], [1995, 1174], [1645, 1174]]},
+    {"label": "Logic Block (bottom center, function unconfirmed)", "labelZh": "逻辑模块（底部中间，功能未确认）", "type": "other", "points": [[1218, 1105], [1558, 1105], [1558, 1184], [1438, 1184], [1438, 1240], [1370, 1240], [1370, 1296], [1218, 1296]]},
+    {"label": "Analog Array (bottom, left unit, 8 repeated cells, function unconfirmed)", "labelZh": "模拟阵列（底部左组，8 个重复单元，功能未确认）", "type": "io", "points": [[762, 1300], [983, 1300], [983, 1463], [762, 1463]]},
+    {"label": "Analog Array (bottom, right unit, 8 repeated cells, function unconfirmed)", "labelZh": "模拟阵列（底部右组，8 个重复单元，功能未确认）", "type": "io", "points": [[1393, 1300], [1615, 1300], [1615, 1463], [1393, 1463]]},
+    {"label": "Analog Front End (bottom center, function unconfirmed)", "labelZh": "模拟前端（底部中间，功能未确认）", "type": "io", "points": [[1012, 1382], [1368, 1382], [1368, 1493], [1012, 1493]]},
+    {"label": "Capacitor or Analog Array (top, function unconfirmed)", "labelZh": "电容或模拟阵列（顶部，功能未确认）", "type": "other", "points": [[1478, 47], [1558, 47], [1558, 153], [1478, 153]]},
+    {"label": "PHY Macro (top edge, right, function unconfirmed)", "labelZh": "PHY 宏模块（上边缘右侧，功能未确认）", "type": "io", "points": [[1692, 25], [1797, 25], [1797, 183], [1692, 183]]},
+    {"label": "PHY Macro (upper right edge, function unconfirmed)", "labelZh": "PHY 宏模块（右上边缘，功能未确认）", "type": "io", "points": [[1932, 122], [2028, 122], [2028, 303], [1932, 303]]},
+    {"label": "PHY Macro (lower right edge, function unconfirmed)", "labelZh": "PHY 宏模块（右下边缘，功能未确认）", "type": "io", "points": [[1950, 1232], [2028, 1232], [2028, 1378], [1950, 1378]]}
+  ],
+  "contours": {}
+}

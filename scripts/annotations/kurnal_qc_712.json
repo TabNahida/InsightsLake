@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_qc_712",
+  "image": "kurnal_qc_712.webp",
+  "imageSize": [2048, 1749],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 2048, 1749],
+  "regions": [
+    {"label": "Kryo 360 Gold (Cortex-A75) Core #1", "labelZh": "Kryo 360 Gold（Cortex-A75）核心 #1", "type": "cpu", "points": [[256, 26], [591, 26], [591, 236], [557, 236], [557, 272], [474, 272], [474, 290], [256, 290]]},
+    {"label": "Kryo 360 Gold (Cortex-A75) Core #2", "labelZh": "Kryo 360 Gold（Cortex-A75）核心 #2", "type": "cpu", "points": [[591, 26], [927, 26], [927, 291], [716, 291], [716, 271], [628, 271], [628, 236], [591, 236]]},
+    {"label": "Kryo 360 Silver (Cortex-A55) Core #1", "labelZh": "Kryo 360 Silver（Cortex-A55）核心 #1", "type": "ecore", "points": [[66, 26], [256, 26], [256, 179], [212, 179], [212, 192], [66, 192]]},
+    {"label": "Kryo 360 Silver (Cortex-A55) Core #2", "labelZh": "Kryo 360 Silver（Cortex-A55）核心 #2", "type": "ecore", "points": [[50, 193], [243, 193], [243, 340], [197, 340], [197, 352], [50, 352]]},
+    {"label": "Kryo 360 Silver (Cortex-A55) Core #3", "labelZh": "Kryo 360 Silver（Cortex-A55）核心 #3", "type": "ecore", "points": [[748, 291], [891, 291], [891, 450], [703, 450], [703, 304], [748, 304]]},
+    {"label": "Kryo 360 Silver (Cortex-A55) Core #4", "labelZh": "Kryo 360 Silver（Cortex-A55）核心 #4", "type": "ecore", "points": [[129, 529], [272, 529], [272, 541], [315, 541], [315, 687], [129, 687]]},
+    {"label": "Kryo 360 Silver (Cortex-A55) Core #5", "labelZh": "Kryo 360 Silver（Cortex-A55）核心 #5", "type": "ecore", "points": [[360, 546], [502, 546], [502, 708], [315, 708], [315, 562], [360, 562]]},
+    {"label": "Kryo 360 Silver (Cortex-A55) Core #6", "labelZh": "Kryo 360 Silver（Cortex-A55）核心 #6", "type": "ecore", "points": [[546, 543], [689, 543], [689, 708], [502, 708], [502, 562], [546, 562]]},
+    {"label": "L3 Cache SRAM (left)", "labelZh": "三级缓存 SRAM（左）", "type": "cache", "points": [[129, 352], [232, 352], [232, 529], [129, 529]]},
+    {"label": "L3 Cache SRAM (right)", "labelZh": "三级缓存 SRAM（右）", "type": "cache", "points": [[591, 307], [694, 307], [694, 394], [642, 394], [642, 478], [539, 478], [539, 394], [591, 394]]},
+    {"label": "System Level Cache (1.5 MB)", "labelZh": "系统级缓存（1.5 MB）", "type": "cache", "points": [[927, 26], [1106, 26], [1106, 288], [927, 288]]},
+    {"label": "Snapdragon X15 LTE Modem", "labelZh": "骁龙 X15 LTE 调制解调器", "type": "io", "points": [[1133, 25], [2010, 25], [2010, 114], [1907, 114], [1907, 337], [1818, 337], [1818, 615], [1692, 615], [1692, 514], [1298, 514], [1298, 358], [1133, 358]]},
+    {"label": "Hexagon 685 DSP", "labelZh": "Hexagon 685 DSP", "type": "npu", "points": [[1341, 515], [1692, 515], [1692, 615], [1818, 615], [1818, 558], [1993, 558], [1993, 1032], [1363, 1032], [1363, 1199], [1162, 1199], [1162, 652], [1341, 652]]},
+    {"label": "Hexagon Tightly Coupled Memory (1 MB)", "labelZh": "Hexagon 紧耦合内存（1 MB）", "type": "cache", "points": [[1812, 684], [1993, 684], [1993, 868], [1812, 868]]},
+    {"label": "Adreno 616 GPU", "labelZh": "Adreno 616 GPU", "type": "gpu", "points": [[1363, 1033], [1906, 1033], [1906, 1358], [2015, 1358], [2015, 1630], [1342, 1630], [1342, 1610], [1019, 1610], [1019, 1199], [1363, 1199]]},
+    {"label": "Adreno Shader Processor (256 ALUs)", "labelZh": "Adreno 着色器处理器（256 ALU）", "type": "gpu", "points": [[1584, 1033], [1906, 1033], [1906, 1375], [1584, 1375]]},
+    {"label": "Spectra 250 ISP and Audio", "labelZh": "Spectra 250 ISP 与音频", "type": "io", "points": [[136, 687], [315, 687], [315, 708], [691, 708], [691, 992], [682, 992], [682, 1311], [554, 1311], [554, 1638], [26, 1638], [26, 848], [136, 848]]},
+    {"label": "Logic Block with SRAM (bottom center, function unconfirmed)", "labelZh": "含 SRAM 的逻辑模块（底部中间，功能未确认）", "type": "other", "points": [[554, 1312], [938, 1312], [938, 1638], [554, 1638]]},
+    {"label": "MIPI CSI PHYs (3x)", "labelZh": "MIPI CSI PHY（3 组）", "type": "io", "points": [[26, 416], [122, 416], [122, 846], [26, 846]]},
+    {"label": "MIPI DSI PHYs (2x)", "labelZh": "MIPI DSI PHY（2 组）", "type": "io", "points": [[1907, 1057], [2028, 1057], [2028, 1353], [1907, 1353]]},
+    {"label": "PHY Macros (upper right edge, function unconfirmed)", "labelZh": "PHY 宏模块（右上边缘，功能未确认）", "type": "io", "points": [[1907, 116], [2024, 116], [2024, 322], [1907, 322]]},
+    {"label": "LPDDR4X PHY (left)", "labelZh": "LPDDR4X PHY（左）", "type": "mem", "points": [[56, 1657], [682, 1657], [682, 1740], [56, 1740]]},
+    {"label": "LPDDR4X PHY (right)", "labelZh": "LPDDR4X PHY（右）", "type": "mem", "points": [[1376, 1656], [2000, 1656], [2000, 1738], [1376, 1738]]}
+  ],
+  "contours": {}
+}

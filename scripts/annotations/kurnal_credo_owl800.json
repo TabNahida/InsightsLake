@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_credo_owl800",
+  "image": "kurnal_credo_owl800.webp",
+  "imageSize": [2048, 1221],
+  "dieAreaMm2": 83.7,
+  "dieBox": [0, 0, 2048, 1221],
+  "dieSizeMm": [11.85, 7.06],
+  "regions": [
+    {"label": "SerDes Lane Group 0 (analog front end, likely)", "labelZh": "SerDes 通道组 0（推测为模拟前端）", "type": "io", "points": [[1142, 60], [1394, 60], [1394, 536], [1142, 536]]},
+    {"label": "SerDes Lane Group 1 (analog front end, likely)", "labelZh": "SerDes 通道组 1（推测为模拟前端）", "type": "io", "points": [[1424, 60], [1675, 60], [1675, 536], [1424, 536]]},
+    {"label": "SerDes Lane Group 2 (analog front end, likely)", "labelZh": "SerDes 通道组 2（推测为模拟前端）", "type": "io", "points": [[1705, 60], [1955, 60], [1955, 536], [1705, 536]]},
+    {"label": "SerDes Lane Group 3 (analog front end, likely)", "labelZh": "SerDes 通道组 3（推测为模拟前端）", "type": "io", "points": [[1142, 684], [1394, 684], [1394, 1161], [1142, 1161]]},
+    {"label": "SerDes Lane Group 4 (analog front end, likely)", "labelZh": "SerDes 通道组 4（推测为模拟前端）", "type": "io", "points": [[1424, 684], [1675, 684], [1675, 1161], [1424, 1161]]},
+    {"label": "SerDes Lane Group 5 (analog front end, likely)", "labelZh": "SerDes 通道组 5（推测为模拟前端）", "type": "io", "points": [[1705, 684], [1955, 684], [1955, 1161], [1705, 1161]]},
+    {"label": "Repeated DSP Slice 0 (likely)", "labelZh": "重复 DSP 切片 0（推测）", "type": "other", "points": [[593, 12], [983, 12], [983, 206], [593, 206]]},
+    {"label": "Repeated DSP Slice 1 (likely)", "labelZh": "重复 DSP 切片 1（推测）", "type": "other", "points": [[593, 206], [983, 206], [983, 403], [593, 403]]},
+    {"label": "Repeated DSP Slice 2 (likely)", "labelZh": "重复 DSP 切片 2（推测）", "type": "other", "points": [[593, 403], [983, 403], [983, 600], [593, 600]]},
+    {"label": "Repeated DSP Slice 3 (likely)", "labelZh": "重复 DSP 切片 3（推测）", "type": "other", "points": [[593, 621], [983, 621], [983, 817], [593, 817]]},
+    {"label": "Repeated DSP Slice 4 (likely)", "labelZh": "重复 DSP 切片 4（推测）", "type": "other", "points": [[593, 817], [983, 817], [983, 1014], [593, 1014]]},
+    {"label": "Repeated DSP Slice 5 (likely)", "labelZh": "重复 DSP 切片 5（推测）", "type": "other", "points": [[593, 1014], [983, 1014], [983, 1209], [593, 1209]]},
+    {"label": "Lane Interface Logic (upper, likely)", "labelZh": "通道接口逻辑（上，推测）", "type": "other", "points": [[983, 12], [1050, 12], [1050, 600], [983, 600]]},
+    {"label": "Lane Interface Logic (lower, likely)", "labelZh": "通道接口逻辑（下，推测）", "type": "other", "points": [[983, 621], [1050, 621], [1050, 1209], [983, 1209]]},
+    {"label": "Large Logic Block (upper left, FEC or framing, likely)", "labelZh": "大型逻辑块（左上，推测为 FEC 或成帧）", "type": "other", "points": [[16, 259], [467, 259], [467, 716], [16, 716]]},
+    {"label": "Large Logic Block (lower left, FEC or framing, likely)", "labelZh": "大型逻辑块（左下，推测为 FEC 或成帧）", "type": "other", "points": [[16, 716], [467, 716], [467, 1209], [16, 1209]]},
+    {"label": "Control Logic with SRAM (top left, function unconfirmed)", "labelZh": "带 SRAM 的控制逻辑（左上，功能未确认）", "type": "other", "points": [[203, 12], [582, 12], [582, 258], [203, 258]]},
+    {"label": "Analog Macro (top, function unconfirmed)", "labelZh": "模拟宏单元（上，功能未确认）", "type": "io", "points": [[1065, 60], [1125, 60], [1125, 184], [1065, 184]]},
+    {"label": "Analog Macro (bottom, function unconfirmed)", "labelZh": "模拟宏单元（下，功能未确认）", "type": "io", "points": [[1065, 1037], [1125, 1037], [1125, 1160], [1065, 1160]]},
+    {"label": "I/O Pad Column (right edge)", "labelZh": "I/O 焊盘列（右边缘）", "type": "io", "points": [[2005, 212], [2025, 212], [2025, 1003], [2005, 1003]]}
+  ],
+  "contours": {}
+}

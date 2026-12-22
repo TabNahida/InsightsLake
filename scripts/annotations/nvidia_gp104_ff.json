@@ -6,7 +6,20 @@
   "dieBox": [0, 0, 2048, 1740],
   "dieSizeMm": [19.22, 16.34],
   "regions": [
-
+    {"label": "GPC 0 (upper left, 5 Pascal SMs)", "labelZh": "GPC 0 (左上，5 个 Pascal SM)", "type": "gpu", "points": [[150, 168], [790, 168], [790, 875], [150, 875]]},
+    {"label": "GPC 1 (upper right, 5 Pascal SMs)", "labelZh": "GPC 1 (右上，5 个 Pascal SM)", "type": "gpu", "points": [[1162, 145], [1800, 145], [1800, 853], [1162, 853]]},
+    {"label": "GPC 2 (lower left, 5 Pascal SMs)", "labelZh": "GPC 2 (左下，5 个 Pascal SM)", "type": "gpu", "points": [[150, 887], [790, 887], [790, 1594], [150, 1594]]},
+    {"label": "GPC 3 (lower right, 5 Pascal SMs)", "labelZh": "GPC 3 (右下，5 个 Pascal SM)", "type": "gpu", "points": [[1165, 887], [1805, 887], [1805, 1594], [1165, 1594]]},
+    {"label": "L2 Cache & ROP Partitions (upper)", "labelZh": "L2 缓存与 ROP 分区 (上)", "type": "cache", "points": [[790, 145], [1162, 145], [1162, 775], [790, 775]]},
+    {"label": "L2 Cache & ROP Partitions (lower)", "labelZh": "L2 缓存与 ROP 分区 (下)", "type": "cache", "points": [[790, 985], [1165, 985], [1165, 1594], [790, 1594]]},
+    {"label": "Central Crossbar", "labelZh": "中央交叉开关", "type": "gpu", "points": [[790, 775], [1162, 775], [1162, 985], [790, 985]]},
+    {"label": "Media, Display & Host Logic", "labelZh": "媒体、显示与主机逻辑", "type": "other", "points": [[1182, 30], [1258, 30], [1258, 65], [1962, 65], [1962, 140], [1935, 140], [1935, 1718], [1737, 1718], [1737, 1615], [1805, 1615], [1805, 145], [1182, 145]]},
+    {"label": "GDDR5X PHY (top)", "labelZh": "GDDR5X PHY (上)", "type": "mem", "points": [[150, 5], [1130, 5], [1130, 90], [150, 90]]},
+    {"label": "GDDR5X PHY (left)", "labelZh": "GDDR5X PHY (左)", "type": "mem", "points": [[6, 137], [96, 137], [96, 1590], [6, 1590]]},
+    {"label": "GDDR5X PHY (bottom)", "labelZh": "GDDR5X PHY (下)", "type": "mem", "points": [[98, 1647], [1620, 1647], [1620, 1735], [98, 1735]]},
+    {"label": "Display Output PHY", "labelZh": "显示输出 PHY", "type": "io", "points": [[1958, 197], [2036, 197], [2036, 765], [1958, 765]]},
+    {"label": "PCIe 3.0 x16 PHY", "labelZh": "PCIe 3.0 x16 PHY", "type": "io", "points": [[1955, 1080], [2036, 1080], [2036, 1687], [1955, 1687]]},
+    {"label": "I/O Pads (top right, likely SLI)", "labelZh": "I/O 焊盘 (右上，可能为 SLI)", "type": "io", "points": [[1280, 3], [1960, 3], [1960, 42], [1280, 42]]}
   ],
   "contours": {}
 }

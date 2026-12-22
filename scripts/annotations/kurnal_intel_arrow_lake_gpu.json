@@ -1,0 +1,27 @@
+{
+  "slug": "kurnal_intel_arrow_lake_gpu",
+  "image": "kurnal_intel_arrow_lake_gpu.webp",
+  "imageSize": [2048, 458],
+  "dieAreaMm2": 23.1,
+  "dieBox": [0, 0, 2048, 458],
+  "dieSizeMm": [10.15, 2.28],
+  "regions": [
+    {"label": "Xe-LPG Core 0", "labelZh": "Xe-LPG 核心 0", "type": "gpu", "points": [[43, 8], [293, 8], [293, 450], [43, 450]]},
+    {"label": "Xe-LPG Core 1", "labelZh": "Xe-LPG 核心 1", "type": "gpu", "points": [[293, 8], [547, 8], [547, 450], [293, 450]]},
+    {"label": "Xe-LPG Core 2", "labelZh": "Xe-LPG 核心 2", "type": "gpu", "points": [[1502, 8], [1757, 8], [1757, 450], [1502, 450]]},
+    {"label": "Xe-LPG Core 3", "labelZh": "Xe-LPG 核心 3", "type": "gpu", "points": [[1757, 8], [2007, 8], [2007, 450], [1757, 450]]},
+    {"label": "GPU L2 Cache Block (top left, likely)", "labelZh": "GPU L2 缓存块（左上，推测）", "type": "cache", "points": [[549, 8], [781, 8], [781, 128], [549, 128]]},
+    {"label": "GPU L2 Cache Block (top center, likely)", "labelZh": "GPU L2 缓存块（中上，推测）", "type": "cache", "points": [[1074, 8], [1307, 8], [1307, 128], [1074, 128]]},
+    {"label": "GPU L2 Cache Block (top right, likely)", "labelZh": "GPU L2 缓存块（右上，推测）", "type": "cache", "points": [[1396, 8], [1502, 8], [1502, 133], [1396, 133]]},
+    {"label": "GPU L2 Cache Block (bottom left, likely)", "labelZh": "GPU L2 缓存块（左下，推测）", "type": "cache", "points": [[549, 312], [781, 312], [781, 431], [549, 431]]},
+    {"label": "GPU L2 Cache Block (bottom center, likely)", "labelZh": "GPU L2 缓存块（中下，推测）", "type": "cache", "points": [[832, 312], [1065, 312], [1065, 431], [832, 431]]},
+    {"label": "Fixed Function and Shared Logic (left, likely)", "labelZh": "固定功能与共享逻辑（左，推测）", "type": "gpu", "points": [[549, 128], [781, 128], [781, 10], [1015, 10], [1015, 128], [1048, 128], [1048, 207], [1000, 207], [1000, 288], [654, 288], [654, 259], [613, 259], [613, 310], [549, 310]]},
+    {"label": "Fixed Function and Shared Logic (right, likely)", "labelZh": "固定功能与共享逻辑（右，推测）", "type": "gpu", "points": [[1050, 130], [1310, 130], [1310, 10], [1393, 10], [1393, 280], [1330, 280], [1330, 290], [1002, 290], [1002, 209], [1050, 209]]},
+    {"label": "Logic Block (bottom, function unconfirmed)", "labelZh": "逻辑块（底部，功能未确认）", "type": "other", "points": [[1075, 312], [1319, 312], [1319, 431], [1075, 431]]},
+    {"label": "Analog and Clock Macros (likely)", "labelZh": "模拟与时钟宏单元（推测）", "type": "other", "points": [[1320, 282], [1428, 282], [1428, 278], [1501, 278], [1501, 445], [1360, 445], [1360, 376], [1320, 376]]},
+    {"label": "Clock or Sensor Macro (left, function unconfirmed)", "labelZh": "时钟或传感器宏单元（左，功能未确认）", "type": "other", "points": [[613, 261], [653, 261], [653, 310], [613, 310]]},
+    {"label": "Comb Strip (upper, die-to-die likely)", "labelZh": "梳状条带（上，推测为片间互连）", "type": "io", "points": [[683, 292], [1318, 292], [1318, 306], [683, 306]]},
+    {"label": "Comb Strip (lower, die-to-die likely)", "labelZh": "梳状条带（下，推测为片间互连）", "type": "io", "points": [[683, 436], [1318, 436], [1318, 450], [683, 450]]}
+  ],
+  "contours": {}
+}

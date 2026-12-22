@@ -1,0 +1,29 @@
+{
+  "slug": "kurnal_nvidia_nf200",
+  "image": "kurnal_nvidia_nf200.webp",
+  "imageSize": [2048, 1182],
+  "dieAreaMm2": 41.5,
+  "dieBox": [0, 0, 2048, 1182],
+  "dieSizeMm": [8.47, 4.9],
+  "regions": [
+    {"label": "PCIe SerDes Bank (top left, 16 lanes)", "labelZh": "PCIe SerDes 组（左上，16 通道）", "type": "io", "points": [[134, 8], [967, 8], [967, 362], [134, 362]]},
+    {"label": "PCIe SerDes Bank (top right, 16 lanes)", "labelZh": "PCIe SerDes 组（右上，16 通道）", "type": "io", "points": [[1082, 8], [1908, 8], [1908, 362], [1082, 362]]},
+    {"label": "PCIe SerDes Bank (bottom left, 8 lanes)", "labelZh": "PCIe SerDes 组（左下，8 通道）", "type": "io", "points": [[133, 1024], [833, 1024], [833, 1173], [133, 1173]]},
+    {"label": "PCIe SerDes Bank (bottom right, 8 lanes)", "labelZh": "PCIe SerDes 组（右下，8 通道）", "type": "io", "points": [[1019, 1024], [1721, 1024], [1721, 1173], [1019, 1173]]},
+    {"label": "Clock and Bias Block (top center) (likely)", "labelZh": "时钟与偏置模块（中上）（推测）", "type": "other", "points": [[970, 12], [1074, 12], [1074, 357], [970, 357]]},
+    {"label": "Clock and Bias Block (bottom center) (likely)", "labelZh": "时钟与偏置模块（中下）（推测）", "type": "other", "points": [[836, 1024], [1017, 1024], [1017, 1173], [836, 1173]]},
+    {"label": "Switch Core Logic", "labelZh": "交换核心逻辑", "type": "other", "points": [[126, 384], [1916, 384], [1916, 552], [2034, 552], [2034, 1000], [130, 1000], [130, 942], [12, 942], [12, 466], [126, 466]]},
+    {"label": "SRAM Buffers (left edge, upper)", "labelZh": "SRAM 缓冲（左缘上）", "type": "cache", "points": [[14, 468], [160, 468], [160, 544], [14, 544]]},
+    {"label": "SRAM Buffers (left edge, lower)", "labelZh": "SRAM 缓冲（左缘下）", "type": "cache", "points": [[14, 703], [160, 703], [160, 777], [14, 777]]},
+    {"label": "SRAM Buffers (center left)", "labelZh": "SRAM 缓冲（中左）", "type": "cache", "points": [[681, 650], [824, 650], [824, 736], [681, 736]]},
+    {"label": "SRAM Buffers (center right)", "labelZh": "SRAM 缓冲（中右）", "type": "cache", "points": [[1273, 538], [1350, 538], [1350, 786], [1206, 786], [1206, 622], [1273, 622]]},
+    {"label": "SRAM Buffers (lower center)", "labelZh": "SRAM 缓冲（中下）", "type": "cache", "points": [[815, 848], [957, 848], [957, 933], [815, 933]]},
+    {"label": "SRAM Buffers (lower left center)", "labelZh": "SRAM 缓冲（中下偏左）", "type": "cache", "points": [[683, 846], [762, 846], [762, 924], [683, 924]]},
+    {"label": "SRAM Buffers (lower right center)", "labelZh": "SRAM 缓冲（中下偏右）", "type": "cache", "points": [[1271, 846], [1350, 846], [1350, 926], [1271, 926]]},
+    {"label": "I/O Bank (left edge, upper)", "labelZh": "I/O 组（左缘上）", "type": "io", "points": [[10, 196], [122, 196], [122, 463], [10, 463]]},
+    {"label": "I/O Bank (left edge, lower)", "labelZh": "I/O 组（左缘下）", "type": "io", "points": [[10, 946], [126, 946], [126, 1100], [10, 1100]]},
+    {"label": "I/O Bank (right edge)", "labelZh": "I/O 组（右缘）", "type": "io", "points": [[1920, 194], [2036, 194], [2036, 548], [1920, 548]]},
+    {"label": "I/O or Analog Block (bottom right) (function unconfirmed)", "labelZh": "I/O 或模拟模块（右下）（功能未确认）", "type": "io", "points": [[1764, 1072], [1941, 1072], [1941, 1173], [1764, 1173]]}
+  ],
+  "contours": {}
+}

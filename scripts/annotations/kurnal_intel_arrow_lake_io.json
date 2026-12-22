@@ -1,0 +1,25 @@
+{
+  "slug": "kurnal_intel_arrow_lake_io",
+  "image": "kurnal_intel_arrow_lake_io.webp",
+  "imageSize": [2048, 617],
+  "dieAreaMm2": 24.7,
+  "dieBox": [0, 0, 2048, 617],
+  "dieSizeMm": [9.04, 2.73],
+  "regions": [
+    {"label": "Type-C Port PHY 0 (Thunderbolt 4, likely)", "labelZh": "Type-C 端口物理层 0（推测为雷电 4）", "type": "io", "points": [[1671, 10], [2023, 10], [2023, 250], [1671, 250]]},
+    {"label": "Type-C Port PHY 1 (Thunderbolt 4, likely)", "labelZh": "Type-C 端口物理层 1（推测为雷电 4）", "type": "io", "points": [[1671, 353], [2023, 353], [2023, 592], [1671, 592]]},
+    {"label": "Logic between Type-C PHYs (function unconfirmed)", "labelZh": "Type-C 物理层之间的逻辑（功能未确认）", "type": "other", "points": [[1689, 272], [2022, 272], [2022, 332], [1689, 332]]},
+    {"label": "SerDes PHY (left bank, PCIe 5.0 likely)", "labelZh": "SerDes 物理层（左组，推测为 PCIe 5.0）", "type": "io", "points": [[392, 372], [1189, 372], [1189, 590], [392, 590]]},
+    {"label": "SerDes PHY (right bank, PCIe 4.0 likely)", "labelZh": "SerDes 物理层（右组，推测为 PCIe 4.0）", "type": "io", "points": [[1190, 380], [1670, 380], [1670, 590], [1190, 590]]},
+    {"label": "Controller Logic and Buffers (left, PCIe likely)", "labelZh": "控制器逻辑与缓冲（左，推测为 PCIe）", "type": "other", "points": [[337, 62], [1244, 62], [1244, 312], [1186, 312], [1186, 350], [400, 350], [400, 282], [337, 282]]},
+    {"label": "Controller Logic and Buffers (right, Thunderbolt or USB likely)", "labelZh": "控制器逻辑与缓冲（右，推测为雷电或 USB）", "type": "other", "points": [[1246, 116], [1465, 116], [1465, 140], [1670, 140], [1670, 357], [1190, 357], [1190, 325], [1246, 325]]},
+    {"label": "Mixed-Signal Macros (top right, function unconfirmed)", "labelZh": "混合信号宏单元（右上，功能未确认）", "type": "io", "points": [[1401, 13], [1641, 13], [1641, 72], [1401, 72]]},
+    {"label": "Clock or Sensor Macro (function unconfirmed)", "labelZh": "时钟或传感器宏单元（功能未确认）", "type": "other", "points": [[1577, 73], [1649, 73], [1649, 133], [1577, 133]]},
+    {"label": "Analog and Clock Macros (lower left, function unconfirmed)", "labelZh": "模拟与时钟宏单元（左下，功能未确认）", "type": "other", "points": [[163, 306], [391, 306], [391, 592], [163, 592]]},
+    {"label": "Edge Interface Strip (outer left, die-to-die likely)", "labelZh": "边缘接口条带（最左侧，推测为片间互连）", "type": "io", "points": [[10, 30], [29, 30], [29, 575], [10, 575]]},
+    {"label": "Edge Interface Strip (inner left, die-to-die likely)", "labelZh": "边缘接口条带（左侧内侧，推测为片间互连）", "type": "io", "points": [[143, 54], [161, 54], [161, 575], [143, 575]]},
+    {"label": "Small Macro Group (top left, function unconfirmed)", "labelZh": "小型宏单元组（左上，功能未确认）", "type": "other", "points": [[166, 83], [248, 83], [248, 286], [166, 286]]},
+    {"label": "SRAM and Buffer Block (bottom left, function unconfirmed)", "labelZh": "SRAM 与缓冲模块（左下，功能未确认）", "type": "cache", "points": [[39, 484], [63, 484], [63, 522], [79, 522], [79, 532], [133, 532], [133, 592], [39, 592]]}
+  ],
+  "contours": {}
+}

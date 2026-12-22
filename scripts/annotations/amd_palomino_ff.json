@@ -6,7 +6,23 @@
   "dieBox": [0, 0, 2048, 1936],
   "dieSizeMm": [11.68, 11.04],
   "regions": [
-
+    {"label": "256KB L2 Cache (Left Array)", "labelZh": "256KB L2 缓存 (左阵列)", "type": "cache", "points": [[140, 1446], [723, 1446], [723, 1914], [140, 1914]]},
+    {"label": "256KB L2 Cache (Right Array)", "labelZh": "256KB L2 缓存 (右阵列)", "type": "cache", "points": [[1092, 1446], [1671, 1446], [1671, 1914], [1092, 1914]]},
+    {"label": "L2 Tags & Control Logic", "labelZh": "L2 标签与控制逻辑", "type": "cache", "points": [[752, 1446], [1062, 1446], [1062, 1914], [752, 1914]]},
+    {"label": "64KB L1 Cache Array A", "labelZh": "64KB L1 缓存阵列 A", "type": "cache", "points": [[228, 988], [655, 988], [655, 1437], [228, 1437]]},
+    {"label": "64KB L1 Cache Array B", "labelZh": "64KB L1 缓存阵列 B", "type": "cache", "points": [[1122, 922], [1542, 922], [1542, 1437], [1122, 1437]]},
+    {"label": "SRAM Array Block (upper left, likely tags / predecode)", "labelZh": "SRAM 阵列模块 (左上，可能为标签 / 预解码)", "type": "cache", "points": [[125, 460], [350, 460], [350, 853], [125, 853]]},
+    {"label": "SRAM Array beside L1 B", "labelZh": "L1 B 旁辅助 SRAM 阵列", "type": "cache", "points": [[1285, 795], [1510, 795], [1510, 917], [1285, 917]]},
+    {"label": "K7 Core Logic Column 1", "labelZh": "K7 核心逻辑列 1", "type": "cpu", "points": [[125, 102], [702, 102], [702, 985], [228, 985], [228, 860], [350, 860], [350, 455], [125, 455]]},
+    {"label": "K7 Core Logic Column 2", "labelZh": "K7 核心逻辑列 2", "type": "cpu", "points": [[750, 102], [1062, 102], [1062, 1437], [750, 1437]]},
+    {"label": "K7 Core Logic Column 3", "labelZh": "K7 核心逻辑列 3", "type": "cpu", "points": [[1110, 102], [1542, 102], [1542, 917], [1510, 917], [1510, 795], [1285, 795], [1285, 917], [1110, 917]]},
+    {"label": "K7 Core Logic Column 4", "labelZh": "K7 核心逻辑列 4", "type": "cpu", "points": [[1590, 102], [1922, 102], [1922, 1440], [1590, 1440]]},
+    {"label": "Large ROM / Register Array", "labelZh": "大型 ROM / 寄存器阵列", "type": "cpu", "points": [[1695, 415], [1920, 415], [1920, 628], [1695, 628]]},
+    {"label": "PLL / Analog Block", "labelZh": "PLL / 模拟模块", "type": "io", "points": [[130, 865], [226, 865], [226, 1017], [130, 1017]]},
+    {"label": "EV6 Bus I/O Pads (top)", "labelZh": "EV6 总线 I/O 焊盘 (上)", "type": "io", "points": [[100, 15], [1942, 15], [1942, 100], [100, 100]]},
+    {"label": "EV6 Bus I/O Pads (left)", "labelZh": "EV6 总线 I/O 焊盘 (左)", "type": "io", "points": [[15, 102], [110, 102], [110, 1440], [15, 1440]]},
+    {"label": "EV6 Bus I/O Pads (right)", "labelZh": "EV6 总线 I/O 焊盘 (右)", "type": "io", "points": [[1945, 102], [2036, 102], [2036, 1400], [1945, 1400]]},
+    {"label": "Unused Silicon (bottom right)", "labelZh": "空白硅片 (右下)", "type": "other", "points": [[1700, 1446], [2036, 1446], [2036, 1914], [1700, 1914]]}
   ],
   "contours": {}
 }

@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_apple_watch_s8",
+  "image": "kurnal_apple_watch_s8.webp",
+  "imageSize": [1502, 2048],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 1502, 2048],
+  "regions": [
+    {"label": "CPU Cluster (2 cores + L2, likely)", "labelZh": "CPU 集群（2 核 + L2，推测）", "type": "cpu", "points": [[1032, 20], [1479, 20], [1479, 770], [1125, 770], [1125, 559], [998, 559], [998, 347], [1125, 347], [1125, 256], [1032, 256]]},
+    {"label": "CPU Core #1 (likely)", "labelZh": "CPU 核心 #1（推测）", "type": "cpu", "points": [[1032, 20], [1255, 20], [1255, 256], [1032, 256]]},
+    {"label": "CPU Core #2 (likely)", "labelZh": "CPU 核心 #2（推测）", "type": "cpu", "points": [[1255, 20], [1479, 20], [1479, 256], [1255, 256]]},
+    {"label": "CPU L2 Cache Array (likely)", "labelZh": "CPU L2 缓存阵列（推测）", "type": "cache", "points": [[1126, 435], [1478, 435], [1478, 770], [1126, 770]]},
+    {"label": "GPU (likely)", "labelZh": "GPU（推测）", "type": "gpu", "points": [[39, 20], [383, 20], [383, 732], [39, 732]]},
+    {"label": "SRAM Array (top center, likely system cache)", "labelZh": "SRAM 阵列（顶部中间，推测为系统缓存）", "type": "cache", "points": [[384, 122], [466, 122], [466, 162], [711, 162], [711, 586], [384, 586]]},
+    {"label": "DRAM Interface PHY (likely)", "labelZh": "DRAM 接口 PHY（推测）", "type": "mem", "points": [[384, 5], [1031, 5], [1031, 118], [384, 118]]},
+    {"label": "Logic Block (center left, function unconfirmed)", "labelZh": "逻辑块（中左，功能未确认）", "type": "other", "points": [[384, 588], [666, 588], [666, 904], [384, 904]]},
+    {"label": "Logic Block (center, function unconfirmed)", "labelZh": "逻辑块（中央，功能未确认）", "type": "other", "points": [[706, 683], [917, 683], [917, 1083], [706, 1083]]},
+    {"label": "Logic Block (right, function unconfirmed)", "labelZh": "逻辑块（右，功能未确认）", "type": "other", "points": [[1229, 776], [1447, 776], [1447, 1243], [1229, 1243]]},
+    {"label": "Logic Block (lower center right, function unconfirmed)", "labelZh": "逻辑块（中下偏右，功能未确认）", "type": "other", "points": [[789, 1647], [1207, 1647], [1207, 1934], [789, 1934]]},
+    {"label": "SRAM Array (left 1)", "labelZh": "SRAM 阵列（左 1）", "type": "cache", "points": [[94, 889], [172, 889], [172, 1055], [349, 1055], [349, 1150], [94, 1150]]},
+    {"label": "SRAM Array (left 2)", "labelZh": "SRAM 阵列（左 2）", "type": "cache", "points": [[59, 1339], [268, 1339], [268, 1521], [182, 1521], [182, 1705], [59, 1705]]},
+    {"label": "SRAM Array (bottom left)", "labelZh": "SRAM 阵列（左下）", "type": "cache", "points": [[204, 1730], [290, 1730], [290, 1748], [333, 1748], [333, 1936], [281, 1936], [281, 2009], [155, 2009], [155, 1914], [161, 1914], [161, 1869], [204, 1869]]},
+    {"label": "SRAM Array (bottom center left)", "labelZh": "SRAM 阵列（底部中间偏左）", "type": "cache", "points": [[353, 1803], [483, 1803], [483, 1937], [353, 1937]]},
+    {"label": "SRAM Array (lower center 1)", "labelZh": "SRAM 阵列（中下 1）", "type": "cache", "points": [[453, 1602], [579, 1602], [579, 1691], [495, 1691], [495, 1738], [453, 1738]]},
+    {"label": "SRAM Array (lower center 2)", "labelZh": "SRAM 阵列（中下 2）", "type": "cache", "points": [[606, 1602], [777, 1602], [777, 1737], [692, 1737], [692, 1698], [606, 1698]]},
+    {"label": "SRAM Array (lower center 3)", "labelZh": "SRAM 阵列（中下 3）", "type": "cache", "points": [[608, 1823], [734, 1823], [734, 1805], [777, 1805], [777, 1986], [734, 1986], [734, 1913], [608, 1913]]},
+    {"label": "Mixed-Signal PHY (bottom left, repeated lanes)", "labelZh": "混合信号 PHY（左下，重复通道）", "type": "io", "points": [[293, 1967], [562, 1967], [562, 2028], [293, 2028]]},
+    {"label": "Mixed-Signal PHY (bottom right, 6 repeated slices)", "labelZh": "混合信号 PHY（右下，6 个重复单元）", "type": "io", "points": [[894, 1955], [1231, 1955], [1231, 2042], [894, 2042]]},
+    {"label": "Analog Macro (bottom center, function unconfirmed)", "labelZh": "模拟宏单元（底部中间，功能未确认）", "type": "io", "points": [[574, 1954], [697, 1954], [697, 2042], [574, 2042]]},
+    {"label": "Mixed-Signal PHY (right 1, function unconfirmed)", "labelZh": "混合信号 PHY（右 1，功能未确认）", "type": "io", "points": [[1337, 1721], [1478, 1721], [1478, 1942], [1337, 1942]]},
+    {"label": "Mixed-Signal PHY (right 2, function unconfirmed)", "labelZh": "混合信号 PHY（右 2，功能未确认）", "type": "io", "points": [[1354, 1259], [1470, 1259], [1470, 1460], [1354, 1460]]}
+  ],
+  "contours": {}
+}

@@ -115,21 +115,17 @@ test("SRAM comparison uses comparable macro density and excludes non-comparable 
   assert.ok(tsmcA14 && tsmcA14.sram >= 45, "TSMC A14 comparable SRAM should be >= 45 Mb/mm2");
 });
 
-test("all 233 visually audited multi-source die shots exist locally with mandatory creator, 8EE6, XRING O3, AMD Bulldozer, Intel classics & 9 memory dies", () => {
+test("all 400 visually audited multi-source die shots exist locally with mandatory creator, 8EE6, XRING O3, AMD Bulldozer, Intel classics & 9 memory dies", () => {
   const env = loadAppEnv();
-  const shots = env.INSIGHTS_SILICON.dieshots.filter((s) => !s.ppaOnly);
-  assert.equal(shots.length, 233);
-  // Photos cited only for PPA verification: credited, used by a core, and absent from the gallery exports.
-  const cited = env.INSIGHTS_SILICON.dieshots.filter((s) => s.ppaOnly);
-  assert.equal(cited.map((s) => s.slug).join(), "kurnal_intel_panther_lake_h");
-  for (const s of cited) {
+  const shots = env.INSIGHTS_SILICON.dieshots;
+  assert.equal(shots.length, 400);
+  // Kurnal allowed gallery use of his photos: every one must credit him and link to its own page on his site.
+  for (const s of shots.filter((x) => x.artistGroup === "Kurnal")) {
     assert.match(s.artist, /Kurnal/);
-    assert.match(s.sourceUrl, /^https:\/\/kurnal-insights\.com\//);
-    assert.ok(env.INSIGHTS_SILICON.cpuPpa.some((c) => c.die_shot_slug === s.slug), `${s.slug} is not used by any core`);
-    for (const f of ["assets/data/dieshots_v0_5_0.csv", "assets/data/dieshots_v0_5_0.json"]) assert.ok(!readDoc(f).includes(s.slug), `${s.slug} leaked into ${f}`);
+    assert.match(s.license, /permission/i, `${s.slug} does not state the permission`);
+    assert.match(s.sourceUrl, /^https:\/\/kurnal-insights\.com\//, `${s.slug} does not link back`);
   }
-  assert.match(siliconPagesJs, /dieshots\.filter\(\(d\) => !d\.ppaOnly\)/);
-  assert.match(siliconPagesJs, /shot\.ppaOnly \|\| !modal/);
+  assert.ok(shots.every((s) => s.summaryEn && s.summaryZh), "every die shot needs a summary in both languages");
   // A photo and its credit must belong together: these two once pointed at a different chip's page.
   for (const slug of ["commons_mem_micron_sdram_16m", "commons_mem_micron_sdram_4m"]) {
     assert.equal(shots.find((s) => s.slug === slug)?.artist, "Epop", `${slug} is by Epop`);
@@ -183,7 +179,7 @@ test("all 233 visually audited multi-source die shots exist locally with mandato
   assert.ok(multiSourceChips >= 15, `expected >= 15 multi-source same-chip groups, got ${multiSourceChips}`);
   // Validate ALL annotated gallery floorplan region contours
   const withRegions = shots.filter((s) => Array.isArray(s.regions) && s.regions.length > 0);
-  assert.ok(withRegions.length >= 210, `expected >= 210 annotated gallery die shots, got ${withRegions.length}`);
+  assert.ok(withRegions.length === shots.length, `expected all annotated gallery die shots, got ${withRegions.length}`);
   for (const s of withRegions) {
     for (const r of s.regions) {
       assertValidContour(r, `region:${s.slug}:${r.label}`);
@@ -460,7 +456,7 @@ test("published contours match scripts/annotations and lie inside a calibrated d
       }
     });
   }
-  assert.ok(untraced.length <= 19 && untraced.every((x) => x.endsWith("_ff")), `unexpected dies without a floorplan: ${untraced}`);
+  assert.deepEqual(untraced, [], "every die shot needs a traced floorplan");
   const aliases = read("shared/contour_aliases.json");
   for (const [kind, rows, id] of [["cpu", cpuPpa, "core_id"], ["ip", siliconIp, "id"]]) {
     for (const row of rows) {

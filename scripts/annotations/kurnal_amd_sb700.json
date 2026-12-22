@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_amd_sb700",
+  "image": "kurnal_amd_sb700.webp",
+  "imageSize": [2048, 1980],
+  "dieAreaMm2": 43.5,
+  "dieBox": [0, 0, 2048, 1980],
+  "dieSizeMm": [6.7, 6.49],
+  "regions": [
+    {"label": "SATA PHY (left, 6 ports, likely)", "labelZh": "SATA PHY（左侧，6 端口，推测）", "type": "io", "points": [[32, 493], [319, 493], [319, 1583], [32, 1583]]},
+    {"label": "USB PHY (right, 12 ports, likely)", "labelZh": "USB PHY（右侧，12 端口，推测）", "type": "io", "points": [[1654, 597], [2018, 597], [2018, 1625], [1654, 1625]]},
+    {"label": "A-Link / PCIe PHY (top, 4 lanes, likely)", "labelZh": "A-Link / PCIe PHY（顶部，4 通道，推测）", "type": "io", "points": [[566, 27], [1203, 27], [1203, 332], [566, 332]]},
+    {"label": "I/O Cell Block (top, function unconfirmed)", "labelZh": "I/O 单元模块（顶部，功能未确认）", "type": "io", "points": [[1206, 27], [1560, 27], [1560, 178], [1206, 178]]},
+    {"label": "PLL Pair (upper center, likely clock generation)", "labelZh": "PLL 对（中上，推测为时钟生成）", "type": "other", "points": [[1222, 195], [1447, 195], [1447, 663], [1222, 663]]},
+    {"label": "Analog Block (lower right, first)", "labelZh": "模拟模块（右下第一块）", "type": "other", "points": [[1481, 1621], [1608, 1621], [1608, 1829], [1481, 1829]]},
+    {"label": "Analog Block (lower right, second)", "labelZh": "模拟模块（右下第二块）", "type": "other", "points": [[1613, 1661], [1801, 1661], [1801, 1815], [1613, 1815]]},
+    {"label": "Analog / Decoupling Area (lower right corner)", "labelZh": "模拟 / 去耦区（右下角）", "type": "other", "points": [[1839, 1650], [2018, 1650], [2018, 1833], [1839, 1833]]},
+    {"label": "I/O Bank (top left)", "labelZh": "I/O 组（左上）", "type": "io", "points": [[150, 26], [562, 26], [562, 150], [150, 150]]},
+    {"label": "I/O Bank (top right)", "labelZh": "I/O 组（右上）", "type": "io", "points": [[1564, 25], [1895, 25], [1895, 146], [1564, 146]]},
+    {"label": "I/O Bank (left, upper)", "labelZh": "I/O 组（左侧上）", "type": "io", "points": [[28, 150], [148, 150], [148, 492], [28, 492]]},
+    {"label": "I/O Bank (left, lower)", "labelZh": "I/O 组（左侧下）", "type": "io", "points": [[28, 1600], [148, 1600], [148, 1845], [28, 1845]]},
+    {"label": "I/O Bank (right, upper)", "labelZh": "I/O 组（右侧上）", "type": "io", "points": [[1896, 146], [2018, 146], [2018, 596], [1896, 596]]},
+    {"label": "I/O Bank (bottom)", "labelZh": "I/O 组（底部）", "type": "io", "points": [[150, 1846], [1822, 1846], [1822, 1966], [150, 1966]]},
+    {"label": "Logic Block with SRAM Border (center, function unconfirmed)", "labelZh": "带 SRAM 边框的逻辑模块（中央，功能未确认）", "type": "other", "points": [[588, 340], [1204, 340], [1204, 839], [588, 839]]},
+    {"label": "Core Logic (left)", "labelZh": "核心逻辑（左）", "type": "other", "points": [[152, 153], [562, 153], [562, 340], [584, 340], [584, 845], [1113, 845], [1113, 1836], [1099, 1836], [1099, 1778], [1042, 1778], [1042, 1748], [990, 1748], [990, 1730], [903, 1730], [903, 1748], [552, 1748], [552, 1706], [152, 1706], [152, 1588], [324, 1588], [324, 480], [152, 480]]},
+    {"label": "Core Logic (right)", "labelZh": "核心逻辑（右）", "type": "other", "points": [[1118, 845], [1211, 845], [1211, 673], [1455, 673], [1455, 188], [1564, 188], [1564, 152], [1892, 152], [1892, 593], [1646, 593], [1646, 1606], [1468, 1606], [1468, 1831], [1118, 1831]]},
+    {"label": "SRAM Group (bottom left)", "labelZh": "SRAM 组（左下）", "type": "cache", "points": [[152, 1710], [550, 1710], [550, 1752], [903, 1752], [903, 1732], [988, 1732], [988, 1752], [1040, 1752], [1040, 1782], [1097, 1782], [1097, 1837], [152, 1837]]},
+    {"label": "SRAM Group (upper right)", "labelZh": "SRAM 组（右上）", "type": "cache", "points": [[1599, 153], [1891, 153], [1891, 407], [1803, 407], [1803, 244], [1599, 244]]},
+    {"label": "SRAM Group (right, upper)", "labelZh": "SRAM 组（右侧上）", "type": "cache", "points": [[1762, 449], [1890, 449], [1890, 592], [1730, 592], [1730, 477], [1762, 477]]},
+    {"label": "SRAM Column (center)", "labelZh": "SRAM 列（中央）", "type": "cache", "points": [[1060, 848], [1112, 848], [1112, 1408], [1073, 1408], [1073, 1104], [1060, 1104]]},
+    {"label": "SRAM Group (left center)", "labelZh": "SRAM 组（中左）", "type": "cache", "points": [[521, 1163], [597, 1163], [597, 1442], [545, 1442], [545, 1310], [521, 1310]]}
+  ],
+  "contours": {}
+}

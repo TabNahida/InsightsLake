@@ -6,7 +6,30 @@
   "dieBox": [13, 13, 2048, 1350],
   "dieSizeMm": [15.47, 10.19],
   "regions": [
-
+    {"label": "Golden Cove P-Core 0", "labelZh": "Golden Cove 性能核 0", "type": "cpu", "points": [[628, 100], [923, 100], [923, 538], [628, 538]]},
+    {"label": "P-Core 0 L2 (1.25MB)", "labelZh": "性能核 0 L2 (1.25MB)", "type": "cache", "points": [[640, 408], [837, 408], [837, 532], [640, 532]]},
+    {"label": "Golden Cove P-Core 1", "labelZh": "Golden Cove 性能核 1", "type": "cpu", "points": [[923, 100], [1220, 100], [1220, 538], [923, 538]]},
+    {"label": "P-Core 1 L2 (1.25MB)", "labelZh": "性能核 1 L2 (1.25MB)", "type": "cache", "points": [[935, 408], [1132, 408], [1132, 532], [935, 532]]},
+    {"label": "Golden Cove P-Core 2", "labelZh": "Golden Cove 性能核 2", "type": "cpu", "points": [[1220, 100], [1516, 100], [1516, 538], [1220, 538]]},
+    {"label": "P-Core 2 L2 (1.25MB)", "labelZh": "性能核 2 L2 (1.25MB)", "type": "cache", "points": [[1233, 408], [1430, 408], [1430, 532], [1233, 532]]},
+    {"label": "Golden Cove P-Core 3", "labelZh": "Golden Cove 性能核 3", "type": "cpu", "points": [[625, 897], [924, 897], [924, 1334], [625, 1334]]},
+    {"label": "P-Core 3 L2 (1.25MB)", "labelZh": "性能核 3 L2 (1.25MB)", "type": "cache", "points": [[708, 900], [905, 900], [905, 1026], [708, 1026]]},
+    {"label": "Golden Cove P-Core 4", "labelZh": "Golden Cove 性能核 4", "type": "cpu", "points": [[924, 897], [1221, 897], [1221, 1334], [924, 1334]]},
+    {"label": "P-Core 4 L2 (1.25MB)", "labelZh": "性能核 4 L2 (1.25MB)", "type": "cache", "points": [[1008, 900], [1205, 900], [1205, 1026], [1008, 1026]]},
+    {"label": "Golden Cove P-Core 5", "labelZh": "Golden Cove 性能核 5", "type": "cpu", "points": [[1221, 897], [1521, 897], [1521, 1334], [1221, 1334]]},
+    {"label": "P-Core 5 L2 (1.25MB)", "labelZh": "性能核 5 L2 (1.25MB)", "type": "cache", "points": [[1305, 900], [1502, 900], [1502, 1026], [1305, 1026]]},
+    {"label": "L3 Data Arrays, Top Row (3 x 3MB)", "labelZh": "L3 数据阵列上排 (3 x 3MB)", "type": "cache", "points": [[620, 538], [1510, 538], [1510, 642], [620, 642]]},
+    {"label": "Ring Bus & L3 Tag / Control", "labelZh": "环形总线与 L3 标签 / 控制", "type": "cache", "points": [[632, 642], [1520, 642], [1520, 793], [632, 793]]},
+    {"label": "L3 Data Arrays, Bottom Row (3 x 3MB)", "labelZh": "L3 数据阵列下排 (3 x 3MB)", "type": "cache", "points": [[632, 793], [1520, 793], [1520, 897], [632, 897]]},
+    {"label": "UHD 730 / 770 Graphics (Xe-LP, 32 EU)", "labelZh": "UHD 730 / 770 核显 (Xe-LP, 32 EU)", "type": "gpu", "points": [[1560, 115], [1800, 115], [1800, 40], [2034, 40], [2034, 1325], [1560, 1325]]},
+    {"label": "Display & Media Engine", "labelZh": "显示与媒体引擎", "type": "gpu", "points": [[165, 912], [625, 912], [625, 1228], [165, 1228]]},
+    {"label": "DDR5 / DDR4 Memory PHY", "labelZh": "DDR5 / DDR4 内存 PHY", "type": "mem", "points": [[16, 16], [1730, 16], [1730, 70], [16, 70]]},
+    {"label": "DMI 4.0 PHY", "labelZh": "DMI 4.0 PHY", "type": "io", "points": [[16, 100], [165, 100], [165, 318], [16, 318]]},
+    {"label": "PCIe 5.0 x16 PHY", "labelZh": "PCIe 5.0 x16 PHY", "type": "io", "points": [[16, 318], [180, 318], [180, 845], [16, 845]]},
+    {"label": "PCIe 4.0 x4 PHY", "labelZh": "PCIe 4.0 x4 PHY", "type": "io", "points": [[16, 845], [160, 845], [160, 975], [16, 975]]},
+    {"label": "Low-Speed / Misc I/O Pads", "labelZh": "低速 / 杂项 I/O 焊盘", "type": "io", "points": [[16, 975], [100, 975], [100, 1205], [16, 1205]]},
+    {"label": "Display Output PHY (DDI)", "labelZh": "显示输出 PHY (DDI)", "type": "io", "points": [[190, 1240], [600, 1240], [600, 1328], [190, 1328]]},
+    {"label": "System Agent & Memory Controller", "labelZh": "系统代理与内存控制器", "type": "other", "points": [[168, 112], [622, 112], [622, 905], [182, 905], [182, 318], [168, 318]]}
   ],
   "contours": {}
 }

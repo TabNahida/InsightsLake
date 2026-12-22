@@ -5,7 +5,30 @@
   "dieAreaMm2": null,
   "dieBox": [0, 0, 2048, 1672],
   "regions": [
-
+    {"label": "L2 Cache Slice 0 (256KB)", "labelZh": "L2 缓存切片 0（256KB）", "type": "cache", "points": [[8, 180], [398, 180], [398, 883], [8, 883]]},
+    {"label": "L2 Cache Slice 1 (256KB)", "labelZh": "L2 缓存切片 1（256KB）", "type": "cache", "points": [[423, 180], [815, 180], [815, 883], [423, 883]]},
+    {"label": "L2 Cache Slice 2 (256KB)", "labelZh": "L2 缓存切片 2（256KB）", "type": "cache", "points": [[880, 180], [1275, 180], [1275, 883], [880, 883]]},
+    {"label": "L2 Cache Slice 3 (256KB)", "labelZh": "L2 缓存切片 3（256KB）", "type": "cache", "points": [[8, 945], [398, 945], [398, 1647], [8, 1647]]},
+    {"label": "L2 Cache Slice 4 (256KB)", "labelZh": "L2 缓存切片 4（256KB）", "type": "cache", "points": [[423, 945], [815, 945], [815, 1647], [423, 1647]]},
+    {"label": "L2 Cache Slice 5 (256KB)", "labelZh": "L2 缓存切片 5（256KB）", "type": "cache", "points": [[838, 945], [1228, 945], [1228, 1647], [838, 1647]]},
+    {"label": "L2 Cache Slice 6 (256KB)", "labelZh": "L2 缓存切片 6（256KB）", "type": "cache", "points": [[1255, 945], [1647, 945], [1647, 1647], [1255, 1647]]},
+    {"label": "L2 Cache Slice 7 (256KB)", "labelZh": "L2 缓存切片 7（256KB）", "type": "cache", "points": [[1650, 945], [2038, 945], [2038, 1647], [1650, 1647]]},
+    {"label": "16KB L1 Instruction Cache", "labelZh": "16KB L1 指令缓存", "type": "cache", "points": [[1328, 703], [1562, 703], [1562, 857], [1328, 857]]},
+    {"label": "16KB L1 Data Cache", "labelZh": "16KB L1 数据缓存", "type": "cache", "points": [[1328, 252], [1540, 252], [1540, 425], [1328, 425]]},
+    {"label": "Data Cache Tag / TLB Arrays (likely)", "labelZh": "数据缓存标签 / TLB 阵列（推测）", "type": "cache", "points": [[1328, 170], [1540, 170], [1540, 250], [1328, 250]]},
+    {"label": "Front-End Tag / Prediction Array A", "labelZh": "前端标签 / 预测阵列 A", "type": "cache", "points": [[1328, 427], [1396, 427], [1396, 570], [1328, 570]]},
+    {"label": "Front-End Tag / Prediction Array B", "labelZh": "前端标签 / 预测阵列 B", "type": "cache", "points": [[1555, 600], [1605, 600], [1605, 690], [1555, 690]]},
+    {"label": "Instruction Decoders", "labelZh": "指令译码器", "type": "cpu", "points": [[1610, 690], [1830, 690], [1830, 857], [1610, 857]]},
+    {"label": "Decoder PLA Arrays", "labelZh": "译码器 PLA 阵列", "type": "cpu", "points": [[1655, 728], [1765, 728], [1765, 795], [1655, 795]]},
+    {"label": "Microcode ROM", "labelZh": "微码 ROM", "type": "cache", "points": [[1838, 712], [1930, 712], [1930, 857], [1838, 857]]},
+    {"label": "SRAM Array Block (right)", "labelZh": "SRAM 阵列模块（右）", "type": "cache", "points": [[1838, 572], [1930, 572], [1930, 690], [1838, 690]]},
+    {"label": "Out-of-Order Buffers (ROB & Registers)", "labelZh": "乱序缓冲区（ROB 与寄存器）", "type": "cpu", "points": [[1705, 458], [1930, 458], [1930, 555], [1705, 555]]},
+    {"label": "Execution Datapaths", "labelZh": "执行数据通路", "type": "cpu", "points": [[1705, 35], [1930, 35], [1930, 432], [1705, 432]]},
+    {"label": "Bus Interface Logic", "labelZh": "总线接口逻辑", "type": "io", "points": [[855, 32], [1300, 32], [1300, 178], [855, 178]]},
+    {"label": "I/O Pad Drivers (top)", "labelZh": "I/O 焊盘驱动（上）", "type": "io", "points": [[920, 10], [1922, 10], [1922, 31], [920, 31]]},
+    {"label": "I/O Pad Drivers (left)", "labelZh": "I/O 焊盘驱动（左）", "type": "io", "points": [[817, 40], [838, 40], [838, 860], [817, 860]]},
+    {"label": "I/O Pad Drivers (right)", "labelZh": "I/O 焊盘驱动（右）", "type": "io", "points": [[1932, 35], [1950, 35], [1950, 857], [1932, 857]]},
+    {"label": "I/O Pad Drivers (bottom)", "labelZh": "I/O 焊盘驱动（下）", "type": "io", "points": [[885, 912], [1922, 912], [1922, 936], [885, 936]]}
   ],
   "contours": {}
 }

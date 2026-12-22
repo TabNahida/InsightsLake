@@ -1,0 +1,26 @@
+{
+  "slug": "kurnal_qc_sdx70",
+  "image": "kurnal_qc_sdx70.webp",
+  "imageSize": [2048, 1558],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 2048, 1558],
+  "regions": [
+    {"label": "RF Interface or SerDes Strip (top edge, function unconfirmed)", "labelZh": "射频接口或 SerDes 条带（上边缘，功能未确认）", "type": "io", "points": [[207, 33], [1335, 33], [1335, 130], [207, 130]]},
+    {"label": "Memory PHY (right edge, function unconfirmed)", "labelZh": "内存 PHY（右边缘，功能未确认）", "type": "mem", "points": [[1908, 330], [2027, 330], [2027, 980], [1908, 980]]},
+    {"label": "High-Speed SerDes PHYs (bottom edge, function unconfirmed)", "labelZh": "高速 SerDes PHY（下边缘，功能未确认）", "type": "io", "points": [[285, 1398], [645, 1398], [645, 1527], [285, 1527]]},
+    {"label": "PHY Macro (bottom edge, function unconfirmed)", "labelZh": "PHY 宏模块（下边缘，功能未确认）", "type": "io", "points": [[673, 1318], [783, 1318], [783, 1527], [673, 1527]]},
+    {"label": "Capacitor or Analog Array (right edge, function unconfirmed)", "labelZh": "电容或模拟阵列（右边缘，功能未确认）", "type": "other", "points": [[1905, 1160], [2003, 1160], [2003, 1495], [1905, 1495]]},
+    {"label": "SRAM Array (center, function unconfirmed)", "labelZh": "SRAM 阵列（中部，功能未确认）", "type": "cache", "points": [[997, 373], [1250, 373], [1250, 518], [1870, 518], [1870, 668], [908, 668], [908, 518], [997, 518]]},
+    {"label": "Logic and SRAM Block (left, function unconfirmed)", "labelZh": "逻辑与 SRAM 模块（左侧，功能未确认）", "type": "other", "points": [[62, 594], [523, 594], [523, 718], [638, 718], [638, 1122], [62, 1122]]},
+    {"label": "SRAM Array (left, function unconfirmed)", "labelZh": "SRAM 阵列（左侧，功能未确认）", "type": "cache", "points": [[62, 594], [172, 594], [172, 738], [215, 738], [215, 930], [285, 930], [285, 921], [507, 921], [507, 1072], [638, 1072], [638, 1122], [62, 1122]]},
+    {"label": "SRAM Array (center left, function unconfirmed)", "labelZh": "SRAM 阵列（中部偏左，功能未确认）", "type": "cache", "points": [[487, 718], [638, 718], [638, 912], [487, 912]]},
+    {"label": "SRAM Array (lower center, function unconfirmed)", "labelZh": "SRAM 阵列（中部偏下，功能未确认）", "type": "cache", "points": [[728, 853], [952, 853], [952, 998], [728, 998]]},
+    {"label": "SRAM Array (lower right, function unconfirmed)", "labelZh": "SRAM 阵列（右下，功能未确认）", "type": "cache", "points": [[1255, 947], [1647, 947], [1647, 893], [1870, 893], [1870, 1043], [1255, 1043]]},
+    {"label": "Logic and SRAM Block (bottom right, function unconfirmed)", "labelZh": "逻辑与 SRAM 模块（右下角，功能未确认）", "type": "other", "points": [[1380, 1087], [1856, 1087], [1856, 1184], [1905, 1184], [1905, 1474], [1693, 1474], [1693, 1486], [1350, 1486], [1350, 1328], [1380, 1328]]},
+    {"label": "SRAM Array (bottom right, function unconfirmed)", "labelZh": "SRAM 阵列（右下角，功能未确认）", "type": "cache", "points": [[1693, 1184], [1905, 1184], [1905, 1474], [1693, 1474]]},
+    {"label": "Logic Block (upper right, function unconfirmed)", "labelZh": "逻辑模块（右上，功能未确认）", "type": "other", "points": [[1340, 28], [2002, 28], [2002, 322], [1872, 322], [1872, 518], [1440, 518], [1440, 217], [1340, 217]]},
+    {"label": "Logic Block (center, function unconfirmed)", "labelZh": "逻辑模块（中部，功能未确认）", "type": "other", "points": [[952, 668], [1548, 668], [1548, 946], [1207, 946], [1207, 1043], [952, 1043]]},
+    {"label": "Logic Block (right center, function unconfirmed)", "labelZh": "逻辑模块（右侧中部，功能未确认）", "type": "other", "points": [[1550, 670], [1870, 670], [1870, 888], [1550, 888]]}
+  ],
+  "contours": {}
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_intel_arrow_lake_soc",
+  "image": "kurnal_intel_arrow_lake_soc.webp",
+  "imageSize": [2048, 1503],
+  "dieAreaMm2": 86.6,
+  "dieBox": [0, 0, 2048, 1503],
+  "dieSizeMm": [10.85, 7.98],
+  "regions": [
+    {"label": "DDR5 PHY Column (outer)", "labelZh": "DDR5 物理层列（外侧）", "type": "mem", "points": [[45, 162], [158, 162], [158, 1338], [45, 1338]]},
+    {"label": "DDR5 PHY Column (inner)", "labelZh": "DDR5 物理层列（内侧）", "type": "mem", "points": [[221, 24], [332, 24], [332, 1482], [221, 1482]]},
+    {"label": "NPU (two compute tiles, likely)", "labelZh": "NPU（两个计算单元，推测）", "type": "npu", "points": [[333, 570], [742, 570], [742, 670], [768, 670], [768, 1123], [584, 1123], [584, 1086], [333, 1086]]},
+    {"label": "Media Engine (likely)", "labelZh": "媒体引擎（推测）", "type": "gpu", "points": [[882, 412], [1507, 412], [1507, 1325], [882, 1325], [882, 1203], [1015, 1203], [1015, 742], [882, 742]]},
+    {"label": "Mirrored Block Pair (top right, function unconfirmed)", "labelZh": "镜像模块对（右上，功能未确认）", "type": "other", "points": [[1523, 30], [1978, 30], [1978, 362], [1523, 362]]},
+    {"label": "Mirrored Array Block (top, function unconfirmed)", "labelZh": "镜像阵列块（顶部，功能未确认）", "type": "other", "points": [[1175, 48], [1408, 48], [1408, 357], [1175, 357]]},
+    {"label": "PCIe 5.0 PHY (right edge, likely)", "labelZh": "PCIe 5.0 物理层（右边缘，推测）", "type": "io", "points": [[1822, 608], [2034, 608], [2034, 1478], [1822, 1478]]},
+    {"label": "PCIe 5.0 PHY (bottom right, likely)", "labelZh": "PCIe 5.0 物理层（右下，推测）", "type": "io", "points": [[1528, 1197], [1740, 1197], [1740, 1487], [1528, 1487]]},
+    {"label": "SerDes PHY (bottom left, first bank, DMI likely)", "labelZh": "SerDes 物理层（左下第一组，推测为 DMI）", "type": "io", "points": [[340, 1286], [517, 1286], [517, 1487], [340, 1487]]},
+    {"label": "SerDes PHY (bottom left, second bank, DMI likely)", "labelZh": "SerDes 物理层（左下第二组，推测为 DMI）", "type": "io", "points": [[586, 1286], [763, 1286], [763, 1487], [586, 1487]]},
+    {"label": "Mixed-Signal PHY (left center, function unconfirmed)", "labelZh": "混合信号物理层（左侧中部，功能未确认）", "type": "io", "points": [[333, 1138], [518, 1138], [518, 1258], [333, 1258]]},
+    {"label": "Analog PHY (right, function unconfirmed)", "labelZh": "模拟物理层（右侧，功能未确认）", "type": "io", "points": [[1608, 370], [1786, 370], [1786, 482], [1608, 482]]},
+    {"label": "Analog Macros (right edge, function unconfirmed)", "labelZh": "模拟宏单元（右边缘，功能未确认）", "type": "io", "points": [[1792, 373], [2034, 373], [2034, 605], [1798, 605], [1798, 480], [1898, 480], [1898, 462], [1792, 462]]},
+    {"label": "Media Engine, lower section (likely)", "labelZh": "媒体引擎下部（推测）", "type": "gpu", "points": [[882, 1349], [1500, 1349], [1500, 1442], [882, 1442]]},
+    {"label": "SRAM and Logic Block (center, function unconfirmed)", "labelZh": "SRAM 与逻辑块（中部，功能未确认）", "type": "cache", "points": [[882, 745], [1012, 745], [1012, 1203], [882, 1203]]},
+    {"label": "SRAM and Logic Block (right of center, function unconfirmed)", "labelZh": "SRAM 与逻辑块（中部偏右，功能未确认）", "type": "cache", "points": [[1580, 906], [1754, 906], [1754, 1076], [1580, 1076]]},
+    {"label": "Four-SRAM Block (upper left, function unconfirmed)", "labelZh": "四组 SRAM 模块（左上，功能未确认）", "type": "other", "points": [[350, 240], [482, 240], [482, 556], [350, 556]]},
+    {"label": "Mirrored Engine (left of center, function unconfirmed)", "labelZh": "镜像引擎（中部偏左，功能未确认）", "type": "other", "points": [[518, 413], [728, 413], [728, 570], [518, 570]]},
+    {"label": "Logic between Comb Strips (top, function unconfirmed)", "labelZh": "梳状条带间的逻辑（顶部，功能未确认）", "type": "other", "points": [[553, 76], [932, 76], [932, 180], [553, 180]]},
+    {"label": "Comb Strips (top, die-to-die likely)", "labelZh": "梳状条带（顶部，推测为片间互连）", "type": "io", "points": [[490, 54], [1015, 54], [1015, 73], [490, 73]]},
+    {"label": "PLL Macros (top center, likely)", "labelZh": "PLL 宏单元（顶部中间，推测）", "type": "other", "points": [[1049, 28], [1135, 28], [1135, 180], [1090, 180], [1090, 140], [1049, 140]]},
+    {"label": "Analog Block (bottom left, function unconfirmed)", "labelZh": "模拟模块（左下，功能未确认）", "type": "other", "points": [[45, 1343], [181, 1343], [181, 1470], [45, 1470]]}
+  ],
+  "contours": {}
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_apple_watch_s9",
+  "image": "kurnal_apple_watch_s9.webp",
+  "imageSize": [1611, 2048],
+  "dieAreaMm2": 41.4,
+  "dieBox": [0, 0, 1611, 2048],
+  "dieSizeMm": [5.7, 7.27],
+  "regions": [
+    {"label": "CPU Cluster (2 cores + L2, likely)", "labelZh": "CPU 集群（2 核 + L2，推测）", "type": "cpu", "points": [[822, 22], [1562, 22], [1562, 498], [857, 498], [857, 319], [822, 319]]},
+    {"label": "CPU Core #1 (likely)", "labelZh": "CPU 核心 #1（推测）", "type": "cpu", "points": [[1282, 22], [1562, 22], [1562, 260], [1282, 260]]},
+    {"label": "CPU Core #2 (likely)", "labelZh": "CPU 核心 #2（推测）", "type": "cpu", "points": [[1282, 260], [1562, 260], [1562, 498], [1282, 498]]},
+    {"label": "CPU L2 Cache Array (likely)", "labelZh": "CPU L2 缓存阵列（推测）", "type": "cache", "points": [[824, 24], [1127, 24], [1127, 317], [824, 317]]},
+    {"label": "Large Logic Block with SRAM (upper left, function unconfirmed)", "labelZh": "带 SRAM 的大型逻辑块（左上，功能未确认）", "type": "other", "points": [[85, 53], [398, 53], [398, 24], [820, 24], [820, 319], [857, 319], [857, 560], [822, 560], [822, 716], [745, 716], [745, 806], [195, 806], [195, 888], [85, 888]]},
+    {"label": "SRAM Array (upper left)", "labelZh": "SRAM 阵列（左上）", "type": "cache", "points": [[85, 53], [360, 53], [360, 91], [329, 91], [329, 165], [267, 165], [267, 202], [175, 202], [175, 238], [206, 238], [206, 275], [300, 275], [300, 238], [360, 238], [360, 349], [267, 349], [267, 385], [85, 385]]},
+    {"label": "Logic Block (center left, function unconfirmed)", "labelZh": "逻辑块（中左，功能未确认）", "type": "other", "points": [[196, 808], [745, 808], [745, 836], [941, 836], [941, 1193], [196, 1193]]},
+    {"label": "SRAM Array (center, likely system cache)", "labelZh": "SRAM 阵列（中央，推测为系统缓存）", "type": "cache", "points": [[975, 652], [1284, 652], [1284, 693], [1254, 693], [1254, 961], [946, 961], [946, 693], [975, 693]]},
+    {"label": "SRAM Array (lower left)", "labelZh": "SRAM 阵列（左下）", "type": "cache", "points": [[444, 1386], [597, 1386], [597, 1546], [444, 1546]]},
+    {"label": "SRAM Array (bottom)", "labelZh": "SRAM 阵列（底部）", "type": "cache", "points": [[328, 1718], [457, 1718], [457, 1754], [503, 1754], [503, 1790], [548, 1790], [548, 1828], [597, 1828], [597, 1790], [1038, 1790], [1038, 1943], [328, 1943]]},
+    {"label": "SRAM Array (bottom right 1)", "labelZh": "SRAM 阵列（右下 1）", "type": "cache", "points": [[1310, 1714], [1352, 1714], [1352, 1751], [1400, 1751], [1400, 1788], [1406, 1788], [1406, 1943], [1144, 1943], [1144, 1788], [1310, 1788]]},
+    {"label": "SRAM Array (bottom right 2)", "labelZh": "SRAM 阵列（右下 2）", "type": "cache", "points": [[1410, 1718], [1494, 1718], [1494, 1883], [1410, 1883]]},
+    {"label": "SRAM Array (right)", "labelZh": "SRAM 阵列（右）", "type": "cache", "points": [[1188, 1396], [1508, 1396], [1508, 1588], [1424, 1588], [1424, 1434], [1362, 1434], [1362, 1550], [1274, 1550], [1274, 1588], [1188, 1588]]},
+    {"label": "DRAM Interface PHY (right, likely)", "labelZh": "DRAM 接口 PHY（右，推测）", "type": "mem", "points": [[1450, 512], [1601, 512], [1601, 1136], [1450, 1136]]},
+    {"label": "Mixed-Signal PHY (left, 6 repeated slices)", "labelZh": "混合信号 PHY（左，6 个重复单元）", "type": "io", "points": [[12, 1403], [131, 1403], [131, 1753], [12, 1753]]},
+    {"label": "Mixed-Signal PHY (lower right)", "labelZh": "混合信号 PHY（右下）", "type": "io", "points": [[1508, 1727], [1602, 1727], [1602, 1995], [1508, 1995]]},
+    {"label": "Analog Macros (bottom left, function unconfirmed)", "labelZh": "模拟宏单元（左下，功能未确认）", "type": "io", "points": [[32, 1893], [323, 1893], [323, 2024], [32, 2024]]},
+    {"label": "Analog Macro (bottom right, function unconfirmed)", "labelZh": "模拟宏单元（右下，功能未确认）", "type": "io", "points": [[1412, 1902], [1494, 1902], [1494, 2000], [1412, 2000]]},
+    {"label": "Analog Macro (left 1, function unconfirmed)", "labelZh": "模拟宏单元（左 1，功能未确认）", "type": "io", "points": [[22, 968], [107, 968], [107, 1092], [22, 1092]]},
+    {"label": "Analog Macro (left 2, function unconfirmed)", "labelZh": "模拟宏单元（左 2，功能未确认）", "type": "io", "points": [[20, 1110], [126, 1110], [126, 1232], [20, 1232]]},
+    {"label": "I/O Pads (left edge)", "labelZh": "I/O 焊盘（左侧边缘）", "type": "io", "points": [[8, 62], [63, 62], [63, 886], [8, 886]]},
+    {"label": "I/O Pads (bottom edge)", "labelZh": "I/O 焊盘（底部边缘）", "type": "io", "points": [[328, 1954], [1408, 1954], [1408, 2026], [328, 2026]]}
+  ],
+  "contours": {}
+}

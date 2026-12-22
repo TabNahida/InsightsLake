@@ -5,7 +5,22 @@
   "dieAreaMm2": null,
   "dieBox": [0, 0, 2048, 1713],
   "regions": [
-
+    {"label": "Kaby Lake Core 0 (incl. 256KB L2)", "labelZh": "Kaby Lake 核心 0（含 256KB L2）", "type": "cpu", "points": [[523, 116], [945, 116], [945, 808], [523, 808]]},
+    {"label": "Core 0 L2 Cache (256KB)", "labelZh": "核心 0 L2 缓存（256KB）", "type": "cache", "points": [[735, 672], [945, 672], [945, 808], [735, 808]]},
+    {"label": "Kaby Lake Core 1 (incl. 256KB L2)", "labelZh": "Kaby Lake 核心 1（含 256KB L2）", "type": "cpu", "points": [[523, 1012], [945, 1012], [945, 1705], [523, 1705]]},
+    {"label": "Core 1 L2 Cache (256KB)", "labelZh": "核心 1 L2 缓存（256KB）", "type": "cache", "points": [[523, 1012], [735, 1012], [735, 1155], [523, 1155]]},
+    {"label": "L3 Cache Column 0", "labelZh": "L3 缓存列 0", "type": "cache", "points": [[462, 125], [523, 125], [523, 1665], [462, 1665]]},
+    {"label": "L3 Cache Column 1", "labelZh": "L3 缓存列 1", "type": "cache", "points": [[945, 125], [1008, 125], [1008, 1665], [945, 1665]]},
+    {"label": "Ring Agent Block 0", "labelZh": "环形总线代理模块 0", "type": "other", "points": [[523, 808], [945, 808], [945, 1012], [523, 1012]]},
+    {"label": "Intel HD Graphics 610 (GT2 die area)", "labelZh": "Intel HD 610 核显 (GT2 硅片)", "type": "gpu", "points": [[1012, 135], [2038, 135], [2038, 1708], [1012, 1708], [1012, 1018], [1130, 1018], [1130, 768], [1012, 768]]},
+    {"label": "GPU L3 Cache", "labelZh": "GPU L3 缓存", "type": "cache", "points": [[1717, 1380], [2036, 1380], [2036, 1703], [1717, 1703]]},
+    {"label": "Ring Agent Block (GPU)", "labelZh": "环形总线代理模块（核显）", "type": "other", "points": [[1012, 770], [1128, 770], [1128, 1016], [1012, 1016]]},
+    {"label": "DDR4 PHY", "labelZh": "DDR4 物理层", "type": "mem", "points": [[12, 10], [1862, 10], [1862, 114], [172, 114], [172, 360], [12, 360]]},
+    {"label": "PCIe / DMI PHY", "labelZh": "PCIe / DMI 物理层", "type": "io", "points": [[12, 390], [150, 390], [150, 1052], [12, 1052]]},
+    {"label": "System Agent & Memory Controller", "labelZh": "系统代理与内存控制器", "type": "other", "points": [[195, 118], [458, 118], [458, 1070], [195, 1070]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "other", "points": [[146, 1130], [240, 1130], [240, 1090], [460, 1090], [460, 1552], [238, 1552], [238, 1362], [146, 1362]]},
+    {"label": "Display PHY", "labelZh": "显示物理层", "type": "io", "points": [[12, 1145], [110, 1145], [110, 1290], [132, 1290], [132, 1385], [215, 1385], [215, 1705], [12, 1705]]},
+    {"label": "Misc I/O & Analog", "labelZh": "杂项 I/O 与模拟", "type": "io", "points": [[262, 1555], [460, 1555], [460, 1705], [262, 1705]]}
   ],
   "contours": {}
 }

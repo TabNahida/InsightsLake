@@ -1,0 +1,24 @@
+{
+  "slug": "kurnal_intel_meteor_lake_base",
+  "image": "kurnal_intel_meteor_lake_base.webp",
+  "imageSize": [1008, 2048],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 1008, 2048],
+  "regions": [
+    {"label": "Zone under GPU Tile (likely)", "labelZh": "GPU 模块下方区域（推测）", "type": "gpu", "points": [[66, 20], [932, 20], [932, 392], [655, 392], [655, 286], [355, 286], [355, 392], [66, 392]]},
+    {"label": "Dense Routing Zone between GPU and SoC Tiles (likely die-to-die links)", "labelZh": "GPU 与 SoC 模块间密集布线区（推测为芯粒间互连）", "type": "io", "points": [[355, 286], [655, 286], [655, 528], [355, 528]]},
+    {"label": "Zone under SoC Tile Memory PHY (likely)", "labelZh": "SoC 模块内存 PHY 下方区域（推测）", "type": "mem", "points": [[40, 402], [108, 402], [108, 1200], [40, 1200]]},
+    {"label": "Zone under SoC Tile (likely)", "labelZh": "SoC 模块下方区域（推测）", "type": "other", "points": [[110, 402], [353, 402], [353, 530], [657, 530], [657, 402], [866, 402], [866, 1040], [960, 1040], [960, 1086], [740, 1086], [740, 1200], [508, 1200], [508, 1078], [252, 1078], [252, 1200], [110, 1200]]},
+    {"label": "Zone under SoC Tile Edge I/O (likely)", "labelZh": "SoC 模块边缘 I/O 下方区域（推测）", "type": "io", "points": [[868, 402], [1000, 402], [1000, 1038], [868, 1038]]},
+    {"label": "Dense Routing Zone between SoC and Compute Tiles (likely die-to-die links)", "labelZh": "SoC 与计算模块间密集布线区（推测为芯粒间互连）", "type": "io", "points": [[252, 1080], [506, 1080], [506, 1326], [252, 1326]]},
+    {"label": "Dense Routing Zone between SoC and I/O Tiles (likely die-to-die links)", "labelZh": "SoC 与 I/O 模块间密集布线区（推测为芯粒间互连）", "type": "io", "points": [[742, 1088], [958, 1088], [958, 1308], [742, 1308]]},
+    {"label": "Zone under Compute Tile (likely)", "labelZh": "计算模块下方区域（推测）", "type": "cpu", "points": [[38, 1216], [250, 1216], [250, 1328], [508, 1328], [508, 1216], [728, 1216], [728, 1975], [38, 1975]]},
+    {"label": "Zone under E-Core Cluster (left) (likely)", "labelZh": "能效核簇下方区域（左）（推测）", "type": "ecore", "points": [[42, 1222], [248, 1222], [248, 1428], [42, 1428]]},
+    {"label": "Zone under E-Core Cluster (right) (likely)", "labelZh": "能效核簇下方区域（右）（推测）", "type": "ecore", "points": [[510, 1222], [722, 1222], [722, 1428], [510, 1428]]},
+    {"label": "Zone under P-Core Column (left) (likely)", "labelZh": "性能核列下方区域（左）（推测）", "type": "cpu", "points": [[40, 1455], [300, 1455], [300, 1965], [40, 1965]]},
+    {"label": "Zone under L3 Cache (likely)", "labelZh": "L3 缓存下方区域（推测）", "type": "cache", "points": [[302, 1455], [456, 1455], [456, 1965], [302, 1965]]},
+    {"label": "Zone under P-Core Column (right) (likely)", "labelZh": "性能核列下方区域（右）（推测）", "type": "cpu", "points": [[458, 1455], [722, 1455], [722, 1965], [458, 1965]]},
+    {"label": "Zone under I/O Tile (likely)", "labelZh": "I/O 模块下方区域（推测）", "type": "io", "points": [[742, 1310], [998, 1310], [998, 1975], [742, 1975]]}
+  ],
+  "contours": {}
+}

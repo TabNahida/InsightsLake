@@ -63,14 +63,14 @@ const I18N = {
     "home.eyebrow": "SILICON PROCESS, DIE SHOTS & PPA LAB",
     "home.title": "Real silicon, measured block by block",
     "home.lead":
-      "62 foundry nodes, 233 real die shots, 214 of them with traced floorplans, and 65 CPU cores compared on performance, power, and silicon area. Hover a block to see what it is.",
+      "62 foundry nodes, 400 real die shots with traced floorplans, and 65 CPU cores compared on performance, power, and silicon area. Hover a block to see what it is.",
     "home.viewRanking": "Explore process ranking",
-    "home.viewDieshots": "Browse 233 die shots",
+    "home.viewDieshots": "Browse 400 die shots",
     "home.viewPpa": "Open CPU PPA lab",
     "home.modulesTitle": "Research Modules",
     "home.modulesLead": "Jump directly into interactive calculators, floorplan inspection, or analytical write-ups.",
     "home.modProcessMeta": "v0.5.0 | 62 NODES",
-    "home.modDieshotsMeta": "11 SOURCES | 233 AUDITED SHOTS",
+    "home.modDieshotsMeta": "11 SOURCES | 400 AUDITED SHOTS",
     "home.modPpaMeta": "65 VARIANTS | SPEC 06/17/26",
     "home.modSiliconMeta": "35 BLOCKS | POLYGON-VERIFIED IP",
     "home.modYieldMeta": "300MM WAFER & 3D STACK",
@@ -78,7 +78,7 @@ const I18N = {
     "home.modProcessTitle": "Process & SRAM Ranking",
     "home.modProcessDesc": "Compare 62 foundry nodes across logic density, comparable macro SRAM density, CPP/CGP, and source confidence.",
     "home.modDieshotsTitle": "Multi-Source Die Shot Gallery",
-    "home.modDieshotsDesc": "233 visually audited 2K HD top-down silicon captures across 31 vendors (incl. 9 DRAM/HMC/SRAM memory chips) with compact multi-select sidebar, nm-tier pills, and polygon Shoelace mm2 tracer.",
+    "home.modDieshotsDesc": "400 visually audited 2K HD top-down silicon captures across 53 vendors (incl. 9 DRAM/HMC/SRAM memory chips) with compact multi-select sidebar, nm-tier pills, and polygon Shoelace mm2 tracer.",
     "home.modPpaTitle": "CPU Single-Core PPA Lab",
     "home.modPpaDesc": "65 real backend & cache variants across SPEC 2006 / 2017 / 2026 (Zen 4c/5c grouped with E-Cores), compact multi-select sidebar, Iso-Node balancing, and non-rectangular polygon core verification.",
     "home.modSiliconTitle": "GPU & Silicon IP Sizing",
@@ -221,7 +221,7 @@ const I18N = {
     "dieshots.eyebrow": "OPEN-LICENSE SILICON ARCHIVE",
     "dieshots.title": "Curated Die Shot Gallery & Floorplan Ruler",
     "dieshots.lead":
-      "233 visually audited top-down silicon die photographs across 31 vendors and 11 creators (incl. Snapdragon 8EE6, Xiaomi XRING O3, Apple A20 Pro, classic Xeons & Core 2, AMD Bulldozer/Excavator, and 9 DRAM/HMC/SRAM memory dies). Multi-select vendors on the left or nm-tiers above.",
+      "400 visually audited top-down silicon die photographs across 53 vendors and 11 creators (incl. Snapdragon 8EE6, Xiaomi XRING O3, Apple A20 Pro, classic Xeons & Core 2, AMD Bulldozer/Excavator, and 9 DRAM/HMC/SRAM memory dies). Multi-select vendors on the left or nm-tiers above.",
     "dieshots.vendor": "Vendors (Multi)",
     "dieshots.nmTier": "Node Tier (Multi):",
     "dieshots.category": "Category",
@@ -286,7 +286,7 @@ const I18N = {
     "reports.metricsDesc": "Derived density and SRAM calculations with formula inputs and assumptions.",
     "reports.observationsDesc": "Normalized process observations (82 rows) before derived metrics are attached.",
     "reports.sourcesDesc": "Raw public source index (69 entries) citing IEDM, VLSI, foundry disclosures, and analyses.",
-    "reports.dieshotsDesc": "Complete catalog of 233 visually audited die shots across 31 vendors & 11 creators (incl. 9 DRAM/HMC/SRAM dies) with nm-tiers, area dimensions, credits, and source URLs.",
+    "reports.dieshotsDesc": "Complete catalog of 400 visually audited die shots across 53 vendors & 11 creators (incl. 9 DRAM/HMC/SRAM dies) with nm-tiers, area dimensions, credits, and source URLs.",
     "reports.cpuPpaDesc": "65 CPU backend & cache variants with Only L1 / With L2 / With L3 areas, SPEC 2006 / 2017 / 2026 scores, nm-tiers, die-shot links, and Logic & SRAM node densities.",
     "reports.siliconIpDesc": "35 GPU compute unit, AI NPU, PCIe 4.0/5.0 PHY, DDR/LPDDR/GDDR/HBM3 PHY, and D2D interconnect measurements with interactive bounding-box verification.",
     "reports.updateEyebrow": "RELEASE NOTES v0.5.0",
@@ -325,14 +325,14 @@ const I18N = {
     "home.eyebrow": "半导体工艺 · DIE SHOT · PPA 研究平台",
     "home.title": "真实硅片，逐块测绘",
     "home.lead":
-      "62 个公开制程节点、233 张真实 Die Shot（其中 214 张带功能分区描边）、65 款 CPU 核心的性能、功耗与面积对比。把鼠标移到芯片上的任意模块，即可看到它是什么。",
+      "62 个公开制程节点、400 张带功能分区描边的真实 Die Shot、65 款 CPU 核心的性能、功耗与面积对比。把鼠标移到芯片上的任意模块，即可看到它是什么。",
     "home.viewRanking": "浏览工艺天梯榜",
-    "home.viewDieshots": "查看 233 张 Die Shot",
+    "home.viewDieshots": "查看 400 张 Die Shot",
     "home.viewPpa": "打开 CPU PPA 实验室",
     "home.modulesTitle": "核心研究模块",
     "home.modulesLead": "直达交互式仿真工具、硅片显微测绘与深度技术对比专栏。",
     "home.modProcessMeta": "v0.5.0 | 62 个节点",
-    "home.modDieshotsMeta": "31 家厂商 | 233 张实拍",
+    "home.modDieshotsMeta": "53 家厂商 | 400 张实拍",
     "home.modPpaMeta": "65 款变体 | SPEC 06/17/26",
     "home.modSiliconMeta": "35 项 | 多边形轮廓核验",
     "home.modYieldMeta": "300mm 晶圆与 3D 堆叠",
@@ -340,7 +340,7 @@ const I18N = {
     "home.modProcessTitle": "制程逻辑与 SRAM 天梯榜",
     "home.modProcessDesc": "对比 62 个公开工艺节点的逻辑密度、可比 SRAM 宏密度、CPP/CGP 几何参数与资料置信度。",
     "home.modDieshotsTitle": "多源精选 Die Shot 图库",
-    "home.modDieshotsDesc": "收录 233 张经人工复核的纯正顶视 Die Shot（含 9 颗 DRAM/HMC/SRAM 内存芯片），支持紧凑可折叠左侧厂商多选目录、nm 分档多选与矩形/多边形 mm2 标尺。",
+    "home.modDieshotsDesc": "收录 400 张经人工复核的纯正顶视 Die Shot（含 9 颗 DRAM/HMC/SRAM 内存芯片），支持紧凑可折叠左侧厂商多选目录、nm 分档多选与矩形/多边形 mm2 标尺。",
     "home.modPpaTitle": "CPU 单核面积与 PPA 实验室",
     "home.modPpaDesc": "全量计算 65 款变体在 SPEC 2006/2017/2026 下的三口径 PPA（Zen 4c/5c 归入小核 E-Core），支持厂商/制程档位/代工厂多选，以及贴合 L/T/阶梯形状的多边形轮廓核验。",
     "home.modSiliconTitle": "GPU 与高速 IP 面积测绘",
@@ -478,7 +478,7 @@ const I18N = {
     "lf.bondLabel": "键合界面 {n} 良率 %",
     "dieshots.eyebrow": "开源硅片实拍图鉴",
     "dieshots.title": "精选 Die Shot 展馆与交互面积标尺",
-    "dieshots.lead": "收录 233 张经逐张视觉审核的纯正顶视芯片 Die Shot，涵盖 31 家厂商与 11 大图源（含高通骁龙 8EE6、小米玄戒 O3、Apple A20 Pro、天玑 9600 Pro、老至强/老酷睿、AMD 农具系列及 9 颗 DRAM/HMC/SRAM 内存芯片）。支持左侧厂商多选与上方制程档位多选。",
+    "dieshots.lead": "收录 400 张经逐张视觉审核的纯正顶视芯片 Die Shot，涵盖 53 家厂商与 11 大图源（含高通骁龙 8EE6、小米玄戒 O3、Apple A20 Pro、天玑 9600 Pro、老至强/老酷睿、AMD 农具系列及 9 颗 DRAM/HMC/SRAM 内存芯片）。支持左侧厂商多选与上方制程档位多选。",
     "dieshots.vendor": "厂商目录 (多选)",
     "dieshots.nmTier": "制程分档 (多选):",
     "dieshots.category": "芯片分类",
@@ -540,7 +540,7 @@ const I18N = {
     "reports.metricsDesc": "派生密度与 SRAM 计算明细表，含公式输入与假设说明。",
     "reports.observationsDesc": "规范化原始工艺观察记录（82 行）。",
     "reports.sourcesDesc": "公开文献与披露来源索引（69 条），涵盖 IEDM、VLSI 与代工厂官方数据。",
-    "reports.dieshotsDesc": "233 张经视觉审核的多源实拍 Die Shot 完整索引（31 家厂商 / 11 图源，含 9 颗内存芯片），含制程分档、芯片尺寸、摄影师署名与原图链接。",
+    "reports.dieshotsDesc": "400 张经视觉审核的多源实拍 Die Shot 完整索引（53 家厂商 / 11 图源，含 9 颗内存芯片），含制程分档、芯片尺寸、摄影师署名与原图链接。",
     "reports.cpuPpaDesc": "65 款 CPU 变体的三口径面积、SPEC 2006 / 2017 / 2026 成绩、制程分档、绑定底图以及 Logic / SRAM 制程密度全表。",
     "reports.siliconIpDesc": "35 项 GPU 计算单元、NPU、PCIe 4.0/5.0、DDR/LPDDR/GDDR/HBM3 与 D2D 互连实测表（均支持框选验证）。",
     "reports.updateEyebrow": "v0.5.0 版本更新日志",
@@ -1273,7 +1273,7 @@ function renderKpis() {
   if (els.kpiBestLogic) els.kpiBestLogic.textContent = bestLogic ? formatNumber(bestLogic.logic, 1) : "--";
   if (els.kpiBestSram) els.kpiBestSram.textContent = bestSram ? formatNumber(bestSram.sram, 1) : "--";
   if (els.kpiDieshots && window.INSIGHTS_SILICON?.dieshots) {
-    els.kpiDieshots.textContent = formatNumber(window.INSIGHTS_SILICON.dieshots.filter((d) => !d.ppaOnly).length, 0);
+    els.kpiDieshots.textContent = formatNumber(window.INSIGHTS_SILICON.dieshots.length, 0);
   }
   if (els.kpiCpuCores && window.INSIGHTS_SILICON?.cpuPpa) {
     els.kpiCpuCores.textContent = formatNumber(window.INSIGHTS_SILICON.cpuPpa.length, 0);

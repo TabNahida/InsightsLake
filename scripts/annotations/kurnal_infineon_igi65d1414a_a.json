@@ -1,0 +1,17 @@
+{
+  "slug": "kurnal_infineon_igi65d1414a_a",
+  "image": "kurnal_infineon_igi65d1414a_a.webp",
+  "imageSize": [2048, 1451],
+  "dieAreaMm2": 2.8,
+  "dieBox": [10, 9, 2038, 1444],
+  "dieSizeMm": [2.003, 1.41],
+  "regions": [
+    {"label": "Edge Ring Boundary (encloses the active area)", "labelZh": "边缘保护环边界（包围有源区）", "type": "other", "points": [[66, 134], [79, 94], [94, 79], [134, 66], [1912, 66], [1952, 79], [1967, 94], [1980, 134], [1980, 1318], [1967, 1358], [1952, 1373], [1912, 1386], [134, 1386], [94, 1373], [79, 1358], [66, 1318]]},
+    {"label": "Upper Power Pad (likely drain)", "labelZh": "上部功率焊盘（推测为漏极）", "type": "io", "points": [[130, 133], [1918, 133], [1918, 422], [1487, 422], [1322, 585], [130, 585]]},
+    {"label": "Lower Power Pad (likely source)", "labelZh": "下部功率焊盘（推测为源极）", "type": "io", "points": [[112, 792], [1405, 792], [1565, 630], [1943, 630], [1943, 774], [1555, 774], [1555, 1318], [112, 1318]]},
+    {"label": "Small Pad (lower right, likely gate)", "labelZh": "小焊盘（右下，推测为栅极）", "type": "io", "points": [[1640, 898], [1918, 898], [1918, 1318], [1640, 1318]]},
+    {"label": "Exposed Transistor Fingers (between the power pads)", "labelZh": "裸露的晶体管叉指（两功率焊盘之间）", "type": "other", "points": [[130, 590], [1326, 590], [1490, 427], [1920, 427], [1920, 625], [1562, 625], [1402, 787], [130, 787]]},
+    {"label": "Finger and Gate Routing Area (around the small pad)", "labelZh": "叉指与栅极走线区（小焊盘周围）", "type": "other", "points": [[1560, 779], [1922, 779], [1922, 892], [1634, 892], [1634, 1312], [1560, 1312]]}
+  ],
+  "contours": {}
+}

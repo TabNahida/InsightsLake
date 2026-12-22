@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_intel_lunar_lake_base",
+  "image": "kurnal_intel_lunar_lake_base.webp",
+  "imageSize": [2048, 1592],
+  "dieAreaMm2": 219.7,
+  "dieBox": [0, 0, 2048, 1592],
+  "dieSizeMm": [16.77, 13.1],
+  "regions": [
+    {"label": "Zone under LPDDR5X PHY (likely)", "labelZh": "LPDDR5X PHY 下方区域（推测）", "type": "mem", "points": [[8, 8], [2040, 8], [2040, 100], [8, 100]]},
+    {"label": "Zone under Xe2 GPU (likely)", "labelZh": "Xe2 GPU 下方区域（推测）", "type": "gpu", "points": [[50, 118], [614, 118], [614, 1064], [50, 1064]]},
+    {"label": "Zone under Media Engine (likely)", "labelZh": "媒体引擎下方区域（推测）", "type": "other", "points": [[630, 105], [1140, 105], [1140, 399], [672, 399], [672, 326], [630, 326]]},
+    {"label": "Zone under Memory-Side Cache (likely)", "labelZh": "内存侧缓存下方区域（推测）", "type": "cache", "points": [[1142, 105], [1498, 105], [1498, 395], [1142, 395]]},
+    {"label": "Zone under NPU (likely)", "labelZh": "NPU 下方区域（推测）", "type": "npu", "points": [[616, 455], [1088, 455], [1088, 790], [1000, 790], [1000, 1064], [616, 1064]]},
+    {"label": "Zone under Skymont E-Core Cluster (likely)", "labelZh": "Skymont 能效核簇下方区域（推测）", "type": "ecore", "points": [[1092, 482], [1405, 482], [1405, 792], [1092, 792]]},
+    {"label": "Routing Column (function unconfirmed)", "labelZh": "布线列（功能未确认）", "type": "other", "points": [[1408, 398], [1498, 398], [1498, 792], [1408, 792]]},
+    {"label": "Zone under Display Engine (likely)", "labelZh": "显示引擎下方区域（推测）", "type": "other", "points": [[1004, 795], [1395, 795], [1395, 862], [1498, 862], [1498, 985], [1086, 985], [1086, 1064], [1004, 1064]]},
+    {"label": "Zone under Lion Cove P-Cores 0 and 1 (likely)", "labelZh": "Lion Cove 性能核 0 与 1 下方区域（推测）", "type": "cpu", "points": [[1500, 108], [1992, 108], [1992, 383], [1500, 383]]},
+    {"label": "Zone under L3 Cache (likely)", "labelZh": "L3 缓存下方区域（推测）", "type": "cache", "points": [[1500, 388], [1992, 388], [1992, 605], [1500, 605]]},
+    {"label": "Zone under Lion Cove P-Cores 2 and 3 (likely)", "labelZh": "Lion Cove 性能核 2 与 3 下方区域（推测）", "type": "cpu", "points": [[1500, 612], [1992, 612], [1992, 884], [1500, 884]]},
+    {"label": "Zone under IPU (likely)", "labelZh": "IPU 下方区域（推测）", "type": "other", "points": [[1502, 890], [1898, 890], [1898, 1045], [1682, 1045], [1682, 985], [1502, 985]]},
+    {"label": "Exposed or Damaged Surface Area", "labelZh": "表面露出或破损区域", "type": "other", "points": [[1086, 1000], [1680, 1000], [1680, 1142], [1086, 1142]]},
+    {"label": "Zone under Filler Silicon (likely)", "labelZh": "填充硅片下方区域（推测）", "type": "other", "points": [[8, 1086], [618, 1086], [618, 1580], [8, 1580]]},
+    {"label": "Zone under Platform Controller Tile (likely)", "labelZh": "平台控制模块下方区域（推测）", "type": "io", "points": [[624, 1092], [1084, 1092], [1084, 1146], [1684, 1146], [1684, 1092], [2040, 1092], [2040, 1580], [624, 1580]]},
+    {"label": "Bump Zone (bottom left) (function unconfirmed)", "labelZh": "凸点区（左下）（功能未确认）", "type": "io", "points": [[902, 1426], [1008, 1426], [1008, 1578], [902, 1578]]},
+    {"label": "Bump Zone (bottom center left) (function unconfirmed)", "labelZh": "凸点区（中下偏左）（功能未确认）", "type": "io", "points": [[1014, 1346], [1210, 1346], [1210, 1510], [1014, 1510]]},
+    {"label": "Bump Zone (bottom center) (function unconfirmed)", "labelZh": "凸点区（中下）（功能未确认）", "type": "io", "points": [[1304, 1420], [1630, 1420], [1630, 1578], [1304, 1578]]},
+    {"label": "Bump Zone (bottom right) (function unconfirmed)", "labelZh": "凸点区（右下）（功能未确认）", "type": "io", "points": [[1800, 1405], [1992, 1405], [1992, 1578], [1800, 1578]]}
+  ],
+  "contours": {}
+}

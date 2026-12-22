@@ -16,7 +16,26 @@
     {"label": "Darkmont E-Cluster 2 (4 cores, 4MB L2)", "labelZh": "Darkmont 能效核簇 2（4 核，4MB L2）", "type": "ecore", "points": [[22, 689], [387, 689], [387, 1077], [22, 1077]]},
     {"label": "Darkmont LP-E Cluster (4 cores, 4MB L2)", "labelZh": "Darkmont 低功耗能效核簇（4 核，4MB L2）", "type": "ecore", "points": [[1047, 549], [1414, 549], [1414, 919], [1047, 919]]},
     {"label": "Intel NPU 5", "labelZh": "英特尔第五代 NPU", "type": "npu", "points": [[1355, 117], [1915, 117], [1915, 479], [1355, 479]]},
-    {"label": "128-bit LPDDR5X / DDR5 PHY", "labelZh": "128-bit LPDDR5X / DDR5 物理层", "type": "mem", "points": [[396, 13], [1777, 13], [1777, 112], [396, 112]]}
+    {"label": "128-bit LPDDR5X / DDR5 PHY", "labelZh": "128-bit LPDDR5X / DDR5 物理层", "type": "mem", "points": [[396, 13], [1777, 13], [1777, 112], [396, 112]]},
+    {"label": "Darkmont E-Core 1", "labelZh": "Darkmont 能效核 1", "type": "ecore", "points": [[25, 60], [180, 60], [180, 207], [25, 207]]},
+    {"label": "Darkmont E-Core 2", "labelZh": "Darkmont 能效核 2", "type": "ecore", "points": [[232, 60], [387, 60], [387, 207], [232, 207]]},
+    {"label": "Darkmont E-Core 3", "labelZh": "Darkmont 能效核 3", "type": "ecore", "points": [[25, 288], [180, 288], [180, 428], [25, 428]]},
+    {"label": "Darkmont E-Core 4", "labelZh": "Darkmont 能效核 4", "type": "ecore", "points": [[232, 288], [387, 288], [387, 428], [232, 428]]},
+    {"label": "Darkmont E-Core 5", "labelZh": "Darkmont 能效核 5", "type": "ecore", "points": [[25, 711], [180, 711], [180, 853], [25, 853]]},
+    {"label": "Darkmont E-Core 6", "labelZh": "Darkmont 能效核 6", "type": "ecore", "points": [[232, 711], [387, 711], [387, 853], [232, 853]]},
+    {"label": "Darkmont E-Core 7", "labelZh": "Darkmont 能效核 7", "type": "ecore", "points": [[25, 928], [180, 928], [180, 1069], [25, 1069]]},
+    {"label": "Darkmont E-Core 8", "labelZh": "Darkmont 能效核 8", "type": "ecore", "points": [[232, 928], [387, 928], [387, 1069], [232, 1069]]},
+    {"label": "Darkmont LP-E Core 1", "labelZh": "Darkmont 低功耗能效核 1", "type": "ecore", "points": [[1050, 552], [1203, 552], [1203, 693], [1050, 693]]},
+    {"label": "Darkmont LP-E Core 2", "labelZh": "Darkmont 低功耗能效核 2", "type": "ecore", "points": [[1257, 552], [1412, 552], [1412, 693], [1257, 693]]},
+    {"label": "Darkmont LP-E Core 3", "labelZh": "Darkmont 低功耗能效核 3", "type": "ecore", "points": [[1050, 777], [1203, 777], [1203, 917], [1050, 917]]},
+    {"label": "Darkmont LP-E Core 4", "labelZh": "Darkmont 低功耗能效核 4", "type": "ecore", "points": [[1257, 777], [1412, 777], [1412, 917], [1257, 917]]},
+    {"label": "Memory Controller", "labelZh": "内存控制器", "type": "mem", "points": [[949, 114], [1340, 114], [1340, 400], [1313, 400], [1313, 450], [949, 450]]},
+    {"label": "Memory Side Cache (left part of 8MB)", "labelZh": "内存侧缓存（8MB 左半）", "type": "cache", "points": [[949, 114], [1029, 114], [1029, 330], [949, 330]]},
+    {"label": "Memory Side Cache (right part of 8MB)", "labelZh": "内存侧缓存（8MB 右半）", "type": "cache", "points": [[1257, 114], [1340, 114], [1340, 400], [1313, 400], [1313, 356], [1301, 356], [1301, 287], [1257, 287]]},
+    {"label": "Display Engine (likely)", "labelZh": "显示引擎（推测）", "type": "other", "points": [[1473, 544], [1646, 544], [1646, 727], [1659, 727], [1659, 1134], [1466, 1134], [1466, 727], [1473, 727]]},
+    {"label": "Media Engine (likely)", "labelZh": "媒体引擎（推测）", "type": "other", "points": [[1668, 544], [1983, 544], [1983, 1134], [1668, 1134]]},
+    {"label": "Die-to-Die Link to I/O Tile", "labelZh": "通往 I/O 模块的片间互连", "type": "io", "points": [[695, 1089], [1464, 1089], [1464, 1134], [695, 1134]]},
+    {"label": "Die-to-Die Link to GPU Tile", "labelZh": "通往 GPU 模块的片间互连", "type": "io", "points": [[1984, 14], [2023, 14], [2023, 1134], [1984, 1134]]}
   ],
   "contours": {
     "cpu:intel_cougar_358h": [

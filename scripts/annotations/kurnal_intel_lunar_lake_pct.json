@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_intel_lunar_lake_pct",
+  "image": "kurnal_intel_lunar_lake_pct.webp",
+  "imageSize": [2048, 704],
+  "dieAreaMm2": 45.7,
+  "dieBox": [0, 0, 2048, 704],
+  "dieSizeMm": [11.51, 3.97],
+  "regions": [
+    {"label": "High-Speed SerDes PHY (top left, likely PCIe)", "labelZh": "高速 SerDes PHY（左上，推测为 PCIe）", "type": "io", "points": [[22, 13], [213, 13], [213, 180], [22, 180]]},
+    {"label": "Mixed-Signal PHY (upper left) (function unconfirmed)", "labelZh": "混合信号 PHY（左上）（功能未确认）", "type": "io", "points": [[215, 57], [334, 57], [334, 235], [215, 235]]},
+    {"label": "Logic Block (left) (function unconfirmed)", "labelZh": "逻辑模块（左侧）（功能未确认）", "type": "other", "points": [[12, 240], [293, 240], [293, 475], [12, 475]]},
+    {"label": "High-Speed SerDes PHY (bottom left, likely PCIe)", "labelZh": "高速 SerDes PHY（左下，推测为 PCIe）", "type": "io", "points": [[22, 493], [298, 493], [298, 692], [22, 692]]},
+    {"label": "SRAM Array (large, left center)", "labelZh": "SRAM 阵列（大型，中左）", "type": "cache", "points": [[297, 282], [380, 282], [380, 222], [550, 222], [550, 462], [297, 462]]},
+    {"label": "PHY Row (bottom left center) (function unconfirmed)", "labelZh": "PHY 排（中下偏左）（功能未确认）", "type": "io", "points": [[299, 608], [550, 608], [550, 692], [299, 692]]},
+    {"label": "Paired-Lane Combo PHY Row (likely Thunderbolt / USB Type-C)", "labelZh": "成对通道组合 PHY 排（推测为 Thunderbolt / USB Type-C）", "type": "io", "points": [[551, 517], [1022, 517], [1022, 692], [551, 692]]},
+    {"label": "Controller Logic and Buffers (likely Thunderbolt / USB)", "labelZh": "控制器逻辑与缓冲（推测为 Thunderbolt / USB）", "type": "other", "points": [[551, 238], [1133, 238], [1133, 452], [551, 452]]},
+    {"label": "PHY Block (bottom center) (function unconfirmed)", "labelZh": "PHY 模块（中下）（功能未确认）", "type": "io", "points": [[1022, 525], [1127, 525], [1127, 692], [1022, 692]]},
+    {"label": "Analog Macros (orange area) (function unconfirmed)", "labelZh": "模拟宏单元（橙色区域）（功能未确认）", "type": "other", "points": [[1162, 406], [1282, 406], [1282, 585], [1342, 585], [1342, 692], [1176, 692], [1176, 585], [1162, 585]]},
+    {"label": "Analog Macros (right orange area) (function unconfirmed)", "labelZh": "模拟宏单元（右侧橙色区域）（功能未确认）", "type": "other", "points": [[1304, 400], [1447, 400], [1447, 692], [1347, 692], [1347, 568], [1333, 568], [1333, 498], [1304, 498]]},
+    {"label": "PHY Block (bottom right center) (function unconfirmed)", "labelZh": "PHY 模块（中下偏右）（功能未确认）", "type": "io", "points": [[1449, 525], [1610, 525], [1610, 692], [1449, 692]]},
+    {"label": "PHY Row (bottom right) (function unconfirmed)", "labelZh": "PHY 排（右下）（功能未确认）", "type": "io", "points": [[1612, 610], [1868, 610], [1868, 692], [1612, 692]]},
+    {"label": "I/O Cell Bank (right edge, upper)", "labelZh": "I/O 单元组（右缘上）", "type": "io", "points": [[1904, 190], [2036, 190], [2036, 448], [1904, 448]]},
+    {"label": "I/O Cell Bank (right edge, lower)", "labelZh": "I/O 单元组（右缘下）", "type": "io", "points": [[1918, 490], [2036, 490], [2036, 688], [1918, 688]]},
+    {"label": "Analog and PLL Block (top right) (function unconfirmed)", "labelZh": "模拟与 PLL 模块（右上）（功能未确认）", "type": "other", "points": [[1888, 12], [2024, 12], [2024, 182], [1888, 182]]},
+    {"label": "SRAM Arrays (upper right)", "labelZh": "SRAM 阵列（右上）", "type": "cache", "points": [[1502, 18], [1631, 18], [1631, 12], [1842, 12], [1842, 62], [1704, 62], [1704, 120], [1590, 120], [1590, 170], [1502, 170]]},
+    {"label": "Mixed-Signal PHY (upper right) (function unconfirmed)", "labelZh": "混合信号 PHY（右上）（功能未确认）", "type": "io", "points": [[1372, 57], [1489, 57], [1489, 234], [1372, 234]]},
+    {"label": "SRAM Array (right center)", "labelZh": "SRAM 阵列（中右）", "type": "cache", "points": [[1448, 332], [1646, 332], [1646, 438], [1448, 438]]},
+    {"label": "I/O Strip (top edge, likely die-to-die interface)", "labelZh": "I/O 条带（顶边，推测为芯粒间接口）", "type": "io", "points": [[486, 16], [1323, 16], [1323, 46], [486, 46]]}
+  ],
+  "contours": {}
+}

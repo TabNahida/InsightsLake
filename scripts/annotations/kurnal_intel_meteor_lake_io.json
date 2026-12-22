@@ -1,0 +1,28 @@
+{
+  "slug": "kurnal_intel_meteor_lake_io",
+  "image": "kurnal_intel_meteor_lake_io.webp",
+  "imageSize": [2048, 615],
+  "dieAreaMm2": 24.7,
+  "dieBox": [0, 0, 2048, 615],
+  "dieSizeMm": [9.04, 2.73],
+  "regions": [
+    {"label": "PCIe SerDes PHY (4 lanes, top right, likely PCIe 5.0)", "labelZh": "PCIe SerDes PHY（4 通道，右上，推测为 PCIe 5.0）", "type": "io", "points": [[1669, 10], [2020, 10], [2020, 247], [1669, 247]]},
+    {"label": "PCIe SerDes PHY (4 lanes, bottom right, likely PCIe 5.0)", "labelZh": "PCIe SerDes PHY（4 通道，右下，推测为 PCIe 5.0）", "type": "io", "points": [[1669, 352], [2020, 352], [2020, 590], [1669, 590]]},
+    {"label": "Logic between PCIe PHYs", "labelZh": "PCIe PHY 之间的逻辑", "type": "other", "points": [[1669, 268], [2020, 268], [2020, 331], [1669, 331]]},
+    {"label": "SerDes PHY (4 lanes, left, likely PCIe 4.0)", "labelZh": "SerDes PHY（4 通道，左，推测为 PCIe 4.0）", "type": "io", "points": [[1190, 378], [1427, 378], [1427, 588], [1190, 588]]},
+    {"label": "SerDes PHY (4 lanes, right, likely PCIe 4.0)", "labelZh": "SerDes PHY（4 通道，右，推测为 PCIe 4.0）", "type": "io", "points": [[1429, 378], [1667, 378], [1667, 588], [1429, 588]]},
+    {"label": "Type-C Port PHY 0 (likely Thunderbolt 4)", "labelZh": "Type-C 端口 PHY 0（推测为 Thunderbolt 4）", "type": "io", "points": [[394, 370], [592, 370], [592, 590], [394, 590]]},
+    {"label": "Type-C Port PHY 1 (likely Thunderbolt 4)", "labelZh": "Type-C 端口 PHY 1（推测为 Thunderbolt 4）", "type": "io", "points": [[592, 370], [790, 370], [790, 590], [592, 590]]},
+    {"label": "Type-C Port PHY 2 (likely Thunderbolt 4)", "labelZh": "Type-C 端口 PHY 2（推测为 Thunderbolt 4）", "type": "io", "points": [[790, 370], [988, 370], [988, 590], [790, 590]]},
+    {"label": "Type-C Port PHY 3 (likely Thunderbolt 4)", "labelZh": "Type-C 端口 PHY 3（推测为 Thunderbolt 4）", "type": "io", "points": [[988, 370], [1187, 370], [1187, 590], [988, 590]]},
+    {"label": "Controller Logic and Buffers (likely Thunderbolt / USB)", "labelZh": "控制器逻辑与缓冲（推测为 Thunderbolt / USB）", "type": "other", "points": [[335, 38], [671, 38], [671, 23], [912, 23], [912, 38], [1244, 38], [1244, 306], [335, 306]]},
+    {"label": "Controller Logic (likely PCIe, upper)", "labelZh": "控制器逻辑（推测为 PCIe，上）", "type": "other", "points": [[1246, 115], [1461, 115], [1461, 208], [1246, 208]]},
+    {"label": "Controller Logic (likely PCIe, lower)", "labelZh": "控制器逻辑（推测为 PCIe，下）", "type": "other", "points": [[1246, 215], [1461, 215], [1461, 312], [1246, 312]]},
+    {"label": "Controller Logic (likely PCIe, right)", "labelZh": "控制器逻辑（推测为 PCIe，右）", "type": "other", "points": [[1466, 138], [1667, 138], [1667, 330], [1466, 330]]},
+    {"label": "Mixed-Signal Macros (top right) (function unconfirmed)", "labelZh": "混合信号宏单元（右上）（功能未确认）", "type": "io", "points": [[1399, 13], [1637, 13], [1637, 70], [1399, 70]]},
+    {"label": "Thermal Sensor or PLL Macro (function unconfirmed)", "labelZh": "温度传感器或 PLL 宏单元（功能未确认）", "type": "other", "points": [[1574, 73], [1645, 73], [1645, 132], [1574, 132]]},
+    {"label": "Analog and Clock Macros (lower left) (function unconfirmed)", "labelZh": "模拟与时钟宏单元（左下）（功能未确认）", "type": "other", "points": [[163, 306], [393, 306], [393, 590], [163, 590]]},
+    {"label": "Edge Interface Logic (left, likely die-to-die)", "labelZh": "边缘接口逻辑（左侧，推测为芯粒间接口）", "type": "io", "points": [[40, 14], [142, 14], [142, 590], [40, 590]]}
+  ],
+  "contours": {}
+}

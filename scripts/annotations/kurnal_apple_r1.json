@@ -1,0 +1,32 @@
+{
+  "slug": "kurnal_apple_r1",
+  "image": "kurnal_apple_r1.webp",
+  "imageSize": [2048, 1470],
+  "dieAreaMm2": 92.8,
+  "dieBox": [0, 0, 2048, 1470],
+  "dieSizeMm": [11.35, 8.18],
+  "regions": [
+    {"label": "Wide Memory Interface PHY (left, likely)", "labelZh": "宽位内存接口 PHY（左，推测）", "type": "mem", "points": [[12, 347], [212, 347], [212, 1127], [12, 1127]]},
+    {"label": "Wide Memory Interface PHY (right, likely)", "labelZh": "宽位内存接口 PHY（右，推测）", "type": "mem", "points": [[1834, 345], [2032, 345], [2032, 1127], [1834, 1127]]},
+    {"label": "Large SRAM Array (left)", "labelZh": "大容量 SRAM 阵列（左）", "type": "cache", "points": [[635, 454], [892, 454], [892, 852], [635, 852]]},
+    {"label": "Large SRAM Array (right)", "labelZh": "大容量 SRAM 阵列（右）", "type": "cache", "points": [[1152, 454], [1410, 454], [1410, 852], [1152, 852]]},
+    {"label": "Logic Between SRAM Arrays (function unconfirmed)", "labelZh": "SRAM 阵列之间的逻辑（功能未确认）", "type": "other", "points": [[892, 454], [1152, 454], [1152, 852], [892, 852]]},
+    {"label": "Mirrored Logic Block (left, function unconfirmed)", "labelZh": "镜像逻辑块（左，功能未确认）", "type": "other", "points": [[217, 467], [633, 467], [633, 1134], [217, 1134]]},
+    {"label": "Mirrored Logic Block (right, function unconfirmed)", "labelZh": "镜像逻辑块（右，功能未确认）", "type": "other", "points": [[1412, 467], [1828, 467], [1828, 1134], [1412, 1134]]},
+    {"label": "Central Mirrored Logic and SRAM (function unconfirmed)", "labelZh": "中央镜像逻辑与 SRAM（功能未确认）", "type": "other", "points": [[636, 872], [1408, 872], [1408, 1134], [1640, 1134], [1640, 1333], [406, 1333], [406, 1134], [636, 1134]]},
+    {"label": "SRAM-Dense Logic Block (upper right, function unconfirmed)", "labelZh": "SRAM 密集逻辑块（右上，功能未确认）", "type": "other", "points": [[1328, 148], [1950, 148], [1950, 340], [1828, 340], [1828, 464], [1328, 464]]},
+    {"label": "Logic Block (upper left, function unconfirmed)", "labelZh": "逻辑块（左上，功能未确认）", "type": "other", "points": [[82, 192], [396, 192], [396, 346], [82, 346]]},
+    {"label": "SerDes PHY (bottom left, likely sensor links)", "labelZh": "SerDes PHY（左下，推测为传感器链路）", "type": "io", "points": [[30, 1349], [541, 1349], [541, 1453], [30, 1453]]},
+    {"label": "SerDes PHY (bottom right, likely sensor links)", "labelZh": "SerDes PHY（右下，推测为传感器链路）", "type": "io", "points": [[1506, 1349], [2013, 1349], [2013, 1453], [1506, 1453]]},
+    {"label": "SerDes PHY (top left)", "labelZh": "SerDes PHY（左上）", "type": "io", "points": [[92, 15], [257, 15], [257, 187], [92, 187]]},
+    {"label": "SerDes PHY (top center)", "labelZh": "SerDes PHY（顶部中间）", "type": "io", "points": [[512, 15], [784, 15], [784, 122], [512, 122]]},
+    {"label": "SerDes PHY (top center right)", "labelZh": "SerDes PHY（顶部中间偏右）", "type": "io", "points": [[790, 15], [914, 15], [914, 140], [790, 140]]},
+    {"label": "Analog Macros (top right, function unconfirmed)", "labelZh": "模拟宏单元（右上，功能未确认）", "type": "io", "points": [[1446, 14], [2014, 14], [2014, 114], [1446, 114]]},
+    {"label": "Analog Macros (bottom left, function unconfirmed)", "labelZh": "模拟宏单元（左下，功能未确认）", "type": "io", "points": [[549, 1351], [740, 1351], [740, 1450], [549, 1450]]},
+    {"label": "Analog Macros (bottom right, function unconfirmed)", "labelZh": "模拟宏单元（右下，功能未确认）", "type": "io", "points": [[1310, 1351], [1500, 1351], [1500, 1450], [1310, 1450]]},
+    {"label": "Mixed-Signal Macro (bottom left, function unconfirmed)", "labelZh": "混合信号宏单元（左下，功能未确认）", "type": "io", "points": [[12, 1264], [142, 1264], [142, 1341], [12, 1341]]},
+    {"label": "Mixed-Signal Macro (bottom right, function unconfirmed)", "labelZh": "混合信号宏单元（右下，功能未确认）", "type": "io", "points": [[1904, 1264], [2035, 1264], [2035, 1341], [1904, 1341]]},
+    {"label": "PLL and Clock Macros (top, likely)", "labelZh": "PLL 与时钟宏单元（上，推测）", "type": "io", "points": [[1006, 90], [1148, 90], [1148, 196], [1006, 196]]}
+  ],
+  "contours": {}
+}

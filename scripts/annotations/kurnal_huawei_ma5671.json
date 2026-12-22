@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_huawei_ma5671",
+  "image": "kurnal_huawei_ma5671.webp",
+  "imageSize": [2048, 1438],
+  "dieAreaMm2": 50.0,
+  "dieBox": [0, 0, 2048, 1438],
+  "dieSizeMm": [8.45, 5.92],
+  "regions": [
+    {"label": "4-Channel Mixed-Signal PHY (likely Ethernet)", "labelZh": "4 通道混合信号 PHY（推测为以太网）", "type": "io", "points": [[50, 69], [508, 69], [508, 642], [50, 642]]},
+    {"label": "Analog Front End (4 repeated channels)", "labelZh": "模拟前端（4 个重复通道）", "type": "io", "points": [[50, 71], [252, 71], [252, 642], [50, 642]]},
+    {"label": "PHY Digital Logic (4 repeated arrays, likely)", "labelZh": "PHY 数字逻辑（4 个重复阵列，推测）", "type": "other", "points": [[258, 69], [508, 69], [508, 642], [258, 642]]},
+    {"label": "Main Logic Block with SRAM (function unconfirmed)", "labelZh": "带 SRAM 的主逻辑块（功能未确认）", "type": "other", "points": [[584, 52], [1634, 52], [1634, 874], [584, 874]]},
+    {"label": "SRAM Arrays (logic block, left column)", "labelZh": "SRAM 阵列（逻辑块左列）", "type": "cache", "points": [[586, 132], [656, 132], [656, 570], [692, 570], [692, 682], [586, 682]]},
+    {"label": "Memory Arrays (logic block, lower left)", "labelZh": "存储阵列（逻辑块左下）", "type": "cache", "points": [[587, 683], [712, 683], [712, 871], [587, 871]]},
+    {"label": "SRAM Arrays (logic block, top row)", "labelZh": "SRAM 阵列（逻辑块上排）", "type": "cache", "points": [[828, 53], [1304, 53], [1304, 145], [828, 145]]},
+    {"label": "SRAM Arrays (logic block, center)", "labelZh": "SRAM 阵列（逻辑块中央）", "type": "cache", "points": [[757, 472], [1345, 472], [1345, 580], [1190, 580], [1190, 616], [757, 616]]},
+    {"label": "SRAM Arrays (logic block, upper right)", "labelZh": "SRAM 阵列（逻辑块右上）", "type": "cache", "points": [[1415, 53], [1528, 53], [1528, 330], [1415, 330]]},
+    {"label": "SRAM Arrays (logic block, right column)", "labelZh": "SRAM 阵列（逻辑块右列）", "type": "cache", "points": [[1579, 53], [1634, 53], [1634, 452], [1579, 452]]},
+    {"label": "Memory Arrays (left, below PHY)", "labelZh": "存储阵列（左，PHY 下方）", "type": "cache", "points": [[264, 643], [442, 643], [442, 812], [264, 812]]},
+    {"label": "Large SRAM Row (left 1)", "labelZh": "大容量 SRAM 排（左 1）", "type": "cache", "points": [[65, 999], [876, 999], [876, 1038], [798, 1038], [798, 1074], [65, 1074]]},
+    {"label": "Large SRAM Row (right 1)", "labelZh": "大容量 SRAM 排（右 1）", "type": "cache", "points": [[1176, 999], [1847, 999], [1847, 1074], [1261, 1074], [1261, 1038], [1176, 1038]]},
+    {"label": "Large SRAM Row (left 2)", "labelZh": "大容量 SRAM 排（左 2）", "type": "cache", "points": [[65, 1112], [876, 1112], [876, 1240], [797, 1240], [797, 1259], [65, 1259]]},
+    {"label": "Large SRAM Row (right 2)", "labelZh": "大容量 SRAM 排（右 2）", "type": "cache", "points": [[1176, 1112], [1994, 1112], [1994, 1259], [1261, 1259], [1261, 1240], [1176, 1240]]},
+    {"label": "Large SRAM Row (left 3)", "labelZh": "大容量 SRAM 排（左 3）", "type": "cache", "points": [[65, 1301], [797, 1301], [797, 1374], [65, 1374]]},
+    {"label": "Large SRAM Row (right 3)", "labelZh": "大容量 SRAM 排（右 3）", "type": "cache", "points": [[1406, 1301], [1994, 1301], [1994, 1374], [1406, 1374]]},
+    {"label": "Analog Block (upper right, function unconfirmed)", "labelZh": "模拟模块（右上，功能未确认）", "type": "io", "points": [[1637, 50], [2002, 50], [2002, 520], [1860, 520], [1860, 592], [1734, 592], [1734, 524], [1666, 524], [1666, 157], [1637, 157]]},
+    {"label": "Analog Block (right, function unconfirmed)", "labelZh": "模拟模块（右，功能未确认）", "type": "io", "points": [[1860, 522], [2002, 522], [2002, 992], [1860, 992]]},
+    {"label": "Analog Macro (left, function unconfirmed)", "labelZh": "模拟宏单元（左，功能未确认）", "type": "io", "points": [[102, 643], [184, 643], [184, 800], [102, 800]]},
+    {"label": "I/O Pads (top edge)", "labelZh": "I/O 焊盘（上边缘）", "type": "io", "points": [[50, 10], [1634, 10], [1634, 41], [50, 41]]},
+    {"label": "I/O Pads (bottom edge)", "labelZh": "I/O 焊盘（下边缘）", "type": "io", "points": [[240, 1387], [1480, 1387], [1480, 1430], [240, 1430]]}
+  ],
+  "contours": {}
+}

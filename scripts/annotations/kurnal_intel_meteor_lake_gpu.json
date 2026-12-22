@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_intel_meteor_lake_gpu",
+  "image": "kurnal_intel_meteor_lake_gpu.webp",
+  "imageSize": [2048, 856],
+  "dieAreaMm2": 41.9,
+  "dieBox": [0, 0, 2048, 856],
+  "dieSizeMm": [9.97, 4.2],
+  "regions": [
+    {"label": "Xe-LPG Core 0", "labelZh": "Xe-LPG 核心 0", "type": "gpu", "points": [[40, 8], [369, 8], [369, 348], [40, 348]]},
+    {"label": "Xe-LPG Core 1", "labelZh": "Xe-LPG 核心 1", "type": "gpu", "points": [[369, 8], [698, 8], [698, 348], [369, 348]]},
+    {"label": "Xe-LPG Core 2", "labelZh": "Xe-LPG 核心 2", "type": "gpu", "points": [[698, 8], [1024, 8], [1024, 348], [698, 348]]},
+    {"label": "Xe-LPG Core 3", "labelZh": "Xe-LPG 核心 3", "type": "gpu", "points": [[1024, 8], [1352, 8], [1352, 348], [1024, 348]]},
+    {"label": "Xe-LPG Core 4", "labelZh": "Xe-LPG 核心 4", "type": "gpu", "points": [[1352, 8], [1680, 8], [1680, 348], [1352, 348]]},
+    {"label": "Xe-LPG Core 5", "labelZh": "Xe-LPG 核心 5", "type": "gpu", "points": [[1680, 8], [2010, 8], [2010, 348], [1680, 348]]},
+    {"label": "Xe-LPG Core 6", "labelZh": "Xe-LPG 核心 6", "type": "gpu", "points": [[40, 490], [369, 490], [369, 830], [40, 830]]},
+    {"label": "Xe-LPG Core 7", "labelZh": "Xe-LPG 核心 7", "type": "gpu", "points": [[1678, 490], [2010, 490], [2010, 830], [1678, 830]]},
+    {"label": "Slice Fixed Function and Shared Logic (left) (likely)", "labelZh": "切片固定功能与共享逻辑（左）（推测）", "type": "gpu", "points": [[40, 351], [716, 351], [716, 558], [495, 558], [495, 470], [40, 470]]},
+    {"label": "Slice Fixed Function and Shared Logic (right) (likely)", "labelZh": "切片固定功能与共享逻辑（右）（推测）", "type": "gpu", "points": [[1332, 351], [2010, 351], [2010, 472], [1555, 472], [1555, 560], [1332, 560]]},
+    {"label": "Center Logic (global functions) (likely)", "labelZh": "中央逻辑（全局功能）（推测）", "type": "gpu", "points": [[718, 351], [1052, 351], [1052, 448], [1330, 448], [1330, 606], [718, 606]]},
+    {"label": "SRAM Array (center)", "labelZh": "SRAM 阵列（中央）", "type": "cache", "points": [[1054, 352], [1194, 352], [1194, 446], [1054, 446]]},
+    {"label": "GPU L2 Cache Arrays (left) (likely)", "labelZh": "GPU L2 缓存阵列（左）（推测）", "type": "cache", "points": [[454, 644], [657, 644], [657, 652], [866, 652], [866, 808], [454, 808]]},
+    {"label": "GPU L2 Cache Arrays (right) (likely)", "labelZh": "GPU L2 缓存阵列（右）（推测）", "type": "cache", "points": [[1046, 654], [1458, 654], [1458, 810], [1046, 810]]},
+    {"label": "Logic Block (bottom center) (function unconfirmed)", "labelZh": "逻辑模块（中下）（功能未确认）", "type": "other", "points": [[868, 654], [1044, 654], [1044, 824], [868, 824]]},
+    {"label": "SRAM and Logic Block (lower left) (function unconfirmed)", "labelZh": "SRAM 与逻辑模块（左下）（功能未确认）", "type": "other", "points": [[371, 490], [442, 490], [442, 830], [371, 830]]},
+    {"label": "SRAM and Logic Block (lower right) (function unconfirmed)", "labelZh": "SRAM 与逻辑模块（右下）（功能未确认）", "type": "other", "points": [[1606, 592], [1676, 592], [1676, 830], [1606, 830]]},
+    {"label": "Analog and PLL Macros (likely)", "labelZh": "模拟与 PLL 宏单元（推测）", "type": "other", "points": [[1460, 652], [1512, 652], [1512, 688], [1552, 688], [1552, 602], [1598, 602], [1598, 806], [1460, 806]]},
+    {"label": "Analog Macros (green, left) (function unconfirmed)", "labelZh": "模拟宏单元（绿色，左）（功能未确认）", "type": "other", "points": [[482, 560], [591, 560], [591, 614], [482, 614]]},
+    {"label": "Comb Strip along Bottom Edge (likely die-to-die interface)", "labelZh": "底边梳状条带（推测为芯粒间接口）", "type": "io", "points": [[42, 834], [1990, 834], [1990, 850], [42, 850]]}
+  ],
+  "contours": {}
+}
