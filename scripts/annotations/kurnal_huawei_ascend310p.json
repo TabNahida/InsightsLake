@@ -1,0 +1,18 @@
+{
+  "slug": "kurnal_huawei_ascend310p",
+  "image": "kurnal_huawei_ascend310p.webp",
+  "imageSize": [2043, 2048],
+  "dieAreaMm2": 408.6,
+  "dieBox": [0, 0, 2043, 2048],
+  "dieSizeMm": [20.19, 20.24],
+  "regions": [
+    {"label": "Left Memory & I/O PHY", "labelZh": "左侧内存与 I/O 物理层", "type": "io", "points": [[72, 102], [255, 102], [255, 1434], [72, 1434]]},
+    {"label": "Right Memory & I/O PHY", "labelZh": "右侧内存与 I/O 物理层", "type": "io", "points": [[1818, 102], [1992, 102], [1992, 1434], [1818, 1434]]},
+    {"label": "TaiShan CPU Cluster 0 (4x Cores)", "labelZh": "泰山 CPU 集群 0 (4核)", "type": "cpu", "points": [[302, 92], [889, 92], [889, 440], [302, 440]]},
+    {"label": "TaiShan CPU Cluster 1 (4x Cores)", "labelZh": "泰山 CPU 集群 1 (4核)", "type": "cpu", "points": [[1216, 92], [1802, 92], [1802, 440], [1216, 440]]},
+    {"label": "10x DaVinci AI Core Array", "labelZh": "10核达芬奇 AI 计算阵列", "type": "npu", "points": [[535, 666], [1504, 666], [1504, 788], [1802, 788], [1802, 1495], [1508, 1495], [1508, 1546], [535, 1546], [535, 1495], [276, 1495], [276, 788], [535, 788]]},
+    {"label": "PCIe / SerDes I/O Subsystem", "labelZh": "PCIe / SerDes I/O 子系统", "type": "io", "points": [[597, 1577], [1134, 1577], [1134, 1987], [597, 1987]]},
+    {"label": "Hardware Video Codec (DVPP)", "labelZh": "硬件视频编解码器 (DVPP)", "type": "io", "points": [[1144, 1577], [1716, 1577], [1716, 1505], [1992, 1505], [1992, 1987], [1144, 1987]]}
+  ],
+  "contours": {}
+}

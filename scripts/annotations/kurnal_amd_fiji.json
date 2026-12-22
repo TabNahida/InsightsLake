@@ -1,0 +1,29 @@
+{
+  "slug": "kurnal_amd_fiji",
+  "image": "kurnal_amd_fiji.webp",
+  "imageSize": [1740, 2048],
+  "dieAreaMm2": 596.8,
+  "dieBox": [0, 0, 1740, 2048],
+  "dieSizeMm": [22.52, 26.5],
+  "regions": [
+    {"label": "HBM1 PHY (Upper Left, 1024-bit)", "labelZh": "HBM1 PHY (左上, 1024-bit)", "type": "mem", "points": [[5, 82], [118, 82], [118, 581], [5, 581]]},
+    {"label": "HBM1 PHY (Upper Right, 1024-bit)", "labelZh": "HBM1 PHY (右上, 1024-bit)", "type": "mem", "points": [[1620, 82], [1734, 82], [1734, 581], [1620, 581]]},
+    {"label": "HBM1 PHY (Lower Left, 1024-bit)", "labelZh": "HBM1 PHY (左下, 1024-bit)", "type": "mem", "points": [[5, 1056], [118, 1056], [118, 1556], [5, 1556]]},
+    {"label": "HBM1 PHY (Lower Right, 1024-bit)", "labelZh": "HBM1 PHY (右下, 1024-bit)", "type": "mem", "points": [[1620, 1056], [1734, 1056], [1734, 1556], [1620, 1556]]},
+    {"label": "16 GCN 3 CUs (Upper Left Shader Engine)", "labelZh": "16 个 GCN 3 CU (左上着色引擎)", "type": "gpu", "points": [[253, 82], [869, 82], [869, 885], [253, 885]]},
+    {"label": "16 GCN 3 CUs (Upper Right Shader Engine)", "labelZh": "16 个 GCN 3 CU (右上着色引擎)", "type": "gpu", "points": [[869, 82], [1485, 82], [1485, 885], [869, 885]]},
+    {"label": "16 GCN 3 CUs (Lower Left Shader Engine)", "labelZh": "16 个 GCN 3 CU (左下着色引擎)", "type": "gpu", "points": [[253, 1065], [869, 1065], [869, 1870], [253, 1870]]},
+    {"label": "16 GCN 3 CUs (Lower Right Shader Engine)", "labelZh": "16 个 GCN 3 CU (右下着色引擎)", "type": "gpu", "points": [[869, 1065], [1485, 1065], [1485, 1870], [869, 1870]]},
+    {"label": "One GCN 3 CU (representative)", "labelZh": "单个 GCN 3 CU (代表)", "type": "gpu", "points": [[253, 82], [869, 82], [869, 131], [253, 131]]},
+    {"label": "Front-End, Geometry & Crossbar (Center)", "labelZh": "前端, 几何与交叉开关 (中央)", "type": "gpu", "points": [[253, 886], [1485, 886], [1485, 1064], [253, 1064]]},
+    {"label": "ROP / Memory Controller Slices (Left, likely)", "labelZh": "ROP / 内存控制器切片 (左, 推测)", "type": "gpu", "points": [[147, 82], [253, 82], [253, 1625], [147, 1625]]},
+    {"label": "ROP / Memory Controller Slices (Right, likely)", "labelZh": "ROP / 内存控制器切片 (右, 推测)", "type": "gpu", "points": [[1485, 82], [1592, 82], [1592, 1625], [1485, 1625]]},
+    {"label": "GPU Shared Logic (Top Strip)", "labelZh": "GPU 共享逻辑 (顶部条带)", "type": "gpu", "points": [[345, 9], [1391, 9], [1391, 81], [345, 81]]},
+    {"label": "GPU Shared Logic (Bottom Strip)", "labelZh": "GPU 共享逻辑 (底部条带)", "type": "gpu", "points": [[410, 1870], [1194, 1870], [1194, 1944], [1077, 1944], [1077, 2030], [510, 2030], [510, 2012], [422, 2012], [422, 1944], [410, 1944]]},
+    {"label": "Multimedia / SoC Logic (Left)", "labelZh": "多媒体 / SoC 逻辑 (左)", "type": "other", "points": [[88, 1626], [253, 1626], [253, 1869], [18, 1869], [18, 1700], [88, 1700]]},
+    {"label": "Display / SoC Logic (Right)", "labelZh": "显示 / SoC 逻辑 (右)", "type": "other", "points": [[1487, 1626], [1709, 1626], [1709, 1936], [1550, 1936], [1550, 1929], [1386, 1929], [1386, 1871], [1487, 1871]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[8, 1979], [421, 1979], [421, 2040], [8, 2040]]},
+    {"label": "Display PHYs", "labelZh": "显示 PHY", "type": "io", "points": [[1283, 1938], [1728, 1938], [1728, 2041], [1283, 2041]]}
+  ],
+  "contours": {}
+}

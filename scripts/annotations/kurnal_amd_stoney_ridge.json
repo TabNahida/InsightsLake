@@ -1,0 +1,27 @@
+{
+  "slug": "kurnal_amd_stoney_ridge",
+  "image": "kurnal_amd_stoney_ridge.webp",
+  "imageSize": [1694, 2048],
+  "dieAreaMm2": 124.2,
+  "dieBox": [0, 0, 1694, 2048],
+  "dieSizeMm": [10.12, 12.27],
+  "regions": [
+    {"label": "Excavator Module (2 Integer Cores, Shared FPU)", "labelZh": "Excavator 模块 (2 整数核心, 共享 FPU)", "type": "cpu", "points": [[1105, 424], [1668, 424], [1668, 1016], [999, 1016], [999, 545], [1105, 545]]},
+    {"label": "L2 Cache (1MB)", "labelZh": "L2 缓存 (1MB)", "type": "cache", "points": [[841, 213], [1666, 213], [1666, 417], [841, 417]]},
+    {"label": "GCN Compute Unit Array (3 CU)", "labelZh": "GCN 计算单元阵列 (3 CU)", "type": "gpu", "points": [[207, 214], [710, 214], [710, 1120], [207, 1120]]},
+    {"label": "GPU Shared Logic (West)", "labelZh": "GPU 共享逻辑 (西)", "type": "gpu", "points": [[10, 196], [207, 196], [207, 1145], [76, 1145], [76, 448], [10, 448]]},
+    {"label": "GPU Shared Logic (East)", "labelZh": "GPU 共享逻辑 (东)", "type": "gpu", "points": [[710, 214], [776, 214], [776, 602], [813, 602], [813, 767], [842, 767], [842, 1110], [710, 1110]]},
+    {"label": "DDR4 PHY (64-bit)", "labelZh": "DDR4 PHY (64-bit)", "type": "mem", "points": [[203, 8], [1674, 8], [1674, 186], [203, 186]]},
+    {"label": "SoC & Multimedia Logic", "labelZh": "SoC 与多媒体逻辑", "type": "other", "points": [[282, 1120], [742, 1120], [742, 1111], [1003, 1111], [1003, 1165], [1245, 1165], [1245, 1310], [1366, 1310], [1366, 1660], [990, 1660], [990, 1688], [813, 1688], [813, 1783], [697, 1783], [697, 1756], [258, 1756], [258, 1517], [282, 1517]]},
+    {"label": "SoC Logic Block (South-West)", "labelZh": "SoC 逻辑模块 (西南)", "type": "other", "points": [[239, 1766], [663, 1766], [663, 1811], [617, 1811], [617, 1973], [239, 1973]]},
+    {"label": "PCIe 3.0 x8 PHY", "labelZh": "PCIe 3.0 x8 PHY", "type": "io", "points": [[993, 1838], [1371, 1838], [1371, 2036], [993, 2036]]},
+    {"label": "SerDes PHY (West)", "labelZh": "SerDes PHY (西)", "type": "io", "points": [[11, 1347], [148, 1347], [148, 1504], [11, 1504]]},
+    {"label": "SerDes PHY (South)", "labelZh": "SerDes PHY (南)", "type": "io", "points": [[665, 1802], [801, 1802], [801, 2037], [665, 2037]]},
+    {"label": "I/O PHY (South-West)", "labelZh": "I/O PHY (西南)", "type": "io", "points": [[14, 1681], [169, 1681], [169, 2024], [14, 2024]]},
+    {"label": "I/O PHY (East)", "labelZh": "I/O PHY (东)", "type": "io", "points": [[1506, 1545], [1686, 1545], [1686, 1938], [1506, 1938]]},
+    {"label": "GPIO & Low-Speed I/O (West)", "labelZh": "GPIO 与低速 I/O (西)", "type": "io", "points": [[9, 449], [55, 449], [55, 1010], [42, 1010], [42, 1200], [9, 1200]]},
+    {"label": "GPIO & Low-Speed I/O (East)", "labelZh": "GPIO 与低速 I/O (东)", "type": "io", "points": [[1652, 1092], [1685, 1092], [1685, 1432], [1652, 1432]]},
+    {"label": "GPIO & Low-Speed I/O (South)", "labelZh": "GPIO 与低速 I/O (南)", "type": "io", "points": [[194, 1995], [522, 1995], [522, 2042], [194, 2042]]}
+  ],
+  "contours": {}
+}

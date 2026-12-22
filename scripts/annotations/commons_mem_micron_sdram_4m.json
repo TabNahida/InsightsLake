@@ -1,0 +1,27 @@
+{
+  "slug": "commons_mem_micron_sdram_4m",
+  "image": "commons_mem_micron_sdram_4m.jpg",
+  "imageSize": [1708, 2048],
+  "dieAreaMm2": 18.2,
+  "dieBox": [27, 27, 1680, 2021],
+  "regions": [
+    {"label": "Top Bond Pads & I/O Buffers", "labelZh": "顶部焊盘与 I/O 缓冲", "type": "io", "points": [[65, 62], [1646, 62], [1646, 134], [65, 134]]},
+    {"label": "Top Periphery & Control", "labelZh": "顶部外围与控制电路", "type": "other", "points": [[65, 134], [1646, 134], [1646, 214], [65, 214]]},
+    {"label": "SRAM Array 1 (128 Kbit)", "labelZh": "SRAM 阵列 1 (128 Kbit)", "type": "mem", "points": [[65, 214], [243, 214], [243, 1799], [65, 1799]]},
+    {"label": "SRAM Array 2 (128 Kbit)", "labelZh": "SRAM 阵列 2 (128 Kbit)", "type": "mem", "points": [[277, 214], [454, 214], [454, 1799], [277, 1799]]},
+    {"label": "SRAM Array 3 (128 Kbit)", "labelZh": "SRAM 阵列 3 (128 Kbit)", "type": "mem", "points": [[454, 214], [631, 214], [631, 1799], [454, 1799]]},
+    {"label": "SRAM Array 4 (128 Kbit)", "labelZh": "SRAM 阵列 4 (128 Kbit)", "type": "mem", "points": [[665, 214], [842, 214], [842, 1799], [665, 1799]]},
+    {"label": "SRAM Array 5 (128 Kbit)", "labelZh": "SRAM 阵列 5 (128 Kbit)", "type": "mem", "points": [[869, 214], [1047, 214], [1047, 1799], [869, 1799]]},
+    {"label": "SRAM Array 6 (128 Kbit)", "labelZh": "SRAM 阵列 6 (128 Kbit)", "type": "mem", "points": [[1082, 214], [1257, 214], [1257, 1799], [1082, 1799]]},
+    {"label": "SRAM Array 7 (128 Kbit)", "labelZh": "SRAM 阵列 7 (128 Kbit)", "type": "mem", "points": [[1257, 214], [1433, 214], [1433, 1799], [1257, 1799]]},
+    {"label": "SRAM Array 8 (128 Kbit)", "labelZh": "SRAM 阵列 8 (128 Kbit)", "type": "mem", "points": [[1468, 214], [1646, 214], [1646, 1799], [1468, 1799]]},
+    {"label": "Word-Line Driver Strip 1", "labelZh": "字线驱动条带 1", "type": "other", "points": [[243, 214], [277, 214], [277, 1799], [243, 1799]]},
+    {"label": "Word-Line Driver Strip 2", "labelZh": "字线驱动条带 2", "type": "other", "points": [[631, 214], [665, 214], [665, 1799], [631, 1799]]},
+    {"label": "Word-Line Driver Strip 3", "labelZh": "字线驱动条带 3", "type": "other", "points": [[1047, 214], [1082, 214], [1082, 1799], [1047, 1799]]},
+    {"label": "Word-Line Driver Strip 4", "labelZh": "字线驱动条带 4", "type": "other", "points": [[1433, 214], [1468, 214], [1468, 1799], [1433, 1799]]},
+    {"label": "Central Spine", "labelZh": "中央脊柱", "type": "other", "points": [[842, 214], [869, 214], [869, 1799], [842, 1799]]},
+    {"label": "Sense Amps & Column Periphery", "labelZh": "灵敏放大器与列外围电路", "type": "other", "points": [[65, 1799], [1646, 1799], [1646, 1903], [65, 1903]]},
+    {"label": "Bottom Bond Pads & I/O Buffers", "labelZh": "底部焊盘与 I/O 缓冲", "type": "io", "points": [[65, 1903], [1646, 1903], [1646, 1992], [65, 1992]]}
+  ],
+  "contours": {}
+}

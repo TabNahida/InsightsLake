@@ -1,0 +1,33 @@
+{
+  "slug": "nvidia_tegra_x1_ff",
+  "image": "nvidia_tegra_x1_ff.jpg",
+  "imageSize": [1956, 2048],
+  "dieAreaMm2": 118.0,
+  "dieBox": [2, 3, 1952, 2044],
+  "regions": [
+    {"label": "Cortex-A57 Core 0", "labelZh": "Cortex-A57 核心 0", "type": "cpu", "points": [[604, 1098], [843, 1098], [843, 1377], [604, 1377]]},
+    {"label": "Cortex-A57 Core 1", "labelZh": "Cortex-A57 核心 1", "type": "cpu", "points": [[843, 1098], [1086, 1098], [1086, 1377], [843, 1377]]},
+    {"label": "Cortex-A57 Core 2", "labelZh": "Cortex-A57 核心 2", "type": "cpu", "points": [[604, 1756], [843, 1756], [843, 2034], [604, 2034]]},
+    {"label": "Cortex-A57 Core 3", "labelZh": "Cortex-A57 核心 3", "type": "cpu", "points": [[843, 1756], [1086, 1756], [1086, 2034], [843, 2034]]},
+    {"label": "Cortex-A57 Shared L2 Cache (2MB)", "labelZh": "Cortex-A57 共享 L2 缓存 (2MB)", "type": "cache", "points": [[604, 1377], [1086, 1377], [1086, 1756], [604, 1756]]},
+    {"label": "Cortex-A53 Core 0", "labelZh": "Cortex-A53 核心 0", "type": "ecore", "points": [[343, 1515], [495, 1515], [495, 1630], [343, 1630]]},
+    {"label": "Cortex-A53 Core 1", "labelZh": "Cortex-A53 核心 1", "type": "ecore", "points": [[343, 1630], [495, 1630], [495, 1745], [343, 1745]]},
+    {"label": "Cortex-A53 Core 2", "labelZh": "Cortex-A53 核心 2", "type": "ecore", "points": [[343, 1745], [495, 1745], [495, 1861], [343, 1861]]},
+    {"label": "Cortex-A53 Core 3", "labelZh": "Cortex-A53 核心 3", "type": "ecore", "points": [[343, 1861], [495, 1861], [495, 1977], [343, 1977]]},
+    {"label": "A53 Cluster Shared Logic (extent uncertain)", "labelZh": "A53 集群共享逻辑 (范围不确定)", "type": "ecore", "points": [[198, 1515], [343, 1515], [343, 1977], [198, 1977]]},
+    {"label": "Maxwell SM 0 (128 CUDA Cores)", "labelZh": "Maxwell SM 0 (128 个 CUDA 核心)", "type": "gpu", "points": [[1201, 476], [1600, 476], [1600, 994], [1201, 994]]},
+    {"label": "Maxwell SM 1 (128 CUDA Cores)", "labelZh": "Maxwell SM 1 (128 个 CUDA 核心)", "type": "gpu", "points": [[1086, 1461], [1480, 1461], [1480, 1977], [1086, 1977]]},
+    {"label": "64-bit Memory Interface", "labelZh": "64 位内存接口", "type": "mem", "points": [[6, 236], [139, 236], [139, 1904], [6, 1904]]},
+    {"label": "Media, Display & SoC Logic", "labelZh": "媒体、显示与 SoC 逻辑", "type": "other", "points": [[200, 168], [663, 168], [663, 88], [850, 88], [850, 141], [1200, 141], [1200, 1098], [200, 1098], [200, 853], [304, 853], [304, 322], [200, 322]]},
+    {"label": "Top PHY Block A", "labelZh": "上方 PHY 模块 A", "type": "io", "points": [[889, 8], [1258, 8], [1258, 101], [889, 101]]},
+    {"label": "Top PHY Block B (SerDes)", "labelZh": "上方 PHY 模块 B (SerDes)", "type": "io", "points": [[1258, 8], [1500, 8], [1500, 137], [1258, 137]]},
+    {"label": "Top PHY Block C", "labelZh": "上方 PHY 模块 C", "type": "io", "points": [[1500, 8], [1799, 8], [1799, 139], [1500, 139]]},
+    {"label": "Right SerDes PHY", "labelZh": "右侧 SerDes PHY", "type": "io", "points": [[1813, 1219], [1942, 1219], [1942, 1848], [1813, 1848]]},
+    {"label": "Right Analog PHY", "labelZh": "右侧模拟 PHY", "type": "io", "points": [[1840, 772], [1942, 772], [1942, 1133], [1840, 1133]]},
+    {"label": "GPIO Pads (top left)", "labelZh": "GPIO 焊盘 (左上)", "type": "io", "points": [[73, 8], [889, 8], [889, 49], [73, 49]]},
+    {"label": "GPIO Pads (bottom left)", "labelZh": "GPIO 焊盘 (左下)", "type": "io", "points": [[80, 2006], [490, 2006], [490, 2041], [80, 2041]]},
+    {"label": "GPIO Pads (bottom right)", "labelZh": "GPIO 焊盘 (右下)", "type": "io", "points": [[1094, 2005], [1878, 2005], [1878, 2040], [1094, 2040]]},
+    {"label": "GPIO Pads (right)", "labelZh": "GPIO 焊盘 (右)", "type": "io", "points": [[1908, 70], [1944, 70], [1944, 771], [1908, 771]]}
+  ],
+  "contours": {}
+}

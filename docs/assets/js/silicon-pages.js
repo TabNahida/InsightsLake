@@ -174,7 +174,7 @@
       ctx.arc(cx, cy, i === 0 ? 5.2 : 3.8, 0, Math.PI * 2);
       ctx.fillStyle = i === 0 ? "#fbbf24" : "#22d3ee";
       ctx.fill();
-      ctx.strokeStyle = "#060a0f";
+      ctx.strokeStyle = "#070708";
       ctx.lineWidth = 1.5;
       ctx.stroke();
     });
@@ -216,15 +216,157 @@
     return `${page}?node=${encodeURIComponent(query || "")}`;
   }
 
+  /* Bright, well-separated hues: these are only ever drawn on top of photographs. */
   const REGION_COLORS = {
-    cpu: { fill: "rgba(45, 212, 191, 0.24)", stroke: "#2dd4bf" },
-    ecore: { fill: "rgba(56, 189, 248, 0.24)", stroke: "#38bdf8" },
-    gpu: { fill: "rgba(74, 222, 128, 0.24)", stroke: "#4ade80" },
-    npu: { fill: "rgba(167, 139, 250, 0.26)", stroke: "#a78bfa" },
-    cache: { fill: "rgba(251, 191, 36, 0.26)", stroke: "#fbbf24" },
-    mem: { fill: "rgba(249, 115, 22, 0.24)", stroke: "#f97316" },
-    io: { fill: "rgba(251, 113, 133, 0.24)", stroke: "#fb7185" },
+    cpu: "#2dd4bf",
+    ecore: "#38bdf8",
+    gpu: "#4ade80",
+    npu: "#c084fc",
+    cache: "#fbbf24",
+    mem: "#fb923c",
+    io: "#fb7185",
+    other: "#cbd5e1",
   };
+  const regionColor = (type) => REGION_COLORS[type] || REGION_COLORS.other;
+
+  /* mm2 represented by the full photo frame. Photos can include margin around the die, so the
+   * calibration uses the die outline (dieBox) instead of assuming the frame equals the die. */
+  function frameMm2(shot) {
+    if (!Number.isFinite(shot?.dieAreaMm2)) return null;
+    const [x0, y0, x1, y1] = shot.dieBox || [0, 0, 1, 1];
+    return shot.dieAreaMm2 / ((x1 - x0) * (y1 - y0));
+  }
+
+  const areaDigits = (v) => (v < 10 ? 2 : 1);
+  const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const easeOut = (t) => 1 - (1 - t) ** 3;
+
+  /* One running tween per inspector: camera moves and contour tracing share it. */
+  function tween(state, ms, step) {
+    cancelAnimationFrame(state.raf);
+    if (prefersReducedMotion()) {
+      step(1);
+      return;
+    }
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = clamp((now - t0) / ms, 0, 1);
+      step(t);
+      if (t < 1) state.raf = requestAnimationFrame(tick);
+    };
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function stopMotion(state) {
+    cancelAnimationFrame(state.raf);
+    clearTimeout(state.introTimer);
+    state.traceT = 1;
+  }
+
+  function fitScale(cw, ch, img) {
+    return Math.min((cw - 24) / img.naturalWidth, (ch - 24) / img.naturalHeight);
+  }
+
+  /* Glide the view so `bounds` fills most of the canvas (or back to the whole die). */
+  function flyTo(state, canvas, img, bounds, draw, fill = 0.6) {
+    if (!canvas || !img) return;
+    const { width: cw, height: ch } = canvas.getBoundingClientRect();
+    const base = fitScale(cw, ch, img);
+    const iw = img.naturalWidth * base;
+    const ih = img.naturalHeight * base;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    if (bounds) {
+      zoom = clamp(Math.min((cw * fill) / (bounds.w * iw), (ch * fill) / (bounds.h * ih)), 1, 10);
+      panX = (0.5 - (bounds.minX + bounds.maxX) / 2) * iw * zoom;
+      panY = (0.5 - (bounds.minY + bounds.maxY) / 2) * ih * zoom;
+      /* never glide past the photo's own edge */
+      const limX = Math.max(0, (iw * zoom - cw) / 2 + 24);
+      const limY = Math.max(0, (ih * zoom - ch) / 2 + 24);
+      panX = clamp(panX, -limX, limX);
+      panY = clamp(panY, -limY, limY);
+    }
+    const from = { zoom: state.zoom, panX: state.panX, panY: state.panY };
+    const traceFrom = state.traceT ?? 1;
+    tween(state, 620, (t) => {
+      const e = easeOut(t);
+      /* interpolate zoom geometrically and keep the focus point on a straight path */
+      state.zoom = from.zoom * (zoom / from.zoom) ** e;
+      const k = Math.abs(zoom - from.zoom) < 1e-3 ? e : (state.zoom - from.zoom) / (zoom - from.zoom);
+      state.panX = from.panX + (panX - from.panX) * k;
+      state.panY = from.panY + (panY - from.panY) * k;
+      state.traceT = traceFrom + (1 - traceFrom) * t;
+      draw();
+    });
+  }
+
+  /* Draw contours over the photo. Lines are thin and centred on the edge so they can be checked
+   * against the silicon; t < 1 draws them partially (trace animation). */
+  function drawContours(ctx, items, box, { focus = -1, hover = -1, t = 1 } = {}) {
+    const n = items.length;
+    items.forEach((it, idx) => {
+      const local = clamp(t * (1 + 0.6) - (n > 1 ? (idx / (n - 1)) * 0.6 : 0), 0, 1);
+      if (local <= 0) return;
+      const p = easeOut(local);
+      const strong = focus === idx || hover === idx;
+      const path = new Path2D();
+      let len = 0;
+      it.pts.forEach(([px, py], i) => {
+        const x = box.dx + px * box.dw;
+        const y = box.dy + py * box.dh;
+        if (i === 0) path.moveTo(x, y);
+        else path.lineTo(x, y);
+        const [qx, qy] = it.pts[(i + 1) % it.pts.length];
+        len += Math.hypot((qx - px) * box.dw, (qy - py) * box.dh);
+      });
+      path.closePath();
+      ctx.save();
+      ctx.globalAlpha = focus >= 0 && !strong ? 0.3 : 1;
+      ctx.fillStyle = it.color;
+      const alpha = ctx.globalAlpha;
+      ctx.globalAlpha = alpha * p * (strong ? (hover === idx && focus !== idx ? 0.3 : 0.1) : 0.15);
+      ctx.fill(path);
+      ctx.globalAlpha = alpha;
+      ctx.lineJoin = "miter";
+      if (p < 1) ctx.setLineDash([len * p, len]);
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.7)";
+      ctx.lineWidth = strong ? 4 : 3;
+      ctx.stroke(path);
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = strong ? 2.2 : 1.4;
+      ctx.stroke(path);
+      ctx.restore();
+    });
+  }
+
+  function drawTag(ctx, text, x, y, w, color) {
+    ctx.fillStyle = "rgba(7, 7, 8, 0.86)";
+    ctx.fillRect(x, y, w, 20);
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, 3, 20);
+    ctx.fillStyle = "#f4f4f2";
+    ctx.fillText(text, x + 9, y + 14.5);
+  }
+
+  function hitContour(items, nx, ny) {
+    let best = -1;
+    let bestArea = Infinity;
+    items.forEach((it, idx) => {
+      let inside = false;
+      for (let i = 0, j = it.pts.length - 1; i < it.pts.length; j = i, i += 1) {
+        const [xi, yi] = it.pts[i];
+        const [xj, yj] = it.pts[j];
+        if (yi > ny !== yj > ny && nx < ((xj - xi) * (ny - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      const a = inside ? polygonAreaNorm(it.pts) : Infinity;
+      if (a < bestArea) {
+        bestArea = a;
+        best = idx;
+      }
+    });
+    return best;
+  }
 
   /* =========================================================================
    * 1. MULTI-SOURCE DIE SHOT GALLERY WITH COMPACT MULTI-SELECT VENDOR SIDEBAR
@@ -244,6 +386,9 @@
     mode: "pan",
     showOverlay: false,
     activeRegionIdx: -1,
+    hoverIdx: -1,
+    traceT: 1,
+    raf: 0,
     dragging: false,
     dragStart: null,
     measureRect: null,
@@ -490,6 +635,17 @@
 
       grid.querySelectorAll("[data-die-slug]").forEach((card) => {
         const open = () => openDieInspector(card.dataset.dieSlug);
+        const thumb = card.querySelector(".dieshot-thumb");
+        const reveal = () => {
+          if (thumb.querySelector(".floorplan")) return;
+          const shot = allShots.find((d) => d.slug === card.dataset.dieSlug);
+          thumb.insertAdjacentHTML("beforeend", floorplanSvg(shot, thumb.clientWidth, thumb.clientHeight));
+        };
+        const conceal = () => thumb.querySelector(".floorplan")?.remove();
+        card.addEventListener("pointerenter", (e) => e.pointerType !== "touch" && reveal());
+        card.addEventListener("pointerleave", conceal);
+        card.addEventListener("focus", () => card.matches(":focus-visible") && reveal());
+        card.addEventListener("blur", conceal);
         card.addEventListener("click", open);
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -568,27 +724,33 @@
       }
     });
 
-    document.getElementById("dieZoomIn")?.addEventListener("click", () => {
-      dieState.zoom = clamp(dieState.zoom * 1.4, 1, 10);
-      drawInspectorCanvas();
-    });
-    document.getElementById("dieZoomOut")?.addEventListener("click", () => {
-      dieState.zoom = clamp(dieState.zoom / 1.4, 1, 10);
-      if (dieState.zoom <= 1.01) {
-        dieState.panX = 0;
-        dieState.panY = 0;
-      }
-      drawInspectorCanvas();
-    });
+    const zoomBy = (factor) => {
+      const from = { zoom: dieState.zoom, panX: dieState.panX, panY: dieState.panY };
+      const target = clamp(from.zoom * factor, 1, 10);
+      const recentre = target <= 1.01;
+      dieState.traceT = 1;
+      clearTimeout(dieState.introTimer);
+      tween(dieState, 260, (t) => {
+        const e = easeOut(t);
+        dieState.zoom = from.zoom * (target / from.zoom) ** e;
+        const r = dieState.zoom / from.zoom;
+        dieState.panX = recentre ? from.panX * (1 - e) : from.panX * r;
+        dieState.panY = recentre ? from.panY * (1 - e) : from.panY * r;
+        drawInspectorCanvas();
+      });
+    };
+    document.getElementById("dieZoomIn")?.addEventListener("click", () => zoomBy(1.5));
+    document.getElementById("dieZoomOut")?.addEventListener("click", () => zoomBy(1 / 1.5));
     document.getElementById("dieZoomReset")?.addEventListener("click", () => {
-      dieState.zoom = 1;
-      dieState.panX = 0;
-      dieState.panY = 0;
       dieState.measureRect = null;
       dieState.measurePoly = [];
       dieState.measurePolyClosed = false;
+      if (dieState.activeRegionIdx >= 0) {
+        dieState.activeRegionIdx = -1;
+        renderInspectorSidebar(dieState.activeShot);
+      }
       updateRulerReadout();
-      drawInspectorCanvas();
+      flyTo(dieState, canvas, dieState.activeImg, null, drawInspectorCanvas);
     });
 
     const overlayToggle = document.getElementById("dieOverlayToggle");
@@ -596,7 +758,8 @@
       dieState.showOverlay = overlayToggle.checked;
       if (!dieState.showOverlay) dieState.activeRegionIdx = -1;
       if (dieState.activeShot) renderInspectorSidebar(dieState.activeShot);
-      drawInspectorCanvas();
+      if (dieState.showOverlay) traceDieOverlay();
+      else drawInspectorCanvas();
     });
 
     document.querySelectorAll("[data-die-mode]").forEach((btn) => {
@@ -609,12 +772,13 @@
       });
     });
 
-    const pointerToNorm = (evt) => {
+    const pointerToNorm = (evt, strict = false) => {
       const rect = canvas.getBoundingClientRect();
       const cx = evt.clientX - rect.left;
       const cy = evt.clientY - rect.top;
       const box = dieState.lastDrawBox;
       if (!box) return null;
+      if (strict && (cx < box.dx || cy < box.dy || cx > box.dx + box.dw || cy > box.dy + box.dh)) return null;
       return {
         nx: clamp((cx - box.dx) / box.dw, 0, 1),
         ny: clamp((cy - box.dy) / box.dh, 0, 1),
@@ -647,6 +811,7 @@
         drawInspectorCanvas();
         return;
       }
+      stopMotion(dieState);
       canvas.setPointerCapture(evt.pointerId);
       dieState.dragging = true;
       if (dieState.mode === "pan") {
@@ -680,7 +845,15 @@
     });
 
     canvas.addEventListener("pointermove", (evt) => {
-      if (!dieState.dragging) return;
+      if (!dieState.dragging) {
+        const at = pointerToNorm(evt, true);
+        const next = at ? hitContour(dieState.showOverlay && dieState.activeShot ? dieItems(dieState.activeShot) : [], at.nx, at.ny) : -1;
+        if (next !== dieState.hoverIdx) {
+          dieState.hoverIdx = next;
+          drawInspectorCanvas();
+        }
+        return;
+      }
       if (dieState.mode === "pan" && dieState.panStart) {
         dieState.panX = dieState.panStart.ox + (evt.clientX - dieState.panStart.x);
         dieState.panY = dieState.panStart.oy + (evt.clientY - dieState.panStart.y);
@@ -714,6 +887,7 @@
         const mx = evt.clientX - rect.left;
         const my = evt.clientY - rect.top;
         const factor = evt.deltaY < 0 ? 1.18 : 1 / 1.18;
+        stopMotion(dieState);
         const prevZoom = dieState.zoom;
         const nextZoom = clamp(prevZoom * factor, 1, 10);
         const ratio = nextZoom / prevZoom;
@@ -760,6 +934,8 @@
       overlayToggle.disabled = !hasRegions;
     }
 
+    dieState.hoverIdx = -1;
+    cancelAnimationFrame(dieState.raf);
     renderInspectorSidebar(shot);
     updateRulerReadout();
     const canvas = document.getElementById("dieInspectorCanvas");
@@ -768,6 +944,7 @@
 
     const img = new Image();
     img.onload = () => {
+      if (dieState.activeShot !== shot) return;
       dieState.activeImg = img;
       renderInspectorSidebar(shot);
       drawInspectorCanvas();
@@ -793,7 +970,7 @@
       : [];
     const siblingsHtml = siblings.length
       ? `
-        <div style="margin:12px 0;padding:10px 12px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--accent-border)">
+        <div style="margin:12px 0;padding:10px 12px;border-radius:var(--radius-md);background:var(--bg-subtle)">
           <div style="font-size:12px;font-weight:600;color:var(--accent)">${zh ? "同芯片其他来源 / 视角切换" : "Compare Other Sources / Views of This Chip"}</div>
           <div class="alt-sources-list">
             ${siblings
@@ -822,9 +999,9 @@
           <div class="region-list">
             ${shot.regions
               .map((r, idx) => {
-                const c = (REGION_COLORS[r.type] || REGION_COLORS.cpu).stroke;
+                const c = regionColor(r.type);
                 const active = dieState.showOverlay && dieState.activeRegionIdx === idx;
-                return `<button type="button" class="region-row${active ? " active" : ""}" data-region-idx="${idx}"><span><span class="swatch" style="background:${c};margin-right:6px"></span>${esc(zh ? r.labelZh : r.label)}</span><strong class="mono">${fmt(r.areaMm2, 1)} mm2</strong></button>`;
+                return `<button type="button" class="region-row${active ? " active" : ""}" data-region-idx="${idx}"><span><span class="swatch" style="background:${c};margin-right:6px"></span>${esc(zh ? r.labelZh : r.label)}</span><strong class="mono">${Number.isFinite(r.areaMm2) ? `${fmt(r.areaMm2, areaDigits(r.areaMm2))} mm2` : ""}</strong></button>`;
               })
               .join("")}
           </div>
@@ -868,22 +1045,13 @@
         const cb = document.getElementById("dieOverlayToggle");
         if (cb) cb.checked = dieState.showOverlay;
         renderInspectorSidebar(shot);
-        drawInspectorCanvas();
+        if (dieState.showOverlay) traceDieOverlay();
+        else drawInspectorCanvas();
       });
     }
     sideEl.querySelectorAll("[data-region-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.regionIdx);
-        if (!dieState.showOverlay) {
-          dieState.showOverlay = true;
-          dieState.activeRegionIdx = idx;
-        } else {
-          dieState.activeRegionIdx = dieState.activeRegionIdx === idx ? -1 : idx;
-        }
-        const cb = document.getElementById("dieOverlayToggle");
-        if (cb) cb.checked = dieState.showOverlay;
-        renderInspectorSidebar(shot);
-        drawInspectorCanvas();
+        focusRegion(Number(btn.dataset.regionIdx));
       });
     });
   }
@@ -893,7 +1061,7 @@
     if (!out || !dieState.activeShot) return;
     const zh = isZh();
     const shot = dieState.activeShot;
-    const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm) && Number.isFinite(shot.dieAreaMm2);
+    const hasCal = Number.isFinite(shot.dieAreaMm2);
 
     if (dieState.measurePoly.length > 0) {
       const n = dieState.measurePoly.length;
@@ -905,7 +1073,7 @@
       }
       const normArea = polygonAreaNorm(dieState.measurePoly);
       if (hasCal) {
-        const areaMm2 = normArea * shot.dieWidthMm * shot.dieHeightMm;
+        const areaMm2 = normArea * frameMm2(shot);
         const diePct = (areaMm2 / shot.dieAreaMm2) * 100;
         out.textContent = zh
           ? `多边形实测 (${n} 顶点${dieState.measurePolyClosed ? "已闭合" : ""})：鞋带面积 = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%，右键撤销 / Reset 清空）`
@@ -978,13 +1146,45 @@
     return { ctx, cw, ch, dpr };
   }
 
+  const dieItems = (shot) => shot.regions.map((r) => ({ pts: shapeToPoints(r), color: regionColor(r.type) }));
+
+  function traceDieOverlay() {
+    dieState.traceT = 0;
+    tween(dieState, 950, (t) => {
+      dieState.traceT = t;
+      drawInspectorCanvas();
+    });
+  }
+
+  /* Select a region: reveal the overlay if needed and glide to it. Selecting it again zooms back out. */
+  function focusRegion(idx) {
+    const shot = dieState.activeShot;
+    if (!shot) return;
+    const wasHidden = !dieState.showOverlay;
+    dieState.showOverlay = true;
+    dieState.activeRegionIdx = !wasHidden && dieState.activeRegionIdx === idx ? -1 : idx;
+    if (wasHidden) dieState.traceT = 0;
+    const cb = document.getElementById("dieOverlayToggle");
+    if (cb) cb.checked = true;
+    renderInspectorSidebar(shot);
+    const sel = dieState.activeRegionIdx;
+    flyTo(
+      dieState,
+      document.getElementById("dieInspectorCanvas"),
+      dieState.activeImg,
+      sel >= 0 ? shapeBounds(shapeToPoints(shot.regions[sel])) : null,
+      drawInspectorCanvas,
+      0.5,
+    );
+  }
+
   function drawInspectorCanvas() {
     const canvas = document.getElementById("dieInspectorCanvas");
     if (!canvas || !dieState.activeImg || !dieState.activeShot) return;
     const { ctx, cw, ch } = syncHiDpiCanvas(canvas, 900, 620);
     const img = dieState.activeImg;
 
-    ctx.fillStyle = "#060a0f";
+    ctx.fillStyle = "#070708";
     ctx.fillRect(0, 0, cw, ch);
 
     const baseScale = Math.min((cw - 24) / img.naturalWidth, (ch - 24) / img.naturalHeight);
@@ -1000,68 +1200,49 @@
     const shot = dieState.activeShot;
     if (dieState.showOverlay && Array.isArray(shot.regions) && shot.regions.length) {
       const zh = isZh();
+      const items = dieItems(shot);
+      drawContours(ctx, items, dieState.lastDrawBox, {
+        focus: dieState.activeRegionIdx,
+        hover: dieState.hoverIdx,
+        t: dieState.traceT,
+      });
+
+      /* Name a block only where the tag fits inside it; the hovered or selected one is always named. */
       const placedLabels = [];
-      shot.regions.forEach((r, idx) => {
-        const style = REGION_COLORS[r.type] || REGION_COLORS.cpu;
-        const pts = shapeToPoints(r);
-        const bounds = shapeBounds(pts);
-        const dimmed = dieState.activeRegionIdx >= 0 && dieState.activeRegionIdx !== idx;
-        const spotlight = dieState.activeRegionIdx === idx;
-
-        ctx.save();
-        if (dimmed) ctx.globalAlpha = 0.22;
-        ctx.beginPath();
-        pts.forEach(([px, py], i) => {
-          const cx = dx + px * dw;
-          const cy = dy + py * dh;
-          if (i === 0) ctx.moveTo(cx, cy);
-          else ctx.lineTo(cx, cy);
-        });
-        ctx.closePath();
-        ctx.fillStyle = style.fill;
-        ctx.fill();
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#060a0f";
-        ctx.lineWidth = spotlight ? 5.2 : 4.2;
-        ctx.stroke();
-        ctx.strokeStyle = style.stroke;
-        ctx.lineWidth = spotlight ? 3.0 : 2.2;
-        ctx.stroke();
-
-        if (pts.length >= 3) {
-          pts.forEach(([px, py]) => {
-            ctx.beginPath();
-            ctx.arc(dx + px * dw, dy + py * dh, pts.length > 4 ? 2.8 : 2.1, 0, Math.PI * 2);
-            ctx.fillStyle = style.stroke;
-            ctx.fill();
-          });
-        }
-
-        const rx = dx + bounds.minX * dw;
-        const ry = dy + bounds.minY * dh;
-        const rw = (bounds.maxX - bounds.minX) * dw;
-        const text = `${zh ? r.labelZh : r.label} (${fmt(r.areaMm2, 1)} mm2)`;
-        ctx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
-        const tw = Math.min(ctx.measureText(text).width + 10, Math.max(84, rw - 4));
-        const th = 19;
-        const lx = clamp(rx + 2, 4, cw - tw - 4);
-        let ly = clamp(ry + 2, 4, ch - th - 4);
-        const overlaps = (x, y) =>
-          placedLabels.some((b) => x < b.x + b.w + 2 && x + tw + 2 > b.x && y < b.y + b.h + 2 && y + th + 2 > b.y);
+      ctx.font = "600 12px Archivo, 'Segoe UI', sans-serif";
+      const order = items.map((_, i) => i).sort((a, b) => (b === dieState.hoverIdx) - (a === dieState.hoverIdx) || (b === dieState.activeRegionIdx) - (a === dieState.activeRegionIdx));
+      order.forEach((idx) => {
+        const it = items[idx];
+        const r = shot.regions[idx];
+        const forced = idx === dieState.hoverIdx || idx === dieState.activeRegionIdx;
+        if (!forced && (dieState.activeRegionIdx >= 0 || dieState.traceT < 1)) return;
+        const b = shapeBounds(it.pts);
+        const x0 = Math.max(dx + b.minX * dw, 0);
+        const y0 = Math.max(dy + b.minY * dh, 0);
+        const x1 = Math.min(dx + b.maxX * dw, cw);
+        const y1 = Math.min(dy + b.maxY * dh, ch);
+        const name = zh ? r.labelZh : r.label;
+        const withArea = Number.isFinite(r.areaMm2) ? `${name}  ${fmt(r.areaMm2, areaDigits(r.areaMm2))} mm2` : name;
+        const width = (s) => ctx.measureText(s).width + 17;
+        let text = withArea;
+        if (!forced && width(text) > x1 - x0 - 8) text = name;
+        const tw = width(text);
+        if (!forced && (tw > x1 - x0 - 8 || y1 - y0 < 28)) return;
+        /* anchor to the first vertex row so the tag sits inside stepped shapes */
+        const topY = Math.min(...it.pts.map((q) => q[1]));
+        const topX = Math.min(...it.pts.filter((q) => q[1] - topY < 0.002).map((q) => q[0]));
+        let lx = clamp(Math.max(dx + topX * dw, 0) + 4, 4, Math.max(4, cw - tw - 4));
+        let ly = clamp(y0 + 4, 4, ch - 24);
+        if (forced && y1 - y0 < 28) ly = clamp(y0 - 24, 4, ch - 24);
+        const overlaps = () => placedLabels.some((q) => lx < q.x + q.w + 2 && lx + tw + 2 > q.x && ly < q.y + 22 && ly + 22 > q.y);
         let tries = 0;
-        while (overlaps(lx, ly) && tries < 10) {
-          ly = clamp(ly + th + 3, 4, ch - th - 4);
+        while (overlaps() && tries < 6) {
+          ly += 23;
           tries += 1;
         }
-        placedLabels.push({ x: lx, y: ly, w: tw, h: th });
-        ctx.fillStyle = "rgba(6, 10, 15, 0.88)";
-        ctx.fillRect(lx, ly, tw, th);
-        ctx.strokeStyle = style.stroke;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(lx, ly, tw, th);
-        ctx.fillStyle = "#eef2f6";
-        ctx.fillText(text, lx + 5, ly + 13.5, Math.max(40, tw - 10));
-        ctx.restore();
+        if (!forced && (overlaps() || ly + 20 > y1)) return;
+        placedLabels.push({ x: lx, y: ly, w: tw });
+        drawTag(ctx, text, lx, ly, tw, it.color);
       });
     }
 
@@ -1071,7 +1252,7 @@
       const ry = dy + r.y1 * dh;
       const rw = (r.x2 - r.x1) * dw;
       const rh = (r.y2 - r.y1) * dh;
-      ctx.fillStyle = "rgba(45, 212, 191, 0.22)";
+      ctx.fillStyle = "rgba(151, 166, 255, 0.22)";
       ctx.fillRect(rx, ry, rw, rh);
       ctx.save();
       ctx.setLineDash([6, 4]);
@@ -1102,6 +1283,9 @@
     panY: 0,
     mode: "pan",
     showBoxes: true,
+    hoverIdx: -1,
+    traceT: 1,
+    raf: 0,
     dragging: false,
     dragStart: null,
     measureRect: null,
@@ -1129,27 +1313,29 @@
       }
     });
 
-    document.getElementById("bboxZoomIn")?.addEventListener("click", () => {
-      bboxState.zoom = clamp(bboxState.zoom * 1.4, 1, 10);
-      drawBboxCanvas();
-    });
-    document.getElementById("bboxZoomOut")?.addEventListener("click", () => {
-      bboxState.zoom = clamp(bboxState.zoom / 1.4, 1, 10);
-      if (bboxState.zoom <= 1.01) {
-        bboxState.panX = 0;
-        bboxState.panY = 0;
-      }
-      drawBboxCanvas();
-    });
+    const zoomBy = (factor) => {
+      const from = { zoom: bboxState.zoom, panX: bboxState.panX, panY: bboxState.panY };
+      const target = clamp(from.zoom * factor, 1, 10);
+      const recentre = target <= 1.01;
+      bboxState.traceT = 1;
+      clearTimeout(bboxState.introTimer);
+      tween(bboxState, 260, (t) => {
+        const e = easeOut(t);
+        bboxState.zoom = from.zoom * (target / from.zoom) ** e;
+        const r = bboxState.zoom / from.zoom;
+        bboxState.panX = recentre ? from.panX * (1 - e) : from.panX * r;
+        bboxState.panY = recentre ? from.panY * (1 - e) : from.panY * r;
+        drawBboxCanvas();
+      });
+    };
+    document.getElementById("bboxZoomIn")?.addEventListener("click", () => zoomBy(1.5));
+    document.getElementById("bboxZoomOut")?.addEventListener("click", () => zoomBy(1 / 1.5));
     document.getElementById("bboxZoomReset")?.addEventListener("click", () => {
-      bboxState.zoom = 1;
-      bboxState.panX = 0;
-      bboxState.panY = 0;
       bboxState.measureRect = null;
       bboxState.measurePoly = [];
       bboxState.measurePolyClosed = false;
       updateBboxRulerReadout();
-      drawBboxCanvas();
+      flyTo(bboxState, canvas, bboxState.img, null, drawBboxCanvas);
     });
 
     const overlayToggle = document.getElementById("bboxOverlayToggle");
@@ -1168,12 +1354,13 @@
       });
     });
 
-    const pointerToNorm = (evt) => {
+    const pointerToNorm = (evt, strict = false) => {
       const rect = canvas.getBoundingClientRect();
       const cx = evt.clientX - rect.left;
       const cy = evt.clientY - rect.top;
       const box = bboxState.lastDrawBox;
       if (!box) return null;
+      if (strict && (cx < box.dx || cy < box.dy || cx > box.dx + box.dw || cy > box.dy + box.dh)) return null;
       return {
         nx: clamp((cx - box.dx) / box.dw, 0, 1),
         ny: clamp((cy - box.dy) / box.dh, 0, 1),
@@ -1206,6 +1393,7 @@
         drawBboxCanvas();
         return;
       }
+      stopMotion(bboxState);
       canvas.setPointerCapture(evt.pointerId);
       bboxState.dragging = true;
       if (bboxState.mode === "pan") {
@@ -1239,7 +1427,15 @@
     });
 
     canvas.addEventListener("pointermove", (evt) => {
-      if (!bboxState.dragging) return;
+      if (!bboxState.dragging) {
+        const at = pointerToNorm(evt, true);
+        const next = at ? hitContour(bboxState.showBoxes && bboxState.payload ? bboxItems(bboxState.payload) : [], at.nx, at.ny) : -1;
+        if (next !== bboxState.hoverIdx) {
+          bboxState.hoverIdx = next;
+          drawBboxCanvas();
+        }
+        return;
+      }
       if (bboxState.mode === "pan" && bboxState.panStart) {
         bboxState.panX = bboxState.panStart.ox + (evt.clientX - bboxState.panStart.x);
         bboxState.panY = bboxState.panStart.oy + (evt.clientY - bboxState.panStart.y);
@@ -1273,6 +1469,7 @@
         const mx = evt.clientX - rect.left;
         const my = evt.clientY - rect.top;
         const factor = evt.deltaY < 0 ? 1.18 : 1 / 1.18;
+        stopMotion(bboxState);
         const prevZoom = bboxState.zoom;
         const nextZoom = clamp(prevZoom * factor, 1, 10);
         const ratio = nextZoom / prevZoom;
@@ -1317,6 +1514,8 @@
     bboxState.panY = 0;
     bboxState.mode = "pan";
     document.querySelectorAll("[data-bbox-mode]").forEach((b) => b.classList.toggle("active", b.dataset.bboxMode === "pan"));
+    cancelAnimationFrame(bboxState.raf);
+    bboxState.hoverIdx = -1;
     bboxState.measureRect = null;
     bboxState.measurePoly = [];
     bboxState.measurePolyClosed = false;
@@ -1332,9 +1531,19 @@
 
     const img = new Image();
     img.onload = () => {
+      if (bboxState.shot !== shot) return;
       bboxState.img = img;
       renderBboxSidebar();
+      /* Start on the whole die, then glide in to the outlined blocks. */
+      bboxState.traceT = 0;
       drawBboxCanvas();
+      const all = shapeBounds((payload.bboxes || []).flatMap((b) => shapeToPoints(b)));
+      clearTimeout(bboxState.introTimer);
+      bboxState.introTimer = setTimeout(() => {
+        if (bboxState.shot === shot && !bboxState.dragging && bboxState.zoom === 1) {
+          flyTo(bboxState, document.getElementById("bboxVerifierCanvas"), img, all, drawBboxCanvas, 0.55);
+        }
+      }, 380);
     };
     img.src = shot.image;
   }
@@ -1344,7 +1553,7 @@
     if (!out || !bboxState.shot) return;
     const zh = isZh();
     const shot = bboxState.shot;
-    const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm) && Number.isFinite(shot.dieAreaMm2);
+    const hasCal = Number.isFinite(shot.dieAreaMm2);
 
     if (bboxState.measurePoly.length > 0) {
       const n = bboxState.measurePoly.length;
@@ -1356,7 +1565,7 @@
       }
       const normArea = polygonAreaNorm(bboxState.measurePoly);
       if (hasCal) {
-        const areaMm2 = normArea * shot.dieWidthMm * shot.dieHeightMm;
+        const areaMm2 = normArea * frameMm2(shot);
         const diePct = (areaMm2 / shot.dieAreaMm2) * 100;
         out.textContent = zh
           ? `多边形复测 (${n} 顶点${bboxState.measurePolyClosed ? "已闭合" : ""})：鞋带公式面积 = ${fmt(areaMm2, 2)} mm2（占全芯片 ${fmt(diePct, 1)}%，右键撤销 / Reset 清空）`
@@ -1415,7 +1624,7 @@
     if (titleEl) titleEl.textContent = zh ? p.titleZh : p.titleEn;
     if (!sideEl) return;
 
-    const hasCal = Number.isFinite(shot.dieWidthMm) && Number.isFinite(shot.dieHeightMm);
+    const hasCal = Number.isFinite(shot.dieAreaMm2);
     const statusBadge = p.isExactDie
       ? `<div class="bbox-status-badge bbox-status-exact">${zh ? "本芯片实拍轮廓核验" : "Exact Die Contour Verification"}</div>`
       : `<div class="bbox-status-badge bbox-status-ref">${zh ? "同系参考芯片等效轮廓" : "Reference Sibling Die Contour"}</div>`;
@@ -1429,7 +1638,7 @@
       .map((b) => {
         const pts = shapeToPoints(b);
         const normArea = polygonAreaNorm(pts);
-        const boxMm2 = hasCal ? normArea * shot.dieWidthMm * shot.dieHeightMm : null;
+        const boxMm2 = hasCal ? normArea * frameMm2(shot) : null;
         if (boxMm2 !== null) totalBoxMm2 += boxMm2;
         const shapeTag = zh ? `多边形 ${pts.length}点` : `Poly ${pts.length}v`;
         const boxDimTxt =
@@ -1446,15 +1655,19 @@
       })
       .join("");
 
+    const units = p.contourUnits || 1;
+    const sumTxt = `${fmt(totalBoxMm2, 2)} mm2`;
+    const statedTxt = `${fmt(p.statedAreaMm2, 2)} mm2`;
+    const perUnit = units > 1 ? ` / ${units} = ${fmt(totalBoxMm2 / units, 2)} mm2` : "";
     const multiSumNote =
-      p.kind === "ip" && (p.bboxes || []).length > 1 && hasCal
-        ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:8px" class="mono">${zh ? `合计轮廓面积：~${fmt(totalBoxMm2, 2)} mm2 vs 表称 ${fmt(p.statedAreaMm2, 2)} mm2` : `Sum of contours: ~${fmt(totalBoxMm2, 2)} mm2 vs stated ${fmt(p.statedAreaMm2, 2)} mm2`}</div>`
+      p.kind === "ip" && p.isExactDie && ((p.bboxes || []).length > 1 || units > 1) && hasCal
+        ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:8px" class="mono">${zh ? `轮廓合计：${sumTxt}${perUnit}（表中 ${statedTxt}）` : `Sum of contours: ${sumTxt}${perUnit} (table: ${statedTxt})`}</div>`
         : "";
 
     sideEl.innerHTML = `
       ${statusBadge}
       <div class="spec-list">${specRowsHtml}</div>
-      <h4 style="margin:10px 0 6px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">${zh ? "图中多边形/轮廓明细 (鞋带面积)" : "Calibrated Contours (Shoelace Area)"}</h4>
+      <h4 style="margin:10px 0 6px;font-size:12.5px;color:var(--muted);">${zh ? "图中多边形/轮廓明细 (鞋带面积)" : "Calibrated Contours (Shoelace Area)"}</h4>
       <div class="bbox-legend-list">${boxesHtml}</div>
       ${multiSumNote}
       <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">${esc(zh ? p.noteZh : p.noteEn)}</p>
@@ -1472,13 +1685,17 @@
     `;
   }
 
+  /* Outermost first, so the core outline stays on top of its cache boundaries. */
+  const bboxItems = (payload) =>
+    [...(payload.bboxes || [])].reverse().map((b) => ({ pts: shapeToPoints(b), color: b.color || "#2dd4bf", box: b }));
+
   function drawBboxCanvas() {
     const canvas = document.getElementById("bboxVerifierCanvas");
     if (!canvas || !bboxState.img || !bboxState.shot || !bboxState.payload) return;
     const { ctx, cw, ch } = syncHiDpiCanvas(canvas, 900, 600);
     const img = bboxState.img;
 
-    ctx.fillStyle = "#060a0f";
+    ctx.fillStyle = "#070708";
     ctx.fillRect(0, 0, cw, ch);
 
     const baseScale = Math.min((cw - 24) / img.naturalWidth, (ch - 24) / img.naturalHeight);
@@ -1493,62 +1710,25 @@
 
     if (bboxState.showBoxes && Array.isArray(bboxState.payload.bboxes)) {
       const zh = isZh();
-      const boxes = [...bboxState.payload.bboxes].reverse();
-      const placedTagYs = [];
-      boxes.forEach((b) => {
-        const pts = shapeToPoints(b);
-        const bounds = shapeBounds(pts);
-        const color = b.color || "#2dd4bf";
-
-        ctx.save();
-        ctx.beginPath();
-        pts.forEach(([px, py], i) => {
-          const cx = dx + px * dw;
-          const cy = dy + py * dh;
-          if (i === 0) ctx.moveTo(cx, cy);
-          else ctx.lineTo(cx, cy);
+      const items = bboxItems(bboxState.payload);
+      drawContours(ctx, items, bboxState.lastDrawBox, { hover: bboxState.hoverIdx, t: bboxState.traceT });
+      if (bboxState.traceT >= 1) {
+        const placedTagYs = [];
+        ctx.font = "600 12px Archivo, 'Segoe UI', sans-serif";
+        items.forEach((it) => {
+          const b = shapeBounds(it.pts);
+          const lbl = zh ? it.box.labelZh || it.box.label : it.box.label;
+          const tw = ctx.measureText(lbl).width + 17;
+          const lx = clamp(dx + b.minX * dw, 6, Math.max(6, cw - tw - 6));
+          const top = dy + b.minY * dh;
+          let ly = clamp(top > 28 ? top - 24 : top + 4, 6, ch - 26);
+          /* stack tags of nested contours upwards, clear of the silicon being checked */
+          while (placedTagYs.some((q) => Math.abs(q - ly) < 22) && ly > 28) ly -= 22;
+          while (placedTagYs.some((q) => Math.abs(q - ly) < 22) && ly < ch - 26) ly += 22;
+          placedTagYs.push(ly);
+          drawTag(ctx, lbl, lx, ly, tw, it.color);
         });
-        ctx.closePath();
-        ctx.fillStyle = `${color}2b`;
-        ctx.fill();
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#060a0f";
-        ctx.lineWidth = 5;
-        ctx.stroke();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
-
-        if (pts.length >= 3) {
-          pts.forEach(([px, py]) => {
-            ctx.beginPath();
-            ctx.arc(dx + px * dw, dy + py * dh, pts.length > 4 ? 3.0 : 2.2, 0, Math.PI * 2);
-            ctx.fillStyle = color;
-            ctx.fill();
-          });
-        }
-
-        const rx = dx + bounds.minX * dw;
-        const ry = dy + bounds.minY * dh;
-        const lbl = zh ? b.labelZh || b.label : b.label;
-        ctx.font = "700 11.5px 'Plus Jakarta Sans', sans-serif";
-        const tw = ctx.measureText(lbl).width + 12;
-        const lx = clamp(rx, 6, cw - tw - 6);
-        let ly = ry > 26 ? ry - 22 : ry + 4;
-        while (placedTagYs.some((py) => Math.abs(py - ly) < 22)) {
-          ly = clamp(ly + 22, 6, ch - 26);
-          if (ly >= ch - 26) break;
-        }
-        placedTagYs.push(ly);
-        ctx.fillStyle = "rgba(6, 10, 15, 0.88)";
-        ctx.fillRect(lx, ly, tw, 20);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(lx, ly, tw, 20);
-        ctx.fillStyle = "#f1f5f9";
-        ctx.fillText(lbl, lx + 6, ly + 14);
-        ctx.restore();
-      });
+      }
     }
 
     if (bboxState.measureRect) {
@@ -1651,6 +1831,8 @@
       verifyNoteZh: rawCore.verify_note_zh || "",
       bboxes: Array.isArray(rawCore.bboxes) ? rawCore.bboxes : [],
       areaSource: rawCore.area_source || "",
+      areaBasis: rawCore.area_basis || "measured",
+      l1SplitByEye: Boolean(rawCore.l1_split_by_eye),
       nodeLogicDensity: Number(rawCore.node_logic_density ?? rawCore.nodeLogicDensity) || 146.0,
       nodeSramDensity: Number(rawCore.node_sram_density ?? rawCore.nodeSramDensity) || 28.0,
       clockGhz: Number(rawCore.clock_ghz ?? rawCore.clockGhz) || 1,
@@ -1668,6 +1850,7 @@
       isBestForVendor: rawCore.is_best_for_vendor !== undefined ? Boolean(rawCore.is_best_for_vendor) : true,
       specSource: rawCore.spec_source || "",
       spec2026Source: rawCore.spec2026_source || rawCore.spec_source || "",
+      scoresTraced: Array.isArray(rawCore.scores_traced) ? rawCore.scores_traced : [],
       notesEn: rawCore.notes_en || rawCore.notesEn || "",
       notesZh: rawCore.notes_zh || rawCore.notesZh || "",
     };
@@ -2130,6 +2313,43 @@
     return zh ? "Only L1 (纯核+L1)" : "Only L1";
   }
 
+  /* Says how far an area can be trusted: not traced at all, or core/L2 line read by eye. */
+  function areaCaveat(row, zh) {
+    if (row.areaBasis === "estimate") {
+      return zh
+        ? { tag: "估算", title: "面积为估算值，并非轮廓实测" }
+        : { tag: "Estimate", title: "Area is an estimate, not measured from a contour" };
+    }
+    if (row.areaBasis === "external") {
+      return zh
+        ? { tag: "站外照片", title: "面积实测自真实裸片照片，该照片只给出处，本站未转载" }
+        : { tag: "Off-site photo", title: "Area traced on a photo of the real die that is linked, not hosted here" };
+    }
+    if (row.l1SplitByEye && ppaState.boundary === "onlyL1") {
+      return zh
+        ? { tag: "分界目测", title: "核心与 L2 的分界为目测，Only L1 仅供参考" }
+        : { tag: "Approx. L1", title: "The core/L2 line is read by eye, so Only L1 is approximate" };
+    }
+    return null;
+  }
+
+  /* Only benchview results are checked one by one; every other score is shown with a warning. */
+  function scoreCaveat(row, zh) {
+    const year = ppaState.suite === "spec2026" ? "2026" : ppaState.suite === "spec2006" ? "2006" : "2017";
+    const key = `${ppaState.metric === "fp" && year !== "2006" ? "fp" : "int"}${year}`;
+    if (row.scoresTraced.includes(key)) return null;
+    return zh
+      ? { tag: "分数未核实", title: "在 benchview 上找不到这项成绩，可能是折算值或来自其他来源" }
+      : { tag: "Unverified score", title: "Not found on benchview: may be scaled or from another source" };
+  }
+
+  function caveatBadges(row, zh) {
+    return [areaCaveat(row, zh), scoreCaveat(row, zh)]
+      .filter(Boolean)
+      .map((c) => `<span class="badge badge-warn" style="margin-left:6px" title="${esc(c.title)}">${esc(c.tag)}</span>`)
+      .join("");
+  }
+
   function renderPpaKpis(chartRows, allFiltered, zh) {
     const bestScore = chartRows.reduce((a, b) => (b.score > (a?.score ?? -1) ? b : a), null);
     const bestAreaEff = chartRows.reduce((a, b) => (b.perfPerMm2 > (a?.perfPerMm2 ?? -1) ? b : a), null);
@@ -2149,14 +2369,18 @@
             ? "原始面积"
             : "Raw";
 
+    const tagText = (...caveats) => caveats.filter(Boolean).map((c) => ` | ${c.tag}`).join("");
+    const scoreText = (row) => tagText(scoreCaveat(row, zh));
+    const areaText = (row) => tagText(areaCaveat(row, zh));
+
     set("ppaKpiTopScore", bestScore ? fmt(bestScore.score, 2) : "--");
-    set("ppaKpiTopScoreSub", bestScore ? `${bestScore.microarch} (${bestScore.processNode} | ${getMetricTitle(zh)})` : "--");
+    set("ppaKpiTopScoreSub", bestScore ? `${bestScore.microarch} (${bestScore.processNode} | ${getMetricTitle(zh)})${scoreText(bestScore)}` : "--");
     set("ppaKpiAreaEff", bestAreaEff ? `${fmt(bestAreaEff.perfPerMm2, 2)}` : "--");
-    set("ppaKpiAreaEffSub", bestAreaEff ? `${bestAreaEff.microarch} | ${boundaryLabel(zh)}` : "--");
+    set("ppaKpiAreaEffSub", bestAreaEff ? `${bestAreaEff.microarch} | ${boundaryLabel(zh)}${areaText(bestAreaEff)}${scoreText(bestAreaEff)}` : "--");
     set("ppaKpiPowerEff", bestPowerEff ? `${fmt(bestPowerEff.perfPerW, 2)}` : "--");
-    set("ppaKpiPowerEffSub", bestPowerEff ? `${bestPowerEff.microarch} (${fmt(bestPowerEff.effPowerW, 1)}W)` : "--");
+    set("ppaKpiPowerEffSub", bestPowerEff ? `${bestPowerEff.microarch} (${fmt(bestPowerEff.effPowerW, 1)}W)${scoreText(bestPowerEff)}` : "--");
     set("ppaKpiSmallest", smallest ? `${fmt(smallest.effArea, 2)} mm2` : "--");
-    set("ppaKpiSmallestSub", smallest ? `${smallest.microarch} (${normTag})` : "--");
+    set("ppaKpiSmallestSub", smallest ? `${smallest.microarch} (${normTag})${areaText(smallest)}` : "--");
 
     const countEl = document.getElementById("ppaMatrixCount");
     if (countEl) {
@@ -2178,7 +2402,7 @@
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = "#060a0f";
+    ctx.fillStyle = "#070708";
     ctx.fillRect(0, 0, width, height);
 
     const pad = { top: 28, right: 36, bottom: 52, left: 76 };
@@ -2187,7 +2411,7 @@
 
     if (!rows.length) {
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "14px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "14px Archivo, 'Segoe UI', sans-serif";
       ctx.fillText(zh ? "当前筛选条件无匹配核心" : "No cores match current filters", width / 2 - 90, height / 2);
       ppaState.plottedPoints = [];
       return;
@@ -2238,7 +2462,7 @@
     // Gridlines
     ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
     ctx.lineWidth = 1;
-    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.font = "11px Archivo, 'Segoe UI', sans-serif";
     ctx.fillStyle = "#8b9bb0";
     for (let i = 0; i <= 5; i += 1) {
       const gx = (maxX * i) / 5;
@@ -2266,7 +2490,7 @@
       const slopes = ppaState.suite === "spec2026" ? [1, 2, 4] : ppaState.suite === "spec2006" ? [15, 30, 50] : [2, 4, 6];
       ctx.save();
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.22)";
+      ctx.strokeStyle = "rgba(151, 166, 255, 0.22)";
       slopes.forEach((slope) => {
         const endX = Math.min(maxX, maxY / slope);
         const endY = endX * slope;
@@ -2274,7 +2498,7 @@
         ctx.moveTo(sx(0), sy(0));
         ctx.lineTo(sx(endX), sy(endY));
         ctx.stroke();
-        ctx.fillStyle = "rgba(45, 212, 191, 0.65)";
+        ctx.fillStyle = "rgba(151, 166, 255, 0.65)";
         ctx.fillText(`${slope}/mm2`, sx(endX) - 38, sy(endY) + 12);
       });
       ctx.restore();
@@ -2289,7 +2513,7 @@
     ctx.stroke();
 
     ctx.fillStyle = "#c1ccd9";
-    ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "600 12px Archivo, 'Segoe UI', sans-serif";
     ctx.fillText(xLabel, pad.left + plotW / 2 - ctx.measureText(xLabel).width / 2, height - 12);
     ctx.save();
     ctx.translate(16, pad.top + plotH / 2 + ctx.measureText(yLabel).width / 2);
@@ -2306,7 +2530,7 @@
       const ay = sy(getY(activeRow));
       ctx.save();
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.55)";
+      ctx.strokeStyle = "rgba(151, 166, 255, 0.55)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(ax, pad.top + plotH);
@@ -2316,19 +2540,19 @@
       ctx.restore();
 
       ctx.save();
-      ctx.font = "600 11px 'JetBrains Mono', monospace";
+      ctx.font = "600 11px Archivo, 'Segoe UI', sans-serif";
       const xTxt = fmt(getX(activeRow), 2);
       const yTxt = fmt(getY(activeRow), 2);
       const xBx = clamp(ax - 20, pad.left, width - 52);
       ctx.fillStyle = "#0b1a20";
       ctx.fillRect(xBx - 4, pad.top + plotH + 22, ctx.measureText(xTxt).width + 8, 16);
-      ctx.fillStyle = "#2dd4bf";
+      ctx.fillStyle = "#97a6ff";
       ctx.fillText(xTxt, xBx, pad.top + plotH + 34);
       const yBy = clamp(ay - 8, pad.top, pad.top + plotH - 16);
       const yW = Math.max(40, ctx.measureText(yTxt).width + 10);
       ctx.fillStyle = "#0b1a20";
       ctx.fillRect(pad.left - yW - 6, yBy, yW, 16);
-      ctx.fillStyle = "#2dd4bf";
+      ctx.fillStyle = "#97a6ff";
       ctx.textAlign = "right";
       ctx.fillText(yTxt, pad.left - 10, yBy + 12);
       ctx.textAlign = "left";
@@ -2345,7 +2569,7 @@
 
       if (isActive) {
         ctx.save();
-        ctx.strokeStyle = "#2dd4bf";
+        ctx.strokeStyle = "#97a6ff";
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.arc(px, py, 11.5, 0, Math.PI * 2);
@@ -2354,7 +2578,7 @@
       }
 
       ctx.fillStyle = color;
-      ctx.strokeStyle = isActive ? "#ffffff" : "#060a0f";
+      ctx.strokeStyle = isActive ? "#ffffff" : "#070708";
       ctx.lineWidth = isActive ? 2 : 1.6;
       if (row.coreType === "E-Core") {
         ctx.beginPath();
@@ -2379,7 +2603,7 @@
         ppaState.chartScope === "all"
           ? row.microarch.replace("Apple ", "").replace("Intel ", "").replace("AMD ", "").replace("Qualcomm ", "").replace("ARM ", "")
           : row.archGroup.replace("Apple ", "").replace("Intel ", "").replace("AMD ", "").replace("Qualcomm ", "").replace("ARM ", "");
-      ctx.font = isActive ? "700 11.5px 'Plus Jakarta Sans', sans-serif" : "500 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = isActive ? "700 11.5px Archivo, 'Segoe UI', sans-serif" : "500 11px Archivo, 'Segoe UI', sans-serif";
       const lw = ctx.measureText(shortName).width + 8;
       const lh = 16;
       const candidates = [
@@ -2434,7 +2658,7 @@
 
     bar.innerHTML = `
       <div class="ppa-hover-main">
-        <strong>${esc(row.microarch)} <span class="badge badge-accent" style="margin-left:6px">${esc(row.implementer)}</span></strong>
+        <strong>${esc(row.microarch)} <span class="badge badge-accent" style="margin-left:6px">${esc(row.implementer)}</span>${caveatBadges(row, zh)}</strong>
         <span style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">
           <a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "density.html")}" title="${zh ? "跳转到密度计算器查看该节点" : "Inspect node in Density Calculator"}">${esc(row.processNode)} ↗</a>
           <a class="node-jump-link" href="${processJumpUrl(row.processLinkQuery, "ranking.html")}">${zh ? "工艺排行" : "Ranking"} ↗</a>
@@ -2550,7 +2774,7 @@
         return `
         <tr>
           <td>
-            <strong>${esc(r.microarch)}</strong>${plottedTag}
+            <strong>${esc(r.microarch)}</strong>${plottedTag}${caveatBadges(r, zh)}
             <div style="font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:5px">
               <span>${esc(r.implementer)}</span>
               <a class="node-jump-link" href="${processJumpUrl(r.processLinkQuery, "density.html")}" title="${zh ? "点击跳转到密度计算器查看该制程" : "Click to inspect process density"}">${esc(r.processNode)} ↗</a>
@@ -2571,7 +2795,7 @@
           </td>
           <td style="font-size:12px;color:var(--text-secondary);min-width:220px">
             ${esc(zh ? r.notesZh : r.notesEn)}
-            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${esc(r.areaSource || r.activeSource)}</div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${zh ? "面积" : "Area"}: ${esc(r.areaSource)}<br>${zh ? "跑分" : "Score"}: ${esc(r.activeSource)}</div>
           </td>
         </tr>
       `;
@@ -2647,6 +2871,7 @@
       nmTier: raw.nm_tier || "classic",
       dieShotSlug: raw.die_shot_slug || "",
       isExactDie: Boolean(raw.is_exact_die),
+      contourUnits: Number(raw.contour_units) || 1,
       bboxes: Array.isArray(raw.bboxes) ? raw.bboxes : [],
       verifyNoteEn: raw.verify_note_en || raw.notes_en || "",
       verifyNoteZh: raw.verify_note_zh || raw.notes_zh || "",
@@ -2661,6 +2886,7 @@
       isExactDie: item.isExactDie,
       bboxes: item.bboxes,
       statedAreaMm2: item.areaMm2,
+      contourUnits: item.contourUnits,
       titleEn: `${item.chip} | ${item.block}`,
       titleZh: `${item.chip} | ${item.blockZh}`,
       specs: [

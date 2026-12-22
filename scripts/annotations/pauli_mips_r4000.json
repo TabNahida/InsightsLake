@@ -1,0 +1,28 @@
+{
+  "slug": "pauli_mips_r4000",
+  "image": "pauli_mips_r4000.jpg",
+  "imageSize": [2048, 1566],
+  "dieAreaMm2": 213.0,
+  "dieBox": [4, 2, 2043, 1562],
+  "regions": [
+    {"label": "L1 Cache Data Array (Upper, 8 KB)", "labelZh": "L1 缓存数据阵列 (上, 8 KB)", "type": "cache", "points": [[1650, 146], [1912, 146], [1912, 613], [1650, 613]]},
+    {"label": "L1 Cache Tag Array (Upper, likely)", "labelZh": "L1 缓存标签阵列 (上, 推测)", "type": "cache", "points": [[1650, 620], [1912, 620], [1912, 736], [1650, 736]]},
+    {"label": "L1 Cache Array (Lower, 8 KB)", "labelZh": "L1 缓存阵列 (下, 8 KB)", "type": "cache", "points": [[1650, 922], [1912, 922], [1912, 1420], [1650, 1420]]},
+    {"label": "Cache Access Datapath (Upper)", "labelZh": "缓存访问数据通路 (上)", "type": "cpu", "points": [[1424, 146], [1650, 146], [1650, 613], [1424, 613]]},
+    {"label": "Cache Access Datapath (Lower)", "labelZh": "缓存访问数据通路 (下)", "type": "cpu", "points": [[1415, 922], [1650, 922], [1650, 1420], [1415, 1420]]},
+    {"label": "Upper 64-bit Datapath", "labelZh": "上部 64 位数据通路", "type": "cpu", "points": [[143, 146], [1264, 146], [1264, 443], [143, 443]]},
+    {"label": "Lower 64-bit Datapath", "labelZh": "下部 64 位数据通路", "type": "cpu", "points": [[145, 1124], [881, 1124], [881, 1422], [145, 1422]]},
+    {"label": "TLB Array (likely)", "labelZh": "TLB 阵列 (推测)", "type": "cache", "points": [[920, 1045], [1040, 1045], [1040, 1420], [920, 1420]]},
+    {"label": "Address Datapath (likely)", "labelZh": "地址数据通路 (推测)", "type": "cpu", "points": [[1040, 1045], [1229, 1045], [1229, 1420], [1040, 1420]]},
+    {"label": "Central Control Logic (Standard Cells)", "labelZh": "中央控制逻辑 (标准单元)", "type": "cpu", "points": [[470, 634], [1207, 634], [1207, 850], [470, 850]]},
+    {"label": "Control Logic (Upper Left)", "labelZh": "控制逻辑 (左上)", "type": "cpu", "points": [[145, 538], [292, 538], [292, 500], [440, 500], [440, 692], [145, 692]]},
+    {"label": "Control Logic (Upper Centre)", "labelZh": "控制逻辑 (中上)", "type": "cpu", "points": [[696, 478], [930, 478], [930, 600], [696, 600]]},
+    {"label": "Control Logic (Lower Left)", "labelZh": "控制逻辑 (左下)", "type": "cpu", "points": [[145, 915], [445, 915], [445, 1032], [145, 1032]]},
+    {"label": "Control Logic (Lower Centre)", "labelZh": "控制逻辑 (中下)", "type": "cpu", "points": [[501, 948], [881, 948], [881, 1040], [501, 1040]]},
+    {"label": "Pads and I/O Drivers (Top)", "labelZh": "焊盘与 I/O 驱动 (顶部)", "type": "io", "points": [[62, 8], [1970, 8], [1970, 122], [62, 122]]},
+    {"label": "Pads and I/O Drivers (Bottom)", "labelZh": "焊盘与 I/O 驱动 (底部)", "type": "io", "points": [[68, 1442], [1970, 1442], [1970, 1555], [68, 1555]]},
+    {"label": "Pads and I/O Drivers (Left)", "labelZh": "焊盘与 I/O 驱动 (左侧)", "type": "io", "points": [[9, 122], [124, 122], [124, 1442], [9, 1442]]},
+    {"label": "Pads and I/O Drivers (Right)", "labelZh": "焊盘与 I/O 驱动 (右侧)", "type": "io", "points": [[1932, 122], [2040, 122], [2040, 1442], [1932, 1442]]}
+  ],
+  "contours": {}
+}

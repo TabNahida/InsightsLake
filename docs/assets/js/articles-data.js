@@ -50,18 +50,18 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "2. 26 款核心实测中的三个反直觉反转",
         paragraphsEn: [
           "Pairing our three-boundary area measurements with David Huang's public-domain GCC 12 SPEC CPU 2017 single-thread database reveals striking reversals depending on which ring you inspect.",
-          "First, Intel's Skymont E-core (TSMC N3B, Arrow Lake) is an undisputed raw area-efficiency champion. Scoring 8.95 in SPECint2017 1T inside just 1.10 mm2 Only-L1, Skymont hits 8.14 SPECint/mm2, eclipsing Apple M4 P-core (6.37), Qualcomm Oryon-L (6.61), and its own sibling Lion Cove P-core (3.24). Even including its 1 MB share of cluster L2 (1.73 mm2), Skymont outperforms desktop Zen 3 and Raptor Cove P-cores on performance per square millimeter by more than 2.5x.",
-          "Second, cache allocation reshapes the Apple vs x86 debate. On Only-L1, Apple M4 P-core (2.15 mm2, 13.7 SPECint) looks 40% smaller than AMD Zen 5 (3.02 mm2, 12.6 SPECint). Once you step out to With-L2, Apple's 4 MB/core cluster L2 share adds 1.10 mm2 (total 3.25 mm2), whereas Zen 5's 1 MB private L2 adds only 0.86 mm2 (total 3.88 mm2), narrowing the raw gap from 40% to 19%. Step further to With-L3, and AMD's massive 4 MB/core L3 slice pushes Zen 5 back out to 5.32 mm2."
+          "First, Intel's Skymont E-core (TSMC N3B, Arrow Lake) is one of the raw area-efficiency leaders. Scoring 8.95 in SPECint2017 1T inside just 1.10 mm2 Only-L1, Skymont hits 8.14 SPECint/mm2, eclipsing Apple M4 P-core (4.41), Qualcomm Oryon-L (5.29), and its own sibling Lion Cove P-core (3.43). Even including its 1 MB share of cluster L2 (1.71 mm2), Skymont outperforms desktop Zen 3 and Raptor Cove P-cores on performance per square millimeter by more than 2x.",
+          "Second, cache allocation reshapes the Apple vs x86 debate. On Only-L1, Apple M4 P-core (3.11 mm2, 13.7 SPECint) is 15% smaller than AMD Zen 5 (3.68 mm2, 12.6 SPECint). Once you step out to With-L2, Apple's 4 MB/core cluster L2 share adds 1.89 mm2 (total 5.00 mm2), whereas Zen 5's 1 MB private L2 adds only 1.02 mm2 (total 4.70 mm2), and the order flips. Step further to With-L3, and AMD's 4 MB/core L3 slice pushes Zen 5 back out to 6.71 mm2 against 6.31 mm2 for M4."
         ],
         paragraphsZh: [
           "将三口径面积与 David Huang 公开的 GCC 12 SPEC CPU 2017 单核数据库结合后，不同统计口径下的排名会出现戏剧性反转。",
-          "第一，Intel Skymont 小核（TSMC N3B，Arrow Lake）是当之无愧的原始面积效率冠军。它在仅 1.10 mm2 的 Only-L1 面积内跑出 8.95 分 SPECint2017，单位面积性能高达 8.14 SPECint/mm2，超越 Apple M4 大核（6.37）、Qualcomm Oryon-L（6.61），更是同芯片 Lion Cove 大核（3.24）的 2.5 倍以上。即使计入 1 MB 共享 L2（1.73 mm2），它的面积效率依然遥遥领先。",
-          "第二，L2 与 L3 口径彻底改变了苹果与 x86 的面积差距观感。在 Only-L1 口径下，Apple M4 大核（2.15 mm2，13.7 分）比 AMD Zen 5（3.02 mm2，12.6 分）小了近 40%；但计入 L2 后，苹果每核分摊 4 MB 共享 L2 增加了 1.10 mm2（合计 3.25 mm2），而 Zen 5 的 1 MB 私有 L2 仅增加 0.86 mm2（合计 3.88 mm2），原始面积差距瞬间收窄至 19%。再进一步计入 L3，AMD 每核 4 MB 的大容 L3 切片又将 Zen 5 推升至 5.32 mm2。"
+          "第一，Intel Skymont 小核（TSMC N3B，Arrow Lake）的原始面积效率位居前列。它在仅 1.10 mm2 的 Only-L1 面积内跑出 8.95 分 SPECint2017，单位面积性能高达 8.14 SPECint/mm2，超越 Apple M4 大核（4.41）、Qualcomm Oryon-L（5.29），约为同芯片 Lion Cove 大核（3.43）的 2.4 倍。即使计入 1 MB 共享 L2（1.71 mm2），它的面积效率仍是桌面 Zen 3 与 Raptor Cove 大核的 2 倍以上。",
+          "第二，L2 与 L3 口径彻底改变了苹果与 x86 的面积差距观感。在 Only-L1 口径下，Apple M4 大核（3.11 mm2，13.7 分）比 AMD Zen 5（3.68 mm2，12.6 分）小 15%；但计入 L2 后，苹果每核分摊 4 MB 共享 L2 增加了 1.89 mm2（合计 5.00 mm2），而 Zen 5 的 1 MB 私有 L2 仅增加 1.02 mm2（合计 4.70 mm2），大小关系反转。再进一步计入 L3，AMD 每核 4 MB 的 L3 切片又将 Zen 5 推升至 6.71 mm2，超过 M4 的 6.31 mm2。"
         ],
         figure: {
           image: "assets/img/dieshots/apple_m1_poly.jpg",
-          captionEn: "Apple M1 (TSMC N5, 118.9 mm2) polysilicon die shot by Fritzchens Fritz (CC0). Notice how the shared 12 MB L2 SRAM block sitting between the four Firestorm P-cores consumes nearly as much silicon as two full execution cores.",
-          captionZh: "Apple M1（TSMC N5，118.9 mm2）多晶硅显微图（Fritzchens Fritz，CC0）。可以直观看到四颗 Firestorm 大核中间夹着的 12 MB 共享 L2 SRAM 区块，其占地几乎相当于两颗完整执行核心。"
+          captionEn: "Apple M1 (TSMC N5, 123 mm2) polysilicon die shot by Fritzchens Fritz (CC0). Notice how the shared 12 MB L2 SRAM block sitting between the four Firestorm P-cores consumes nearly as much silicon as two full execution cores.",
+          captionZh: "Apple M1（TSMC N5，123 mm2）多晶硅显微图（Fritzchens Fritz，CC0）。可以直观看到四颗 Firestorm 大核中间夹着的 12 MB 共享 L2 SRAM 区块，其占地几乎相当于两颗完整执行核心。"
         }
       },
       {
@@ -69,11 +69,11 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "3. 同制程同 IPC 缩小 35%：标准单元库与频率目标的杠杆效应",
         paragraphsEn: [
           "Many observers assume die area shrinks only when you buy a more expensive process node. AMD's Zen 4 vs Zen 4c (both on TSMC N5) and Zen 5 vs Zen 5c (both on TSMC N4P) disprove that myth with laboratory precision. AMD officially disclosed Zen 4 at 3.84 mm2 With-L2 and Zen 4c at 2.48 mm2 With-L2 on the exact same TSMC N5 process: a 35.4% area reduction with identical ISA, full SMT, and identical IPC.",
-          "How is that possible without changing lithography? Desktop P-cores (Zen 4/5, Raptor Cove) are synthesized with taller high-performance (HP) standard cells, wider fin counts, and looser routing tracks so critical paths can hit 5.5 to 5.8 GHz. By accepting a 3.3 GHz ceiling, Zen 4c and Zen 5c switch to short-track high-density (HD) cells and denser SRAM bitcells, trading top-end clock voltage for massive multi-core density. You can see the exact same trade-off inside our 13900K die shot: four Intel 7 Gracemont E-cores plus 4 MB L2 fit inside the footprint of a single Raptor Cove P-core (9.55 mm2 With-L3)."
+          "How is that possible without changing lithography? Desktop P-cores (Zen 4/5, Raptor Cove) are synthesized with taller high-performance (HP) standard cells, wider fin counts, and looser routing tracks so critical paths can hit 5.5 to 5.8 GHz. By accepting a 3.3 GHz ceiling, Zen 4c and Zen 5c switch to short-track high-density (HD) cells and denser SRAM bitcells, trading top-end clock voltage for massive multi-core density. You can see the exact same trade-off inside our 13900K die shot: four Intel 7 Gracemont E-cores plus 4 MB L2 fit inside the footprint of a single Raptor Cove P-core (10.11 mm2 With-L3)."
         ],
         paragraphsZh: [
           "许多人以为缩小核心面积只能靠花重金升级下一代制程。AMD 在同一颗 TSMC N5 节点上推出的 Zen 4 与 Zen 4c（以及 N4P 上的 Zen 5 与 Zen 5c）以教科书般的对比打破了这一误区：AMD 官方数据显示，同样保留完整指令集、SMT 超线程与相同 IPC，Zen 4c 含 L2 面积仅 2.48 mm2，相比 Zen 4 的 3.84 mm2 整整缩小了 35.4%。",
-          "不换光刻工艺如何做到？因为桌面高频大核（Zen 4/5、Raptor Cove）必须使用更高的 HP 高性能标准单元库、更多鳍片和宽松布线来冲击 5.5 至 5.8 GHz；而 Zen 4c/5c 主动将频率天花板设在约 3.3 GHz，全面改用紧凑型 HD 高密单元库和高密 SRAM，用极限主频换取惊人的多核密度。在我们收录的 Intel 13900K 标注原图中也能看到同一物理规律：4 颗 Gracemont 小核加 4 MB L2 的总面积恰好等于 1 颗 5.8 GHz Raptor Cove 大核（含 L3 达 9.55 mm2）。"
+          "不换光刻工艺如何做到？因为桌面高频大核（Zen 4/5、Raptor Cove）必须使用更高的 HP 高性能标准单元库、更多鳍片和宽松布线来冲击 5.5 至 5.8 GHz；而 Zen 4c/5c 主动将频率天花板设在约 3.3 GHz，全面改用紧凑型 HD 高密单元库和高密 SRAM，用极限主频换取惊人的多核密度。在我们收录的 Intel 13900K 标注原图中也能看到同一物理规律：4 颗 Gracemont 小核加 4 MB L2 的总面积不超过 1 颗 5.8 GHz Raptor Cove 大核（含 L3 达 10.11 mm2）。"
         ]
       },
       {
@@ -81,11 +81,11 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "4. 同工艺归一化（Iso-Node）：剥离制程红利看清纯微架构实力",
         paragraphsEn: [
           "Comparing a TSMC N4P core (146 MTr/mm2, Zen 5) or a 12nm-class core (36 MTr/mm2, Loongson LA664) directly against a TSMC N3E/N3P flagship (215.6 to 224.6 MTr/mm2, Apple M4/M5) mixes microarchitecture with foundry density. In our CPU PPA Lab, enabling Iso-Node Normalization scales each core's effective area by its process node logic density relative to TSMC N3E (215.6 MTr/mm2).",
-          "Once iso-node normalized, AMD Zen 5's Only-L1 footprint drops from 3.02 mm2 to an equivalent 2.05 mm2, yielding 6.15 normalized SPECint/mm2, practically neck-and-neck with Apple M4 (6.37) and far ahead of Intel Lion Cove (3.11 normalized). Even more remarkably, Loongson LA664 (3A6000) running on mature 12nm-class silicon drops from 5.80 mm2 raw to ~0.97 mm2 normalized Only-L1, proving its 6-wide LoongArch execution engine is surprisingly efficient once you strip away the 6x process density penalty."
+          "Once iso-node normalized, AMD Zen 5's Only-L1 footprint drops from 3.68 mm2 to an equivalent 2.71 mm2, yielding 4.66 normalized SPECint/mm2, slightly ahead of Apple M4 (4.41) and well ahead of Intel Lion Cove (3.34 normalized). Even more remarkably, Loongson LA664 (3A6000) running on mature 12nm-class silicon drops from 4.80 mm2 raw to ~0.92 mm2 normalized Only-L1, proving its 6-wide LoongArch execution engine is surprisingly efficient once you strip away the 6x process density penalty."
         ],
         paragraphsZh: [
           "把 TSMC N4P 的 Zen 5（逻辑密度 146 MTr/mm2）或成熟 12nm 级工艺的龙芯 LA664（约 36 MTr/mm2）直接与 TSMC N3E/N3P 的 Apple M4/M5（215.6 至 224.6 MTr/mm2）比原始面积，本质上把代工厂的制程红利混进了微架构评价中。在 InsightsLake 的 CPU PPA 实验室中，开启“同工艺归一化”即可按各节点的标准逻辑密度统一折算到 TSMC N3E（215.6 MTr/mm2）基准。",
-          "完成归一化后，AMD Zen 5 的等效 Only-L1 面积从 3.02 mm2 骤降至 2.05 mm2，归一化面积效率高达 6.15 SPECint/mm2，几乎与 Apple M4（6.37）并驾齐驱，并大幅领先同为 N3B 的 Intel Lion Cove（归一化 3.11）。更令人惊讶的是龙芯 LA664（3A6000），在剔除约 6 倍的制程代差后，其 6 发射执行引擎等效 Only-L1 面积仅约 0.97 mm2，展现了成熟工艺下扎实的微架构功底。"
+          "完成归一化后，AMD Zen 5 的等效 Only-L1 面积从 3.68 mm2 降至 2.71 mm2，归一化面积效率为 4.66 SPECint/mm2，略高于 Apple M4（4.41），并明显领先 N3B 上的 Intel Lion Cove（归一化 3.34）。更令人惊讶的是龙芯 LA664（3A6000），在剔除约 6 倍的制程代差后，其 6 发射执行引擎等效 Only-L1 面积仅约 0.92 mm2，展现了成熟工艺下扎实的微架构功底。"
         ],
         callout: {
           titleEn: "Same Microarchitecture, Very Different Physical Backends & Cache Configs",
@@ -109,7 +109,7 @@ window.INSIGHTS_ARTICLES = [
     titleEn: "The Analog Area Black Hole: Why PCIe 5.0 and DDR5 Refuse to Shrink (and Why HBM3 Is 10x Denser)",
     titleZh: "先进工艺下的“模拟面积黑洞”：为何 PCIe 5.0 与 DDR5 拒绝微缩，而 HBM3 每 bit 密度高出 10 倍",
     excerptEn: "Measuring PCIe 4.0/5.0, DDR4/DDR5, LPDDR4X/5X, GDDR6X/7, and HBM3 PHYs across real die shots exposes why I/O dominates modern chip costs and forced the entire industry into chiplets and CoWoS.",
-    excerptZh: "实测多代芯片的 PCIe、DDR、LPDDR、GDDR 与 HBM3 物理层面积后，我们发现高速模拟电路正在吞噬先进工艺红利：同样 5nm 升级 LPDDR5 面积暴涨 73%，而 HBM3 凭硅中介层实现近 10 倍每 bit 密度优势。",
+    excerptZh: "实测多代芯片的 PCIe、DDR、LPDDR、GDDR 与 HBM3 物理层面积后，我们发现高速模拟电路正在吞噬先进工艺红利：同样 5nm 升级 LPDDR5 面积增加 50%，而 HBM3 凭硅中介层实现近 10 倍每 bit 密度优势。",
     relatedLinks: [
       { labelEn: "Explore GPU & IP Block Measurements", labelZh: "浏览全部 GPU 与高速 IP 实测数据", href: "silicon.html" },
       { labelEn: "Measure Matisse 12nm cIOD Die Shot", labelZh: "在交互标尺中查看 Matisse cIOD 原图", href: "dieshots.html#amd_zen2_matisse_iod_ir" }
@@ -119,44 +119,44 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "1. Logic Shrinks 3.5x; Your Memory PHY Barely Moves",
         headingZh: "1. 逻辑密度暴涨 3.5 倍，内存与 PCIe 面积却几乎纹丝不动",
         paragraphsEn: [
-          "Look closely at our infrared die shot of AMD's Matisse 12nm client I/O die (125 mm2, GF 12LP). Nearly 28% of the entire die perimeter is consumed by just two blocks: dual-channel DDR4 (20.8 mm2, 0.163 mm2/bit) and 24 lanes of PCIe 4.0 (13.8 mm2, 0.58 mm2/lane).",
-          "Three years later, AMD moved its desktop I/O die to TSMC N6 for Ryzen 7000/9000 (Raphael / Granite Ridge cIOD, 122 mm2). TSMC N6 delivers roughly 3.5x higher logic transistor density than GlobalFoundries 12LP. Yet the dual-channel DDR5 PHY + controller still occupies 18.4 mm2 (only 11.5% smaller than 12nm DDR4!), and PCIe 5.0 x28 occupies 14.2 mm2 (0.51 mm2/lane). Moving down two full foundry generations barely moved the needle on I/O area."
+          "Look closely at our infrared die shot of AMD's Matisse 12nm client I/O die (125 mm2, GF 12LP). Nearly 25% of the die area is consumed by just two blocks: dual-channel DDR4 (19.3 mm2, 0.151 mm2/bit) and the PHYs of 24 PCIe 4.0 lanes (11.4 mm2, 0.48 mm2/lane).",
+          "Three years later, AMD moved its desktop I/O die to TSMC N6 for Ryzen 7000/9000 (Raphael / Granite Ridge cIOD, 122 mm2). TSMC N6 delivers roughly 3.5x higher logic transistor density than GlobalFoundries 12LP. Yet the dual-channel DDR5 PHY + controller occupies 21.6 mm2 (11% larger than 12nm DDR4!), and PCIe 5.0 x28 occupies 11.1 mm2 (0.40 mm2/lane). Moving down two full foundry generations barely moved the needle on I/O area."
         ],
         paragraphsZh: [
-          "仔细观察本站收录的 AMD Matisse 12nm 桌面 I/O Die（125 mm2，GF 12LP）红外原图：整颗芯片外圈近 28% 的面积仅被两个模块占据，分别是双通道 DDR4（20.8 mm2，0.163 mm2/bit）和 24 通道 PCIe 4.0（13.8 mm2，0.58 mm2/lane）。",
-          "三年后，AMD 在锐龙 7000/9000 上将桌面 I/O Die 升级至 TSMC N6（122 mm2），标准逻辑晶体管密度暴涨了约 3.5 倍。然而升级到双通道 DDR5 后，内存子系统面积仍高达 18.4 mm2（相比 12nm DDR4 仅缩小 11.5%！），28 通道 PCIe 5.0 依然占据 14.2 mm2（0.51 mm2/lane）。跨越两代半光刻工艺，高速 I/O 的物理占地几乎停滞不前。"
+          "仔细观察本站收录的 AMD Matisse 12nm 桌面 I/O Die（125 mm2，GF 12LP）红外原图：整颗芯片近 25% 的面积仅被两个模块占据，分别是双通道 DDR4（19.3 mm2，0.151 mm2/bit）和 24 通道 PCIe 4.0 PHY（11.4 mm2，0.48 mm2/lane）。",
+          "三年后，AMD 在锐龙 7000/9000 上将桌面 I/O Die 升级至 TSMC N6（122 mm2），标准逻辑晶体管密度暴涨了约 3.5 倍。然而升级到双通道 DDR5 后，内存子系统面积反而达到 21.6 mm2（比 12nm DDR4 还大 11%！），28 通道 PCIe 5.0 依然占据 11.1 mm2（0.40 mm2/lane）。跨越两代半光刻工艺，高速 I/O 的物理占地几乎停滞不前。"
         ]
       },
       {
-        headingEn: "2. The Smoking Guns: Apple M1 to M2 (+73%) and Intel PCIe Gen4 vs Gen5 (+36%)",
-        headingZh: "2. 两大铁证：Apple M1 到 M2 内存面积暴涨 73%，同芯片 PCIe 5.0 膨胀 36%",
+        headingEn: "2. The Smoking Guns: Apple M1 to M2 (+43%) and Intel PCIe Gen4 vs Gen5 (+37%)",
+        headingZh: "2. 两大铁证：Apple M1 到 M2 内存 PHY 增大 43%，同芯片 PCIe 5.0 膨胀 37%",
         paragraphsEn: [
           "Why does high-speed I/O resist Moore's Law? Because ESD protection diodes, bond pad pitches, inductors, PLL oscillators, and high-voltage line drivers are governed by board capacitance and signal-to-noise physics rather than gate length. Worse still, every time data rates double, equalization circuits (CTLE, DFE, PAM3/PAM4 ADCs) actually grow larger.",
-          "Two controlled experiments on identical process nodes prove this conclusively. On Intel's Alder Lake / Raptor Lake (Intel 7), PCIe 4.0 x8 and PCIe 5.0 x8 PHYs sit side by side on the same silicon: jumping from 16 GT/s to 32 GT/s expands PHY area from 1.7 mm2 (0.21 mm2/lane) to 2.4 mm2 (0.30 mm2/lane), a +36% silicon tax with zero node change. Even more dramatic, when Apple upgraded from 128-bit LPDDR4X-4266 on M1 (TSMC N5, 8.1 mm2) to 128-bit LPDDR5-6400 on M2 (TSMC N5P, 14.0 mm2), the memory subsystem bloated by +73%! Moving all the way to TSMC N3E on Apple M4 only trimmed LPDDR5X-7500 back down to 12.4 mm2."
+          "Two controlled experiments on identical process nodes prove this conclusively. On Intel's Alder Lake / Raptor Lake (Intel 7), PCIe 4.0 x8 and PCIe 5.0 x8 PHYs sit side by side on the same silicon: jumping from 16 GT/s to 32 GT/s expands PHY area from 1.81 mm2 (0.23 mm2/lane) to 2.47 mm2 (0.31 mm2/lane), a +37% silicon tax with zero node change. Even more dramatic, when Apple upgraded from 128-bit LPDDR4X-4266 on M1 (TSMC N5, 10.2 mm2) to 128-bit LPDDR5-6400 on M2 (TSMC N5P, 14.6 mm2 with its control strip), the memory PHY grew by +43%! Moving all the way to TSMC N3E on Apple M4 only trimmed LPDDR5X-7500 back down to 12.1 mm2."
         ],
         paragraphsZh: [
           "高速接口为何对摩尔定律免疫？因为静电保护（ESD）二极管、焊盘间距、片上电感、锁相环（PLL）和长距驱动晶体管受制于主板电容与信噪比物理法则，而非逻辑栅长。更糟糕的是，每当传输速率翻倍，均衡器（CTLE、DFE）和 PAM3/PAM4 模数转换器的复杂性反而会让面积逆势膨胀。",
-          "两组同工艺对照实验给出了铁证：在 Intel 7 工艺的 Alder/Raptor Lake 同一颗芯片上，并排摆放的 PCIe 5.0 x8 PHY（2.4 mm2，0.30 mm2/lane）比 PCIe 4.0 x8 PHY（1.7 mm2，0.21 mm2/lane）足足大出 36%；而苹果在几乎相同的 5nm 工艺上，将 M1 的 128-bit LPDDR4X（8.1 mm2）升级为 M2 的 128-bit LPDDR5（14.0 mm2），内存子系统面积竟暴涨了 73%！即便两年后换用 TSMC N3E 打造 M4，128-bit LPDDR5X 也仅回落到 12.4 mm2。"
+          "两组同工艺对照实验给出了铁证：在 Intel 7 工艺的 Alder/Raptor Lake 同一颗芯片上，并排摆放的 PCIe 5.0 x8 PHY（2.47 mm2，0.31 mm2/lane）比 PCIe 4.0 x8 PHY（1.81 mm2，0.23 mm2/lane）足足大出 37%；而苹果在几乎相同的 5nm 工艺上，将 M1 的 128-bit LPDDR4X（10.2 mm2）升级为 M2 的 128-bit LPDDR5（含控制条带 14.6 mm2），内存 PHY 面积增大了 43%！即便两年后换用 TSMC N3E 打造 M4，128-bit LPDDR5X 也仅回落到 12.1 mm2。"
         ],
         table: {
           headersEn: ["Memory Interface", "Reference Silicon & Node", "Total Area", "Area per Data Bit", "Area per 100 GB/s"],
           headersZh: ["内存 / 显存接口", "代表芯片与工艺", "子系统总面积", "每 bit 面积效率", "每 100 GB/s 面积"],
           rowsEn: [
-            ["DDR4 (128-bit DIMM)", "AMD Matisse cIOD (GF 12LP)", "20.8 mm2", "0.163 mm2/bit", "~40.6 mm2"],
+            ["DDR4 (128-bit DIMM)", "AMD Matisse cIOD (GF 12LP)", "19.3 mm2", "0.151 mm2/bit", "~37.8 mm2"],
             ["DDR5 (768-bit Server)", "AMD EPYC Genoa sIOD (TSMC N6)", "106.0 mm2", "0.138 mm2/bit", "~23.0 mm2"],
-            ["LPDDR4X (128-bit PoP)", "Apple M1 (TSMC N5)", "8.1 mm2", "0.063 mm2/bit", "11.9 mm2"],
-            ["LPDDR5X (128-bit PoP)", "Apple M4 (TSMC N3E)", "12.4 mm2", "0.097 mm2/bit", "10.3 mm2"],
-            ["GDDR6X PAM4 (384-bit)", "NVIDIA AD102 (TSMC 4N)", "44.0 mm2", "0.115 mm2/bit", "4.36 mm2"],
-            ["GDDR7 PAM3 (512-bit)", "NVIDIA GB202 (TSMC 4N)", "48.0 mm2", "0.094 mm2/bit", "2.68 mm2"],
+            ["LPDDR4X (128-bit PoP, PHY only)", "Apple M1 (TSMC N5)", "10.2 mm2", "0.080 mm2/bit", "15.0 mm2"],
+            ["LPDDR5X (128-bit PoP, PHY only)", "Apple M4 (TSMC N3E)", "12.1 mm2", "0.095 mm2/bit", "10.1 mm2"],
+            ["GDDR6X PAM4 (384-bit, PHY only)", "NVIDIA AD102 (TSMC 4N)", "77.0 mm2", "0.200 mm2/bit", "7.6 mm2"],
+            ["GDDR7 PAM3 (512-bit, PHY only)", "NVIDIA GB202 (TSMC 4N)", "108.9 mm2", "0.213 mm2/bit", "6.1 mm2"],
             ["HBM3 (1024-bit / stack)", "NVIDIA GH100 (TSMC 4N)", "12.3 mm2 / stack", "0.012 mm2/bit", "~1.54 - 2.20 mm2"]
           ],
           rowsZh: [
-            ["DDR4（128-bit 插槽）", "AMD Matisse cIOD (GF 12LP)", "20.8 mm2", "0.163 mm2/bit", "约 40.6 mm2"],
+            ["DDR4（128-bit 插槽）", "AMD Matisse cIOD (GF 12LP)", "19.3 mm2", "0.151 mm2/bit", "约 37.8 mm2"],
             ["DDR5（768-bit 服务器）", "AMD EPYC Genoa sIOD (TSMC N6)", "106.0 mm2", "0.138 mm2/bit", "约 23.0 mm2"],
-            ["LPDDR4X（128-bit 封装内）", "Apple M1 (TSMC N5)", "8.1 mm2", "0.063 mm2/bit", "11.9 mm2"],
-            ["LPDDR5X（128-bit 封装内）", "Apple M4 (TSMC N3E)", "12.4 mm2", "0.097 mm2/bit", "10.3 mm2"],
-            ["GDDR6X PAM4（384-bit）", "NVIDIA AD102 (TSMC 4N)", "44.0 mm2", "0.115 mm2/bit", "4.36 mm2"],
-            ["GDDR7 PAM3（512-bit）", "NVIDIA GB202 (TSMC 4N)", "48.0 mm2", "0.094 mm2/bit", "2.68 mm2"],
+            ["LPDDR4X（128-bit 封装内，仅 PHY）", "Apple M1 (TSMC N5)", "10.2 mm2", "0.080 mm2/bit", "15.0 mm2"],
+            ["LPDDR5X（128-bit 封装内，仅 PHY）", "Apple M4 (TSMC N3E)", "12.1 mm2", "0.095 mm2/bit", "10.1 mm2"],
+            ["GDDR6X PAM4（384-bit，仅 PHY）", "NVIDIA AD102 (TSMC 4N)", "77.0 mm2", "0.200 mm2/bit", "7.6 mm2"],
+            ["GDDR7 PAM3（512-bit，仅 PHY）", "NVIDIA GB202 (TSMC 4N)", "108.9 mm2", "0.213 mm2/bit", "6.1 mm2"],
             ["HBM3（单堆栈 1024-bit）", "NVIDIA GH100 (TSMC 4N)", "12.3 mm2 / 堆栈", "0.012 mm2/bit", "约 1.54 - 2.20 mm2"]
           ]
         }
@@ -165,11 +165,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "3. Why HBM3 Achieves 10x Higher Bit Density (and Why CoWoS Rules AI)",
         headingZh: "3. 为何 HBM3 每 bit 面积效率高达 10 倍，并统治了 AI 算力芯片",
         paragraphsEn: [
-          "Look at the bottom row of that table. Every other memory interface clusters between 0.063 and 0.163 mm2 per data bit. Then HBM3 drops off a cliff to 0.012 mm2/bit on NVIDIA GH100 (12.3 mm2 for a massive 1024-bit stack!) and 0.0145 mm2/bit on AMD MI300X's 6nm I/O die. That is roughly 10x denser per bit than DDR5 or GDDR6X.",
+          "Look at the bottom row of that table. Every other memory interface sits between 0.080 and 0.213 mm2 per data bit. Then HBM3 drops off a cliff to 0.012 mm2/bit on NVIDIA GH100 (12.3 mm2 for a massive 1024-bit stack!) and 0.0145 mm2/bit on AMD MI300X's 6nm I/O die. That is roughly 10x or more denser per bit than DDR5 or GDDR6X.",
           "The secret is purely physical: by mounting HBM stacks millimeters away from the GPU on a CoWoS silicon interposer with micro-bumps (visible in our local NVIDIA GP100 CoWoS and AMD Vega 10 interposer die shots), channel length shrinks by 50x, capacitance collapses, and each pin only needs to run at a relaxed 5 to 9 Gbps instead of GDDR7's frantic 28 Gbps PAM3. You replace gigantic analog transceivers with ultra-wide, low-voltage parallel wires."
         ],
         paragraphsZh: [
-          "请重点看表格最后一行：几乎所有走主板的内存/显存接口都卡在 0.063 至 0.163 mm2/bit 区间，唯独 HBM3 断崖式跌至 0.012 mm2/bit（NVIDIA GH100 单颗 1024-bit 堆栈 PHY 加控制器仅 12.3 mm2！）与 0.0145 mm2/bit（AMD MI300X 6nm 基底），每 bit 面积效率达到 DDR5 和 GDDR6X 的近 10 倍。",
+          "请重点看表格最后一行：几乎所有走主板的内存/显存接口都落在 0.080 至 0.213 mm2/bit 区间，唯独 HBM3 断崖式跌至 0.012 mm2/bit（NVIDIA GH100 单颗 1024-bit 堆栈 PHY 加控制器仅 12.3 mm2！）与 0.0145 mm2/bit（AMD MI300X 6nm 基底），每 bit 面积效率达到 DDR5 和 GDDR6X 的约 10 倍甚至更高。",
           "秘诀完全在于物理距离：借助 CoWoS 硅中介层与微凸块（可在本站 NVIDIA GP100 CoWoS 与 AMD Vega 10 硅中介层原图中直接观察），HBM 堆栈距离 GPU 只有数毫米，走线电容骤降，单引脚只需工作在温和的 5 至 9 Gbps，无需复杂的 PAM3/PAM4 均衡和庞大 ESD 驱动，从而用超宽、低电压并行总线彻底绕开了模拟面积黑洞。"
         ],
         figure: {
@@ -182,11 +182,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "4. The Packaging Cliff: UCIe & UltraFusion vs Organic Substrates & PCB",
         headingZh: "4. 互连物理悬崖：UCIe / UltraFusion 对比有机基板与板级高速总线",
         paragraphsEn: [
-          "The exact same physics cliff explains modern die-to-die (D2D) interconnects. Over a silicon interposer or silicon bridge, UCIe Advanced Package (0.85 mm2/Tbps) and Apple UltraFusion (0.73 mm2/Tbps across 2.5 TB/s) make splitting a chip almost free in silicon area. Drop down to a cheap organic package substrate (AMD GMI3 on Zen 4/5 CCDs), and area cost jumps nearly 10x to 7.42 mm2/Tbps. Cross onto a server PCB (NVIDIA NVLink 4.0 long-reach 100G PAM4), and 900 GB/s demands 34 mm2 of silicon (4.72 mm2/Tbps).",
+          "The exact same physics cliff explains modern die-to-die (D2D) interconnects. Over a silicon interposer or silicon bridge, UCIe Advanced Package (0.85 mm2/Tbps) and Apple UltraFusion (0.73 mm2/Tbps across 2.5 TB/s) make splitting a chip almost free in silicon area. Drop down to a cheap organic package substrate (AMD GMI3 on Zen 4/5 CCDs), and area cost jumps about 5x to 4.36 mm2/Tbps. Cross onto a server PCB (NVIDIA NVLink 4.0 long-reach 100G PAM4), and 900 GB/s demands 34 mm2 of silicon (4.72 mm2/Tbps).",
           "Put it all together and the industry's roadmap becomes crystal clear: putting PCIe 5.0 and DDR5 on a 3nm or 2nm wafer is throwing away USD 20,000+ wafer area on analog pads that do not scale. Moving I/O to cheap N6 chiplets (AMD Ryzen/EPYC, Intel Arrow Lake/Lunar Lake) while reserving CoWoS/UCIe for compute and HBM is the only way forward."
         ],
         paragraphsZh: [
-          "完全相同的物理悬崖也出现在芯片间互连（D2D）领域：基于硅中介层或硅桥的 UCIe 先进封装（0.85 mm2/Tbps）和 Apple UltraFusion（0.73 mm2/Tbps，2.5 TB/s 带宽）几乎不占什么硅片面积；降级到廉价有机封装基板（AMD Zen 4/5 CCD 的 GMI3）后，单位带宽面积开销立刻飙升近 10 倍至 7.42 mm2/Tbps；跨主板长距走线的 NVIDIA NVLink 4.0（100G PAM4）为了 900 GB/s 带宽更是消耗了整整 34 mm2（4.72 mm2/Tbps）。",
+          "完全相同的物理悬崖也出现在芯片间互连（D2D）领域：基于硅中介层或硅桥的 UCIe 先进封装（0.85 mm2/Tbps）和 Apple UltraFusion（0.73 mm2/Tbps，2.5 TB/s 带宽）几乎不占什么硅片面积；降级到廉价有机封装基板（AMD Zen 4/5 CCD 的 GMI3）后，单位带宽面积开销立刻升至约 5 倍，达 4.36 mm2/Tbps；跨主板长距走线的 NVIDIA NVLink 4.0（100G PAM4）为了 900 GB/s 带宽更是消耗了整整 34 mm2（4.72 mm2/Tbps）。",
           "把这些实测拼在一起，全行业的 Chiplet 路线图便豁然开朗：把死活缩不小的 PCIe 5.0 和 DDR5 放在单片超 2 万美元的 3nm/2nm 晶圆上纯属浪费；把高速模拟 I/O 剥离至廉价 N6 小芯片，并用硅中介层衔接高密计算与 HBM，是物理定律逼出的唯一最优解。"
         ]
       }
@@ -298,17 +298,17 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "1. What Changes Visually Between TU104, GA102, and AD102",
         headingZh: "1. 肉眼可见的巨变：从 TU104、GA102 到 AD102 的芯片中心带",
         paragraphsEn: [
-          "Put three of our local NVIDIA die shots side by side in the Die Shot Gallery: TU104 (TSMC 12FFN, 545 mm2), GA102 (Samsung 8N, 628 mm2), and AD102 (TSMC 4N, 608.5 mm2). You do not need a datasheet to spot the single biggest architectural pivot in modern gaming GPUs.",
-          "In TU104 and GA102, the center vertical spine between left and right GPC halves is a thin strip housing just 4 to 6 MB of L2 cache. In AD102 (RTX 4090), that central spine explodes into a gleaming, hyper-regular checkerboard wall of SRAM: 96 MB of L2 cache occupying roughly 36 mm2 (~6% of the entire die)! By jumping from Samsung 8N to TSMC 4N, NVIDIA shrank each SM from 4.45 mm2 down to 2.62 mm2 (-41%), packed 144 SMs instead of 84 into a smaller die, and spent the leftover budget on a 16x larger L2 to avoid widening the expensive 384-bit GDDR6X bus."
+          "Put three of our local NVIDIA die shots side by side in the Die Shot Gallery: TU104 (TSMC 12FFN, 545 mm2), GA102 (Samsung 8N, 642 mm2), and AD102 (TSMC 4N, 616 mm2). You do not need a datasheet to spot the single biggest architectural pivot in modern gaming GPUs.",
+          "In TU104 and GA102, the center vertical spine between left and right GPC halves is a thin strip housing just 4 to 6 MB of L2 cache. In AD102 (RTX 4090), that central spine explodes into a gleaming, hyper-regular checkerboard wall of SRAM: 96 MB of L2 cache occupying roughly 36 mm2 (~6% of the entire die)! By jumping from Samsung 8N to TSMC 4N, NVIDIA shrank each SM from 3.83 mm2 down to 1.92 mm2 (-50%), packed 144 SMs instead of 84 into a smaller die, and spent the leftover budget on a 16x larger L2 to avoid widening the expensive 384-bit GDDR6X bus."
         ],
         paragraphsZh: [
-          "把本站收录的三张 NVIDIA 真实 Die Shot 并排打开：TU104（TSMC 12FFN，545 mm2）、GA102（Samsung 8N，628 mm2）与 AD102（TSMC 4N，608.5 mm2）。你甚至不需要翻规格表，仅凭肉眼就能看到现代 GPU 最剧烈的一次架构转向。",
-          "在 TU104 和 GA102 上，左右两组 GPC 阵营中间只隔着一条窄窄的通道，里面塞着 4 至 6 MB 的 L2 缓存；到了 AD102（RTX 4090），中央脊柱彻底膨胀成一整片规则闪亮的巨型 SRAM 棋盘阵：高达 96 MB 的 L2 缓存独占约 36 mm2！依托从三星 8N 跨向 TSMC 4N 的密度飞跃，NVIDIA 将单组 SM 面积从 4.45 mm2 猛压缩至 2.62 mm2（-41%），在更小的芯片内塞进 144 组 SM，并把省下的硅片面积豪掷在 16 倍容量的 L2 缓存上，以此省去了加宽显存位宽的巨额成本。"
+          "把本站收录的三张 NVIDIA 真实 Die Shot 并排打开：TU104（TSMC 12FFN，545 mm2）、GA102（Samsung 8N，642 mm2）与 AD102（TSMC 4N，616 mm2）。你甚至不需要翻规格表，仅凭肉眼就能看到现代 GPU 最剧烈的一次架构转向。",
+          "在 TU104 和 GA102 上，左右两组 GPC 阵营中间只隔着一条窄窄的通道，里面塞着 4 至 6 MB 的 L2 缓存；到了 AD102（RTX 4090），中央脊柱彻底膨胀成一整片规则闪亮的巨型 SRAM 棋盘阵：高达 96 MB 的 L2 缓存独占约 36 mm2！依托从三星 8N 跨向 TSMC 4N 的密度飞跃，NVIDIA 将单组 SM 面积从 3.83 mm2 猛压缩至 1.92 mm2（-50%），在更小的芯片内塞进 144 组 SM，并把省下的硅片面积豪掷在 16 倍容量的 L2 缓存上，以此省去了加宽显存位宽的巨额成本。"
         ],
         figure: {
           image: "assets/img/dieshots/nvidia_tu104_rtx2080.jpg",
-          captionEn: "NVIDIA TU104 (TSMC 12FFN, 545 mm2) polysilicon die shot (Fritzchens Fritz, CC0). First generation to integrate dedicated RT and Tensor cores inside each 6.10 mm2 SM.",
-          captionZh: "NVIDIA TU104（TSMC 12FFN，545 mm2）多晶硅原图（Fritzchens Fritz，CC0）。初代在每组 6.10 mm2 的 SM 内塞入专用光追与张量核。"
+          captionEn: "NVIDIA TU104 (TSMC 12FFN, 545 mm2) polysilicon die shot (Fritzchens Fritz, CC0). First generation to integrate dedicated RT and Tensor cores inside each 5.35 mm2 SM.",
+          captionZh: "NVIDIA TU104（TSMC 12FFN，545 mm2）多晶硅原图（Fritzchens Fritz，CC0）。初代在每组 5.35 mm2 的 SM 内塞入专用光追与张量核。"
         }
       },
       {
@@ -327,10 +327,10 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "3. Apple AGX and Intel Xe2: Different Area Budgets for Different Missions",
         headingZh: "3. Apple AGX 与 Intel Xe2：不同使命下的单核面积账本",
         paragraphsEn: [
-          "Measuring non-traditional GPUs exposes how heavily dedicated matrix hardware influences compute-unit size. An Apple M4 AGX GPU core occupies 2.95 mm2 on TSMC N3E (packing 128 FP32 ALUs, hardware RT, and Dynamic Caching SRAM inside a tile-based deferred renderer), very close to NVIDIA AD102's 2.62 mm2 SM on 4N. By contrast, Intel's Battlemage BMG-G21 (Arc B580, TSMC N5) spends 5.65 mm2 per Xe2-Core because every Xe2-Core integrates wide SIMD16 vector pipes alongside massive 2048-bit XMX systolic matrix arrays designed for XeSS and local AI inference."
+          "Measuring non-traditional GPUs exposes how heavily dedicated matrix hardware influences compute-unit size. An Apple M4 AGX GPU core occupies 2.76 mm2 on TSMC N3E (packing 128 FP32 ALUs, hardware RT, and Dynamic Caching SRAM inside a tile-based deferred renderer), larger than NVIDIA AD102's 1.92 mm2 SM on 4N with the same FP32 ALU count. By contrast, Intel's Battlemage BMG-G21 (Arc B580, TSMC N5) spends 5.65 mm2 per Xe2-Core because every Xe2-Core integrates wide SIMD16 vector pipes alongside massive 2048-bit XMX systolic matrix arrays designed for XeSS and local AI inference."
         ],
         paragraphsZh: [
-          "横向测量其他 GPU 架构能直观看出专用矩阵阵列对面积账本的影响：Apple M4 单核 AGX GPU 在 TSMC N3E 上约 2.95 mm2（集成 128 个 FP32 ALU、硬件光追与动态缓存），与 NVIDIA AD102 单组 SM（2.62 mm2）体量接近；而 Intel Battlemage BMG-G21（Arc B580，TSMC N5）的单组 Xe2-Core 面积高达 5.65 mm2，原因正是每组 Xe2 内部都塞进了宽大的 SIMD16 向量管线与 2048-bit XMX 矩阵脉动阵列。"
+          "横向测量其他 GPU 架构能直观看出专用矩阵阵列对面积账本的影响：Apple M4 单核 AGX GPU 在 TSMC N3E 上约 2.76 mm2（集成 128 个 FP32 ALU、硬件光追与动态缓存），大于 FP32 ALU 数量相同的 NVIDIA AD102 单组 SM（1.92 mm2）；而 Intel Battlemage BMG-G21（Arc B580，TSMC N5）的单组 Xe2-Core 面积高达 5.65 mm2，原因正是每组 Xe2 内部都塞进了宽大的 SIMD16 向量管线与 2048-bit XMX 矩阵脉动阵列。"
         ]
       }
     ]
@@ -375,11 +375,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "2. Why Giant 750-814 mm2 GPUs Still Survive: Clustering + Harvesting",
         headingZh: "2. 既然单芯片良率低，为何 750-814 mm2 的巨型 GPU 依然卖得动？",
         paragraphsEn: [
-          "If you plug NVIDIA's GH100 (814 mm2) or GB202 (750 mm2) into the textbook Poisson model at D0 = 0.12 defects/cm2, defect-free yield collapses to 37%. Yet real foundries ship millions of Hopper and Blackwell dies. Two physical and architectural mechanisms rescue large GPUs.",
+          "If you plug NVIDIA's GH100 (814 mm2) or GB202 (762 mm2) into the textbook Poisson model at D0 = 0.12 defects/cm2, defect-free yield collapses to 37%. Yet real foundries ship millions of Hopper and Blackwell dies. Two physical and architectural mechanisms rescue large GPUs.",
           "First, real fab defects are NOT uniformly random; dust particles, scratches, and slurry pits cluster spatially. Switching our Yield Simulator from Poisson to Negative Binomial (alpha = 1.5 to 3.0) immediately lifts predicted yield because multiple defects tend to kill the same unlucky die while leaving neighbors pristine. Second, GPUs are arrays of 144 to 192 identical SMs. NVIDIA ships GH100 with 132 of 144 SMs enabled (and GB202 RTX 5090 with 170 of 192 SMs), turning a single-SM defect from a scrapped USD 300 die into a fully sellable flagship."
         ],
         paragraphsZh: [
-          "把 814 mm2 的 GH100 或 750 mm2 的 GB202 代入教科书里的泊松模型（D0 = 0.12），全无缺陷良率会惨跌至 37%。那为何 NVIDIA 仍能量产数百万颗超大单芯片 GPU？靠的是两大机制。",
+          "把 814 mm2 的 GH100 或 762 mm2 的 GB202 代入教科书里的泊松模型（D0 = 0.12），全无缺陷良率会惨跌至 37%。那为何 NVIDIA 仍能量产数百万颗超大单芯片 GPU？靠的是两大机制。",
           "第一，真实晶圆厂的缺陷并不均匀分布，颗粒污染与划痕高度空间聚类。在我们的晶圆良率仿真器中，将泊松模型切换为负二项模型（alpha = 1.5 至 3.0）后，良率立刻显著回升：因为多处缺陷往往集中摧毁同一颗倒霉的芯片，从而放过了周围的完好芯片。第二，GPU 由上百组高度重复的 SM 构成，通过屏蔽冗余 SM（例如 RTX 5090 仅开启 192 组中的 170 组），单点缺陷芯片无需报废，直接变成正常出货的旗舰产品。"
         ]
       },
@@ -437,20 +437,20 @@ window.INSIGHTS_ARTICLES = [
           headersEn: ["Chip & ARM Core", "Node", "Clock", "Only L1 / With L3", "SPECint17 (IPC)", "SPEC26 Int"],
           headersZh: ["芯片与公版核", "制程", "频率", "Only L1 / With L3", "SPECint17 (IPC)", "SPEC26 Int"],
           rowsEn: [
-            ["Xiaomi XRING O3 (C1-Ultra)", "TSMC N3P", "4.35 GHz", "2.38 / 4.22 mm2", "13.60 (3.13/GHz)", "7.35"],
-            ["MediaTek Dimensity 9500 (C1-Ultra)", "TSMC N3P", "4.21 GHz", "2.40 / 4.18 mm2", "13.10 (3.11/GHz)", "7.08"],
-            ["Samsung Exynos 2600 (C1-Ultra)", "Samsung SF2", "3.80 GHz", "2.32 / 4.18 mm2", "11.90 (3.13/GHz)", "6.45"],
-            ["Xiaomi XRING O1 Peak (X925)", "TSMC N3E", "3.90 GHz", "2.52 / 4.18 mm2", "12.20 (3.13/GHz)", "6.58"],
-            ["NVIDIA GB10 16M Cluster (X925)", "TSMC N3E", "3.90 GHz", "2.48 / 4.15 mm2", "12.00 (3.08/GHz)", "6.48"],
-            ["NVIDIA GB10 8M Cluster (X925)", "TSMC N3E", "3.90 GHz", "2.48 / 3.68 mm2", "11.10 (2.85/GHz)", "6.00"]
+            ["Xiaomi XRING O3 (C1-Ultra)", "TSMC N3P", "4.35 GHz", "2.00 / 3.64 mm2", "~13.85 (3.18/GHz)", "--"],
+            ["MediaTek Dimensity 9500 (C1-Ultra)", "TSMC N3P", "4.21 GHz", "2.06 / 4.02 mm2", "~13.10 (3.11/GHz)", "--"],
+            ["Samsung Exynos 2600 (C1-Ultra)", "Samsung SF2", "3.80 GHz", "2.10 / 4.59 mm2", "11.90 (3.13/GHz)", "--"],
+            ["Xiaomi XRING O1 Peak (X925)", "TSMC N3E", "3.90 GHz", "1.63 / 3.42 mm2", "~12.25 (3.14/GHz)", "--"],
+            ["NVIDIA GB10 16M Cluster (X925)", "TSMC N3E", "3.90 GHz", "2.28 / 4.54 mm2", "12.00 (3.08/GHz)", "6.67"],
+            ["NVIDIA GB10 8M Cluster (X925)", "TSMC N3E", "3.90 GHz", "2.22 / 3.76 mm2", "11.10 (2.85/GHz)", "6.23"]
           ],
           rowsZh: [
-            ["小米玄戒 O3 (C1-Ultra)", "TSMC N3P", "4.35 GHz", "2.38 / 4.22 mm2", "13.60 (3.13/GHz)", "7.35"],
-            ["联发科天玑 9500 (C1-Ultra)", "TSMC N3P", "4.21 GHz", "2.40 / 4.18 mm2", "13.10 (3.11/GHz)", "7.08"],
-            ["三星 Exynos 2600 (C1-Ultra)", "Samsung SF2", "3.80 GHz", "2.32 / 4.18 mm2", "11.90 (3.13/GHz)", "6.45"],
-            ["小米玄戒 O1 峰值 (X925)", "TSMC N3E", "3.90 GHz", "2.52 / 4.18 mm2", "12.20 (3.13/GHz)", "6.58"],
-            ["NVIDIA GB10 16M 簇 (X925)", "TSMC N3E", "3.90 GHz", "2.48 / 4.15 mm2", "12.00 (3.08/GHz)", "6.48"],
-            ["NVIDIA GB10 8M 簇 (X925)", "TSMC N3E", "3.90 GHz", "2.48 / 3.68 mm2", "11.10 (2.85/GHz)", "6.00"]
+            ["小米玄戒 O3 (C1-Ultra)", "TSMC N3P", "4.35 GHz", "2.00 / 3.64 mm2", "~13.85 (3.18/GHz)", "--"],
+            ["联发科天玑 9500 (C1-Ultra)", "TSMC N3P", "4.21 GHz", "2.06 / 4.02 mm2", "~13.10 (3.11/GHz)", "--"],
+            ["三星 Exynos 2600 (C1-Ultra)", "Samsung SF2", "3.80 GHz", "2.10 / 4.59 mm2", "11.90 (3.13/GHz)", "--"],
+            ["小米玄戒 O1 峰值 (X925)", "TSMC N3E", "3.90 GHz", "1.63 / 3.42 mm2", "~12.25 (3.14/GHz)", "--"],
+            ["NVIDIA GB10 16M 簇 (X925)", "TSMC N3E", "3.90 GHz", "2.28 / 4.54 mm2", "12.00 (3.08/GHz)", "6.67"],
+            ["NVIDIA GB10 8M 簇 (X925)", "TSMC N3E", "3.90 GHz", "2.22 / 3.76 mm2", "11.10 (2.85/GHz)", "6.23"]
           ]
         }
       },
@@ -458,11 +458,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "2. Inside Xiaomi XRING O3 vs Exynos 2600 on Real Silicon",
         headingZh: "2. 显微对照：小米玄戒 O3 对比三星 Exynos 2600",
         paragraphsEn: [
-          "Open our Bounding-Box Verifier in the CPU PPA Lab on both Xiaomi XRING O3 (TSMC N3P, 138.3 mm2) and Samsung Exynos 2600 (Samsung SF2 2nm, 141.2 mm2). On XRING O3, Xiaomi invests generously in dual C1-Ultra prime cores clocked up to 4.35 GHz backed by 2 MB private L2 per prime core, a full 16 MB L3 cluster, and 16 MB SLC. That high-frequency physical closure pushes XRING O3 to 13.60 SPECint2017 (~3.13/GHz), leading all licensed ARM backends.",
+          "Open our Bounding-Box Verifier in the CPU PPA Lab on both Xiaomi XRING O3 (TSMC N3P, 138.3 mm2) and Samsung Exynos 2600 (Samsung SF2 2nm, 141.2 mm2). On XRING O3, Xiaomi invests generously in dual C1-Ultra prime cores clocked up to 4.35 GHz backed by 2 MB private L2 per prime core, a full 16 MB L3 cluster, and 16 MB SLC. That high-frequency physical closure pushes XRING O3 to an estimated 13.85 SPECint2017 (~3.18/GHz), leading all licensed ARM backends.",
           "Exynos 2600 takes a markedly different strategy on Samsung's 2nm GAA SF2 node: Samsung gives its single C1-Ultra an even larger 3 MB private L2 plus 16 MB L3 and 24 MB SLC, hitting an equally stellar 3.13 SPECint/GHz IPC, while capping frequency at 3.80 GHz to hold single-core power near 5.1W. Meanwhile, NVIDIA's GB10 provides the cleanest controlled experiment on Earth: its 16 MB-L3 X925 cluster beats its own 8 MB-L3 X925 cluster on the exact same die by +8.1% (12.0 vs 11.1) at identical 3.90 GHz clocks!"
         ],
         paragraphsZh: [
-          "在 CPU PPA 实验室分别点击玄戒 O3（TSMC N3P，138.3 mm2）与三星 Exynos 2600（Samsung SF2 2nm，141.2 mm2）的“核框选”按钮，可以看到截然不同的物理取舍：小米为两颗 C1-Ultra 超大核配齐了每核 2 MB 私有 L2、16 MB 共享 L3 与 16 MB SLC，并通过激进的时序收敛将频率拉到 4.35 GHz，以 13.60 分稳坐公版 ARM 性能王座。",
+          "在 CPU PPA 实验室分别点击玄戒 O3（TSMC N3P，138.3 mm2）与三星 Exynos 2600（Samsung SF2 2nm，141.2 mm2）的“核框选”按钮，可以看到截然不同的物理取舍：小米为两颗 C1-Ultra 超大核配齐了每核 2 MB 私有 L2、16 MB 共享 L3 与 16 MB SLC，并通过激进的时序收敛将频率拉到 4.35 GHz，以约 13.85 分（估算）稳坐公版 ARM 性能王座。",
           "三星 Exynos 2600 则在自家 2nm GAA SF2 上走了另一条路：给单颗 C1-Ultra 豪配 3 MB 超大私有 L2 与 24 MB SLC，换来同样顶尖的 3.13/GHz 同频效率，同时将频率收敛在 3.80 GHz 以换取约 5.1W 的优异功耗。而 NVIDIA GB10 更是送上了芯片史上最纯粹的对照实验：同一颗硅片上，挂 16 MB L3 的 X925 簇在同频 3.90 GHz 下直接领先隔壁 8 MB L3 簇 8.1%！"
         ],
         figure: {
@@ -524,30 +524,30 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "2. 彻底标注清楚：AMD 各代 CCD 与 Zen 4c / 5c 的真实面积出处",
         paragraphsEn: [
           "Because AMD mixes chiplet CCDs (Matisse, Vermeer, Raphael, Bergamo, Granite Ridge, Strix Halo) with monolithic APUs (Cezanne, Phoenix 1, Phoenix 2, Strix Point), sloppy charts routinely mix up 32 MB L3 desktop CCDs with 16 MB L3 mobile APUs. In InsightsLake, every AMD variant now links explicitly to its exact silicon source and calibrated die-shot box.",
-          "Take Zen 4c as the textbook example: AMD officially disclosed at ISSCC and Hot Chips that a Bergamo EPYC Zen 4c core on TSMC N5 measures 2.48 mm2 With-L2 (-35.4% smaller than Zen 4's official 3.84 mm2 With-L2 on Raphael/Genoa), achieved with ZERO ISA or IPC cuts purely by switching from high-speed HP standard cells to compact HD cells, tightening metal tracks, and densifying L2/L3 SRAM macros. We cross-verify that exact ratio directly on Kurnal's calibrated Phoenix 2 N4 die shot (9.06 x 15.01 mm = 136 mm2), where 4 compact Zen 4c cores sit directly below 2 full-size Zen 4 cores on the exact same piece of silicon!"
+          "Take Zen 4c as the textbook example: AMD officially disclosed at ISSCC and Hot Chips that a Bergamo EPYC Zen 4c core on TSMC N5 measures 2.48 mm2 With-L2 (-35.4% smaller than Zen 4's official 3.84 mm2 With-L2 on Raphael/Genoa), achieved with ZERO ISA or IPC cuts purely by switching from high-speed HP standard cells to compact HD cells, tightening metal tracks, and densifying L2/L3 SRAM macros. We cross-check it on Kurnal's calibrated Phoenix 2 N4 die shot (9.06 x 15.01 mm = 136 mm2), where 4 compact Zen 4c cores share the silicon with 2 full-size Zen 4 cores: our contour gives 2.43 mm2 With-L2, against 3.91 mm2 for Zen 4 on its own CCD (-38%)."
         ],
         paragraphsZh: [
           "由于 AMD 同时运营小芯片 CCD（Matisse / Vermeer / Raphael / Bergamo / Granite Ridge / Strix Halo）和单芯片 APU（Cezanne / Phoenix 1 / Phoenix 2 / Strix Point），许多媒体常常把 32 MB L3 的桌面 CCD 与 16 MB L3 的移动 APU 混为一谈。InsightsLake 现已为每一款 AMD 条目明确绑定具体芯片来源与框选底图。",
-          "以最受关注的 Zen 4c 为例，我们采用双源交叉核验：首先是 AMD 在 ISSCC/Hot Chips 官方公布的 Bergamo 服务器 Zen 4c CCD（TSMC N5）数据，单核含 1 MB L2 为 2.48 mm2，相比 Raphael/Genoa Zen 4 官方的 3.84 mm2 暴降 35.4%，且指令集与同频 IPC 一刀未砍，全靠切换 HD 高密单元库与压缩 L2/L3 物理排布实现；同时我们直接挂载了 Kurnal 精确标定的 Phoenix 2（TSMC N4，9.06 x 15.01 mm）实拍图，同一块硅片上 2 颗标准 Zen 4 与下方 4 颗迷你 Zen 4c 的 35% 面积差一目了然！"
+          "以最受关注的 Zen 4c 为例，我们采用双源交叉核验：首先是 AMD 在 ISSCC/Hot Chips 官方公布的 Bergamo 服务器 Zen 4c CCD（TSMC N5）数据，单核含 1 MB L2 为 2.48 mm2，相比 Raphael/Genoa Zen 4 官方的 3.84 mm2 暴降 35.4%，且指令集与同频 IPC 一刀未砍，全靠切换 HD 高密单元库与压缩 L2/L3 物理排布实现；同时我们直接挂载了 Kurnal 精确标定的 Phoenix 2（TSMC N4，9.06 x 15.01 mm）实拍图，同一块硅片上 2 颗标准 Zen 4 与下方 4 颗迷你 Zen 4c 的面积差一目了然。本站轮廓实测 Zen 4c 含 L2 为 2.43 mm2，Zen 4 CCD 上为 3.91 mm2（-38%）。"
         ],
         table: {
           headersEn: ["AMD Core & Silicon Die", "Node", "Only L1", "With L2", "With L3", "Verified Provenance"],
           headersZh: ["AMD 核心与硅片来源", "制程", "Only L1", "With L2", "With L3", "核验出处"],
           rowsEn: [
-            ["Zen 2 (Matisse 74 mm2 CCD)", "TSMC N7", "2.35 mm2", "3.13 mm2", "5.56 mm2", "Fritzchens Fritz Matisse CCD IR"],
-            ["Zen 3 (Vermeer 80.7 mm2 CCD)", "TSMC N7", "2.86 mm2", "3.72 mm2", "6.08 mm2", "Vermeer CCD + Kurnal Cezanne"],
-            ["Zen 4 (Raphael 71 mm2 CCD)", "TSMC N5", "2.62 mm2", "3.84 mm2", "5.28 mm2", "AMD Official + Kurnal Zen 4 CCD"],
-            ["Zen 4c (Bergamo CCD + Phoenix 2)", "TSMC N5/N4", "1.54 mm2", "2.48 mm2", "3.22 mm2", "AMD ISSCC Bergamo + Kurnal Phoenix 2"],
-            ["Zen 5 (Granite Ridge 70.6 mm2 CCD)", "TSMC N4P", "3.02 mm2", "3.88 mm2", "5.32 mm2", "Fritzchens Fritz Poly + Kurnal 9900X"],
-            ["Zen 5c (Strix Point 225.6 mm2 APU)", "TSMC N4P", "1.58 mm2", "2.22 mm2", "2.62 mm2", "Kurnal Strix Point (12.06x18.71 mm)"]
+            ["Zen 2 (Matisse 74 mm2 CCD)", "TSMC N7", "2.56 mm2", "3.28 mm2", "7.06 mm2", "Fritzchens Fritz Matisse CCD IR"],
+            ["Zen 3 (Vermeer 80.7 mm2 CCD)", "TSMC N7", "3.20 mm2", "4.01 mm2", "8.53 mm2", "Kurnal Cezanne, L3 scaled to 4 MB/core"],
+            ["Zen 4 (Raphael 69.5 mm2 CCD)", "TSMC N5", "2.80 mm2", "3.91 mm2", "6.97 mm2", "Kurnal Zen 4 CCD (AMD official With-L2: 3.84)"],
+            ["Zen 4c (Bergamo CCD + Phoenix 2)", "TSMC N5/N4", "1.45 mm2", "2.43 mm2", "3.96 mm2", "Kurnal Phoenix 2 (AMD Bergamo With-L2: 2.48)"],
+            ["Zen 5 (Granite Ridge 70.2 mm2 CCD)", "TSMC N4P", "3.68 mm2", "4.70 mm2", "6.71 mm2", "Kurnal Zen 5 CCD (9900X)"],
+            ["Zen 5c (Strix Point 225.6 mm2 APU)", "TSMC N4P", "2.03 mm2", "3.07 mm2", "3.94 mm2", "Kurnal Strix Point (12.06x18.71 mm)"]
           ],
           rowsZh: [
-            ["Zen 2 (Matisse 74 mm2 CCD)", "TSMC N7", "2.35 mm2", "3.13 mm2", "5.56 mm2", "Fritzchens Fritz Matisse CCD 红外"],
-            ["Zen 3 (Vermeer 80.7 mm2 CCD)", "TSMC N7", "2.86 mm2", "3.72 mm2", "6.08 mm2", "Vermeer CCD + Kurnal Cezanne"],
-            ["Zen 4 (Raphael 71 mm2 CCD)", "TSMC N5", "2.62 mm2", "3.84 mm2", "5.28 mm2", "AMD 官方 + Kurnal Zen 4 CCD"],
-            ["Zen 4c (Bergamo CCD + Phoenix 2)", "TSMC N5/N4", "1.54 mm2", "2.48 mm2", "3.22 mm2", "AMD ISSCC Bergamo + Kurnal Phoenix 2"],
-            ["Zen 5 (Granite Ridge 70.6 mm2 CCD)", "TSMC N4P", "3.02 mm2", "3.88 mm2", "5.32 mm2", "Fritzchens Fritz 多晶硅 + Kurnal 9900X"],
-            ["Zen 5c (Strix Point 225.6 mm2 APU)", "TSMC N4P", "1.58 mm2", "2.22 mm2", "2.62 mm2", "Kurnal Strix Point (12.06x18.71 mm)"]
+            ["Zen 2 (Matisse 74 mm2 CCD)", "TSMC N7", "2.56 mm2", "3.28 mm2", "7.06 mm2", "Fritzchens Fritz Matisse CCD 红外"],
+            ["Zen 3 (Vermeer 80.7 mm2 CCD)", "TSMC N7", "3.20 mm2", "4.01 mm2", "8.53 mm2", "Kurnal Cezanne, L3 scaled to 4 MB/core"],
+            ["Zen 4 (Raphael 69.5 mm2 CCD)", "TSMC N5", "2.80 mm2", "3.91 mm2", "6.97 mm2", "Kurnal Zen 4 CCD（AMD 官方 With-L2 为 3.84）"],
+            ["Zen 4c (Bergamo CCD + Phoenix 2)", "TSMC N5/N4", "1.45 mm2", "2.43 mm2", "3.96 mm2", "Kurnal Phoenix 2 (AMD Bergamo With-L2: 2.48)"],
+            ["Zen 5 (Granite Ridge 70.2 mm2 CCD)", "TSMC N4P", "3.68 mm2", "4.70 mm2", "6.71 mm2", "Kurnal Zen 5 CCD (9900X)"],
+            ["Zen 5c (Strix Point 225.6 mm2 APU)", "TSMC N4P", "2.03 mm2", "3.07 mm2", "3.94 mm2", "Kurnal Strix Point (12.06x18.71 mm)"]
           ]
         }
       },
@@ -555,15 +555,15 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "3. Zen 5 & Strix Halo: Mastering Modularity Across Desktop and Mobile",
         headingZh: "3. Zen 5 与 Strix Halo：把模块化玩到极致",
         paragraphsEn: [
-          "On Zen 5 (TSMC N4P), AMD stretched the same core microarchitecture across three distinct physical layouts: the 70.6 mm2 Granite Ridge desktop CCD (32 MB L3, 5.7 GHz, 12.6 SPECint17), the 67 mm2 Strix Halo CCD (replacing organic GMI3 PHY with high-density fan-out IFOP links so two CCDs talk to a 307.6 mm2 40-CU GPU/I/O die), and the 225.6 mm2 Strix Point monolithic APU packing 4 full Zen 5 cores alongside 8 ultra-dense Zen 5c cores (1.58 mm2 Only-L1). Fifteen years after Bulldozer, AMD achieved its original density dream without paying a single percent of IPC tax."
+          "On Zen 5 (TSMC N4P), AMD stretched the same core microarchitecture across three distinct physical layouts: the 70.2 mm2 Granite Ridge desktop CCD (32 MB L3, 5.7 GHz, 12.6 SPECint17), the 67 mm2 Strix Halo CCD (replacing organic GMI3 PHY with high-density fan-out IFOP links so two CCDs talk to a 307.6 mm2 40-CU GPU/I/O die), and the 225.6 mm2 Strix Point monolithic APU packing 4 full Zen 5 cores alongside 8 ultra-dense Zen 5c cores (2.03 mm2 Only-L1). Fifteen years after Bulldozer, AMD achieved its original density dream without paying a single percent of IPC tax."
         ],
         paragraphsZh: [
-          "到了 TSMC N4P 时代的 Zen 5，AMD 将同一套微架构灵活铺展成三种形态：70.6 mm2 桌面 Granite Ridge CCD（5.7 GHz / 32 MB L3）、67 mm2 扇出互连 Strix Halo CCD（顶部换装高密 IFOP 桥接 307.6 mm2 40-CU 巨型核显），以及把 4 颗标准 Zen 5 与 8 颗仅 1.58 mm2 纯核的 Zen 5c 塞进同一块硅片的 Strix Point APU。距离推土机整整十五年后，AMD 终于在不牺牲任何 IPC 的前提下实现了当年的高密梦想。"
+          "到了 TSMC N4P 时代的 Zen 5，AMD 将同一套微架构灵活铺展成三种形态：70.2 mm2 桌面 Granite Ridge CCD（5.7 GHz / 32 MB L3）、67 mm2 扇出互连 Strix Halo CCD（顶部换装高密 IFOP 桥接 307.6 mm2 40-CU 巨型核显），以及把 4 颗标准 Zen 5 与 8 颗仅 2.03 mm2 纯核的 Zen 5c 塞进同一块硅片的 Strix Point APU。距离推土机整整十五年后，AMD 终于在不牺牲任何 IPC 的前提下实现了当年的高密梦想。"
         ],
         figure: {
           image: "assets/img/dieshots/kurnal_amd_zen5_ccd.webp",
-          captionEn: "AMD Zen 5 Granite Ridge CCD (TSMC N4P, 70.6 mm2, Kurnal Insights). Eight full-width Zen 5 cores flank the central 32 MB unified L3 SRAM slab with dual GMI3 links along the top edge.",
-          captionZh: "AMD Zen 5 Granite Ridge CCD（TSMC N4P，70.6 mm2，Kurnal 标注图）。左右各四颗全速 Zen 5 核心夹住中央 32 MB L3 缓存，顶部为双路 GMI3 互连。"
+          captionEn: "AMD Zen 5 Granite Ridge CCD (TSMC N4P, 70.2 mm2, Kurnal Insights). Eight full-width Zen 5 cores flank the central 32 MB unified L3 SRAM slab with dual GMI3 links along the top edge.",
+          captionZh: "AMD Zen 5 Granite Ridge CCD（TSMC N4P，70.2 mm2，Kurnal 标注图）。左右各四颗全速 Zen 5 核心夹住中央 32 MB L3 缓存，顶部为双路 GMI3 互连。"
         }
       }
     ]
@@ -672,11 +672,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "1. Why Raw Silicon PPA Confuses Architecture With Foundry Spending",
         headingZh: "1. 原始面积 PPA 的盲区：架构功劳还是代工厂红利？",
         paragraphsEn: [
-          "Compare two iconic chips in our newly expanded archive: a 32nm Intel Sandy Bridge core (14.2 mm2 Only-L1, 23.1 mm2 With-L3) and a 2026 2nm flagship core such as Apple M6 / A20 Pro (2.25 mm2 Only-L1 on TSMC N2) or Qualcomm Snapdragon 8 Elite Extreme Gen 6 (TSMC N2P, 133.2 mm2 full SoC). In raw physical silicon, the 2nm core looks more than 20x more area-efficient.",
+          "Compare two iconic chips in our newly expanded archive: a 32nm Intel Sandy Bridge core (16.8 mm2 Only-L1, about 30.6 mm2 With-L3) and a 2026 2nm flagship core such as Apple M6 (2.79 mm2 Only-L1 on TSMC N2) or Qualcomm Snapdragon 8 Elite Extreme Gen 6 (TSMC N2P, 133.2 mm2 full SoC). In raw physical silicon, the 2nm core looks more than 20x more area-efficient.",
           "But raw area mixes two completely separate achievements: (a) how clever the microarchitecture is at turning transistors into IPC, and (b) how much money the vendor paid TSMC or Samsung for a newer lithography node. Even between 2024 and 2026, comparing AMD Zen 5 on TSMC N4P (146 MTr/mm2) directly against Apple M5 on TSMC N3P (224.6 MTr/mm2) or M6 on TSMC N2 (236.2 MTr/mm2) gives the 3nm/2nm core a +54% to +62% logic-density head start before a single RTL line is written."
         ],
         paragraphsZh: [
-          "把本站跨越 15 年的两颗代表芯片放在一起：32nm Intel Sandy Bridge（纯核 14.2 mm2，含 L3 高达 23.1 mm2）与 2026 年 2nm 旗舰 Apple A20 Pro / M6（纯核仅 2.25 mm2）或高通骁龙 8EE6（TSMC N2P，全芯 133.2 mm2）。按原始物理面积计算，2nm 核心的面积效率暴涨 20 倍以上。",
+          "把本站跨越 15 年的两颗代表芯片放在一起：32nm Intel Sandy Bridge（纯核 16.8 mm2，含 L3 约 30.6 mm2）与 2026 年 2nm 旗舰 Apple M6（纯核 2.79 mm2）或高通骁龙 8EE6（TSMC N2P，全芯 133.2 mm2）。按原始物理面积计算，2nm 核心的面积效率暴涨 20 倍以上。",
           "但原始面积把两笔完全不同的账混在了一起：一是微架构团队将晶体管转化为 IPC 的真本事，二是芯片厂花大价钱买台积电/三星最新光刻节点的“钞能力”。哪怕只看当下，拿 TSMC N4P（146 MTr/mm2）上的 AMD Zen 5 去硬碰 TSMC N3P（224.6 MTr/mm2）或 N2（236.2 MTr/mm2）上的苹果核心，3nm/2nm 还没写一行 RTL 就已经先赢了 54% 到 62% 的逻辑密度起跑线。"
         ],
         figure: {
@@ -714,8 +714,8 @@ window.INSIGHTS_ARTICLES = [
         ],
         figure: {
           image: "assets/img/dieshots/kurnal_intel_sandy_bridge_e.webp",
-          captionEn: "Intel Sandy Bridge-E (32nm, 435 mm2, Kurnal Insights). A 2011 milestone whose 14.2 mm2 Only-L1 core sets the historical anchor for our 15-year SPEC 2006/2017/2026 Iso-Node curve.",
-          captionZh: "Intel Sandy Bridge-E（32nm，435 mm2，Kurnal 实拍）。2011 年的一代传奇，其 14.2 mm2 纯核面积为本站 15 年跨代同工艺演化曲线定下历史锚点。"
+          captionEn: "Intel Sandy Bridge-E (32nm, 283.2 mm2, Kurnal Insights). A 2011 milestone whose 16.8 mm2 Only-L1 core sets the historical anchor for our 15-year SPEC 2006/2017/2026 Iso-Node curve.",
+          captionZh: "Intel Sandy Bridge-E（32nm，283.2 mm2，Kurnal 实拍）。2011 年的一代传奇，其 16.8 mm2 纯核面积为本站 15 年跨代同工艺演化曲线定下历史锚点。"
         }
       }
     ]
@@ -729,45 +729,45 @@ window.INSIGHTS_ARTICLES = [
     readTimeMin: 9,
     featured: true,
     coverImage: "assets/img/dieshots/apple_m1_poly.jpg",
-    coverCredit: "Apple M1 Polysilicon 5x (TSMC N5, 118.9 mm2) by Fritzchens Fritz (CC0)",
-    titleEn: "Six Years of Apple Silicon on Real Die Shots: From M1's 118.9 mm2 Breakthrough to A20 Pro's 2nm Floorplan",
-    titleZh: "真实硅片上的六年苹果芯片演化：从 M1 的 118.9 mm2 破局到 A20 Pro 的 2nm 布局解剖",
-    excerptEn: "Tracing Firestorm, Avalanche, Everest, M4 10-wide + SME, A19 Pro (N3P), and A20 Pro (N2) directly across our audited Apple die shots reveals how Apple kept P-core logic near ~2.1-2.4 mm2 while doubling single-thread SPEC performance.",
-    excerptZh: "沿着本站收录的 M1、M2、M3、M4、A19 Pro 与 A20 Pro 实拍原图，定量追踪苹果六年微架构与物理布局演化：为何单核性能翻倍，纯核逻辑却始终克制在 2.1 至 2.4 mm2 区间？",
+    coverCredit: "Apple M1 Polysilicon 5x (TSMC N5, 123 mm2) by Fritzchens Fritz (CC0)",
+    titleEn: "Six Years of Apple Silicon on Real Die Shots: From M1's 123 mm2 Breakthrough to A20 Pro's 2nm Floorplan",
+    titleZh: "真实硅片上的六年苹果芯片演化：从 M1 的 123 mm2 破局到 A20 Pro 的 2nm 布局解剖",
+    excerptEn: "Tracing Firestorm, Avalanche, Everest, M4 10-wide + SME, A19 Pro (N3P), and A20 Pro (N2) directly across our audited Apple die shots shows Apple's P-core logic growing from 2.3 to about 3.1 mm2 between M1 and M4 while single-thread SPEC performance rose faster.",
+    excerptZh: "沿着本站收录的 M1、M2、M3、M4、A19 Pro 与 A20 Pro 实拍原图，定量追踪苹果六年微架构与物理布局演化：从 M1 到 M4，大核纯核逻辑从 2.3 增至约 3.1 mm2，而单核性能涨得更快。",
     relatedLinks: [
       { labelEn: "Verify Apple Core Polygons in PPA Lab", labelZh: "在 PPA 实验室查看苹果核心多边形轮廓", href: "ppa.html" },
       { labelEn: "Browse All 25 Apple Die Shots", labelZh: "浏览全部 25 张 Apple 芯片实拍", href: "dieshots.html" }
     ],
     sections: [
       {
-        headingEn: "1. The Constant ~2.2 mm2 Sweet Spot Across Five Foundry Nodes",
-        headingZh: "1. 横跨五代工艺的铁律：始终把大核纯逻辑锁死在约 2.2 mm2",
+        headingEn: "1. P-Core Logic Grew From 2.3 to 3.1 mm2, Slower Than Performance",
+        headingZh: "1. 大核纯核从 2.3 增至 3.1 mm2，慢于性能增长",
         paragraphsEn: [
-          "Line up our audited Apple die shots chronologically from M1 (TSMC N5, 2020) through M2 (N5P), M3 (N3B), M4 (N3E), A19 Pro (N3P), and A20 Pro (TSMC N2, 2026). A remarkable engineering discipline jumps right off the silicon: Apple almost never lets its flagship P-core Only-L1 footprint balloon out of control. Instead, every foundry shrink buys wider decode, deeper reorder buffers, or matrix units (SME) inside the same ~1.8 to 2.5 mm2 envelope.",
-          "Look at the numbers: M1 Firestorm started at 2.46 mm2 Only-L1 (9.20 SPECint17 on macOS 16K). M3 Everest shrank to an astonishing 1.82 mm2 on TSMC N3B while jumping to 11.80 SPECint17. Then M4 spent the N3E budget on a 10-wide front end and dedicated SME matrix units, landing at 2.15 mm2 Only-L1 and 13.70 SPECint17 (6.37 SPECint/mm2!). By M5 (N3P, 15.40 SPECint17) and M6 / A20 Pro (N2, 9.96 SPECrate2026), Apple nearly doubled single-thread throughput inside the exact same physical silicon footprint as 2020's M1!"
+          "Line up our audited Apple die shots chronologically from M1 (TSMC N5, 2020) through M2 (N5P), M3 (N3B), M4 (N3E), A19 Pro (N3P), and A20 Pro (TSMC N2, 2026). The traced contours show a steady trade: Apple spends each denser node on wider decode, deeper reorder buffers and matrix units (SME) rather than on a smaller core. The Only-L1 footprint therefore stays between about 2.3 and 3.1 mm2 on every die we could measure.",
+          "Look at the numbers: M1 Firestorm started at 2.27 mm2 Only-L1 (9.20 SPECint17 on macOS 16K). M3 Everest measures 2.65 mm2 on TSMC N3B with 11.80 SPECint17. Then M4 spent the N3E budget on a 10-wide front end and dedicated SME matrix units, landing at 3.11 mm2 Only-L1 and 13.70 SPECint17 (4.41 SPECint/mm2). M5's core, measured on the sibling A19 Pro (N3P), is 2.97 mm2 for 15.40 SPECint17: 67% more performance than M1 in 31% more silicon. M6 (N2) measures 2.79 mm2 on the annotated die photo SemiAnalysis published in October 2026, 6% less than M5, while SPECrate2026 INT rises from 8.93 to 9.81."
         ],
         paragraphsZh: [
-          "将本站收录的 Apple 芯片实拍按时间排开：M1（N5）-> M2（N5P）-> M3（N3B）-> M4（N3E）-> A19 Pro（N3P）-> A20 Pro（TSMC N2）。肉眼就能发现苹果芯片团队极度克制的工程铁律：几乎从不任由旗舰大核的纯核面积无限膨胀，而是把每一代台积电工艺微缩赚来的晶体管预算精准回填进 1.8 至 2.5 mm2 的框内，换取更宽的发射与矩阵加速能力。",
-          "数据印证了一切：M1 Firestorm 纯核 2.46 mm2（macOS 16K 跑分 9.20）；M3 Everest 在 N3B 上骤缩至 1.82 mm2 并将分数拉到 11.80；M4 在 N3E 上塞入 10 宽前端与 SME 矩阵引擎，纯核仅 2.15 mm2 便飙出 13.70 分（纯核面积效率 6.37 SPECint/mm2）；到了 N3P 的 M5（15.40 分）与 2nm N2 的 M6 / A20 Pro（SPECrate2026 达 9.96），苹果用与六年前几乎相同的单核硅片面积实现了近乎翻倍的单核性能！"
+          "将本站收录的 Apple 芯片实拍按时间排开：M1（N5）-> M2（N5P）-> M3（N3B）-> M4（N3E）-> A19 Pro（N3P）-> A20 Pro（TSMC N2）。轮廓实测显示出稳定的取舍：苹果把每一代工艺微缩赚来的晶体管预算用在更宽的译码、更深的乱序窗口和矩阵加速（SME）上，而不是把核心做小。因此在能实测的每颗芯片上，纯核面积都落在约 2.3 至 3.1 mm2 之间。",
+          "具体数字如下：M1 Firestorm 纯核 2.27 mm2（macOS 16K 跑分 9.20）；M3 Everest 在 N3B 上为 2.65 mm2，得分 11.80；M4 在 N3E 上加入 10 宽前端与 SME 矩阵引擎，纯核增至 3.11 mm2，得分 13.70（纯核面积效率 4.41 SPECint/mm2）；M5 核心在同代的 A19 Pro（N3P）上实测为 2.97 mm2，得分 15.40：比 M1 性能高 67%，面积大 31%。M6（N2）按 SemiAnalysis 于 2026 年 10 月公布的标注裸片照片实测为 2.79 mm2，比 M5 小 6%，SPECrate2026 INT 则从 8.93 升至 9.81。"
         ],
         table: {
           headersEn: ["Apple Core & Die", "Node", "Only L1", "With L2", "SPECint17 (1T)", "SPEC26 Int", "Notable Silicon Shift"],
           headersZh: ["苹果核心与芯片", "制程", "Only L1", "With L2", "SPECint17", "SPEC26 Int", "关键硅片变化"],
           rowsEn: [
-            ["M1 Firestorm (118.9 mm2)", "TSMC N5", "2.46 mm2", "3.66 mm2", "9.20 (8.40 Linux)", "4.95", "8-wide decode + 12MB shared L2"],
-            ["M2 Avalanche (155.2 mm2)", "TSMC N5P", "2.68 mm2", "4.08 mm2", "9.95", "5.35", "16MB L2 + +73% LPDDR5 PHY jump"],
-            ["M3 Everest (146.0 mm2)", "TSMC N3B", "1.82 mm2", "2.92 mm2", "11.80", "6.35", "Aggressive N3B optical & SRAM shrink"],
-            ["M4 P-Core (165.9 mm2)", "TSMC N3E", "2.15 mm2", "3.25 mm2", "13.70", "7.45", "10-wide decode + SME matrix unit"],
-            ["M5 S-Core (A19 Pro ref)", "TSMC N3P", "2.35 mm2", "3.55 mm2", "15.40", "8.65", "4.61 GHz closure + 3.34 SPECint/GHz"],
-            ["M6 S-Core (A20 Pro 98.8 mm2)", "TSMC N2", "2.25 mm2", "3.40 mm2", "17.40*", "9.96", "N2 GAA + 0.0175 um2 SRAM breakthrough"]
+            ["M1 Firestorm (123.0 mm2)", "TSMC N5", "2.27 mm2", "3.42 mm2", "9.20 (8.40 Linux)", "5.06", "8-wide decode + 12MB shared L2"],
+            ["M2 Avalanche (153.2 mm2)", "TSMC N5P", "2.65 mm2", "3.82 mm2", "9.95", "5.86", "16MB L2, LPDDR5 PHY +43%"],
+            ["M3 Everest (152.5 mm2)", "TSMC N3B", "2.65 mm2", "3.76 mm2", "11.80", "--", "First N3B core, tighter SRAM bitcell"],
+            ["M4 P-Core (169.4 mm2)", "TSMC N3E", "3.11 mm2", "5.00 mm2", "13.70", "7.95", "10-wide decode + SME matrix unit"],
+            ["M5 S-Core (A19 Pro ref)", "TSMC N3P", "2.97 mm2", "4.03 mm2", "15.40", "8.93", "4.61 GHz closure + 3.34 SPECint/GHz"],
+            ["M6 S-Core (141.6 mm2)", "TSMC N2", "2.79 mm2", "4.30 mm2", "~16.95 (est.)", "9.81", "1.5MB private L2 per S-core + 20MB L2 shared with four P-cores"]
           ],
           rowsZh: [
-            ["M1 Firestorm (118.9 mm2)", "TSMC N5", "2.46 mm2", "3.66 mm2", "9.20 (Linux 8.40)", "4.95", "8 宽解码 + 12MB 簇共享 L2"],
-            ["M2 Avalanche (155.2 mm2)", "TSMC N5P", "2.68 mm2", "4.08 mm2", "9.95", "5.35", "16MB L2 + LPDDR5 PHY 暴涨 73%"],
-            ["M3 Everest (146.0 mm2)", "TSMC N3B", "1.82 mm2", "2.92 mm2", "11.80", "6.35", "N3B 激进微缩令纯核降至 1.82 mm2"],
-            ["M4 P-Core (165.9 mm2)", "TSMC N3E", "2.15 mm2", "3.25 mm2", "13.70", "7.45", "10 宽解码 + 集成 SME 矩阵单元"],
-            ["M5 S-Core (A19 Pro 参考)", "TSMC N3P", "2.35 mm2", "3.55 mm2", "15.40", "8.65", "4.61 GHz 高频收敛，IPC 达 3.34/GHz"],
-            ["M6 S-Core (A20 Pro 98.8 mm2)", "TSMC N2", "2.25 mm2", "3.40 mm2", "17.40*", "9.96", "2nm GAA + 0.0175 um2 SRAM 破壁"]
+            ["M1 Firestorm (123.0 mm2)", "TSMC N5", "2.27 mm2", "3.42 mm2", "9.20 (Linux 8.40)", "5.06", "8 宽解码 + 12MB 簇共享 L2"],
+            ["M2 Avalanche (153.2 mm2)", "TSMC N5P", "2.65 mm2", "3.82 mm2", "9.95", "5.86", "16MB L2，LPDDR5 PHY 增大 43%"],
+            ["M3 Everest (152.5 mm2)", "TSMC N3B", "2.65 mm2", "3.76 mm2", "11.80", "--", "首个 N3B 核心，SRAM 单元更密"],
+            ["M4 P-Core (169.4 mm2)", "TSMC N3E", "3.11 mm2", "5.00 mm2", "13.70", "7.95", "10 宽解码 + 集成 SME 矩阵单元"],
+            ["M5 S-Core (A19 Pro 参考)", "TSMC N3P", "2.97 mm2", "4.03 mm2", "15.40", "8.93", "4.61 GHz 高频收敛，IPC 达 3.34/GHz"],
+            ["M6 S-Core (141.6 mm2)", "TSMC N2", "2.79 mm2", "4.30 mm2", "~16.95（估算）", "9.81", "每颗 S 核 1.5MB 私有 L2 + 与 4 颗 P 核共享的 20MB L2"]
           ]
         }
       },
@@ -776,16 +776,16 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "2. 为何苹果的共享 L2 簇在芯片上呈现典型的 L 形与 T 形轮廓？",
         paragraphsEn: [
           "Open our Polygon Verifier in CPU PPA on Apple M5 (A19 Pro) or M6 (A20 Pro). Unlike x86 desktop cores that bolt a dedicated private L2 box behind every core, Apple pairs two (on iPhone) or four (on Mac) P-cores tightly around a giant shared 16 MB P-Cluster L2 cache with zero L3 layer between L2 and the System-Level Cache (SLC).",
-          "On A19 Pro (98.7 mm2), that 16 MB P-Cluster L2 overhangs both sides of the two 4.26 GHz P-cores in a classic T-shape, while on M4 (165.9 mm2) the 16 MB L2 runs as a vertical spine sandwiched between left and right P-core pairs. Tracing these real L/T contours with our Shoelace polygon ruler avoids double-counting adjacent E-cores or media blocks."
+          "On A19 Pro (98.7 mm2), that 16 MB P-Cluster L2 overhangs both sides of the two 4.26 GHz P-cores in a classic T-shape, while on M4 (169.4 mm2) the 16 MB L2 runs as a vertical spine sandwiched between left and right P-core pairs. Tracing these real L/T contours with our Shoelace polygon ruler avoids double-counting adjacent E-cores or media blocks."
         ],
         paragraphsZh: [
           "在 CPU PPA 实验室点开 Apple M5（A19 Pro 底图）或 M6（A20 Pro 底图）的多边形核验弹窗，一眼就能看出苹果与 x86 截然不同的缓存拓扑：苹果砍掉了传统 L3，转而把 2 颗（手机端）或 4 颗（Mac 端）大核紧紧贴在一整块巨型 16 MB 共享 L2 周围。",
-          "在 98.7 mm2 的 A19 Pro 上，16 MB 共享 L2 向两颗 4.26 GHz 大核左右上方伸出，形成标志性的 T 形/L 形包络；而在 165.9 mm2 的 M4 上，L2 则化作一条竖直脊柱夹在左右大核之间。只有采用多边形鞋带公式面积测绘，才能准确界定单核含 L2/SLC 的真实物理占比。"
+          "在 98.7 mm2 的 A19 Pro 上，16 MB 共享 L2 向两颗 4.26 GHz 大核左右上方伸出，形成标志性的 T 形/L 形包络；而在 169.4 mm2 的 M4 上，L2 则化作一条竖直脊柱夹在左右大核之间。只有采用多边形鞋带公式面积测绘，才能准确界定单核含 L2/SLC 的真实物理占比。"
         ],
         figure: {
           image: "assets/img/dieshots/kurnal_apple_m4.webp",
-          captionEn: "Apple M4 (TSMC N3E, 165.9 mm2, Kurnal Insights). Top band: 10 AGX GPU cores; middle-left: 4 P-cores flanking a vertical 16 MB L2 spine; below: 6 E-cores; lower-right: notched 16-core ANE; left edge: 128-bit LPDDR5X PHY.",
-          captionZh: "Apple M4（TSMC N3E，165.9 mm2，Kurnal 实拍）。顶部 10 核 GPU，中左 4 大核夹中央 L2 脊柱，下方 6 小核，中右下方为异形 16 核神经网络引擎，最左侧为 128-bit LPDDR5X PHY。"
+          captionEn: "Apple M4 (TSMC N3E, 169.4 mm2, Kurnal Insights). Top band: 10 AGX GPU cores; middle-left: 4 P-cores flanking a vertical 16 MB L2 spine; below: 6 E-cores; lower-right: notched 16-core ANE; left edge: 128-bit LPDDR5X PHY.",
+          captionZh: "Apple M4（TSMC N3E，169.4 mm2，Kurnal 实拍）。顶部 10 核 GPU，中左 4 大核夹中央 L2 脊柱，下方 6 小核，中右下方为异形 16 核神经网络引擎，最左侧为 128-bit LPDDR5X PHY。"
         }
       },
       {
@@ -793,11 +793,11 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "3. 两个容易被忽略的细节：16K 内存页红利与不到 1W 的小核革命",
         paragraphsEn: [
           "Our PPA dataset includes a controlled OS comparison on the exact same Apple M1 Max hardware: macOS (16 KB page size) scores 9.20 SPECint17, whereas Linux (4 KB equivalent) scores 8.40 (+9.5% delta on identical silicon, primarily from fewer TLB misses!). Always check OS page size before comparing macOS ARM64 scores directly against 4K Linux x86 results.",
-          "Equally striking is Apple's E-core trajectory: M4 E-Core hits 5.16 SPECint17 inside 0.82 mm2 at 0.85W (6.07 SPECint/W), and M5 E-Core leaps to 6.99 SPECint17 inside 0.88 mm2 at 1.15W (7.94 SPECint/mm2 Only-L1), outrunning desktop Ryzen 5 3600 Zen 2 cores (6.57 at 11.2W!) while consuming one-tenth the power and one-third the silicon."
+          "Equally striking is Apple's E-core trajectory: M4 E-Core hits 5.16 SPECint17 inside 0.82 mm2 at 0.85W (6.07 SPECint/W), and M5 E-Core leaps to 6.99 SPECint17 inside 0.78 mm2 at 1.15W (8.96 SPECint/mm2 Only-L1), outrunning desktop Ryzen 5 3600 Zen 2 cores (6.57 at 11.2W!) while consuming one-tenth the power and one-third the silicon."
         ],
         paragraphsZh: [
           "本站 PPA 库中刻意保留了同一台 Apple M1 Max 硬件的跨系统对照：macOS 16 KB 页得分 9.20，而 Linux 同硬件为 8.40（纯系统页大小与 TLB 命中率差异就贡献了约 9.5%！）。横向对比苹果与 4K Linux x86 成绩时，切记留意这一隐性红利。",
-          "同样令人惊叹的是苹果小核的暴走：M4 小核在 0.82 mm2 与 0.85W 内跑出 5.16 分，而 M5 小核更是一举在 0.88 mm2、1.15W 功耗下冲上 6.99 分（纯核面积效率 7.94 SPECint/mm2），直接反超几年前 11.2W 的桌面锐龙 5 3600（6.57 分），功耗却只有后者的十分之一！"
+          "同样令人惊叹的是苹果小核的暴走：M4 小核在 0.82 mm2 与 0.85W 内跑出 5.16 分，而 M5 小核更是一举在 0.78 mm2、1.15W 功耗下冲上 6.99 分（纯核面积效率 8.96 SPECint/mm2），直接反超几年前 11.2W 的桌面锐龙 5 3600（6.57 分），功耗却只有后者的十分之一！"
         ]
       }
     ]
@@ -825,11 +825,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "1. Extreme #1: Rocket Lake-S (276 mm2): The Price of Backporting a Modern Core to 14nm",
         headingZh: "1. 极端一：Rocket Lake-S（276 mm2）：把现代宽核塞回 14nm 的惨痛代价",
         paragraphsEn: [
-          "Compare two 8-core Intel 14nm desktop die shots sitting right next to each other in our gallery: Core i9-9900K Coffee Lake-R (177 mm2 on 14nm++) versus Core i9-11900K Rocket Lake-S (276 mm2 on 14nm+++). Both have exactly 8 cores and integrated graphics on 14nm-class silicon, yet Rocket Lake exploded by +56% (+99 mm2) and forced Intel to DROP maximum core count from 10 cores (Comet Lake) back down to 8!",
+          "Compare two 8-core Intel 14nm desktop die shots sitting right next to each other in our gallery: Core i9-9900K Coffee Lake-R (176 mm2 on 14nm++) versus Core i9-11900K Rocket Lake-S (276 mm2 on 14nm+++). Both have exactly 8 cores and integrated graphics on 14nm-class silicon, yet Rocket Lake exploded by +57% (+100 mm2) and forced Intel to DROP maximum core count from 10 cores (Comet Lake) back down to 8!",
           "The culprit is visible right on our Rocket Lake die shot: Cypress Cove was a wider 10nm Sunny Cove microarchitecture (5-wide decode, 512 KB L2, AVX-512) physically backported onto 14nm+++. Without a foundry shrink to absorb the wider execution engine and doubled L2 SRAM, each single core inflated so dramatically that only 8 could fit inside a mainstream LGA1200 package thermal and die-area envelope."
         ],
         paragraphsZh: [
-          "把本站图库中两颗同为 Intel 14nm、同为 8 核的桌面处理器放在一起：Coffee Lake-R i9-9900K（177 mm2）对比 Rocket Lake-S i9-11900K（276 mm2）。核数一模一样，芯片面积却暴增了整整 99 mm2（+56%），甚至逼得 Intel 把十代酷睿的 10 核旗舰倒退回十一代的 8 核！",
+          "把本站图库中两颗同为 Intel 14nm、同为 8 核的桌面处理器放在一起：Coffee Lake-R i9-9900K（176 mm2）对比 Rocket Lake-S i9-11900K（276 mm2）。核数一模一样，芯片面积却暴增了约 100 mm2（+57%），甚至逼得 Intel 把十代酷睿的 10 核旗舰倒退回十一代的 8 核！",
           "原因在 Rocket Lake 实拍原图上一目了然：Cypress Cove 本是为 10nm 设计的 5 宽 Sunny Cove 架构（含 512 KB L2 与 AVX-512），因 10nm 延期被迫反向移植回 14nm+++。失去了制程微缩的掩护，宽核心与翻倍的 L2 缓存瞬间撑爆硅片面积，成就了 x86 史上最著名的“反向微缩”活教材。"
         ],
         figure: {
@@ -839,32 +839,32 @@ window.INSIGHTS_ARTICLES = [
         }
       },
       {
-        headingEn: "2. Extreme #2: Raptor Lake 13900K (257 mm2): 4E = 1P Symmetry & The Gamma-Shaped DDR5",
-        headingZh: "2. 极端二：Raptor Lake 13900K（257 mm2）：严丝合缝的 4E=1P 与倒 L 形 DDR5",
+        headingEn: "2. Extreme #2: Raptor Lake 13900K (252 mm2): 4E = 1P Symmetry & The Gamma-Shaped DDR5",
+        headingZh: "2. 极端二：Raptor Lake 13900K（252 mm2）：严丝合缝的 4E=1P 与倒 L 形 DDR5",
         paragraphsEn: [
-          "Just 18 months later, Intel's 257 mm2 Core i9-13900K (Intel 7) packed THREE TIMES as many cores (8P + 16E = 24 cores!) into a SMALLER die than 8-core Rocket Lake. Open our annotated 13900K floorplan in the PPA Polygon Verifier to appreciate its geometric beauty: every 4-core Gracemont E-core cluster + 4 MB shared L2 (~6.72 mm2) matches the EXACT horizontal pitch of one single Raptor Cove P-core + 2 MB L2 (~7.85 mm2) on the compute ring bus!",
-          "Equally revealing is the outer I/O border we traced as a true Gamma-shaped polygon in our Silicon IP page: Intel ran the DDR5/DDR4 PHY horizontally across the entire top edge of the P-core array and bent it straight down into the Dual-Channel Memory Controller on the left, while stacking PCIe 5.0 x16 and DMI 4.0 x8 side-by-side along the far-left margin: giving us the cleanest same-die proof anywhere that PCIe 5.0 costs +36% more silicon per lane than PCIe 4.0."
+          "Just 18 months later, Intel's 252 mm2 Core i9-13900K (Intel 7) packed THREE TIMES as many cores (8P + 16E = 24 cores!) into a SMALLER die than 8-core Rocket Lake. Open our annotated 13900K floorplan in the PPA Polygon Verifier to appreciate its geometric beauty: every 4-core Gracemont E-core cluster + 4 MB shared L2 (~8.9 mm2) matches the EXACT horizontal pitch of one single Raptor Cove P-core + 2 MB L2 (~7.5 mm2) on the compute ring bus!",
+          "Equally revealing is the outer I/O border we traced as a true Gamma-shaped polygon in our Silicon IP page: Intel ran the DDR5/DDR4 PHY horizontally across the entire top edge of the P-core array and bent it straight down into the Dual-Channel Memory Controller on the left, while stacking PCIe 5.0 x16 and DMI 4.0 x8 side-by-side along the far-left margin: giving us the cleanest same-die proof anywhere that PCIe 5.0 costs +37% more silicon per lane than PCIe 4.0."
         ],
         paragraphsZh: [
-          "仅仅一年半后，采用 Intel 7 的 13900K 在更小的 257 mm2 面积内塞进了足足 3 倍的核心数（8 大 + 16 小 = 24 核！）。在 PPA 多边形核验器中点开 13900K 标注图，能看到教科书级的环总对称设计：每组 4 核 Gracemont 小核簇加 4 MB L2（约 6.72 mm2）的横向宽度，与一颗 Raptor Cove 大核加 2 MB L2（约 7.85 mm2）严丝合缝地对齐在同一环总站点间距上！",
-          "外围 I/O 同样精彩：在我们的 GPU & IP 多边形核验中可以看到，13900K 的 DDR5 物理层横贯整个核心区顶部，并在左侧垂直拐弯接入内存控制器，构成一个完美的倒 L 形（Γ 形）轮廓；最左缘则并排排列着 PCIe 5.0 与 DMI 4.0，提供了同芯片证明 PCIe 5.0 单通道面积暴涨 36% 的铁证。"
+          "仅仅一年半后，采用 Intel 7 的 13900K 在更小的 252 mm2 面积内塞进了足足 3 倍的核心数（8 大 + 16 小 = 24 核！）。在 PPA 多边形核验器中点开 13900K 标注图，能看到教科书级的环总对称设计：每组 4 核 Gracemont 小核簇加 4 MB L2（约 8.9 mm2）的横向宽度，与一颗 Raptor Cove 大核加 2 MB L2（约 7.5 mm2）严丝合缝地对齐在同一环总站点间距上！",
+          "外围 I/O 同样精彩：在我们的 GPU & IP 多边形核验中可以看到，13900K 的 DDR5 物理层横贯整个核心区顶部，并在左侧垂直拐弯接入内存控制器，构成一个完美的倒 L 形（Γ 形）轮廓；最左缘则并排排列着 PCIe 5.0 与 DMI 4.0，提供了同芯片证明 PCIe 5.0 单通道面积增大 37% 的铁证。"
         ],
         figure: {
           image: "assets/img/dieshots/intel_raptor_lake_13900k_labelled.jpg",
-          captionEn: "Intel Core i9-13900K annotated floorplan (Intel 7, 257 mm2, JmsDoug / Fritzchens Fritz CC0). Notice the top-to-left Gamma-shaped DDR5 PHY + MC and exact 4E-cluster = 1P-core ring-stop pitch.",
-          captionZh: "Intel Core i9-13900K 全模块标注图（Intel 7，257 mm2）。顶部折向左下的倒 L 形 DDR5 物理层与“4 小核 = 1 大核”环总站距清晰可辨。"
+          captionEn: "Intel Core i9-13900K annotated floorplan (Intel 7, 252 mm2, JmsDoug / Fritzchens Fritz CC0). Notice the top-to-left Gamma-shaped DDR5 PHY + MC and exact 4E-cluster = 1P-core ring-stop pitch.",
+          captionZh: "Intel Core i9-13900K 全模块标注图（Intel 7，252 mm2）。顶部折向左下的倒 L 形 DDR5 物理层与“4 小核 = 1 大核”环总站距清晰可辨。"
         }
       },
       {
         headingEn: "3. Extreme #3: Lunar Lake (140.4 mm2 Compute Tile + PoP LPDDR5X): The Anti-Arrow Lake Experiment",
         headingZh: "3. 极端三：Lunar Lake：封装直连内存与无 L3 小核岛的极致能效实验",
         paragraphsEn: [
-          "Finally, examine Fritzchens Fritz's full-package polysilicon capture of Lunar Lake (Core Ultra 7 258V). Rather than splitting CPU, GPU, and memory controllers across four separate tiles like Arrow Lake-S (which suffered cross-tile DRAM latency penalties), Intel pulled Lion Cove (4P), Xe2 (8 cores), NPU 4 (14.5 mm2), Skymont LP-E (4E), AND the LPDDR5X memory controller onto ONE single 139.6 mm2 TSMC N3B die, then bolted two Micron LPDDR5X-8533 DRAM packages directly onto the substrate millimeters away!",
-          "Look at the PPA result in our lab: Lunar Lake slashes Lion Cove single-core power nearly in half (8.2W vs Arrow Lake 265K's 16.0W) while keeping 1.97 SPECint/GHz. Meanwhile, its 4 Skymont LP-E cores sit on a separate low-power island with ZERO access to L3 cache (With L3 = With L2 = 1.73 mm2): compared to Arrow Lake 270K Plus's L3-connected Skymont (9.40 @ 4.7 GHz = 2.00/GHz), stripping L3 drops Skymont IPC by -14% (1.72/GHz) in exchange for ultra-low 2.1W power."
+          "Finally, examine Fritzchens Fritz's full-package polysilicon capture of Lunar Lake (Core Ultra 7 258V). Rather than splitting CPU, GPU, and memory controllers across four separate tiles like Arrow Lake-S (which suffered cross-tile DRAM latency penalties), Intel pulled Lion Cove (4P), Xe2 (8 cores), NPU 4 (17.8 mm2), Skymont LP-E (4E), AND the LPDDR5X memory controller onto ONE single 139.6 mm2 TSMC N3B die, then bolted two Micron LPDDR5X-8533 DRAM packages directly onto the substrate millimeters away!",
+          "Look at the PPA result in our lab: Lunar Lake slashes Lion Cove single-core power nearly in half (8.2W vs Arrow Lake 265K's 16.0W) while keeping 1.97 SPECint/GHz. Meanwhile, its 4 Skymont LP-E cores sit on a separate low-power island with ZERO access to L3 cache (With L3 = With L2 = 1.65 mm2): compared to Arrow Lake 270K Plus's L3-connected Skymont (9.40 @ 4.7 GHz = 2.00/GHz), stripping L3 drops Skymont IPC by -14% (1.72/GHz) in exchange for ultra-low 2.1W power."
         ],
         paragraphsZh: [
-          "最后看 Fritzchens Fritz 拍摄的 Lunar Lake 全封装多晶硅图：与桌面 Arrow Lake 将计算、核显与内存控制器拆散到四颗小芯片（导致跨 Tile 内存延迟偏高）完全相反，Lunar Lake 把 4 颗 Lion Cove、8 核 Xe2、14.5 mm2 的 NPU 4、4 颗 Skymont 小核以及内存控制器全部收回一颗 139.6 mm2 的 TSMC N3B 主芯片内，再把两颗美光 LPDDR5X-8533 直接焊在数毫米外的同一基板上！",
-          "PPA 数据立竿见影：Lunar Lake 上的 Lion Cove 单核功耗几乎腰斩（8.2W vs 265K 的 16.0W），而它的 4 颗 Skymont 低功耗岛核心干脆彻底切断了 L3 访问（With L3 = With L2 = 1.73 mm2）：相比挂着 L3 的 270K Plus 小核（2.00/GHz），无 L3 代价是 IPC 降低 14%（1.72/GHz），换来了仅 2.1W 的极致便携续航。"
+          "最后看 Fritzchens Fritz 拍摄的 Lunar Lake 全封装多晶硅图：与桌面 Arrow Lake 将计算、核显与内存控制器拆散到四颗小芯片（导致跨 Tile 内存延迟偏高）完全相反，Lunar Lake 把 4 颗 Lion Cove、8 核 Xe2、17.8 mm2 的 NPU 4、4 颗 Skymont 小核以及内存控制器全部收回一颗 139.6 mm2 的 TSMC N3B 主芯片内，再把两颗美光 LPDDR5X-8533 直接焊在数毫米外的同一基板上！",
+          "PPA 数据立竿见影：Lunar Lake 上的 Lion Cove 单核功耗几乎腰斩（8.2W vs 265K 的 16.0W），而它的 4 颗 Skymont 低功耗岛核心干脆彻底切断了 L3 访问（With L3 = With L2 = 1.65 mm2）：相比挂着 L3 的 270K Plus 小核（2.00/GHz），无 L3 代价是 IPC 降低 14%（1.72/GHz），换来了仅 2.1W 的极致便携续航。"
         ]
       }
     ]
@@ -909,12 +909,12 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "2. The Secret Weapon Along the Top Shoreline: Fan-Out IFOP vs Organic GMI3",
         headingZh: "2. 顶边岸线的秘密武器：扇出 IFOP 如何消灭传统小芯片待机功耗？",
         paragraphsEn: [
-          "Compare our two Zen 5 CCD die shots side by side: desktop Granite Ridge (kurnal_amd_zen5_ccd, 70.6 mm2) versus Strix Halo (kurnal_amd_strix_halo_cpu, ~67 mm2). The 8 Zen 5 cores and 32 MB central L3 array are virtually identical: the difference sits exclusively along the top edge!",
-          "Granite Ridge uses long-reach organic-substrate GMI3 SerDes (3.8 mm2 = 7.42 mm2/Tbps), which burns several watts of idle package power even at light laptop loads. Strix Halo swaps that shoreline for high-density fan-out organic bridge interconnects (sub-1 mm2/Tbps class, marked right on Kurnal's shot), slashing die-to-die energy per bit by >3x so a multi-chiplet mobile workstation finally achieves notebook battery life."
+          "Compare our two Zen 5 CCD die shots side by side: desktop Granite Ridge (kurnal_amd_zen5_ccd, 70.2 mm2) versus Strix Halo (kurnal_amd_strix_halo_cpu, ~67 mm2). The 8 Zen 5 cores and 32 MB central L3 array are virtually identical: the difference sits exclusively along the top edge!",
+          "Granite Ridge uses long-reach organic-substrate GMI3 SerDes (2.23 mm2 per PHY = 4.36 mm2/Tbps), which burns several watts of idle package power even at light laptop loads. Strix Halo swaps that shoreline for high-density fan-out organic bridge interconnects (sub-1 mm2/Tbps class, marked right on Kurnal's shot), slashing die-to-die energy per bit by >3x so a multi-chiplet mobile workstation finally achieves notebook battery life."
         ],
         paragraphsZh: [
-          "把本站两张 Zen 5 CCD 原图并排打开：桌面版 Granite Ridge（70.6 mm2）对比移动工作站版 Strix Halo（约 67 mm2）。中间 8 颗 Zen 5 核心与 32 MB L3 几乎一模一样，唯一巨变就在芯片最顶部！",
-          "桌面版采用面向普通有机基板的长距 GMI3 SerDes（占地 3.8 mm2，每 Tbps 需 7.42 mm2），在笔记本轻载下存在难以忽视的待机功耗；Strix Halo 改用高密度扇出封装互连（每 Tbps 低于 1 mm2 级），将芯片间每 bit 传输能耗压低 3 倍以上，首次让 Chiplet 形态真正适应了轻薄移动工作站的电池续航。"
+          "把本站两张 Zen 5 CCD 原图并排打开：桌面版 Granite Ridge（70.2 mm2）对比移动工作站版 Strix Halo（约 67 mm2）。中间 8 颗 Zen 5 核心与 32 MB L3 几乎一模一样，唯一巨变就在芯片最顶部！",
+          "桌面版采用面向普通有机基板的长距 GMI3 SerDes（单个 PHY 占地 2.23 mm2，每 Tbps 需 4.36 mm2），在笔记本轻载下存在难以忽视的待机功耗；Strix Halo 改用高密度扇出封装互连（每 Tbps 低于 1 mm2 级），将芯片间每 bit 传输能耗压低 3 倍以上，首次让 Chiplet 形态真正适应了轻薄移动工作站的电池续航。"
         ]
       },
       {
@@ -952,11 +952,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "1. Three Consecutive Nodes in Three Years: N3E (124.1) -> N3P (126.0) -> N2P (133.2 mm2)",
         headingZh: "1. 三年连跳三代节点：从 N3E 124.1 mm2 到 N2P 133.2 mm2 的高通进化",
         paragraphsEn: [
-          "Open our Qualcomm die shots side by side: Snapdragon 8 Elite SM8750 (TSMC N3E, 124.1 mm2, 4.32/4.47 GHz), Snapdragon 8 Elite Gen 5 SM8850 (TSMC N3P, 126.0 mm2, 4.61 GHz), and the brand-new 2026 flagship Snapdragon 8 Elite Extreme Gen 6 SM8975 / 8EE6 (TSMC N2P, 10.75 x 12.39 mm = 133.2 mm2, 5.01 GHz!).",
+          "Open our Qualcomm die shots side by side: Snapdragon 8 Elite SM8750 (TSMC N3E, 124.1 mm2, 4.32/4.47 GHz), Snapdragon 8 Elite Gen 5 SM8850 (TSMC N3P, 126.2 mm2, 4.61 GHz), and the brand-new 2026 flagship Snapdragon 8 Elite Extreme Gen 6 SM8975 / 8EE6 (TSMC N2P, 10.75 x 12.39 mm = 133.2 mm2, 5.01 GHz!).",
           "Unlike Apple's sub-100 mm2 A19 Pro / A20 Pro (which leave the cellular 5G modem on a separate chip), Qualcomm integrates a full Snapdragon X105 5G baseband directly inside the 133.2 mm2 N2P die alongside 8 custom Oryon cores, a massive 3-slice Adreno 850 GPU (1.45 GHz + 6 MB GMEM), Dual Hexagon V83 NPUs with 12 MB TCM, and Spectra ISP: making 8EE6 one of the densest all-in-one SoCs ever built."
         ],
         paragraphsZh: [
-          "将本站收录的三代高通自研 Oryon 手机旗舰实拍一字排开：骁龙 8 至尊版 SM8750（TSMC N3E，124.1 mm2，4.32/4.47 GHz）、第五代 SM8850（TSMC N3P，126.0 mm2，4.61 GHz），以及全新登场的 2026 旗舰 8EE6 SM8975（TSMC N2P 2nm，10.75 x 12.39 mm = 133.2 mm2，主频冲破 5.01 GHz！）。",
+          "将本站收录的三代高通自研 Oryon 手机旗舰实拍一字排开：骁龙 8 至尊版 SM8750（TSMC N3E，124.1 mm2，4.32/4.47 GHz）、第五代 SM8850（TSMC N3P，126.2 mm2，4.61 GHz），以及全新登场的 2026 旗舰 8EE6 SM8975（TSMC N2P 2nm，10.75 x 12.39 mm = 133.2 mm2，主频冲破 5.01 GHz！）。",
           "与采用外挂基带、将面积控制在 100 mm2 以内的 Apple A19/A20 Pro 不同，高通在这颗 133.2 mm2 的 N2P 芯片内硬生生塞进了 8 核自研 Oryon、三切片 Adreno 850 GPU（1.45 GHz + 6 MB GMEM）、配 12 MB TCM 的双 Hexagon V83 NPU、Spectra ISP 以及完整的 X105 5G 基带，晶体管集成度堪称移动端巨兽。"
         ],
         table: {
@@ -964,12 +964,12 @@ window.INSIGHTS_ARTICLES = [
           headersZh: ["高通旗舰 SoC", "工艺", "芯片尺寸", "CPU 配置与峰值主频", "缓存拓扑", "GPU 与基带"],
           rowsEn: [
             ["Snapdragon 8 Elite (SM8750)", "TSMC N3E", "124.1 mm2", "2x Oryon-L (4.32-4.47 GHz) + 6x M", "12M+12M L2 + 8M SLC", "Adreno 830 + X80 5G"],
-            ["Snapdragon 8E Gen 5 (SM8850)", "TSMC N3P", "126.0 mm2", "2x Oryon 3rd-L (4.61 GHz) + 6x M", "12M+12M L2 + 8M SLC", "Adreno 840 + X85 5G"],
+            ["Snapdragon 8E Gen 5 (SM8850)", "TSMC N3P", "126.2 mm2", "2x Oryon 3rd-L (4.61 GHz) + 6x M", "12M+12M L2 + 8M SLC", "Adreno 840 + X85 5G"],
             ["Snapdragon 8EE6 (SM8975)", "TSMC N2P", "133.2 mm2", "2x Oryon-L (5.01 GHz) + 6x M (3.74)", "Unified 16MB L2 + 8M SLC", "Adreno 850 (1.45G) + X105 5G"]
           ],
           rowsZh: [
             ["骁龙 8 至尊版 (SM8750)", "TSMC N3E", "124.1 mm2", "2x Oryon-L (4.32-4.47 GHz) + 6x M", "12M+12M L2 + 8M SLC", "Adreno 830 + X80 5G"],
-            ["骁龙 8E Gen 5 (SM8850)", "TSMC N3P", "126.0 mm2", "2x Oryon 3代-L (4.61 GHz) + 6x M", "12M+12M L2 + 8M SLC", "Adreno 840 + X85 5G"],
+            ["骁龙 8E Gen 5 (SM8850)", "TSMC N3P", "126.2 mm2", "2x Oryon 3代-L (4.61 GHz) + 6x M", "12M+12M L2 + 8M SLC", "Adreno 840 + X85 5G"],
             ["骁龙 8EE6 (SM8975)", "TSMC N2P", "133.2 mm2", "2x Oryon-L (5.01 GHz) + 6x M (3.74)", "16MB 共享 L2 + 8M SLC", "Adreno 850 (1.45G) + X105 5G"]
           ]
         }
@@ -987,8 +987,8 @@ window.INSIGHTS_ARTICLES = [
         ],
         figure: {
           image: "assets/img/dieshots/kurnal_qc_8elite_gen5.webp",
-          captionEn: "Qualcomm Snapdragon 8 Elite Gen 5 SM8850 (TSMC N3P, 126.0 mm2, Kurnal Insights) for direct comparison against 8EE6: notice how SM8850 kept separate 12 MiB L-cluster and 12 MiB M-cluster L2 blocks.",
-          captionZh: "高通第五代骁龙 8 至尊版 SM8850（TSMC N3P，126.0 mm2，Kurnal 标注图），与 8EE6 对比可见双 12 MiB L2 独立簇向统一 16 MiB L2 脊柱的演化。"
+          captionEn: "Qualcomm Snapdragon 8 Elite Gen 5 SM8850 (TSMC N3P, 126.2 mm2, Kurnal Insights) for direct comparison against 8EE6: notice how SM8850 kept separate 12 MiB L-cluster and 12 MiB M-cluster L2 blocks.",
+          captionZh: "高通第五代骁龙 8 至尊版 SM8850（TSMC N3P，126.2 mm2，Kurnal 标注图），与 8EE6 对比可见双 12 MiB L2 独立簇向统一 16 MiB L2 脊柱的演化。"
         }
       },
       {
@@ -1015,8 +1015,8 @@ window.INSIGHTS_ARTICLES = [
     coverCredit: "Loongson 3A6000 (LA664, 9.98x11.59 mm = 115.7 mm2) by Kurnal Insights",
     titleEn: "Custom Cores on Mature Silicon: Loongson 3A6000 (LA664) & Huawei TaiShan V120 Under Dual Logic+SRAM Iso-Node Analysis",
     titleZh: "成熟制程下的自研突围：在真实硅片与同工艺平衡视角下解剖龙芯 3A6000 (LA664) 与华为泰山 V120",
-    excerptEn: "When raw silicon comparisons penalize mature lithography by 4-6x, Dual Logic+SRAM Iso-Node normalization tells a startling story: Loongson LA664 shrinks to ~0.83 mm2 iso-N3E Only-L1 at 1.72/GHz, while Huawei TaiShan V120 hits 2.07/GHz with SMT.",
-    excerptZh: "原始面积对比往往让成熟制程吃尽 4 至 6 倍密度大亏；打开 Logic+SRAM 同工艺平衡视角，实测 115.7 mm2 龙芯 3A6000 的 LA664 折算 N3E 纯核等效仅约 0.83 mm2（1.72/GHz），华为泰山 V120 更是在 7nm 级跑出 2.07/GHz 扎实 IPC。",
+    excerptEn: "When raw silicon comparisons penalize mature lithography by 4-6x, Dual Logic+SRAM Iso-Node normalization tells a startling story: Loongson LA664 shrinks to ~0.92 mm2 iso-N3E Only-L1 at 1.72/GHz, while Huawei TaiShan V120 hits 2.07/GHz with SMT.",
+    excerptZh: "原始面积对比往往让成熟制程吃尽 4 至 6 倍密度大亏；打开 Logic+SRAM 同工艺平衡视角，实测 115.7 mm2 龙芯 3A6000 的 LA664 折算 N3E 纯核等效仅约 0.92 mm2（1.72/GHz），华为泰山 V120 更是在 7nm 级跑出 2.07/GHz 扎实 IPC。",
     relatedLinks: [
       { labelEn: "Compare LA664 & TaiShan V120 in Iso-Node PPA", labelZh: "在同工艺 PPA 中对比龙芯与泰山核心", href: "ppa.html" },
       { labelEn: "Inspect Loongson 3A6000 115.7 mm2 Die Shot", labelZh: "查看龙芯 3A6000 精确标定原图", href: "dieshots.html#kurnal_loongson_3a6000" }
@@ -1027,11 +1027,11 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "1. 精确解剖 115.7 mm2 龙芯 3A6000：极其规整的四核对称布局",
         paragraphsEn: [
           "Open Kurnal's calibrated 9.98 x 11.59 mm (115.7 mm2) die shot of Loongson 3A6000. Even before running a single benchmark, its physical layout reveals extraordinary design discipline: four symmetric 6-wide LA664 cores sit cleanly on the left and right flanks wrapping four large 4 MB L3 cache banks (16 MB total) down the center, with dual-channel DDR4-3200 PHYs lined cleanly along the bottom edge and HyperTransport / PCIe I/O along the top.",
-          "Directly measuring LA664 with our polygon ruler yields 4.95 mm2 Only-L1, 5.65 mm2 With-L2 (compact 256 KB private L2), and 8.85 mm2 With-L3 on mature 12nm-class FinFET silicon (~36 MTr/mm2). At 2.50 GHz, 3A6000 delivers 4.29 SPECint17 (GCC 12) = 1.72 SPECint17/GHz: virtually matching AMD Zen 2/3 and Intel Sunny Cove per clock on a completely clean-sheet RISC ISA (LoongArch)!"
+          "Directly measuring LA664 with our polygon ruler yields 4.80 mm2 Only-L1, 6.14 mm2 With-L2 (compact 256 KB private L2), and 14.63 mm2 With-L3 on mature 12nm-class FinFET silicon (~36 MTr/mm2). At 2.50 GHz, 3A6000 delivers 4.29 SPECint17 (GCC 12) = 1.72 SPECint17/GHz: virtually matching AMD Zen 2/3 and Intel Sunny Cove per clock on a completely clean-sheet RISC ISA (LoongArch)!"
         ],
         paragraphsZh: [
           "打开 Kurnal 精确标定的 9.98 x 11.59 mm（115.7 mm2）龙芯 3A6000 实拍原图，哪怕尚未看跑分，芯片布局本身的工业美感就已令人眼前一亮：四颗完全对称的 6 发射 LA664 核心居于左右两侧，正中整齐排布四块各 4 MB（共 16 MB）L3 缓存阵，底部为双通道 DDR4-3200 物理层，顶部为高速互联接口。",
-          "通过本站多边形标尺直接测绘，LA664 在约 12nm 级成熟工艺（约 36 MTr/mm2）上单核 Only-L1 为 4.95 mm2、With-L2 5.65 mm2、With-L3 8.85 mm2。在仅 2.50 GHz 主频下，3A6000 跑出 4.29 SPECint17（1.72/GHz），在完全自主的精简 LoongArch 指令集上达成了媲美 Zen 2/3 与 Sunny Cove 的同频效率！"
+          "通过本站多边形标尺直接测绘，LA664 在约 12nm 级成熟工艺（约 36 MTr/mm2）上单核 Only-L1 为 4.80 mm2、With-L2 6.14 mm2、With-L3 14.63 mm2。在仅 2.50 GHz 主频下，3A6000 跑出 4.29 SPECint17（1.72/GHz），在完全自主的精简 LoongArch 指令集上达成了媲美 Zen 2/3 与 Sunny Cove 的同频效率！"
         ],
         figure: {
           image: "assets/img/dieshots/kurnal_huawei_kunpeng930.webp",
@@ -1043,11 +1043,11 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "2. The Iso-Node Revelation: What Happens When You Strip Away the Lithography Gap?",
         headingZh: "2. 同工艺归一化的震撼瞬间：剥离制程代差后的真实微架构排名",
         paragraphsEn: [
-          "Now open our CPU PPA Lab, select Huawei + Loongson + AMD + Intel in the left sidebar, and switch from Raw Silicon to Iso-Node (Logic+SRAM) targeting TSMC N3E! Because Loongson 3A6000 sits on a ~36 MTr/mm2 mature process (roughly 6x less dense in logic than N3E's 215.6 MTr/mm2), its 4.95 mm2 Only-L1 core scales down to an astonishing ~0.83 mm2 iso-N3E equivalent: smaller than an Apple M5 E-core while achieving 1.72 SPECint/GHz!",
+          "Now open our CPU PPA Lab, select Huawei + Loongson + AMD + Intel in the left sidebar, and switch from Raw Silicon to Iso-Node (Logic+SRAM) targeting TSMC N3E! Because Loongson 3A6000 sits on a ~36 MTr/mm2 mature process (roughly 6x less dense in logic than N3E's 215.6 MTr/mm2), its 4.80 mm2 Only-L1 core scales down to an astonishing ~0.92 mm2 iso-N3E equivalent: close to an Apple M5 E-core while achieving 1.72 SPECint/GHz!",
           "Huawei's TaiShan V120 (measured across Kunpeng 930 and Kirin 9000S's SMIC N+2 silicon) reveals an equally impressive story: inside 3.15 mm2 Only-L1 on 7nm-class silicon (~89 MTr/mm2), TaiShan V120 achieves 6.00 SPECint17 at 2.90 GHz = 2.07 SPECint/GHz (beating AMD Zen 3's 1.87/GHz and matching Zen 4's 2.04/GHz!) while supporting 2-way SMT. Normalized to N3E, TaiShan V120 compresses to ~1.35 mm2 Only-L1, proving that both domestic design teams are already building world-class core microarchitectures constrained primarily by fab access rather than RTL engineering."
         ],
         paragraphsZh: [
-          "现在打开 CPU PPA 实验室，在左侧边栏同时勾选 Loongson、Huawei、AMD 与 Intel，然后把模式从“原始面积”切换到“同工艺面积 (Iso-Area, 基准 TSMC N3E)”！由于 3A6000 所用的成熟 12nm 级工艺逻辑密度仅为 N3E 的约六分之一，其 4.95 mm2 纯核在剥离制程差距后等效仅约 0.83 mm2：比 Apple M5 小核还要紧凑，同频效率却达到 1.72/GHz！",
+          "现在打开 CPU PPA 实验室，在左侧边栏同时勾选 Loongson、Huawei、AMD 与 Intel，然后把模式从“原始面积”切换到“同工艺面积 (Iso-Area, 基准 TSMC N3E)”！由于 3A6000 所用的成熟 12nm 级工艺逻辑密度仅为 N3E 的约六分之一，其 4.80 mm2 纯核在剥离制程差距后等效仅约 0.92 mm2：与 Apple M5 小核体量接近，同频效率达到 1.72/GHz！",
           "华为泰山 V120 同样震撼：在 7nm 级工艺（约 89 MTr/mm2）上以 3.15 mm2 纯核实现 2.90 GHz 跑分 6.00（IPC 高达 2.07/GHz，超越 Zen 3 的 1.87/GHz 并追平 Zen 4 的 2.04/GHz！），且原生支持双路超线程。折算至 N3E 后泰山 V120 等效纯核仅约 1.35 mm2：数据雄辩地证明，两支团队的微架构设计水准已跻身世界一线，制约绝对高频与集成度的主要瓶颈在先进光刻工艺而非前端 RTL 能力。"
         ],
         figure: {
@@ -1060,10 +1060,10 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "3. Why Cache Discipline Matters Even More on Older Lithography",
         headingZh: "3. 成熟工艺下为何必须精打细算每一兆 SRAM？",
         paragraphsEn: [
-          "Notice one subtle contrast on Loongson 3A6000's die shot: its private L2 is kept razor-small at just 256 KB (+0.70 mm2 per core), while its 4 MB/core L3 adds a hefty +3.20 mm2 per core on 12nm-class SRAM. On mature nodes where SRAM costs ~3x more area per megabyte than on 3nm, keeping L2 compact and pooling SRAM in shared L3 was the exact right floorplan trade-off to hold total die size at an ultra-manufacturable 115.7 mm2."
+          "Notice one subtle contrast on Loongson 3A6000's die shot: its private L2 is kept razor-small at just 256 KB (+1.34 mm2 per core), while its 4 MB/core L3 adds a hefty +8.49 mm2 per core on 12nm-class SRAM. On mature nodes where SRAM costs ~3x more area per megabyte than on 3nm, keeping L2 compact and pooling SRAM in shared L3 was the exact right floorplan trade-off to hold total die size at an ultra-manufacturable 115.7 mm2."
         ],
         paragraphsZh: [
-          "细看龙芯 3A6000 实拍图还有一个精妙取舍：每核私有 L2 严格克制在仅 256 KB（仅增 0.70 mm2），而每核分摊 4 MB L3 在成熟 SRAM 工艺上就吃掉了 3.20 mm2。在 SRAM 密度仅为 3nm 约三分之一的成熟工艺上，压缩私有 L2、将宝贵面积集中投向共享 L3，正是把整颗桌面四核死死压在 115.7 mm2 高良率甜点区的关键手笔。"
+          "细看龙芯 3A6000 实拍图还有一个精妙取舍：每核私有 L2 严格克制在仅 256 KB（仅增 1.34 mm2），而每核分摊 4 MB L3 在成熟 SRAM 工艺上就吃掉了 8.49 mm2。在 SRAM 密度仅为 3nm 约三分之一的成熟工艺上，压缩私有 L2、将宝贵面积集中投向共享 L3，正是把整颗桌面四核死死压在 115.7 mm2 高良率甜点区的关键手笔。"
         ]
       }
     ]
@@ -1078,13 +1078,13 @@ window.INSIGHTS_ARTICLES = [
     featured: false,
     coverImage: "assets/img/dieshots/commons_intel_xeon_tulsa.jpg",
     coverCredit: "Intel Xeon 7130M Tulsa (65nm, 435 mm2, 16 MB L3) by cole8888 (CC BY-SA 2.0)",
-    titleEn: "Forgotten Silicon Giants: Xeon 7130M Tulsa (16 MB L3 on 65nm), Broadwell Iris Pro GT4 + eDRAM, and Knights Landing's 3D MCDRAM",
-    titleZh: "被遗忘的硅片奇观：65nm 塞进 16 MB 缓存的至强 Tulsa、Broadwell GT4 + eDRAM 与 3D 堆叠至强融核",
-    excerptEn: "Touring three of the wildest cache and packaging experiments newly added to InsightsLake: a 435 mm2 dual-core Xeon that was >65% SRAM, Intel's 72-EU Broadwell GT4 iGPU with 128 MB on-package eDRAM, and 2016's 490 GB/s 3D HMC memory stack.",
-    excerptZh: "盘点本站新收录的三颗脑洞大开的 x86 历史奇芯：单芯 65% 以上全是 16 MB 三级缓存的双核至强 Tulsa、配 128 MB 在封 eDRAM 的 72-EU Broadwell GT4，以及早在十年前就跑出 490 GB/s 带宽的 3D HMC 堆叠内存。",
+    titleEn: "Forgotten Silicon Giants: Xeon 7130M Tulsa (16 MB L3 on 65nm), Iris GT3e + eDRAM, and Knights Landing's 3D MCDRAM",
+    titleZh: "被遗忘的硅片奇观：65nm 塞进 16 MB 缓存的至强 Tulsa、Iris GT3e + eDRAM 与 3D 堆叠至强融核",
+    excerptEn: "Touring three of the wildest cache and packaging experiments newly added to InsightsLake: a 435 mm2 dual-core Xeon that was >65% SRAM, Intel's 48-EU Iris GT3e iGPU with 64 to 128 MB of on-package eDRAM, and 2016's 490 GB/s 3D HMC memory stack.",
+    excerptZh: "盘点本站新收录的三颗脑洞大开的 x86 历史奇芯：单芯 65% 以上全是 16 MB 三级缓存的双核至强 Tulsa、配 64 至 128 MB 在封 eDRAM 的 48-EU Iris GT3e，以及早在十年前就跑出 490 GB/s 带宽的 3D HMC 堆叠内存。",
     relatedLinks: [
       { labelEn: "Inspect Xeon 7130M Tulsa 435 mm2 Die", labelZh: "查看 65nm 至强 Tulsa 巨型缓存原图", href: "dieshots.html#commons_intel_xeon_tulsa" },
-      { labelEn: "Inspect Broadwell GT4 & HMC Memory Dies", labelZh: "浏览 Broadwell GT4 与 HMC 实拍", href: "dieshots.html" }
+      { labelEn: "Inspect Kaby Lake GT3e & HMC Memory Dies", labelZh: "浏览 Kaby Lake GT3e 与 HMC 实拍", href: "dieshots.html" }
     ],
     sections: [
       {
@@ -1099,20 +1099,20 @@ window.INSIGHTS_ARTICLES = [
           "那 13.28 亿晶体管全去哪了？超过三分之二的面积铺满了一片一望无际的 16 MB 6T SRAM 三级缓存海！因为 NetBurst 超长 31 级流水线与共享前端总线一旦遭遇缓存未命中就会性能雪崩，Intel 索性造了一座巨型 SRAM 仓库，再在边上挂两颗小小的计算核心：堪称近二十年前的平面版“X3D 超级缓存”奇观。"
         ],
         figure: {
-          image: "assets/img/dieshots/kurnal_intel_broadwell_gt4.webp",
-          captionEn: "Intel Broadwell-H / Skylake GT4e giant integrated GPU die (Kurnal Insights). Seventy-two execution units occupy over 60% of the CPU die, paired on-package with 64-128 MB of 22nm eDRAM L4 victim cache.",
-          captionZh: "Intel 14nm GT4 巨型核显处理器实拍（Kurnal 实拍）。72 组执行单元占据整颗处理器超过 60% 的硅片面积，并在封装旁外挂 64 至 128 MB 22nm eDRAM 四级缓存。"
+          image: "assets/img/dieshots/kurnal_intel_kaby_lake_gt3e.webp",
+          captionEn: "Intel Kaby Lake-U GT3e, 159.1 mm2 (Kurnal Insights). The 48-EU Iris Plus GPU takes about 55% of the CPU die, paired on-package with 64 MB of 22nm eDRAM.",
+          captionZh: "Intel Kaby Lake-U GT3e，159.1 mm2（Kurnal 实拍）。48 EU 的 Iris Plus 核显约占整颗处理器 55% 的面积，并在同一封装内外挂 64 MB 22nm eDRAM。"
         }
       },
       {
-        headingEn: "2. Broadwell / Skylake GT4e + 22nm eDRAM: Intel's Forgotten Pre-Strix-Halo Super-APU",
-        headingZh: "2. Broadwell / Skylake GT4e + 22nm eDRAM：比 Strix Halo 早十年的“超级核显”尝试",
+        headingEn: "2. Iris GT3e + 22nm eDRAM: Intel's Forgotten Pre-Strix-Halo Super-APU",
+        headingZh: "2. Iris GT3e + 22nm eDRAM：比 Strix Halo 早十年的“超级核显”尝试",
         paragraphsEn: [
-          "A full decade before AMD's 40-CU Strix Halo, Intel tried its own radical super-APU formula with Crystal Well / Iris Pro GT4e. Open both kurnal_intel_broadwell_gt4.webp and kurnal_intel_edram_64mb.webp in our gallery: Intel expanded the integrated GPU to consume more than 60% of the entire 14nm CPU die, then solved dual-channel DDR3/DDR4 bandwidth starvation by placing a separate 22nm 64-128 MB eDRAM companion die right beside it on the CPU package!",
-          "Because 1T-1C eDRAM achieved ~3x higher cache density than 22nm 6T SRAM, that tiny companion die acted as a blazing-fast 100+ GB/s L4 victim cache for BOTH the CPU cores AND the 72-EU GPU: letting a 2015 desktop Core i7-5775C crush higher-clocked Skylake chips in cache-sensitive games years later."
+          "A full decade before AMD's 40-CU Strix Halo, Intel tried its own radical super-APU formula with Crystal Well / Iris GT3e. Open both kurnal_intel_kaby_lake_gt3e.webp and kurnal_intel_edram_64mb.webp in our gallery: Intel expanded the integrated GPU to consume about 55% of the entire 14nm CPU die, then solved dual-channel DDR3/DDR4 bandwidth starvation by placing a separate 22nm 64-128 MB eDRAM companion die right beside it on the CPU package!",
+          "Because 1T-1C eDRAM achieved ~3x higher cache density than 22nm 6T SRAM, that tiny companion die acted as a blazing-fast 100+ GB/s L4 victim cache for BOTH the CPU cores AND the 48-EU GPU: letting a 2015 desktop Core i7-5775C crush higher-clocked Skylake chips in cache-sensitive games years later."
         ],
         paragraphsZh: [
-          "早在 AMD Strix Halo 诞生整整十年前，Intel 就用 Iris Pro GT4e 发起过一次极具前瞻性的超级核显冲锋。同时打开本站收录的 GT4 处理器实拍与 22nm 64MB eDRAM 副芯片实拍可以看到：Intel 把核显暴扩到占据整颗 CPU 芯片 60% 以上的面积，并在封装基板旁外挂一颗独立的 22nm 64-128 MB eDRAM 硅片！",
+          "早在 AMD Strix Halo 诞生整整十年前，Intel 就用 Iris GT3e 发起过一次极具前瞻性的超级核显冲锋。同时打开本站收录的 Kaby Lake GT3e 处理器实拍与 22nm 64MB eDRAM 副芯片实拍可以看到：Intel 把核显暴扩到占据整颗 CPU 芯片约 55% 的面积，并在封装基板旁外挂一颗独立的 22nm 64-128 MB eDRAM 硅片！",
           "凭借比同期 6T SRAM 高 3 倍的 1T-1C 嵌入式电容密度，这颗副芯片摇身一变成了 CPU 与核显共享的百 GB/s 级四级受害者缓存，让当年一代神 U i7-5775C 在不少网游中越级反杀更高频的后续架构。"
         ],
         figure: {

@@ -17,7 +17,7 @@ const SITE_CONFIG = Object.freeze({
 
 const DATA_URL = SITE_CONFIG.dataUrl;
 const ALL_VALUE = "__all";
-const CANVAS_BG_FILL = "#050a0f";
+const CANVAS_BG_FILL = "#070708";
 const CANVAS_PANEL_FILL = "rgba(11, 18, 26, 0.9)";
 const CANVAS_TEXT_FILL = "rgba(244, 248, 251, 0.9)";
 const CANVAS_MUTED_FILL = "rgba(147, 167, 184, 0.92)";
@@ -61,9 +61,9 @@ const I18N = {
     "common.openSource": "Open original source",
     "common.searchPlaceholder": "Search node, foundry, library...",
     "home.eyebrow": "SILICON PROCESS, DIE SHOTS & PPA LAB",
-    "home.title": "Semiconductor Process, Die Shots, and PPA Intelligence",
+    "home.title": "Real silicon, measured block by block",
     "home.lead":
-      "Public foundry node analytics updated to v0.5.0 (N2, A16, A14, 18A, 14A, SF2), paired with 214 visually audited multi-source die shots (incl. Snapdragon 8EE6, Xiaomi XRING O3, Apple A20 Pro, classic Xeons, AMD Bulldozer/Excavator, and DRAM/HMC/SRAM memory chips), 65 CPU variants across SPEC 2006/2017/2026 with true polygon contour verification, GPU/IP sizing, and 15 bilingual essays.",
+      "62 foundry nodes, 214 real die shots with traced floorplans, and 65 CPU cores compared on performance, power, and silicon area. Hover a block to see what it is.",
     "home.viewRanking": "Explore process ranking",
     "home.viewDieshots": "Browse 214 die shots",
     "home.viewPpa": "Open CPU PPA lab",
@@ -237,7 +237,7 @@ const I18N = {
     "ppa.eyebrow": "CPU MICROARCHITECTURE BENCHMARK LAB",
     "ppa.title": "CPU Single-Core Area (Only L1 / With L2 / With L3) & SPEC 2006 / 2017 / 2026 PPA",
     "ppa.lead":
-      "65 backend & cache variants computed across SPEC CPU 2006, 2017, and 2026 (Zen 4c & Zen 5c classified as E-Cores). Multi-select vendors, nm-tiers, and foundries in the compact sidebar, or click Verify to inspect true non-rectangular 3-boundary silicon polygons and trace custom Shoelace contours.",
+      "65 backend & cache variants computed across SPEC CPU 2006, 2017, and 2026 (Zen 4c & Zen 5c classified as E-Cores). Multi-select vendors, nm-tiers, and foundries in the compact sidebar, or click Verify to inspect true non-rectangular 3-boundary silicon polygons and trace custom Shoelace contours. Scores we could not find on benchview are tagged Unverified score; power figures have not been checked.",
     "ppa.sidebarTitle": "Filters & Controls",
     "ppa.specSuite": "SPEC Suite",
     "ppa.boundary": "Core Area Boundary",
@@ -262,6 +262,9 @@ const I18N = {
     "ppa.vendor": "Vendor",
     "ppa.vendorMulti": "Vendors (Multi)",
     "ppa.coreType": "Core Type (Multi)",
+    "ppa.downloadCsv": "Download CPU PPA CSV",
+    "ppa.readDeepDive": "Read the PPA deep dive",
+    "ppa.scatterTitle": "PPA scatter and efficiency frontier",
     "ppa.kpiTopScore": "Peak Score",
     "ppa.kpiAreaEff": "Best Area Efficiency (Perf / mm2)",
     "ppa.kpiPowerEff": "Best Power Efficiency (Perf / W)",
@@ -273,7 +276,7 @@ const I18N = {
     "articles.eyebrow": "TECHNICAL RESEARCH NOTES",
     "articles.title": "Silicon Measurements & Architecture Deep Dives",
     "articles.lead":
-      "15 original bilingual technical essays featuring 6 single-chip teardowns (Apple M1->A20 Pro, Strix Halo, Snapdragon 8EE6 2nm, Rocket/Raptor/Lunar Lake, Loongson LA664 & TaiShan V120, Tulsa/KNL/GT4) alongside ARM backend wars, Bulldozer to Zen 5c, DRAM/HMC/SRAM silicon, and Iso-Node physics.",
+      "15 original bilingual technical essays featuring 6 single-chip teardowns (Apple M1->A20 Pro, Strix Halo, Snapdragon 8EE6 2nm, Rocket/Raptor/Lunar Lake, Loongson LA664 & TaiShan V120, Tulsa/KNL/GT3e) alongside ARM backend wars, Bulldozer to Zen 5c, DRAM/HMC/SRAM silicon, and Iso-Node physics.",
     "reports.eyebrow": "SOURCE REPORTS & OPEN EXPORTS",
     "reports.title": "v0.5.0 Datasets, Attribution & Downloads",
     "reports.lead": "Download every normalized CSV file powering InsightsLake v0.5.0 across process nodes, die shots, CPU PPA, and silicon IP.",
@@ -320,9 +323,9 @@ const I18N = {
     "common.openSource": "查看原始出处",
     "common.searchPlaceholder": "搜索节点、代工厂、单元库...",
     "home.eyebrow": "半导体工艺 · DIE SHOT · PPA 研究平台",
-    "home.title": "先进制程、真实 Die Shot 与芯片 PPA 分析台",
+    "home.title": "真实硅片，逐块测绘",
     "home.lead":
-      "聚合 v0.5.0 最新公开制程数据（涵盖 N2、A16、A14、Intel 18A/14A、Samsung SF2），收录 214 张经逐张视觉审核的多源顶视 Die Shot（含骁龙 8EE6、小米玄戒 O3、Apple A20 Pro、老至强/老酷睿、AMD 农具系列及 9 颗内存芯片），65 款横跨 SPEC 2006/2017/2026 的 CPU PPA（支持非矩形多边形轮廓核验），以及 15 篇双语深度专栏。",
+      "62 个公开制程节点、214 张带功能分区描边的真实 Die Shot、65 款 CPU 核心的性能、功耗与面积对比。把鼠标移到芯片上的任意模块，即可看到它是什么。",
     "home.viewRanking": "浏览工艺天梯榜",
     "home.viewDieshots": "查看 214 张 Die Shot",
     "home.viewPpa": "打开 CPU PPA 实验室",
@@ -345,7 +348,7 @@ const I18N = {
     "home.modYieldTitle": "晶圆切割与 3D LogicFolding 良率",
     "home.modYieldDesc": "300mm 晶圆良率仿真、光罩曝光步进排布、负二项缺陷聚类及多层 3D 混合键合良率经济学建模。",
     "home.modArticlesTitle": "深度测绘与对比专栏",
-    "home.modArticlesDesc": "15 篇原创双语深度长文，新增 6 篇单芯深度解剖（Apple 六年演进、Strix Halo、骁龙 8EE6 2nm、Intel 三极端、龙芯 LA664/泰山 V120、历史巨兽 Tulsa/KNL/GT4）。",
+    "home.modArticlesDesc": "15 篇原创双语深度长文，新增 6 篇单芯深度解剖（Apple 六年演进、Strix Halo、骁龙 8EE6 2nm、Intel 三极端、龙芯 LA664/泰山 V120、历史巨兽 Tulsa/KNL/GT3e）。",
     "home.openModule": "进入模块",
     "home.snapshotTitle": "各代工厂公开样本覆盖 (v0.5.0)",
     "home.viewReports": "查看全部数据导出",
@@ -490,7 +493,7 @@ const I18N = {
     "bbox.showBoxes": "显示参考轮廓",
     "ppa.eyebrow": "CPU 微架构 PPA 基准实验室",
     "ppa.title": "CPU 单核三口径面积 (Only L1 / With L2 / With L3) 与 SPEC 2006 / 2017 / 2026 PPA",
-    "ppa.lead": "全量计算 65 款芯片变体在 SPEC 2006 / 2017 / 2026 下的单核 PPA（AMD Zen 4c / Zen 5c 统一归类为小核 E-Core）。左侧紧凑边栏支持厂商、制程档位与代工厂多选，点击任意行“核框选”即可查看真实 L/T/阶梯多边形轮廓并亲自描边复测。",
+    "ppa.lead": "全量计算 65 款芯片变体在 SPEC 2006 / 2017 / 2026 下的单核 PPA（AMD Zen 4c / Zen 5c 统一归类为小核 E-Core）。左侧紧凑边栏支持厂商、制程档位与代工厂多选，点击任意行“核框选”即可查看真实 L/T/阶梯多边形轮廓并亲自描边复测。在 benchview 上查不到的成绩会标注“分数未核实”；功耗数据尚未核对。",
     "ppa.sidebarTitle": "筛选与控制面板",
     "ppa.specSuite": "SPEC 测试套件",
     "ppa.boundary": "单核面积统计口径",
@@ -515,6 +518,9 @@ const I18N = {
     "ppa.vendor": "芯片厂商",
     "ppa.vendorMulti": "芯片厂商 (多选)",
     "ppa.coreType": "核心类型 (多选)",
+    "ppa.downloadCsv": "下载 CPU PPA CSV",
+    "ppa.readDeepDive": "阅读 PPA 深度专栏",
+    "ppa.scatterTitle": "PPA 散点与能效前沿",
     "ppa.kpiTopScore": "最高单核性能",
     "ppa.kpiAreaEff": "最高面积效率 (Perf / mm2)",
     "ppa.kpiPowerEff": "最高每瓦能效 (Perf / W)",
@@ -524,7 +530,7 @@ const I18N = {
     "silicon.lead": "收录 35 项芯片功能区块实测，揭示 GPU SM/WGP/Xe2/AGX、AI NPU 与 PCIe 5.0、DDR5、LPDDR5X、GDDR7、HBM3 及 D2D 互连的真实面积代价。点击任意行的“框选验证”即可在原图上查看真实多边形轮廓（含倒 U 环 GDDR 围边与倒 L 形 DDR5）并用矩形/多边形描边工具亲手复测。",
     "articles.eyebrow": "原创深度测绘专栏",
     "articles.title": "硅片测绘与芯片架构深度解读",
-    "articles.lead": "15 篇围绕真实 Die Shot 与实测数据撰写的原创双语长文，包含 6 篇单芯深度解剖（Apple 六年演进、Strix Halo、骁龙 8EE6 2nm、Intel 三极端、龙芯 LA664/泰山 V120、历史巨兽 Tulsa/KNL/GT4）及 ARM 后端暗战、农具到 Zen 5c 与内存硅片剖析。",
+    "articles.lead": "15 篇围绕真实 Die Shot 与实测数据撰写的原创双语长文，包含 6 篇单芯深度解剖（Apple 六年演进、Strix Halo、骁龙 8EE6 2nm、Intel 三极端、龙芯 LA664/泰山 V120、历史巨兽 Tulsa/KNL/GT3e）及 ARM 后端暗战、农具到 Zen 5c 与内存硅片剖析。",
     "reports.eyebrow": "开源数据集与下载中心",
     "reports.title": "v0.5.0 数据报告、来源归属与 CSV 下载",
     "reports.lead": "一站式下载 InsightsLake v0.5.0 全部规范化开源 CSV 数据集，覆盖制程工艺、Die Shot 索引、CPU PPA 与硅片 IP 实测。",
@@ -1111,6 +1117,62 @@ function applyNodeQueryToDensity() {
   }
 }
 
+const REGION_STROKES = Object.freeze({
+  cpu: "#2dd4bf",
+  ecore: "#38bdf8",
+  gpu: "#4ade80",
+  npu: "#c084fc",
+  cache: "#fbbf24",
+  mem: "#fb923c",
+  io: "#fb7185",
+  other: "#cbd5e1",
+});
+
+/* Contours as an SVG that lines up with an object-fit: cover photograph of the same die. */
+function floorplanSvg(shot, boxW, boxH) {
+  if (!shot?.regions?.length || !shot.imageSize) return "";
+  const [w, h] = shot.imageSize;
+  const stroke = 1.6 / Math.max((boxW || 400) / w, (boxH || 300) / h);
+  const polys = shot.regions
+    .map((r, i) => {
+      const pts = r.points.map(([x, y]) => `${(x * w).toFixed(1)},${(y * h).toFixed(1)}`).join(" ");
+      return `<polygon points="${pts}" pathLength="1" data-r="${i}" style="--c:${REGION_STROKES[r.type] || REGION_STROKES.other};--i:${i}"/>`;
+    })
+    .join("");
+  return `<svg class="floorplan" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" stroke-width="${stroke.toFixed(2)}" aria-hidden="true">${polys}</svg>`;
+}
+
+/* Swap the hero photo once it has loaded, then trace its floorplan on top. */
+function swapHeroPhoto(shot, first) {
+  const img = els.heroShowcaseImg;
+  const media = img.parentElement;
+  media.querySelector(".floorplan")?.remove();
+  const show = () => {
+    if (img.dataset.slug !== shot.slug) return;
+    img.src = shot.image;
+    if (!first) {
+      img.classList.remove("swap");
+      void img.offsetWidth;
+      img.classList.add("swap");
+    }
+    media.insertAdjacentHTML("beforeend", floorplanSvg(shot, media.clientWidth, media.clientHeight));
+    media.querySelectorAll(".floorplan polygon").forEach((poly) => {
+      const region = shot.regions[Number(poly.dataset.r)];
+      poly.addEventListener("pointerenter", () => {
+        const label = state.lang === "zh" ? region.labelZh : region.label;
+        els.heroShowcaseMeta.textContent = region.areaMm2 ? `${label}, ${region.areaMm2} mm2` : label;
+      });
+      poly.addEventListener("pointerleave", () => {
+        els.heroShowcaseMeta.textContent = els.heroShowcaseMeta.dataset.base;
+      });
+    });
+  };
+  const next = new Image();
+  next.onload = show;
+  next.onerror = show;
+  next.src = shot.image;
+}
+
 function renderHeroShowcase() {
   if (!els.heroShowcaseImg || !window.INSIGHTS_SILICON?.dieshots?.length) {
     return;
@@ -1119,8 +1181,8 @@ function renderHeroShowcase() {
     ["kurnal_qc_8ee6", "8EE6 2nm"],
     ["kurnal_xiaomi_xring_o3", "XRING O3"],
     ["kurnal_apple_a20pro", "A20 Pro 2nm"],
-    ["amd_zen5_ccd_poly_ff", "AMD Zen 5"],
-    ["kurnal_intel_hmc_dram", "3D HMC DRAM"],
+    ["kurnal_amd_zen5_ccd", "AMD Zen 5"],
+    ["apple_m1_poly", "Apple M1"],
     ["kurnal_nvidia_gb202", "RTX 5090"],
   ];
   const heroPool = preferredSlugs
@@ -1134,14 +1196,19 @@ function renderHeroShowcase() {
   const active = current.shot;
   const isZh = state.lang === "zh";
 
-  els.heroShowcaseImg.src = active.image;
+  if (els.heroShowcaseImg.dataset.slug !== active.slug) {
+    const first = !els.heroShowcaseImg.dataset.slug;
+    els.heroShowcaseImg.dataset.slug = active.slug;
+    swapHeroPhoto(active, first);
+  }
   els.heroShowcaseImg.alt = isZh ? active.nameZh : active.name;
   if (els.heroShowcaseTitle) {
     els.heroShowcaseTitle.textContent = isZh ? active.nameZh : active.name;
   }
   if (els.heroShowcaseMeta) {
     const areaText = Number.isFinite(active.dieAreaMm2) ? `${active.dieAreaMm2} mm2` : active.shotType;
-    els.heroShowcaseMeta.textContent = `${active.processNode} | ${areaText}`;
+    els.heroShowcaseMeta.dataset.base = `${active.processNode}, ${areaText}`;
+    els.heroShowcaseMeta.textContent = els.heroShowcaseMeta.dataset.base;
   }
   if (els.heroShowcaseCredit) {
     els.heroShowcaseCredit.textContent = `${active.artist} (${active.license})`;
@@ -2055,8 +2122,8 @@ function drawLogicFoldingWaferStack({
 
   // Studio depth background gradient + subtle perspective stage glow
   const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.42, 30, width * 0.5, height * 0.5, Math.max(width, height) * 0.72);
-  bgGrad.addColorStop(0, "#0c1724");
-  bgGrad.addColorStop(0.55, "#070d15");
+  bgGrad.addColorStop(0, "#17171b");
+  bgGrad.addColorStop(0.55, "#0b0b0d");
   bgGrad.addColorStop(1, CANVAS_BG_FILL);
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, width, height);
@@ -2171,17 +2238,17 @@ function drawLogicFoldingWaferStack({
     roundRect(ctx, pillX, pillY, pillW, pillH, 7);
     ctx.fillStyle = "rgba(12, 20, 30, 0.92)";
     ctx.fill();
-    ctx.strokeStyle = "rgba(45, 212, 191, 0.34)";
+    ctx.strokeStyle = "rgba(151, 166, 255, 0.34)";
     ctx.lineWidth = 1;
     ctx.stroke();
 
     ctx.fillStyle = LOGICFOLDING_LABEL_FILL;
-    ctx.font = "700 12px 'JetBrains Mono', 'Segoe UI', monospace";
+    ctx.font = "700 12px Archivo, 'Segoe UI', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(`L${layer + 1}  ${formatNumber((layerYields[layer] || 0) * 100, 1)}%`, cx, pillY + 16);
     const d0Val = layersMeta[layer]?.defectDensity ?? defaultLayerD0(layer);
     ctx.fillStyle = CANVAS_MUTED_FILL;
-    ctx.font = "11px 'JetBrains Mono', 'Segoe UI', monospace";
+    ctx.font = "11px Archivo, 'Segoe UI', sans-serif";
     ctx.fillText(`D0 ${d0Val} | ${good} good`, cx, pillY + 31);
     ctx.restore();
 
@@ -2200,11 +2267,11 @@ function drawLogicFoldingWaferStack({
       ctx.stroke();
 
       ctx.fillStyle = "#e6b254";
-      ctx.font = "700 10px 'JetBrains Mono', monospace";
+      ctx.font = "700 10px Archivo, 'Segoe UI', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(`HB ${layer + 1}`, midX, midY - 4);
       ctx.fillStyle = CANVAS_TEXT_FILL;
-      ctx.font = "600 11px 'JetBrains Mono', monospace";
+      ctx.font = "600 11px Archivo, 'Segoe UI', sans-serif";
       ctx.fillText(`${bondPct}%`, midX, midY + 11);
       ctx.restore();
     }
@@ -2221,13 +2288,13 @@ function drawLogicFoldingWaferStack({
 
   ctx.textAlign = "left";
   ctx.fillStyle = CANVAS_TEXT_FILL;
-  ctx.font = "600 12px 'JetBrains Mono', 'Segoe UI', monospace";
+  ctx.font = "600 12px Archivo, 'Segoe UI', sans-serif";
   const maxHudW = Math.max(200, width - 72);
   const summaryLeft = `Die ${formatNumber(dieWidth, 1)} x ${formatNumber(dieHeight, 1)} mm (${formatNumber(dieArea, 1)} mm2) | ${layers} Layers | Gross ${formatNumber(substrate.fullDies.length, 0)}`;
   ctx.fillText(summaryLeft, 36, layout.infoBandY + 23, maxHudW);
 
   ctx.fillStyle = CANVAS_MUTED_FILL;
-  ctx.font = "11.5px 'JetBrains Mono', 'Segoe UI', monospace";
+  ctx.font = "11.5px Archivo, 'Segoe UI', sans-serif";
   const bondProd = bondingFractions.reduce((a, b) => a * b, 1);
   const summarySub = `W2W Composite: ${formatNumber(stackYield * 100, 2)}% | Bond Product: ${formatNumber(bondProd * 100, 2)}% | Good Stacks: ${formatNumber(goodStacks, 0)}`;
   ctx.fillText(summarySub, 36, layout.infoBandY + 42, maxHudW);
@@ -2243,8 +2310,8 @@ function drawLogicFoldingCompositeView(ctx, { width, height, waferDiameter, subs
   // Subtle 3D rim glow on composite wafer
   ctx.save();
   const rimGlow = ctx.createRadialGradient(cx, cy, radius * 0.85, cx, cy, radius * 1.12);
-  rimGlow.addColorStop(0, "rgba(45, 212, 191, 0.14)");
-  rimGlow.addColorStop(1, "rgba(45, 212, 191, 0)");
+  rimGlow.addColorStop(0, "rgba(151, 166, 255, 0.14)");
+  rimGlow.addColorStop(1, "rgba(151, 166, 255, 0)");
   ctx.fillStyle = rimGlow;
   ctx.beginPath();
   ctx.arc(cx, cy, radius * 1.12, 0, Math.PI * 2);
@@ -2324,7 +2391,7 @@ function drawLogicFoldingCompositeView(ctx, { width, height, waferDiameter, subs
   ctx.save();
   ctx.textAlign = "left";
   ctx.fillStyle = CANVAS_TEXT_FILL;
-  ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 13px Archivo, 'Segoe UI', sans-serif";
   ctx.fillText(state.lang === "zh" ? "W2W 叠层缺陷叠加分布" : "W2W Composite Defect Attribution", 24, 30);
   const items = [
     [WAFER_GOOD_FILL, `${state.lang === "zh" ? "全部良品堆叠" : "Good 3D Stack"}: ${cGood}`],
@@ -2337,7 +2404,7 @@ function drawLogicFoldingCompositeView(ctx, { width, height, waferDiameter, subs
     ctx.fillStyle = col;
     ctx.fillRect(24, y, 11, 11);
     ctx.fillStyle = CANVAS_MUTED_FILL;
-    ctx.font = "12px 'JetBrains Mono', monospace";
+    ctx.font = "12px Archivo, 'Segoe UI', sans-serif";
     ctx.fillText(lbl, 42, y + 10);
   });
   ctx.restore();
@@ -2351,7 +2418,7 @@ function drawLogicFoldingCompositeView(ctx, { width, height, waferDiameter, subs
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.fillStyle = CANVAS_TEXT_FILL;
-  ctx.font = "600 12px 'JetBrains Mono', monospace";
+  ctx.font = "600 12px Archivo, 'Segoe UI', sans-serif";
   ctx.fillText(
     `Composite Stack Yield ${formatNumber(stackYield * 100, 2)}%  |  Good Stacks ${formatNumber(goodStacks, 0)}  |  Die ${formatNumber(dieWidth, 1)} x ${formatNumber(dieHeight, 1)} mm (${formatNumber(dieArea, 1)} mm2)`,
     36,
@@ -2427,7 +2494,7 @@ function drawLayerWafer(ctx, { cx, cy, radius, scale, waferDiameter, substrate, 
   sheen.addColorStop(0, "rgba(255, 255, 255, 0.14)");
   sheen.addColorStop(0.32, "rgba(180, 236, 255, 0.04)");
   sheen.addColorStop(0.55, "rgba(255, 255, 255, 0)");
-  sheen.addColorStop(0.82, "rgba(45, 212, 191, 0.08)");
+  sheen.addColorStop(0.82, "rgba(151, 166, 255, 0.08)");
   sheen.addColorStop(1, "rgba(0, 0, 0, 0.18)");
   ctx.fillStyle = sheen;
   if (projection) {

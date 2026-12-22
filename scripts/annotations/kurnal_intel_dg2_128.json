@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_intel_dg2_128",
+  "image": "kurnal_intel_dg2_128.webp",
+  "imageSize": [2048, 1951],
+  "dieAreaMm2": 155.8,
+  "dieBox": [14, 34, 2034, 1917],
+  "dieSizeMm": [12.79, 12.18],
+  "regions": [
+    {"label": "Xe-Core 1", "labelZh": "Xe 核心 1", "type": "gpu", "points": [[755, 423], [1073, 423], [1073, 801], [755, 801]]},
+    {"label": "Xe-Core 2", "labelZh": "Xe 核心 2", "type": "gpu", "points": [[1073, 423], [1393, 423], [1393, 801], [1073, 801]]},
+    {"label": "Xe-Core 3", "labelZh": "Xe 核心 3", "type": "gpu", "points": [[1393, 423], [1712, 423], [1712, 801], [1393, 801]]},
+    {"label": "Xe-Core 4", "labelZh": "Xe 核心 4", "type": "gpu", "points": [[1712, 423], [2032, 423], [2032, 801], [1712, 801]]},
+    {"label": "Xe-Core 5", "labelZh": "Xe 核心 5", "type": "gpu", "points": [[755, 1060], [1073, 1060], [1073, 1438], [755, 1438]]},
+    {"label": "Xe-Core 6", "labelZh": "Xe 核心 6", "type": "gpu", "points": [[1073, 1060], [1393, 1060], [1393, 1438], [1073, 1438]]},
+    {"label": "Xe-Core 7", "labelZh": "Xe 核心 7", "type": "gpu", "points": [[1393, 1060], [1712, 1060], [1712, 1438], [1393, 1438]]},
+    {"label": "Xe-Core 8", "labelZh": "Xe 核心 8", "type": "gpu", "points": [[1712, 1060], [2032, 1060], [2032, 1438], [1712, 1438]]},
+    {"label": "Render Slice Fixed Function (Left)", "labelZh": "渲染切片固定功能单元（左）", "type": "gpu", "points": [[755, 801], [1393, 801], [1393, 1060], [755, 1060]]},
+    {"label": "Render Slice Fixed Function (Right)", "labelZh": "渲染切片固定功能单元（右）", "type": "gpu", "points": [[1393, 801], [2032, 801], [2032, 1060], [1393, 1060]]},
+    {"label": "GPU Uncore & Memory Fabric", "labelZh": "GPU 非核心逻辑与内存互连", "type": "other", "points": [[324, 308], [755, 308], [755, 1418], [324, 1418]]},
+    {"label": "L2 Cache Bank 1 (2MB)", "labelZh": "L2 缓存区块 1（2MB）", "type": "cache", "points": [[377, 680], [730, 680], [730, 841], [377, 841]]},
+    {"label": "L2 Cache Bank 2 (2MB)", "labelZh": "L2 缓存区块 2（2MB）", "type": "cache", "points": [[377, 1140], [730, 1140], [730, 1301], [377, 1301]]},
+    {"label": "Xe Media Engine 1 (AV1)", "labelZh": "Xe 媒体引擎 1（AV1）", "type": "other", "points": [[962, 61], [1495, 61], [1495, 405], [962, 405]]},
+    {"label": "Xe Media Engine 2 (AV1)", "labelZh": "Xe 媒体引擎 2（AV1）", "type": "other", "points": [[1495, 61], [2032, 61], [2032, 405], [1495, 405]]},
+    {"label": "GDDR6 PHY (Left, 64-bit)", "labelZh": "GDDR6 PHY（左侧 64 位）", "type": "mem", "points": [[17, 113], [188, 113], [188, 1446], [17, 1446]]},
+    {"label": "GDDR6 PHY (Top, 32-bit)", "labelZh": "GDDR6 PHY（顶部 32 位）", "type": "mem", "points": [[295, 37], [961, 37], [961, 208], [295, 208]]},
+    {"label": "PCIe 4.0 x8 PHY", "labelZh": "PCIe 4.0 x8 PHY", "type": "io", "points": [[332, 1760], [702, 1760], [702, 1916], [332, 1916]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "io", "points": [[702, 1631], [1342, 1631], [1342, 1916], [702, 1916]]},
+    {"label": "Display PHY (DP / HDMI)", "labelZh": "显示 PHY（DP / HDMI）", "type": "io", "points": [[1350, 1752], [1960, 1752], [1960, 1916], [1350, 1916]]}
+  ],
+  "contours": {}
+}

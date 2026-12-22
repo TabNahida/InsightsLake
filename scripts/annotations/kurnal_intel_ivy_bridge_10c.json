@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_intel_ivy_bridge_10c",
+  "image": "kurnal_intel_ivy_bridge_10c.webp",
+  "imageSize": [1736, 2048],
+  "dieAreaMm2": 340.5,
+  "dieBox": [13, 11, 1726, 2034],
+  "dieSizeMm": [17.0, 20.03],
+  "regions": [
+    {"label": "Ivy Bridge Core 1 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 1（含 256KB L2）", "type": "cpu", "points": [[32, 402], [496, 402], [496, 614], [441, 614], [441, 664], [32, 664]]},
+    {"label": "Ivy Bridge Core 2 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 2（含 256KB L2）", "type": "cpu", "points": [[32, 664], [496, 664], [496, 877], [441, 877], [441, 927], [32, 927]]},
+    {"label": "Ivy Bridge Core 3 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 3（含 256KB L2）", "type": "cpu", "points": [[32, 927], [496, 927], [496, 1135], [441, 1135], [441, 1185], [32, 1185]]},
+    {"label": "Ivy Bridge Core 4 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 4（含 256KB L2）", "type": "cpu", "points": [[32, 1185], [496, 1185], [496, 1399], [441, 1399], [441, 1448], [32, 1448]]},
+    {"label": "Ivy Bridge Core 5 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 5（含 256KB L2）", "type": "cpu", "points": [[32, 1448], [496, 1448], [496, 1661], [441, 1661], [441, 1710], [32, 1710]]},
+    {"label": "Ivy Bridge Core 6 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 6（含 256KB L2）", "type": "cpu", "points": [[1247, 402], [1711, 402], [1711, 664], [1302, 664], [1302, 614], [1247, 614]]},
+    {"label": "Ivy Bridge Core 7 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 7（含 256KB L2）", "type": "cpu", "points": [[1247, 664], [1711, 664], [1711, 927], [1302, 927], [1302, 877], [1247, 877]]},
+    {"label": "Ivy Bridge Core 8 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 8（含 256KB L2）", "type": "cpu", "points": [[1247, 927], [1711, 927], [1711, 1185], [1302, 1185], [1302, 1135], [1247, 1135]]},
+    {"label": "Ivy Bridge Core 9 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 9（含 256KB L2）", "type": "cpu", "points": [[1247, 1185], [1711, 1185], [1711, 1448], [1302, 1448], [1302, 1399], [1247, 1399]]},
+    {"label": "Ivy Bridge Core 10 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 10（含 256KB L2）", "type": "cpu", "points": [[1247, 1448], [1711, 1448], [1711, 1710], [1302, 1710], [1302, 1661], [1247, 1661]]},
+    {"label": "256KB L2 Block (Core 1)", "labelZh": "256KB L2 模块（核心 1）", "type": "cache", "points": [[377, 402], [496, 402], [496, 548], [462, 548], [462, 540], [400, 540], [400, 499], [377, 499]]},
+    {"label": "L3 Cache, 10 Slices (25MB) + Ring", "labelZh": "L3 缓存 10 切片（25MB）+ 环形总线", "type": "cache", "points": [[508, 402], [1236, 402], [1236, 1710], [508, 1710]]},
+    {"label": "Representative L3 Slice (2.5MB)", "labelZh": "代表 L3 切片（2.5MB）", "type": "cache", "points": [[508, 402], [871, 402], [871, 664], [508, 664]]},
+    {"label": "QPI PHY (2 Links)", "labelZh": "QPI PHY（2 链路）", "type": "io", "points": [[17, 24], [848, 24], [848, 124], [17, 124]]},
+    {"label": "PCIe 3.0 x40 + DMI PHY", "labelZh": "PCIe 3.0 x40 + DMI PHY", "type": "io", "points": [[858, 24], [1722, 24], [1722, 122], [858, 122]]},
+    {"label": "QPI Link Logic", "labelZh": "QPI 链路逻辑", "type": "io", "points": [[138, 131], [725, 131], [725, 197], [138, 197]]},
+    {"label": "PCIe Root Complex (IIO)", "labelZh": "PCIe 根复合体（IIO）", "type": "io", "points": [[862, 122], [1722, 122], [1722, 140], [1700, 140], [1700, 212], [1658, 212], [1658, 264], [1680, 264], [1680, 380], [1328, 380], [1328, 395], [1250, 395], [1250, 376], [1138, 376], [1138, 264], [1064, 264], [1064, 235], [912, 235], [912, 212], [862, 212]]},
+    {"label": "Uncore Logic", "labelZh": "非核心逻辑", "type": "other", "points": [[659, 239], [1063, 239], [1063, 308], [1138, 308], [1138, 381], [659, 381]]},
+    {"label": "Low-Speed / Miscellaneous I/O", "labelZh": "低速及杂项 I/O", "type": "io", "points": [[18, 203], [148, 203], [148, 400], [18, 400]]},
+    {"label": "DDR3 PHY (Left, 2 Channels)", "labelZh": "DDR3 PHY（左，2 通道）", "type": "mem", "points": [[20, 1742], [583, 1742], [583, 2031], [20, 2031]]},
+    {"label": "Memory Controller & Home Agent", "labelZh": "内存控制器与 Home Agent", "type": "mem", "points": [[583, 1735], [1148, 1735], [1148, 2031], [583, 2031]]},
+    {"label": "DDR3 PHY (Right, 2 Channels)", "labelZh": "DDR3 PHY（右，2 通道）", "type": "mem", "points": [[1148, 1742], [1711, 1742], [1711, 2031], [1148, 2031]]}
+  ],
+  "contours": {}
+}

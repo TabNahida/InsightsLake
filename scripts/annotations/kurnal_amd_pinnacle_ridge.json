@@ -1,0 +1,42 @@
+{
+  "slug": "kurnal_amd_pinnacle_ridge",
+  "image": "kurnal_amd_pinnacle_ridge.webp",
+  "imageSize": [2048, 900],
+  "dieAreaMm2": 211.7,
+  "dieBox": [0, 0, 2048, 900],
+  "dieSizeMm": [21.94, 9.65],
+  "notes": {"cpu:amd_zen1_1800x": {"en": "Outlined on the north-west core of the Pinnacle Ridge (Zen+) die, which reuses the Zen core and CCX layout. The Ryzen 7 1800X itself uses the older Summit Ridge die, so this is a sibling reference.", "zh": "轮廓画在 Pinnacle Ridge (Zen+) 裸片西北角的核心上, 该裸片沿用了 Zen 的核心与 CCX 布局。Ryzen 7 1800X 实际使用更早的 Summit Ridge 裸片, 因此这里是同系参考。"}},
+  "regions": [
+    {"label": "Zen+ Core 1", "labelZh": "Zen+ 核心 1", "type": "cpu", "points": [[104, 237], [320, 237], [320, 448], [104, 448]]},
+    {"label": "Zen+ Core 2", "labelZh": "Zen+ 核心 2", "type": "cpu", "points": [[104, 448], [320, 448], [320, 661], [104, 661]]},
+    {"label": "Zen+ Core 3", "labelZh": "Zen+ 核心 3", "type": "cpu", "points": [[788, 237], [1003, 237], [1003, 448], [788, 448]]},
+    {"label": "Zen+ Core 4", "labelZh": "Zen+ 核心 4", "type": "cpu", "points": [[788, 448], [1003, 448], [1003, 661], [788, 661]]},
+    {"label": "L2 Cache (CCX 1 West, 2x 512KB)", "labelZh": "L2 缓存 (CCX 1 西, 2x 512KB)", "type": "cache", "points": [[320, 237], [389, 237], [389, 661], [320, 661]]},
+    {"label": "L2 Cache (CCX 1 East, 2x 512KB)", "labelZh": "L2 缓存 (CCX 1 东, 2x 512KB)", "type": "cache", "points": [[720, 237], [788, 237], [788, 661], [720, 661]]},
+    {"label": "L3 Cache (CCX 1, 8MB)", "labelZh": "L3 缓存 (CCX 1, 8MB)", "type": "cache", "points": [[389, 237], [720, 237], [720, 661], [389, 661]]},
+    {"label": "Zen+ Core 5", "labelZh": "Zen+ 核心 5", "type": "cpu", "points": [[1130, 278], [1346, 278], [1346, 489], [1130, 489]]},
+    {"label": "Zen+ Core 6", "labelZh": "Zen+ 核心 6", "type": "cpu", "points": [[1130, 489], [1346, 489], [1346, 702], [1130, 702]]},
+    {"label": "Zen+ Core 7", "labelZh": "Zen+ 核心 7", "type": "cpu", "points": [[1814, 278], [2029, 278], [2029, 489], [1814, 489]]},
+    {"label": "Zen+ Core 8", "labelZh": "Zen+ 核心 8", "type": "cpu", "points": [[1814, 489], [2029, 489], [2029, 702], [1814, 702]]},
+    {"label": "L2 Cache (CCX 2 West, 2x 512KB)", "labelZh": "L2 缓存 (CCX 2 西, 2x 512KB)", "type": "cache", "points": [[1346, 278], [1414, 278], [1414, 702], [1346, 702]]},
+    {"label": "L2 Cache (CCX 2 East, 2x 512KB)", "labelZh": "L2 缓存 (CCX 2 东, 2x 512KB)", "type": "cache", "points": [[1746, 278], [1814, 278], [1814, 702], [1746, 702]]},
+    {"label": "L3 Cache (CCX 2, 8MB)", "labelZh": "L3 缓存 (CCX 2, 8MB)", "type": "cache", "points": [[1414, 278], [1746, 278], [1746, 702], [1414, 702]]},
+    {"label": "DDR4 PHY 1 (64-bit)", "labelZh": "DDR4 PHY 1 (64-bit)", "type": "mem", "points": [[1184, 9], [1830, 9], [1830, 82], [1184, 82]]},
+    {"label": "DDR4 PHY 2 (64-bit)", "labelZh": "DDR4 PHY 2 (64-bit)", "type": "mem", "points": [[1184, 149], [1830, 149], [1830, 221], [1184, 221]]},
+    {"label": "PCIe 3.0 / Infinity Fabric x16 PHY (North)", "labelZh": "PCIe 3.0 / Infinity Fabric x16 PHY (北)", "type": "io", "points": [[25, 8], [551, 8], [551, 116], [25, 116]]},
+    {"label": "PCIe 3.0 / Infinity Fabric x16 PHY (South)", "labelZh": "PCIe 3.0 / Infinity Fabric x16 PHY (南)", "type": "io", "points": [[1498, 782], [2025, 782], [2025, 892], [1498, 892]]},
+    {"label": "SerDes PHY (2-Lane)", "labelZh": "SerDes PHY (2 通道)", "type": "io", "points": [[1108, 782], [1182, 782], [1182, 891], [1108, 891]]},
+    {"label": "USB 3.1 PHY (4 Ports)", "labelZh": "USB 3.1 PHY (4 端口)", "type": "io", "points": [[356, 809], [628, 809], [628, 890], [356, 890]]},
+    {"label": "Infinity Fabric On-Package PHY 1", "labelZh": "封装内 Infinity Fabric PHY 1", "type": "io", "points": [[553, 9], [862, 9], [862, 38], [553, 38]]},
+    {"label": "Infinity Fabric On-Package PHY 2", "labelZh": "封装内 Infinity Fabric PHY 2", "type": "io", "points": [[1863, 9], [2017, 9], [2017, 122], [1863, 122]]},
+    {"label": "Infinity Fabric On-Package PHY 3", "labelZh": "封装内 Infinity Fabric PHY 3", "type": "io", "points": [[749, 867], [1056, 867], [1056, 891], [749, 891]]},
+    {"label": "Infinity Fabric On-Package PHY 4", "labelZh": "封装内 Infinity Fabric PHY 4", "type": "io", "points": [[1186, 867], [1496, 867], [1496, 891], [1186, 891]]}
+  ],
+  "contours": {
+    "cpu:amd_zen1_1800x": [
+      {"label": "Zen+ Core + L1", "labelZh": "Zen+ 核心 + L1", "color": "#14b8a6", "points": [[104, 237], [320, 237], [320, 448], [104, 448]]},
+      {"label": "Zen+ Core + L2 (512KB)", "labelZh": "Zen+ 核心 + L2 (512KB)", "color": "#38bdf8", "points": [[104, 237], [389, 237], [389, 448], [104, 448]]},
+      {"label": "Zen+ Core + L2 + L3 Share (2MB)", "labelZh": "Zen+ 核心 + L2 + L3 份额 (2MB)", "color": "#f59e0b", "points": [[104, 237], [554, 237], [554, 448], [104, 448]]}
+    ]
+  }
+}

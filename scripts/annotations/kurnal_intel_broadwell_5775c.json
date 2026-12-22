@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_intel_broadwell_5775c",
+  "image": "kurnal_intel_broadwell_5775c.webp",
+  "imageSize": [2048, 1828],
+  "dieAreaMm2": 166.0,
+  "dieBox": [4, 2, 2047, 1824],
+  "regions": [
+    {"label": "Broadwell Core 0", "labelZh": "Broadwell 核心 0", "type": "cpu", "points": [[477, 364], [739, 364], [739, 896], [477, 896]]},
+    {"label": "Broadwell Core 1", "labelZh": "Broadwell 核心 1", "type": "cpu", "points": [[765, 364], [1028, 364], [1028, 896], [765, 896]]},
+    {"label": "Broadwell Core 2", "labelZh": "Broadwell 核心 2", "type": "cpu", "points": [[1053, 364], [1315, 364], [1315, 897], [1053, 897]]},
+    {"label": "Broadwell Core 3", "labelZh": "Broadwell 核心 3", "type": "cpu", "points": [[1341, 365], [1604, 365], [1604, 898], [1341, 898]]},
+    {"label": "L3 Slice 0 (1.5MB)", "labelZh": "L3 切片 0 (1.5MB)", "type": "cache", "points": [[479, 86], [713, 86], [713, 352], [479, 352]]},
+    {"label": "L3 Slice 1 (1.5MB)", "labelZh": "L3 切片 1 (1.5MB)", "type": "cache", "points": [[767, 86], [1001, 86], [1001, 352], [767, 352]]},
+    {"label": "L3 Slice 2 (1.5MB)", "labelZh": "L3 切片 2 (1.5MB)", "type": "cache", "points": [[1054, 86], [1289, 86], [1289, 353], [1054, 353]]},
+    {"label": "L3 Slice 3 (1.5MB)", "labelZh": "L3 切片 3 (1.5MB)", "type": "cache", "points": [[1343, 86], [1576, 86], [1576, 353], [1343, 353]]},
+    {"label": "GPU Slice 0 (24 EU)", "labelZh": "GPU 切片 0 (24 EU)", "type": "gpu", "points": [[6, 915], [808, 915], [808, 1717], [6, 1717]]},
+    {"label": "Slice 0 EU Array (3 x 8 EU)", "labelZh": "切片 0 EU 阵列 (3 x 8 EU)", "type": "gpu", "points": [[6, 915], [808, 915], [808, 1224], [6, 1224]]},
+    {"label": "GPU Slice 1 (24 EU)", "labelZh": "GPU 切片 1 (24 EU)", "type": "gpu", "points": [[946, 916], [1747, 916], [1747, 1717], [946, 1717]]},
+    {"label": "Slice 1 EU Array (3 x 8 EU)", "labelZh": "切片 1 EU 阵列 (3 x 8 EU)", "type": "gpu", "points": [[946, 916], [1747, 916], [1747, 1227], [946, 1227]]},
+    {"label": "GPU Common Logic (between slices)", "labelZh": "GPU 公共逻辑 (两切片之间)", "type": "gpu", "points": [[808, 1159], [946, 1159], [946, 1717], [808, 1717]]},
+    {"label": "GPU Unslice / Media Logic", "labelZh": "GPU 非切片 / 媒体逻辑", "type": "gpu", "points": [[1776, 916], [1937, 916], [1937, 977], [1952, 977], [1952, 1060], [1928, 1060], [1928, 1212], [2006, 1212], [2006, 1717], [1747, 1717], [1747, 1161], [1776, 1161]]},
+    {"label": "DDR3L Memory PHY", "labelZh": "DDR3L 内存 PHY", "type": "mem", "points": [[252, 6], [1925, 6], [1925, 86], [252, 86]]},
+    {"label": "Left Edge PHY (PCIe / DMI)", "labelZh": "左侧边缘 PHY (PCIe / DMI)", "type": "io", "points": [[8, 13], [136, 13], [136, 256], [112, 256], [112, 377], [131, 377], [131, 536], [8, 536]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "gpu", "points": [[173, 385], [450, 385], [450, 719], [303, 719], [303, 634], [241, 634], [241, 570], [234, 570], [234, 516], [173, 516]]},
+    {"label": "System Agent & Memory Controller", "labelZh": "系统代理与内存控制器", "type": "other", "points": [[253, 96], [384, 96], [384, 147], [455, 147], [455, 377], [112, 377], [112, 261], [136, 261], [136, 208], [253, 208]]},
+    {"label": "Lower Left Mixed-Signal I/O", "labelZh": "左下混合信号 I/O", "type": "io", "points": [[156, 638], [303, 638], [303, 873], [156, 873]]},
+    {"label": "Right Edge I/O Pads", "labelZh": "右侧边缘 I/O 焊盘", "type": "io", "points": [[1943, 14], [2046, 14], [2046, 863], [1943, 863]]}
+  ],
+  "contours": {}
+}

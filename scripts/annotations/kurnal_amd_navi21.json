@@ -1,0 +1,50 @@
+{
+  "slug": "kurnal_amd_navi21",
+  "image": "kurnal_amd_navi21.webp",
+  "imageSize": [1317, 2048],
+  "dieAreaMm2": 519.2,
+  "dieBox": [0, 0, 1317, 2048],
+  "dieSizeMm": [18.25, 28.45],
+  "notes": {"ip:gpu_navi48_wgp": {"en": "One RDNA 2 WGP (2 CUs with their ray and texture units) in the north-west shader engine of Navi 21. This is a reference from an older sibling die, not the RDNA 4 WGP of Navi 48.", "zh": "框出 Navi 21 西北着色引擎中的一个 RDNA 2 WGP (2 个 CU 及其光追、纹理单元)。这是旧代同族芯片的参考，并非 Navi 48 的 RDNA 4 WGP。"}, "ip:gpu_navi31_wgp": {"en": "One RDNA 2 WGP (second from the top, west column) on Navi 21. This is a reference from the previous generation die, not the RDNA 3 WGP of Navi 31.", "zh": "框出 Navi 21 西侧列自上而下第二个 RDNA 2 WGP。这是上一代芯片的参考，并非 Navi 31 的 RDNA 3 WGP。"}, "ip:mem_navi31_g6": {"en": "Two adjacent 32-bit GDDR6 PHYs (64 bit in total) on the upper west edge of Navi 21, PHY only without the memory controller. This is a reference die, not the Navi 31 MCD.", "zh": "框出 Navi 21 左侧上半部相邻的两组 32-bit GDDR6 PHY (合计 64-bit)，仅含 PHY，不含内存控制器。这是参考芯片，并非 Navi 31 的 MCD。"}},
+  "regions": [
+    {"label": "Shader Engine NW (10 WGP + RB)", "labelZh": "西北着色引擎 (10 WGP + 渲染后端)", "type": "gpu", "points": [[234, 130], [663, 130], [663, 786], [234, 786]]},
+    {"label": "Shader Engine NE (10 WGP + RB)", "labelZh": "东北着色引擎 (10 WGP + 渲染后端)", "type": "gpu", "points": [[663, 130], [1092, 130], [1092, 786], [663, 786]]},
+    {"label": "Shader Engine SW (10 WGP + RB)", "labelZh": "西南着色引擎 (10 WGP + 渲染后端)", "type": "gpu", "points": [[234, 1082], [663, 1082], [663, 1740], [234, 1740]]},
+    {"label": "Shader Engine SE (10 WGP + RB)", "labelZh": "东南着色引擎 (10 WGP + 渲染后端)", "type": "gpu", "points": [[663, 1082], [1092, 1082], [1092, 1740], [663, 1740]]},
+    {"label": "1x RDNA 2 WGP (2 CU)", "labelZh": "1x RDNA 2 WGP (2 CU)", "type": "gpu", "points": [[234, 130], [449, 130], [449, 233], [234, 233]]},
+    {"label": "GPU L2 Cache (West)", "labelZh": "GPU L2 缓存 (西)", "type": "cache", "points": [[373, 819], [541, 819], [541, 1050], [373, 1050]]},
+    {"label": "Command Processor & Geometry", "labelZh": "命令处理器与几何引擎", "type": "gpu", "points": [[541, 819], [785, 819], [785, 1050], [541, 1050]]},
+    {"label": "GPU L2 Cache (East)", "labelZh": "GPU L2 缓存 (东)", "type": "cache", "points": [[785, 819], [953, 819], [953, 1050], [785, 1050]]},
+    {"label": "Infinity Cache W1 (8MB)", "labelZh": "Infinity Cache 西1 (8MB)", "type": "cache", "points": [[71, 23], [185, 23], [185, 248], [71, 248]]},
+    {"label": "Infinity Cache W2 (16MB)", "labelZh": "Infinity Cache 西2 (16MB)", "type": "cache", "points": [[71, 327], [185, 327], [185, 784], [71, 784]]},
+    {"label": "Infinity Cache W3 (16MB)", "labelZh": "Infinity Cache 西3 (16MB)", "type": "cache", "points": [[71, 863], [308, 863], [308, 977], [185, 977], [185, 1209], [71, 1209]]},
+    {"label": "Infinity Cache W4 (12MB)", "labelZh": "Infinity Cache 西4 (12MB)", "type": "cache", "points": [[71, 1288], [185, 1288], [185, 1632], [71, 1632]]},
+    {"label": "Infinity Cache W5 (12MB)", "labelZh": "Infinity Cache 西5 (12MB)", "type": "cache", "points": [[71, 1713], [185, 1713], [185, 1768], [298, 1768], [298, 1882], [185, 1882], [185, 1940], [71, 1940]]},
+    {"label": "Infinity Cache E1 (8MB)", "labelZh": "Infinity Cache 东1 (8MB)", "type": "cache", "points": [[1133, 23], [1246, 23], [1246, 249], [1133, 249]]},
+    {"label": "Infinity Cache E2 (16MB)", "labelZh": "Infinity Cache 东2 (16MB)", "type": "cache", "points": [[1133, 328], [1246, 328], [1246, 784], [1133, 784]]},
+    {"label": "Infinity Cache E3 (16MB)", "labelZh": "Infinity Cache 东3 (16MB)", "type": "cache", "points": [[1010, 863], [1246, 863], [1246, 1210], [1133, 1210], [1133, 977], [1010, 977]]},
+    {"label": "Infinity Cache E4 (12MB)", "labelZh": "Infinity Cache 东4 (12MB)", "type": "cache", "points": [[1133, 1289], [1246, 1289], [1246, 1633], [1133, 1633]]},
+    {"label": "Infinity Cache E5 (12MB)", "labelZh": "Infinity Cache 东5 (12MB)", "type": "cache", "points": [[1018, 1757], [1133, 1757], [1133, 1713], [1246, 1713], [1246, 1941], [1133, 1941], [1133, 1870], [1018, 1870]]},
+    {"label": "64-bit GDDR6 PHY (West Upper)", "labelZh": "64-bit GDDR6 PHY (西侧上半)", "type": "mem", "points": [[6, 38], [57, 38], [57, 957], [6, 957]]},
+    {"label": "64-bit GDDR6 PHY (West Lower)", "labelZh": "64-bit GDDR6 PHY (西侧下半)", "type": "mem", "points": [[6, 1018], [57, 1018], [57, 1940], [6, 1940]]},
+    {"label": "64-bit GDDR6 PHY (East Upper)", "labelZh": "64-bit GDDR6 PHY (东侧上半)", "type": "mem", "points": [[1261, 38], [1311, 38], [1311, 957], [1261, 957]]},
+    {"label": "64-bit GDDR6 PHY (East Lower)", "labelZh": "64-bit GDDR6 PHY (东侧下半)", "type": "mem", "points": [[1261, 1018], [1311, 1018], [1311, 1940], [1261, 1940]]},
+    {"label": "PCIe 4.0 / xGMI SerDes PHY (Top)", "labelZh": "PCIe 4.0 / xGMI SerDes PHY (顶部)", "type": "io", "points": [[322, 23], [1085, 23], [1085, 88], [322, 88]]},
+    {"label": "SerDes PHY (South-West)", "labelZh": "SerDes PHY (西南)", "type": "io", "points": [[21, 1959], [353, 1959], [353, 2024], [21, 2024]]},
+    {"label": "Display Engine & SoC Logic", "labelZh": "显示引擎与 SoC 逻辑", "type": "other", "points": [[330, 1753], [813, 1753], [813, 1941], [330, 1941]]},
+    {"label": "Media Engine (2x VCN)", "labelZh": "媒体引擎 (2x VCN)", "type": "io", "points": [[815, 1757], [1018, 1757], [1018, 1951], [815, 1951]]},
+    {"label": "Display PHY (South)", "labelZh": "显示 PHY (南)", "type": "io", "points": [[687, 1958], [780, 1958], [780, 2024], [687, 2024]]},
+    {"label": "Display / USB PHY (South-East)", "labelZh": "显示 / USB PHY (东南)", "type": "io", "points": [[1107, 1954], [1298, 1954], [1298, 2024], [1107, 2024]]}
+  ],
+  "contours": {
+    "ip:gpu_navi48_wgp": [
+      {"label": "1x RDNA 2 WGP (Navi 21 reference)", "labelZh": "1x RDNA 2 WGP (Navi 21 参考)", "color": "#f97316", "points": [[234, 130], [449, 130], [449, 233], [234, 233]]}
+    ],
+    "ip:gpu_navi31_wgp": [
+      {"label": "1x RDNA 2 WGP (Navi 21 reference)", "labelZh": "1x RDNA 2 WGP (Navi 21 参考)", "color": "#f97316", "points": [[234, 233], [449, 233], [449, 336], [234, 336]]}
+    ],
+    "ip:mem_navi31_g6": [
+      {"label": "64-bit GDDR6 PHY (Navi 21 reference)", "labelZh": "64-bit GDDR6 PHY (Navi 21 参考)", "color": "#fbbf24", "points": [[6, 38], [57, 38], [57, 957], [6, 957]]}
+    ]
+  }
+}

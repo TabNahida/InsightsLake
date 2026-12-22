@@ -1,0 +1,685 @@
+{
+ "source": "https://benchview.hjc.im (David Huang, public domain)",
+ "checked": "2026-12-22",
+ "note": "Total and clock (MHz) of every published result, used by score_sources.py to tell which table scores can be traced.",
+ "suites": {
+  "int2017": {
+   "RK3399 (A53 @ 1.416 GHz, 512K L2)": [
+    0.744,
+    1416.0
+   ],
+   "SD8cxgen2 (A55 @ 2.0 GHz, 128K L2+4M L3, Hyper-V)": [
+    1.09,
+    2000.0
+   ],
+   "SD8gen1 (A510 @ 1.8 GHz, 128K L2+6M L3)": [
+    1.12,
+    1800.0
+   ],
+   "SD8gen2 (A510 @ 1.9 GHz, 256K L2+8M L3)": [
+    1.23,
+    1900.0
+   ],
+   "RK3399 (A72 @ 1.8 GHz, 1M L2)": [
+    1.56,
+    1800.0
+   ],
+   "Exynos 2400 (A520 @ 1.95 GHz, 512K L2+8M L3)": [
+    1.65,
+    1959.0
+   ],
+   "Loongson 3A5000": [
+    3.04,
+    2500.0
+   ],
+   "L16G7 (E-core, LPDDR4X-4266 8G)": [
+    3.09,
+    2700.0
+   ],
+   "155H (LP E-core, LPDDR5x-7467 32G)": [
+    3.15,
+    2500.0
+   ],
+   "M1 Max (E-core)": [
+    3.18,
+    2000.0
+   ],
+   "255H (LP E-core, LPDDR5x 8533 32G, max uncore)": [
+    3.51,
+    2500.0
+   ],
+   "NVIDIA Orin @ 2.2 GHz": [
+    3.7,
+    2200.0
+   ],
+   "SD865+ (A77 @ 2.42 GHz, 256K L2+4M L3)": [
+    3.78,
+    2420.0
+   ],
+   "SD8cxgen2 (A76 @ 3.0 GHz, 512K L2+4M L3, Hyper-V)": [
+    4.19,
+    3000.0
+   ],
+   "Phytium D3000 (FTC862 @ 2.5 GHz)": [
+    4.24,
+    2500.0
+   ],
+   "Loongson 3A6000": [
+    4.29,
+    2500.0
+   ],
+   "M3 Pro (E-core, macOS 14.2, 16K page)": [
+    4.4,
+    2748.0
+   ],
+   "SD8cxgen3 (A78 @ 2.44 GHz, 512K L2+8M L3, Hyper-V)": [
+    4.65,
+    2440.0
+   ],
+   "SD8gen2 (A715 @ 2.8 GHz, 256K L2+8M L3)": [
+    4.66,
+    2800.0
+   ],
+   "Steam Deck (Zen 2 @ 3.5 GHz, 512K L2+4M L3)": [
+    4.9,
+    3500.0
+   ],
+   "SD865+ (A77 @ 3.09 GHz, 512K L2+4M L3)": [
+    4.91,
+    3090.0
+   ],
+   "Exynos 2400 (A720 @ 2.592 GHz, 512K L2+8M L3?)": [
+    5.01,
+    2592.0
+   ],
+   "M4 Pro (E-core, macOS 15.1, 16K page)": [
+    5.16,
+    2592.0
+   ],
+   "Exynos 2400 (A720 @ 2.9 GHz, 512K L2+8M L3?)": [
+    5.42,
+    2900.0
+   ],
+   "155H (E-core, LPDDR5x-7467 32G)": [
+    5.55,
+    3800.0
+   ],
+   "2950X (DDR4-3200AA NPS2)": [
+    5.68,
+    4400.0
+   ],
+   "GB10 (A725, 512K L2+8M L3)": [
+    5.87,
+    2800.0
+   ],
+   "4800U (DDR4-3200AA 16G)": [
+    5.95,
+    4200.0
+   ],
+   "n305 (DDR5-4800B 16G 1ch)": [
+    5.96,
+    3800.0
+   ],
+   "Kunpeng (TSV120 @ 2.9 GHz, 2M L2+32M L3)": [
+    6.0,
+    2900.0
+   ],
+   "GB10 (A725, 512K L2+16M L3)": [
+    6.06,
+    2800.0
+   ],
+   "386H (LPE-core, DDR5-5600B 64G)": [
+    6.11,
+    3500.0
+   ],
+   "13700H (E-core, DDR4-3200AA 64G)": [
+    6.13,
+    3700.0
+   ],
+   "SD8gen1 (X2 @ 2.84 GHz, 1M L2+6M L3)": [
+    6.16,
+    2840.0
+   ],
+   "358H (LPE-core, LPDDR5X-8533 32G)": [
+    6.23,
+    3300.0
+   ],
+   "SD8E (E-core)": [
+    6.34,
+    3532.0
+   ],
+   "258V (LP E-core, LPDDR5x-8533 32G)": [
+    6.38,
+    3700.0
+   ],
+   "SD8cxgen3 (X1 @ 3.0 GHz, 1M L2+8M L3, Hyper-V)": [
+    6.49,
+    3000.0
+   ],
+   "3600 (DDR4-3200AA 64G)": [
+    6.57,
+    4200.0
+   ],
+   "HX 370 (E-core, LPDDR5X-7500, znver3)": [
+    6.58,
+    3300.0
+   ],
+   "i7-9700 (DDR4-2666 64G)": [
+    6.78,
+    4700.0
+   ],
+   "NVIDIA Thor (Neoverse V3AE, 1M L2+16M SLC)": [
+    6.8,
+    2600.0
+   ],
+   "X2E94100 (E-core, Hyper-V)": [
+    6.93,
+    3600.0
+   ],
+   "M5 (E-core, macOS 26.4, 16K page)": [
+    6.99,
+    3050.0
+   ],
+   "358H (E-core, LPDDR5X-8533 32G)": [
+    7.15,
+    3500.0
+   ],
+   "Exynos 2600 (C1 Pro @ 3.2 GHz, 1M L2+16M L3)": [
+    7.16,
+    3200.0
+   ],
+   "386H (E-core, DDR5-5600B 64G)": [
+    7.16,
+    3700.0
+   ],
+   "13900K (E-core, DDR5-5600B 64G)": [
+    7.3,
+    4300.0
+   ],
+   "H 350 (E-core, DDR5-5600B 32G, znver3)": [
+    7.42,
+    3500.0
+   ],
+   "7735U (LPDDR5-6400 32G)": [
+    7.65,
+    4800.0
+   ],
+   "SD8gen2 (X3 @ 3.36 GHz, 1M L2+8M L3)": [
+    7.78,
+    3360.0
+   ],
+   "Exynos 2400 (X4 @ 3.2 GHz, 2M L2+8M L3?)": [
+    8.2,
+    3207.0
+   ],
+   "255H (E-core, LPDDR5x-8533 32G)": [
+    8.27,
+    4400.0
+   ],
+   "M1 Max (P-core)": [
+    8.4,
+    3228.0
+   ],
+   "155H (P-core, LPDDR5x-7467 32G)": [
+    8.44,
+    4800.0
+   ],
+   "6900HS (DDR5-4800 32G)": [
+    8.5,
+    4900.0
+   ],
+   "H 445 (P-core, LPDDR5x-8000 32G, znver3)": [
+    8.67,
+    4600.0
+   ],
+   "7840U (LPDDR5-6400 32G, znver3)": [
+    8.93,
+    5100.0
+   ],
+   "265K (E-core, DDR5-5600B 32G)": [
+    8.95,
+    4600.0
+   ],
+   "5800X3D (DDR4-3200AA 64G)": [
+    9.11,
+    4500.0
+   ],
+   "5950X (DDR4-3200AA 64G)": [
+    9.15,
+    4900.0
+   ],
+   "M1 Max (P-core, macOS 12.6, 16K page)": [
+    9.2,
+    3228.0
+   ],
+   "270K Plus (E-core)": [
+    9.4,
+    4700.0
+   ],
+   "258V (P-core, LPDDR5x-8533 32G)": [
+    9.46,
+    4800.0
+   ],
+   "13700H (P-core, DDR4-3200AA 64G)": [
+    9.64,
+    5000.0
+   ],
+   "8700G (DDR5-5200B 128G)": [
+    9.65,
+    5100.0
+   ],
+   "X-ring O1 (X925 @ 3.4 GHz, 2M L2+16M L3)": [
+    9.77,
+    3400.0
+   ],
+   "HX 370 (P-core, LPDDR5X-7500, znver3)": [
+    9.9,
+    5100.0
+   ],
+   "M2 Pro (P-core, 16K page)": [
+    9.95,
+    3504.0
+   ],
+   "M2 Pro (P-core, macOS 15.1, 16K page)": [
+    10.0,
+    3504.0
+   ],
+   "386H (P-core, DDR5-5600B 64G)": [
+    10.0,
+    4900.0
+   ],
+   "255H (P-core, LPDDR5x-8533 32G)": [
+    10.1,
+    5100.0
+   ],
+   "H 350 (P-core, DDR5-5600B 32G, znver3)": [
+    10.1,
+    5000.0
+   ],
+   "358H (P-core, LPDDR5X-8533 32G)": [
+    10.3,
+    4800.0
+   ],
+   "M5 Pro (P-core, macOS 26.4, 16K page)": [
+    10.3,
+    4380.0
+   ],
+   "Max+ 395 (znver3)": [
+    10.6,
+    5100.0
+   ],
+   "SD8E for Galaxy (P-core)": [
+    11.1,
+    4474.0
+   ],
+   "265K (P-core, DDR5-5600B 32G)": [
+    11.1,
+    5500.0
+   ],
+   "GB10 (X925, 2M L2+8M L3)": [
+    11.1,
+    3900.0
+   ],
+   "7950X3D (X3D, DDR5-5200B 64G, znver3)": [
+    11.5,
+    5200.0
+   ],
+   "13900K (P-core, DDR5-5600B 64G)": [
+    11.5,
+    5800.0
+   ],
+   "270K Plus (P-core)": [
+    11.6,
+    5500.0
+   ],
+   "7950X3D (non-X3D, DDR5-5200B 64G, znver3)": [
+    11.6,
+    5700.0
+   ],
+   "M3 Pro (P-core, macOS 14.1.1, 16K page)": [
+    11.8,
+    4048.0
+   ],
+   "Exynos 2600 (C1 Ultra @ 3.8 GHz, 3M L2+16M L3)": [
+    11.9,
+    3800.0
+   ],
+   "GB10 (X925, 2M L2+16M L3)": [
+    12.0,
+    3900.0
+   ],
+   "9800X3D (DDR5-5200B 32G, znver3)": [
+    12.5,
+    5200.0
+   ],
+   "9950X (DDR5-5200B 64G, znver3)": [
+    12.6,
+    5700.0
+   ],
+   "X2E94100 (P-core, Hyper-V)": [
+    13.0,
+    4700.0
+   ],
+   "M4 Pro (P-core, macOS 15.1, 16K page)": [
+    13.7,
+    4512.0
+   ],
+   "9800X3D @ 5.7 GHz (DDR5-6000 CL26 64G, znver3)": [
+    13.8,
+    5700.0
+   ],
+   "M5 (S-core, macOS 26.4, 16K page)": [
+    15.4,
+    4608.0
+   ]
+  },
+  "int2026": {
+   "Ryzen AI 7 PRO 350 E-core (DDR5-5600B 64G)": [
+    4.326679,
+    3500.0
+   ],
+   "Ryzen AI 7 PRO 350 P-core (DDR5-5600B 64G)": [
+    5.97279,
+    5000.0
+   ],
+   "Ryzen AI Max+ 395": [
+    6.011742,
+    5100.0
+   ],
+   "Ryzen AI Max+ 395 (AVX512)": [
+    6.075905,
+    5100.0
+   ],
+   "Ryzen Threadripper 7970X": [
+    5.834664,
+    5300.0
+   ],
+   "Ryzen 9 7945HX3D CCD0 (X3D)": [
+    5.577159,
+    4900.0
+   ],
+   "Ryzen 9 7945HX3D CCD1 (non-X3D)": [
+    5.887109,
+    5400.0
+   ],
+   "Ryzen 9 9950X": [
+    7.14384,
+    5700.0
+   ],
+   "Ryzen 9 9950X (AVX512)": [
+    7.253273,
+    5700.0
+   ],
+   "Apple M1 Max P-core (macOS 14.2.1, 16K page)": [
+    5.059648,
+    3228.0
+   ],
+   "Apple M2 Pro P-core (macOS 26.3.2, 16K page)": [
+    5.456112,
+    3504.0
+   ],
+   "Apple M2 Pro P-core (16K page)": [
+    5.86239,
+    3504.0
+   ],
+   "Apple M2 Pro E-core (16K page)": [
+    2.418472,
+    2424.0
+   ],
+   "Apple M4 P-core (macOS 26.5.1, 16K page)": [
+    7.764703,
+    4464.0
+   ],
+   "Apple M4 P-core (armv9.2-a+nosve, macOS 26.5.1, 16K page)": [
+    7.949558,
+    4464.0
+   ],
+   "Apple M4 E-core (macOS 15.6.1, 16K page)": [
+    3.202555,
+    2892.0
+   ],
+   "Apple M5 S-core (macOS 26.5, 16K page)": [
+    8.716345,
+    4608.0
+   ],
+   "Apple M5 S-core (armv9.2-a+nosve, macOS 26.5, 16K page)": [
+    8.9254,
+    4608.0
+   ],
+   "Apple M5 Pro P-core (armv9.2-a+nosve, macOS 26.4, 16K page)": [
+    5.975972,
+    4380.0
+   ],
+   "Apple M6 S-core (armv9.2-a+nosve, macOS 27, 16K page)": [
+    9.810638,
+    4788.0
+   ],
+   "Apple M6 P-core (armv9.2-a+nosve, macOS 27, 16K page)": [
+    6.905977,
+    4500.0
+   ],
+   "NVIDIA GB10 Cortex-A725 16M L3": [
+    3.272518,
+    2800.0
+   ],
+   "NVIDIA GB10 Cortex-A725 16M L3 (ARMv9.2 SVE)": [
+    3.34303,
+    2800.0
+   ],
+   "NVIDIA GB10 Cortex-X925 16M L3": [
+    6.546134,
+    3900.0
+   ],
+   "NVIDIA GB10 Cortex-X925 16M L3 (ARMv9.2 SVE)": [
+    6.672388,
+    3900.0
+   ],
+   "NVIDIA GB10 Cortex-A725 8M L3": [
+    3.198281,
+    2800.0
+   ],
+   "NVIDIA GB10 Cortex-X925 8M L3": [
+    6.234909,
+    3900.0
+   ],
+   "Intel Core i5-1235U P-core (LPDDR4x-4267)": [
+    4.607189,
+    4400.0
+   ],
+   "Intel Core i5-1235U E-core (LPDDR4x-4267)": [
+    2.782432,
+    3300.0
+   ],
+   "Intel Core i9-13900K P-core": [
+    6.662485,
+    5800.0
+   ],
+   "Intel Core i9-13900K E-core": [
+    3.827168,
+    4300.0
+   ],
+   "Intel Core Ultra 7 270K Plus P-core": [
+    7.087862,
+    5500.0
+   ],
+   "Intel Core Ultra 7 270K Plus E-core": [
+    5.218965,
+    4700.0
+   ],
+   "Intel Core Ultra 9 386H P-core (DDR5-5600B 64G)": [
+    6.340735,
+    4900.0
+   ],
+   "Intel Core Ultra 9 386H E-core (DDR5-5600B 64G)": [
+    4.180444,
+    3700.0
+   ],
+   "Intel Core Ultra 9 386H LP E-core (DDR5-5600B 64G)": [
+    3.738401,
+    3500.0
+   ],
+   "Snapdragon X2E94100 E-core (Hyper-V)": [
+    3.910551,
+    3600.0
+   ],
+   "Snapdragon X2E94100 E-core (ARMv9.2 SVE, Hyper-V)": [
+    4.003393,
+    3600.0
+   ],
+   "Snapdragon X2E94100 P-core (Hyper-V)": [
+    7.27766,
+    4700.0
+   ],
+   "Snapdragon X2E94100 P-core (ARMv9.2 SVE, Hyper-V)": [
+    7.398529,
+    4700.0
+   ]
+  },
+  "fp2026": {
+   "Ryzen AI 7 PRO 350 E-core (DDR5-5600B 64G)": [
+    6.565208,
+    3500.0
+   ],
+   "Ryzen AI 7 PRO 350 P-core (DDR5-5600B 64G)": [
+    8.909632,
+    5000.0
+   ],
+   "Ryzen AI Max+ 395": [
+    8.8382,
+    5100.0
+   ],
+   "Ryzen AI Max+ 395 (AVX512)": [
+    9.726521,
+    5100.0
+   ],
+   "Ryzen Threadripper 7970X": [
+    8.355063,
+    5300.0
+   ],
+   "Ryzen 9 7945HX3D CCD0 (X3D)": [
+    7.361343,
+    4900.0
+   ],
+   "Ryzen 9 7945HX3D CCD1 (non-X3D)": [
+    7.898392,
+    5400.0
+   ],
+   "Ryzen 9 9950X": [
+    10.463318,
+    5700.0
+   ],
+   "Ryzen 9 9950X (AVX512)": [
+    11.449208,
+    5700.0
+   ],
+   "Apple M1 Max P-core (macOS 14.2.1, 16K page)": [
+    7.003282,
+    3228.0
+   ],
+   "Apple M2 Pro P-core (macOS 26.3.2, 16K page)": [
+    7.296788,
+    3504.0
+   ],
+   "Apple M2 Pro P-core (16K page)": [
+    7.59471,
+    3504.0
+   ],
+   "Apple M2 Pro E-core (16K page)": [
+    2.640129,
+    2424.0
+   ],
+   "Apple M4 P-core (armv9.2-a+nosve, macOS 26.5.1, 16K page)": [
+    11.288366,
+    4464.0
+   ],
+   "Apple M4 E-core (macOS 15.6.1, 16K page)": [
+    4.075152,
+    2892.0
+   ],
+   "Apple M5 S-core (armv9.2-a+nosve, macOS 26.5, 16K page)": [
+    12.484551,
+    4608.0
+   ],
+   "Apple M5 Pro P-core (armv9.2-a+nosve, macOS 26.4, 16K page)": [
+    7.71938,
+    4380.0
+   ],
+   "Apple M6 S-core (armv9.2-a+nosve, macOS 27, 16K page)": [
+    13.381803,
+    4788.0
+   ],
+   "Apple M6 P-core (armv9.2-a+nosve, macOS 27, 16K page)": [
+    9.05431,
+    4500.0
+   ],
+   "NVIDIA GB10 Cortex-A725 16M L3": [
+    3.924883,
+    2800.0
+   ],
+   "NVIDIA GB10 Cortex-A725 16M L3 (ARMv9.2 SVE)": [
+    4.28303,
+    2800.0
+   ],
+   "NVIDIA GB10 Cortex-X925 16M L3": [
+    9.168398,
+    3900.0
+   ],
+   "NVIDIA GB10 Cortex-X925 16M L3 (ARMv9.2 SVE)": [
+    9.743093,
+    3900.0
+   ],
+   "NVIDIA GB10 Cortex-A725 8M L3": [
+    3.848277,
+    2800.0
+   ],
+   "NVIDIA GB10 Cortex-X925 8M L3": [
+    8.745061,
+    3900.0
+   ],
+   "Intel Core i9-13900K P-core": [
+    9.18891,
+    5800.0
+   ],
+   "Intel Core i9-13900K E-core": [
+    4.177702,
+    4300.0
+   ],
+   "Intel Core Ultra 7 270K Plus P-core": [
+    9.250194,
+    5500.0
+   ],
+   "Intel Core Ultra 7 270K Plus E-core": [
+    6.727695,
+    4700.0
+   ],
+   "Intel Core Ultra 9 386H P-core (DDR5-5600B 64G)": [
+    7.999668,
+    4900.0
+   ],
+   "Intel Core Ultra 9 386H E-core (DDR5-5600B 64G)": [
+    5.343117,
+    3700.0
+   ],
+   "Intel Core Ultra 9 386H LP E-core (DDR5-5600B 64G)": [
+    4.793876,
+    3500.0
+   ],
+   "Snapdragon X2E94100 E-core (Hyper-V)": [
+    4.968209,
+    3600.0
+   ],
+   "Snapdragon X2E94100 E-core (ARMv9.2 SVE, Hyper-V)": [
+    5.304744,
+    3600.0
+   ],
+   "Snapdragon X2E94100 P-core (Hyper-V)": [
+    10.36686,
+    4700.0
+   ],
+   "Snapdragon X2E94100 P-core (ARMv9.2 SVE, Hyper-V)": [
+    11.003681,
+    4700.0
+   ]
+  }
+ }
+}

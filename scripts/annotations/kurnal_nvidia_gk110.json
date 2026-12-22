@@ -1,0 +1,28 @@
+{
+  "slug": "kurnal_nvidia_gk110",
+  "image": "kurnal_nvidia_gk110.webp",
+  "imageSize": [1966, 2048],
+  "dieAreaMm2": 563.8,
+  "dieBox": [6, 12, 1958, 2037],
+  "dieSizeMm": [23.25, 24.25],
+  "regions": [
+    {"label": "GPC (upper left, 3 SMX)", "labelZh": "GPC（左上，3 组 SMX）", "type": "gpu", "points": [[114, 116], [686, 116], [686, 916], [599, 916], [599, 952], [114, 952]]},
+    {"label": "GPC (upper center, 3 SMX)", "labelZh": "GPC（中上，3 组 SMX）", "type": "gpu", "points": [[699, 116], [1270, 116], [1270, 916], [1183, 916], [1183, 952], [699, 952]]},
+    {"label": "GPC (upper right, 3 SMX)", "labelZh": "GPC（右上，3 组 SMX）", "type": "gpu", "points": [[1283, 116], [1855, 116], [1855, 952], [1370, 952], [1370, 916], [1283, 916]]},
+    {"label": "GPC (lower left, 3 SMX)", "labelZh": "GPC（左下，3 组 SMX）", "type": "gpu", "points": [[114, 1117], [599, 1117], [599, 1154], [686, 1154], [686, 1954], [114, 1954]]},
+    {"label": "GPC (lower right, 3 SMX)", "labelZh": "GPC（右下，3 组 SMX）", "type": "gpu", "points": [[1283, 1154], [1370, 1154], [1370, 1117], [1855, 1117], [1855, 1954], [1283, 1954]]},
+    {"label": "1x SMX", "labelZh": "单组 SMX", "type": "gpu", "points": [[114, 116], [599, 116], [599, 394], [114, 394]]},
+    {"label": "Memory Partition (left, L2 + ROP)", "labelZh": "存储分区（左，L2 + ROP）", "type": "cache", "points": [[114, 966], [625, 966], [625, 1092], [458, 1092], [458, 1104], [114, 1104]]},
+    {"label": "Memory Partition (right, L2 + ROP)", "labelZh": "存储分区（右，L2 + ROP）", "type": "cache", "points": [[1344, 966], [1855, 966], [1855, 1104], [1511, 1104], [1511, 1092], [1344, 1092]]},
+    {"label": "Memory Partitions (lower left, 2x L2 + ROP)", "labelZh": "存储分区（中下左，2x L2 + ROP）", "type": "cache", "points": [[699, 1192], [974, 1192], [974, 1687], [686, 1687], [686, 1349], [699, 1349]]},
+    {"label": "Memory Partitions (lower right, 2x L2 + ROP)", "labelZh": "存储分区（中下右，2x L2 + ROP）", "type": "cache", "points": [[995, 1192], [1270, 1192], [1270, 1349], [1283, 1349], [1283, 1687], [995, 1687]]},
+    {"label": "Crossbar & Central Hub", "labelZh": "交叉开关与中央枢纽", "type": "other", "points": [[599, 916], [686, 916], [686, 952], [1183, 952], [1183, 916], [1370, 916], [1370, 966], [1344, 966], [1344, 1104], [1370, 1104], [1370, 1154], [1283, 1154], [1283, 1192], [686, 1192], [686, 1154], [599, 1154], [599, 1104], [625, 1104], [625, 966], [599, 966]]},
+    {"label": "Display, Video & System Logic", "labelZh": "显示、视频与系统逻辑", "type": "other", "points": [[686, 1687], [1283, 1687], [1283, 1958], [686, 1958]]},
+    {"label": "GDDR5 PHY (top)", "labelZh": "GDDR5 PHY（顶部）", "type": "mem", "points": [[71, 14], [1876, 14], [1876, 97], [71, 97]]},
+    {"label": "GDDR5 PHY (left)", "labelZh": "GDDR5 PHY（左侧）", "type": "mem", "points": [[8, 129], [90, 129], [90, 1961], [8, 1961]]},
+    {"label": "GDDR5 PHY (right)", "labelZh": "GDDR5 PHY（右侧）", "type": "mem", "points": [[1876, 152], [1957, 152], [1957, 1959], [1876, 1959]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[123, 1970], [728, 1970], [728, 2035], [123, 2035]]},
+    {"label": "Display PHYs", "labelZh": "显示输出 PHY", "type": "io", "points": [[837, 1973], [1336, 1973], [1336, 2035], [837, 2035]]}
+  ],
+  "contours": {}
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_apple_a4",
+  "image": "kurnal_apple_a4.webp",
+  "imageSize": [2048, 2041],
+  "dieAreaMm2": 53.7,
+  "dieBox": [0, 0, 2048, 2041],
+  "dieSizeMm": [7.33, 7.32],
+  "regions": [
+    {"label": "Cortex-A8 CPU Core (incl. L1)", "labelZh": "Cortex-A8 CPU 核心 (含 L1)", "type": "cpu", "points": [[834, 240], [1758, 240], [1758, 728], [1200, 728], [1200, 346], [834, 346]]},
+    {"label": "CPU L2 Cache SRAM", "labelZh": "CPU 二级缓存 SRAM", "type": "cache", "points": [[834, 346], [1200, 346], [1200, 728], [1758, 728], [1758, 916], [834, 916]]},
+    {"label": "PowerVR SGX535 GPU (likely, largest logic block)", "labelZh": "PowerVR SGX535 GPU (推测, 最大逻辑块)", "type": "gpu", "points": [[1227, 1376], [1943, 1376], [1943, 1950], [1227, 1950]]},
+    {"label": "SoC Logic Block A", "labelZh": "SoC 逻辑模块 A", "type": "other", "points": [[1226, 1002], [1745, 1002], [1745, 1035], [1870, 1035], [1870, 1366], [1226, 1366]]},
+    {"label": "SoC Logic Block B", "labelZh": "SoC 逻辑模块 B", "type": "other", "points": [[920, 1023], [932, 1023], [932, 1003], [1209, 1003], [1209, 1463], [920, 1463]]},
+    {"label": "SoC Logic Block C", "labelZh": "SoC 逻辑模块 C", "type": "other", "points": [[919, 1473], [1210, 1473], [1210, 1826], [919, 1826]]},
+    {"label": "SRAM-Rich Logic Block D", "labelZh": "富 SRAM 逻辑模块 D", "type": "other", "points": [[450, 1386], [892, 1386], [892, 1829], [647, 1829], [647, 1864], [450, 1864]]},
+    {"label": "SoC Logic Block E", "labelZh": "SoC 逻辑模块 E", "type": "other", "points": [[400, 958], [780, 958], [780, 1046], [891, 1046], [891, 1373], [417, 1373], [417, 1186], [400, 1186]]},
+    {"label": "SoC Logic Block F", "labelZh": "SoC 逻辑模块 F", "type": "other", "points": [[400, 759], [780, 759], [780, 945], [400, 945]]},
+    {"label": "SoC Logic Block G", "labelZh": "SoC 逻辑模块 G", "type": "other", "points": [[97, 505], [777, 505], [777, 743], [384, 743], [384, 858], [179, 858], [179, 760], [97, 760]]},
+    {"label": "SoC Logic Block H", "labelZh": "SoC 逻辑模块 H", "type": "other", "points": [[219, 325], [478, 325], [478, 293], [776, 293], [776, 493], [219, 493]]},
+    {"label": "SoC Logic Block I", "labelZh": "SoC 逻辑模块 I", "type": "other", "points": [[119, 1216], [397, 1216], [397, 1394], [432, 1394], [432, 1950], [88, 1950], [88, 1237], [119, 1237]]},
+    {"label": "LPDDR Memory Interface (Top)", "labelZh": "LPDDR 内存接口 (顶部)", "type": "mem", "points": [[995, 21], [1963, 21], [1963, 163], [995, 163]]},
+    {"label": "LPDDR Memory Interface (Right)", "labelZh": "LPDDR 内存接口 (右侧)", "type": "mem", "points": [[1892, 359], [1943, 359], [1943, 314], [2032, 314], [2032, 1304], [1946, 1304], [1946, 1270], [1892, 1270]]},
+    {"label": "Analog / PLL Block (Left)", "labelZh": "模拟与锁相环模块 (左侧)", "type": "io", "points": [[78, 899], [357, 899], [357, 1192], [78, 1192]]},
+    {"label": "Analog Block (Top Left)", "labelZh": "模拟模块 (左上)", "type": "io", "points": [[66, 88], [182, 88], [182, 485], [66, 485]]},
+    {"label": "Analog / PHY Block (Bottom)", "labelZh": "模拟与物理层模块 (底部)", "type": "io", "points": [[670, 1854], [1202, 1854], [1202, 1964], [670, 1964]]},
+    {"label": "I/O Pad Ring (Left)", "labelZh": "I/O 焊盘环 (左侧)", "type": "io", "points": [[8, 91], [66, 91], [66, 1935], [8, 1935]]},
+    {"label": "I/O Pad Ring (Bottom)", "labelZh": "I/O 焊盘环 (底部)", "type": "io", "points": [[73, 1971], [1949, 1971], [1949, 2018], [73, 2018]]}
+  ],
+  "contours": {}
+}

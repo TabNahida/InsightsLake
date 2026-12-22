@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_intel_kaby_lake_2c",
+  "image": "kurnal_intel_kaby_lake_2c.webp",
+  "imageSize": [2048, 1713],
+  "dieAreaMm2": 102.0,
+  "dieBox": [5, 5, 2041, 1709],
+  "regions": [
+    {"label": "Kaby Lake Core 0 (incl. 256KB L2)", "labelZh": "Kaby Lake 核心 0（含 256KB L2）", "type": "cpu", "points": [[523, 117], [946, 117], [946, 808], [523, 808]]},
+    {"label": "Core 0 L2 Cache (256KB)", "labelZh": "核心 0 L2 缓存（256KB）", "type": "cache", "points": [[734, 674], [946, 674], [946, 808], [734, 808]]},
+    {"label": "Kaby Lake Core 1 (incl. 256KB L2)", "labelZh": "Kaby Lake 核心 1（含 256KB L2）", "type": "cpu", "points": [[523, 1018], [946, 1018], [946, 1706], [523, 1706]]},
+    {"label": "Core 1 L2 Cache (256KB)", "labelZh": "核心 1 L2 缓存（256KB）", "type": "cache", "points": [[523, 1018], [735, 1018], [735, 1150], [523, 1150]]},
+    {"label": "L3 Cache Arrays, Left Column (2MB)", "labelZh": "L3 缓存阵列左列（2MB）", "type": "cache", "points": [[463, 125], [523, 125], [523, 1664], [463, 1664]]},
+    {"label": "L3 Cache Arrays, Right Column (2MB)", "labelZh": "L3 缓存阵列右列（2MB）", "type": "cache", "points": [[946, 125], [1004, 125], [1004, 1664], [946, 1664]]},
+    {"label": "Ring Stops, LLC Control & PLLs", "labelZh": "环形总线站点、LLC 控制与 PLL", "type": "other", "points": [[523, 808], [946, 808], [946, 1018], [523, 1018]]},
+    {"label": "HD 620 GPU (GT2)", "labelZh": "HD 620 GPU（GT2）", "type": "gpu", "points": [[1016, 134], [2040, 134], [2040, 1706], [1009, 1706], [1009, 1018], [1118, 1018], [1118, 843], [1131, 843], [1131, 771], [1016, 771]]},
+    {"label": "GPU Unslice (Geometry & Media)", "labelZh": "GPU 非切片区（几何与媒体）", "type": "gpu", "points": [[1016, 134], [1370, 134], [1370, 1706], [1009, 1706], [1009, 1018], [1118, 1018], [1118, 843], [1131, 843], [1131, 771], [1016, 771]]},
+    {"label": "GPU Subslice 0 (8 EUs + Sampler)", "labelZh": "GPU 子切片 0（8 EU + 采样器）", "type": "gpu", "points": [[1375, 134], [1705, 134], [1705, 800], [1375, 800]]},
+    {"label": "GPU Subslice 1 (8 EUs + Sampler)", "labelZh": "GPU 子切片 1（8 EU + 采样器）", "type": "gpu", "points": [[1705, 134], [2034, 134], [2034, 800], [1705, 800]]},
+    {"label": "GPU Subslice 2 (8 EUs + Sampler)", "labelZh": "GPU 子切片 2（8 EU + 采样器）", "type": "gpu", "points": [[1375, 1040], [1705, 1040], [1705, 1706], [1375, 1706]]},
+    {"label": "GPU L3 Cache", "labelZh": "GPU L3 缓存", "type": "cache", "points": [[1708, 1383], [2034, 1383], [2034, 1706], [1708, 1706]]},
+    {"label": "GPU Ring Stop & PLL", "labelZh": "GPU 环形总线站点与 PLL", "type": "other", "points": [[1016, 771], [1131, 771], [1131, 843], [1118, 843], [1118, 1018], [1009, 1018], [1009, 843], [1016, 843]]},
+    {"label": "DDR4 / LPDDR3 PHY", "labelZh": "DDR4 / LPDDR3 PHY", "type": "mem", "points": [[12, 8], [1853, 8], [1853, 113], [178, 113], [178, 361], [12, 361]]},
+    {"label": "System Agent & Memory Controller", "labelZh": "系统代理与内存控制器", "type": "other", "points": [[213, 117], [457, 117], [457, 1068], [157, 1068], [157, 389], [213, 389]]},
+    {"label": "PCIe 3.0 x16 & DMI PHY (20 Lanes)", "labelZh": "PCIe 3.0 x16 与 DMI PHY（20 通道）", "type": "io", "points": [[9, 389], [154, 389], [154, 1053], [9, 1053]]},
+    {"label": "Display Engine Logic", "labelZh": "显示引擎逻辑", "type": "other", "points": [[145, 1131], [238, 1131], [238, 1091], [458, 1091], [458, 1552], [238, 1552], [238, 1361], [145, 1361]]},
+    {"label": "Display PHY & PLLs", "labelZh": "显示 PHY 与 PLL", "type": "io", "points": [[9, 1364], [216, 1364], [216, 1707], [9, 1707]]},
+    {"label": "Low-Speed I/O Pads", "labelZh": "低速 I/O 焊盘", "type": "io", "points": [[264, 1552], [385, 1552], [385, 1590], [458, 1590], [458, 1707], [264, 1707]]}
+  ],
+  "contours": {}
+}

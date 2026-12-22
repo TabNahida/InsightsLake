@@ -1,0 +1,12 @@
+{
+ "cpu:apple_m1_p_macos": "cpu:apple_m1_p_linux",
+ "cpu:amd_zen5_9800x3d_stock": "cpu:amd_zen5_9800x3d_oc",
+ "cpu:amd_zen5c_hx370": "cpu:amd_zen5c_h350",
+ "cpu:amd_zen4_7950x3d": "cpu:amd_zen4_7950x",
+ "cpu:amd_zen3_5800x3d": "cpu:amd_zen3_5950x",
+ "cpu:intel_lion_265k": "cpu:intel_lion_270k_plus",
+ "cpu:intel_skymont_265k": "cpu:intel_skymont_270k_plus",
+ "cpu:intel_cougar_386h": "cpu:intel_cougar_358h",
+ "cpu:intel_darkmont_358h_lpe": "cpu:intel_darkmont_358h_e",
+ "cpu:arm_x925_xring_o1_peak": "cpu:arm_x925_xring_o1"
+}

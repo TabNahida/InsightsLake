@@ -1,0 +1,22 @@
+{
+  "slug": "kurnal_huawei_kunpeng930",
+  "image": "kurnal_huawei_kunpeng930.webp",
+  "imageSize": [2048, 940],
+  "dieAreaMm2": 252.3,
+  "dieBox": [0, 0, 2048, 940],
+  "dieSizeMm": [23.47, 10.75],
+  "regions": [
+    {"label": "Left I/O & Memory PHY", "labelZh": "左侧 I/O 与内存物理层", "type": "io", "points": [[72, 89], [348, 89], [348, 851], [72, 851]]},
+    {"label": "Right I/O & Memory PHY", "labelZh": "右侧 I/O 与内存物理层", "type": "io", "points": [[1700, 89], [1976, 89], [1976, 851], [1700, 851]]},
+    {"label": "Top TaiShan V120 Clusters (20x Cores)", "labelZh": "顶部泰山 V120 核心簇 (20核)", "type": "cpu", "points": [[358, 94], [1690, 94], [1690, 371], [358, 371]]},
+    {"label": "Central L3 Cache & Mesh (91MB)", "labelZh": "中央三级缓存与互连网格 (91MB)", "type": "cache", "points": [[358, 374], [1690, 374], [1690, 566], [358, 566]]},
+    {"label": "Bottom TaiShan V120 Clusters (20x Cores)", "labelZh": "底部泰山 V120 核心簇 (20核)", "type": "cpu", "points": [[358, 569], [1690, 569], [1690, 846], [358, 846]]}
+  ],
+  "contours": {
+    "cpu:huawei_tsv120": [
+      {"label": "Only L1 (TaiShan V120, 3.15 mm2)", "labelZh": "Only L1 (泰山 V120, 3.15 mm2)", "color": "#14b8a6", "points": [[195, 99], [375, 99], [375, 216], [195, 216]]},
+      {"label": "With L2 (4.45 mm2)", "labelZh": "With L2 (4.45 mm2)", "color": "#38bdf8", "points": [[195, 99], [451, 99], [451, 216], [195, 216]]},
+      {"label": "With L3 (6.10 mm2)", "labelZh": "With L3 (6.10 mm2)", "color": "#f59e0b", "points": [[195, 99], [543, 99], [543, 216], [195, 216]]}
+    ]
+  }
+}

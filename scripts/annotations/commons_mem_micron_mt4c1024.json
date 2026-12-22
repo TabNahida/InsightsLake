@@ -1,0 +1,24 @@
+{
+  "slug": "commons_mem_micron_mt4c1024",
+  "image": "commons_mem_micron_mt4c1024.jpg",
+  "imageSize": [2048, 994],
+  "dieAreaMm2": 34.4,
+  "dieBox": [15, 33, 2030, 957],
+  "regions": [
+    {"label": "Left Bond Pads & I/O", "labelZh": "左侧焊盘与 I/O", "type": "io", "points": [[30, 48], [109, 48], [109, 941], [30, 941]]},
+    {"label": "Left Control & Address Logic", "labelZh": "左侧控制与地址逻辑", "type": "other", "points": [[109, 48], [205, 48], [205, 941], [109, 941]]},
+    {"label": "Top Edge Column Circuits", "labelZh": "顶部边缘列电路", "type": "other", "points": [[205, 48], [1879, 58], [1879, 86], [205, 77]]},
+    {"label": "DRAM Array Row 1 (8 Sub-Arrays)", "labelZh": "DRAM 阵列第 1 行 (8 个子阵列)", "type": "mem", "points": [[205, 77], [1879, 86], [1879, 251], [205, 251]]},
+    {"label": "Sense Amps / I/O Bus (Upper)", "labelZh": "灵敏放大器与 I/O 总线 (上)", "type": "other", "points": [[205, 251], [1879, 251], [1879, 282], [205, 277]]},
+    {"label": "DRAM Array Row 2 (8 Sub-Arrays)", "labelZh": "DRAM 阵列第 2 行 (8 个子阵列)", "type": "mem", "points": [[205, 277], [1879, 282], [1879, 451], [205, 451]]},
+    {"label": "Central Decoder Band", "labelZh": "中央译码器带", "type": "other", "points": [[205, 451], [1879, 451], [1879, 539], [205, 539]]},
+    {"label": "DRAM Array Row 3 (8 Sub-Arrays)", "labelZh": "DRAM 阵列第 3 行 (8 个子阵列)", "type": "mem", "points": [[205, 539], [1879, 539], [1879, 706], [205, 713]]},
+    {"label": "Sense Amps / I/O Bus (Lower)", "labelZh": "灵敏放大器与 I/O 总线 (下)", "type": "other", "points": [[205, 713], [1879, 706], [1879, 735], [205, 742]]},
+    {"label": "DRAM Array Row 4 (8 Sub-Arrays)", "labelZh": "DRAM 阵列第 4 行 (8 个子阵列)", "type": "mem", "points": [[205, 742], [1879, 735], [1879, 902], [205, 912]]},
+    {"label": "Bottom Edge Column Circuits", "labelZh": "底部边缘列电路", "type": "other", "points": [[205, 912], [1879, 902], [1879, 930], [205, 940]]},
+    {"label": "Right Control & Data Logic", "labelZh": "右侧控制与数据逻辑", "type": "other", "points": [[1879, 59], [1962, 59], [1962, 928], [1879, 928]]},
+    {"label": "Right Bond Pads & I/O", "labelZh": "右侧焊盘与 I/O", "type": "io", "points": [[1962, 59], [2016, 59], [2016, 928], [1962, 928]]},
+    {"label": "One 32 Kbit Sub-Array (Example)", "labelZh": "单个 32 Kbit 子阵列 (示例)", "type": "mem", "points": [[232, 279], [413, 279], [413, 450], [232, 450]]}
+  ],
+  "contours": {}
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "amd_zen2_matisse_iod_ir",
+  "image": "amd_zen2_matisse_iod_ir.jpg",
+  "imageSize": [2048, 1533],
+  "dieAreaMm2": 125.0,
+  "dieBox": [0, 0, 2048, 1533],
+  "notes": {"ip:pcie_matisse_gen4": {"en": "The two 12-lane SerDes rows along the bottom edge of the Matisse client I/O die, 24 PCIe 4.0 lanes in total. The protocol controllers sit in the logic above and are not included.", "zh": "Matisse 客户端 I/O 芯片底边的两组 12 通道 SerDes，共 24 条 PCIe 4.0 通道。协议控制器位于其上方逻辑区，不包含在内。"}, "ip:mem_matisse_ddr4": {"en": "The two DDR4 channel PHY columns on the left edge of the Matisse client I/O die, plus the mirrored pair of memory controllers directly to their right.", "zh": "Matisse 客户端 I/O 芯片左边缘的两列 DDR4 通道 PHY，以及紧邻其右侧、上下镜像的两个内存控制器。"}},
+  "regions": [
+    {"label": "DDR4 PHY (Outer Channel)", "labelZh": "DDR4 PHY（外侧通道）", "type": "mem", "points": [[30, 24], [195, 24], [195, 1165], [30, 1165]]},
+    {"label": "DDR4 PHY (Inner Channel)", "labelZh": "DDR4 PHY（内侧通道）", "type": "mem", "points": [[212, 24], [361, 24], [361, 1165], [212, 1165]]},
+    {"label": "2x DDR4 Memory Controller", "labelZh": "2 个 DDR4 内存控制器", "type": "mem", "points": [[361, 300], [482, 300], [482, 400], [613, 400], [613, 731], [482, 731], [482, 835], [361, 835]]},
+    {"label": "GMI2 (IFOP) CCD Link 0 PHY", "labelZh": "GMI2（IFOP）CCD 链路 0 PHY", "type": "io", "points": [[362, 18], [905, 18], [905, 223], [362, 223]]},
+    {"label": "GMI2 (IFOP) CCD Link 1 PHY", "labelZh": "GMI2（IFOP）CCD 链路 1 PHY", "type": "io", "points": [[1012, 18], [1553, 18], [1553, 223], [1012, 223]]},
+    {"label": "PCIe 4.0 SerDes PHY (Left, 12 Lanes)", "labelZh": "PCIe 4.0 SerDes PHY（左，12 通道）", "type": "io", "points": [[505, 1300], [1183, 1300], [1183, 1512], [505, 1512]]},
+    {"label": "PCIe 4.0 SerDes PHY (Right, 12 Lanes)", "labelZh": "PCIe 4.0 SerDes PHY（右，12 通道）", "type": "io", "points": [[1190, 1300], [1860, 1300], [1860, 1512], [1190, 1512]]},
+    {"label": "USB 3.2 SerDes PHY (Left)", "labelZh": "USB 3.2 SerDes PHY（左）", "type": "io", "points": [[30, 1168], [172, 1168], [172, 1368], [30, 1368]]},
+    {"label": "USB 3.2 SerDes PHY (Right)", "labelZh": "USB 3.2 SerDes PHY（右）", "type": "io", "points": [[1855, 878], [2023, 878], [2023, 1078], [1855, 1078]]},
+    {"label": "6x USB 2.0 PHY (Bottom Left)", "labelZh": "6 个 USB 2.0 PHY（左下）", "type": "io", "points": [[105, 1377], [498, 1377], [498, 1508], [105, 1508]]},
+    {"label": "6x USB 2.0 PHY (Right)", "labelZh": "6 个 USB 2.0 PHY（右侧）", "type": "io", "points": [[1905, 1090], [2023, 1090], [2023, 1511], [1893, 1511], [1893, 1447], [1905, 1447]]},
+    {"label": "Data Fabric Switch Logic", "labelZh": "Data Fabric 交换逻辑", "type": "other", "points": [[671, 617], [1186, 617], [1186, 1017], [671, 1017]]},
+    {"label": "I/O Hub and SoC Logic", "labelZh": "I/O Hub 与 SoC 逻辑", "type": "other", "points": [[1204, 365], [1350, 365], [1350, 306], [1809, 306], [1809, 757], [1780, 757], [1780, 876], [1805, 876], [1805, 1095], [1868, 1095], [1868, 1217], [1573, 1217], [1573, 1175], [1514, 1175], [1514, 1166], [877, 1166], [877, 1020], [1186, 1020], [1186, 617], [1204, 617]]},
+    {"label": "Microcontroller SRAM and Logic", "labelZh": "微控制器 SRAM 与逻辑", "type": "other", "points": [[361, 958], [611, 958], [611, 1216], [497, 1216], [497, 1339], [272, 1339], [272, 1165], [361, 1165]]}
+  ],
+  "contours": {
+    "ip:pcie_matisse_gen4": [
+      {"label": "PCIe 4.0 x24 SerDes PHY", "labelZh": "PCIe 4.0 x24 SerDes PHY", "color": "#fb7185", "points": [[505, 1300], [1860, 1300], [1860, 1512], [505, 1512]]}
+    ],
+    "ip:mem_matisse_ddr4": [
+      {"label": "Dual-channel DDR4 PHY + MC", "labelZh": "双通道 DDR4 PHY 与内存控制器", "color": "#fbbf24", "points": [[30, 24], [361, 24], [361, 300], [482, 300], [482, 400], [613, 400], [613, 731], [482, 731], [482, 835], [361, 835], [361, 1165], [30, 1165]]}
+    ]
+  }
+}

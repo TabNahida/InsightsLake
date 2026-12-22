@@ -1,0 +1,32 @@
+{
+  "slug": "kurnal_intel_cascade_lake_sp",
+  "image": "kurnal_intel_cascade_lake_sp.webp",
+  "imageSize": [2048, 1375],
+  "dieAreaMm2": 677.2,
+  "dieBox": [7, 4, 2039, 1370],
+  "dieSizeMm": [31.78, 21.31],
+  "regions": [
+    {"label": "Core Tile Row 0 (6 cores)", "labelZh": "核心行 0 (6 核)", "type": "cpu", "points": [[102, 213], [1944, 213], [1944, 444], [102, 444]]},
+    {"label": "Core Tile Row 1 (4 cores)", "labelZh": "核心行 1 (4 核)", "type": "cpu", "points": [[412, 444], [1634, 444], [1634, 672], [412, 672]]},
+    {"label": "Core Tile Row 2 (6 cores)", "labelZh": "核心行 2 (6 核)", "type": "cpu", "points": [[102, 672], [1944, 672], [1944, 900], [102, 900]]},
+    {"label": "Core Tile Row 3 (6 cores)", "labelZh": "核心行 3 (6 核)", "type": "cpu", "points": [[102, 900], [1944, 900], [1944, 1128], [102, 1128]]},
+    {"label": "Core Tile Row 4 (6 cores)", "labelZh": "核心行 4 (6 核)", "type": "cpu", "points": [[102, 1128], [1944, 1128], [1944, 1352], [102, 1352]]},
+    {"label": "Representative Core (incl. AVX-512, inner L2)", "labelZh": "代表性核心 (含 AVX-512 与内侧 L2)", "type": "cpu", "points": [[102, 250], [184, 250], [184, 286], [337, 286], [337, 428], [102, 428]]},
+    {"label": "Core L2 Extension (768KB)", "labelZh": "核心 L2 扩展 (768KB)", "type": "cache", "points": [[337, 286], [401, 286], [401, 385], [337, 385]]},
+    {"label": "L3 Slice (1.375MB)", "labelZh": "L3 切片 (1.375MB)", "type": "cache", "points": [[102, 213], [308, 213], [308, 286], [184, 286], [184, 250], [102, 250]]},
+    {"label": "Mesh Stop / L3 Control (CHA)", "labelZh": "网格节点 / L3 控制 (CHA)", "type": "other", "points": [[308, 213], [401, 213], [401, 286], [308, 286]]},
+    {"label": "DDR4 Memory Controller (left)", "labelZh": "DDR4 内存控制器 (左)", "type": "other", "points": [[102, 444], [401, 444], [401, 672], [102, 672]]},
+    {"label": "DDR4 Memory Controller (right)", "labelZh": "DDR4 内存控制器 (右)", "type": "other", "points": [[1645, 444], [1944, 444], [1944, 672], [1645, 672]]},
+    {"label": "DDR4 PHY (left, 3 channels)", "labelZh": "DDR4 PHY (左, 三通道)", "type": "mem", "points": [[8, 156], [102, 156], [102, 918], [8, 918]]},
+    {"label": "DDR4 PHY (right, 3 channels)", "labelZh": "DDR4 PHY (右, 三通道)", "type": "mem", "points": [[1944, 156], [2038, 156], [2038, 918], [1944, 918]]},
+    {"label": "PCIe 3.0 / DMI PHY (left)", "labelZh": "PCIe 3.0 / DMI PHY (左)", "type": "io", "points": [[114, 4], [519, 4], [519, 61], [114, 61]]},
+    {"label": "PCIe 3.0 PHY (centre)", "labelZh": "PCIe 3.0 PHY (中)", "type": "io", "points": [[532, 8], [917, 8], [917, 64], [532, 64]]},
+    {"label": "UPI PHY 0", "labelZh": "UPI PHY 0", "type": "io", "points": [[1152, 8], [1360, 8], [1360, 64], [1152, 64]]},
+    {"label": "UPI PHY 1", "labelZh": "UPI PHY 1", "type": "io", "points": [[1360, 8], [1583, 8], [1583, 64], [1360, 64]]},
+    {"label": "UPI PHY 2", "labelZh": "UPI PHY 2", "type": "io", "points": [[1766, 4], [1970, 4], [1970, 64], [1766, 64]]},
+    {"label": "PCIe Controller Logic", "labelZh": "PCIe 控制器逻辑", "type": "other", "points": [[552, 64], [862, 64], [862, 169], [552, 169]]},
+    {"label": "UPI Logic (left)", "labelZh": "UPI 逻辑 (左)", "type": "other", "points": [[1171, 88], [1325, 88], [1325, 170], [1171, 170]]},
+    {"label": "UPI Logic (right)", "labelZh": "UPI 逻辑 (右)", "type": "other", "points": [[1784, 88], [1938, 88], [1938, 170], [1784, 170]]}
+  ],
+  "contours": {}
+}

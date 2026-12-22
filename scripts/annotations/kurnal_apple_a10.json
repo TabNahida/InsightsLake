@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_apple_a10",
+  "image": "kurnal_apple_a10.webp",
+  "imageSize": [1932, 2048],
+  "dieAreaMm2": 126.6,
+  "dieBox": [3, 10, 1922, 2033],
+  "dieSizeMm": [10.93, 11.58],
+  "regions": [
+    {"label": "6-Core GPU", "labelZh": "6 核 GPU", "type": "gpu", "points": [[298, 54], [872, 54], [872, 139], [1303, 139], [1303, 166], [1710, 166], [1710, 610], [1136, 610], [1136, 450], [962, 450], [962, 469], [785, 469], [785, 783], [211, 783], [211, 303], [298, 303]]},
+    {"label": "GPU Core Pair 1", "labelZh": "GPU 核心对 1", "type": "gpu", "points": [[298, 54], [872, 54], [872, 343], [298, 343]]},
+    {"label": "GPU Core Pair 2", "labelZh": "GPU 核心对 2", "type": "gpu", "points": [[211, 493], [785, 493], [785, 783], [211, 783]]},
+    {"label": "GPU Core Pair 3", "labelZh": "GPU 核心对 3", "type": "gpu", "points": [[1136, 320], [1710, 320], [1710, 610], [1136, 610]]},
+    {"label": "CPU Core Block 1 (Hurricane + Zephyr)", "labelZh": "CPU 核心区 1 (Hurricane + Zephyr)", "type": "cpu", "points": [[1310, 625], [1893, 625], [1893, 841], [1822, 841], [1822, 890], [1785, 890], [1785, 936], [1310, 936]]},
+    {"label": "CPU Core Block 2 (Hurricane + Zephyr)", "labelZh": "CPU 核心区 2 (Hurricane + Zephyr)", "type": "cpu", "points": [[1310, 1203], [1785, 1203], [1785, 1248], [1822, 1248], [1822, 1294], [1893, 1294], [1893, 1513], [1310, 1513]]},
+    {"label": "CPU L2 Cache (3MB)", "labelZh": "CPU L2 缓存 (3MB)", "type": "cache", "points": [[1412, 936], [1785, 936], [1785, 890], [1822, 890], [1822, 841], [1893, 841], [1893, 1294], [1822, 1294], [1822, 1248], [1785, 1248], [1785, 1203], [1412, 1203]]},
+    {"label": "CPU Clock & Power Logic", "labelZh": "CPU 时钟与电源逻辑", "type": "other", "points": [[1310, 936], [1412, 936], [1412, 1203], [1310, 1203]]},
+    {"label": "L3 / System Cache (4MB)", "labelZh": "L3 / 系统缓存 (4MB)", "type": "cache", "points": [[948, 810], [1308, 810], [1308, 1348], [948, 1348]]},
+    {"label": "LPDDR4 PHY (Top Left)", "labelZh": "LPDDR4 PHY (左上)", "type": "mem", "points": [[7, 196], [200, 196], [200, 648], [7, 648]]},
+    {"label": "LPDDR4 PHY (Bottom Left)", "labelZh": "LPDDR4 PHY (左下)", "type": "mem", "points": [[11, 1358], [200, 1358], [200, 1812], [11, 1812]]},
+    {"label": "LPDDR4 PHY (Top Right)", "labelZh": "LPDDR4 PHY (右上)", "type": "mem", "points": [[1726, 157], [1912, 157], [1912, 611], [1726, 611]]},
+    {"label": "LPDDR4 PHY (Bottom Right)", "labelZh": "LPDDR4 PHY (右下)", "type": "mem", "points": [[1732, 1525], [1917, 1525], [1917, 1979], [1732, 1979]]},
+    {"label": "High-Speed SerDes PHY (Top Left)", "labelZh": "高速 SerDes PHY (左上)", "type": "io", "points": [[22, 33], [275, 33], [275, 181], [22, 181]]},
+    {"label": "Analog I/O PHY (Top)", "labelZh": "模拟 I/O PHY (顶部)", "type": "io", "points": [[1043, 30], [1337, 30], [1337, 105], [1043, 105]]},
+    {"label": "Serial I/O PHY (Top Right)", "labelZh": "串行 I/O PHY (右上)", "type": "io", "points": [[1342, 28], [1897, 28], [1897, 152], [1370, 152], [1370, 117], [1342, 117]]},
+    {"label": "High-Speed SerDes PHY (Bottom Left)", "labelZh": "高速 SerDes PHY (左下)", "type": "io", "points": [[32, 1836], [375, 1836], [375, 2012], [32, 2012]]},
+    {"label": "PLL Bank", "labelZh": "PLL 时钟阵列", "type": "other", "points": [[792, 468], [1057, 468], [1057, 565], [1002, 565], [1002, 639], [792, 639]]},
+    {"label": "SoC Logic (ISP, Media, Display)", "labelZh": "SoC 逻辑 (ISP、媒体、显示)", "type": "other", "points": [[25, 655], [211, 655], [211, 783], [785, 783], [785, 639], [1002, 639], [1002, 603], [1100, 603], [1100, 623], [1310, 623], [1310, 810], [948, 810], [948, 1348], [1310, 1348], [1310, 1516], [1732, 1516], [1732, 1910], [1725, 1910], [1725, 1995], [1304, 1995], [1304, 1885], [1204, 1885], [1204, 1998], [525, 1998], [525, 1805], [210, 1805], [210, 1352], [25, 1352]]}
+  ],
+  "contours": {}
+}

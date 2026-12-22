@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_amd_bristol_ridge",
+  "image": "kurnal_amd_bristol_ridge.webp",
+  "imageSize": [1384, 2048],
+  "dieAreaMm2": 249.7,
+  "dieBox": [0, 0, 1384, 2048],
+  "dieSizeMm": [12.98, 19.24],
+  "regions": [
+    {"label": "Excavator Module 0 (2 integer cores + FPU, incl. L1)", "labelZh": "Excavator 模块 0 (2 整数核 + FPU, 含 L1)", "type": "cpu", "points": [[601, 71], [986, 71], [986, 445], [908, 445], [908, 506], [601, 506]]},
+    {"label": "Module 0 L2 (1MB)", "labelZh": "模块 0 L2 (1MB)", "type": "cache", "points": [[986, 71], [1117, 71], [1117, 601], [986, 601]]},
+    {"label": "Excavator Module 1 (2 integer cores + FPU, incl. L1)", "labelZh": "Excavator 模块 1 (2 整数核 + FPU, 含 L1)", "type": "cpu", "points": [[601, 814], [908, 814], [908, 875], [986, 875], [986, 1248], [601, 1248]]},
+    {"label": "Module 1 L2 (1MB)", "labelZh": "模块 1 L2 (1MB)", "type": "cache", "points": [[986, 719], [1117, 719], [1117, 1248], [986, 1248]]},
+    {"label": "8-CU GCN 3 Array", "labelZh": "8-CU GCN 3 阵列", "type": "gpu", "points": [[373, 1271], [1250, 1271], [1250, 2035], [373, 2035]]},
+    {"label": "GPU Shared Row (between CU rows)", "labelZh": "GPU 共享行 (CU 行之间)", "type": "gpu", "points": [[373, 1432], [1250, 1432], [1250, 1508], [373, 1508]]},
+    {"label": "GPU Logic & SRAM (Left, mirrored pair)", "labelZh": "GPU 逻辑与 SRAM (左, 镜像对)", "type": "gpu", "points": [[249, 1703], [372, 1703], [372, 2035], [258, 2035], [258, 1917], [249, 1917]]},
+    {"label": "GPU Logic & SRAM (Right Column)", "labelZh": "GPU 逻辑与 SRAM (右列)", "type": "gpu", "points": [[1251, 1271], [1377, 1271], [1377, 2035], [1251, 2035]]},
+    {"label": "GPU Front-End & Common Logic", "labelZh": "GPU 前端与公共逻辑", "type": "gpu", "points": [[121, 1293], [292, 1293], [292, 1273], [372, 1273], [372, 1703], [249, 1703], [249, 1917], [258, 1917], [258, 2035], [6, 2035], [6, 1836], [61, 1836], [61, 1793], [121, 1793]]},
+    {"label": "Northbridge, Multimedia & SoC Logic", "labelZh": "北桥, 多媒体与 SoC 逻辑", "type": "other", "points": [[193, 178], [600, 178], [600, 507], [831, 507], [831, 812], [599, 812], [599, 1115], [257, 1115], [257, 640], [160, 640], [160, 590], [172, 590], [172, 452], [193, 452]]},
+    {"label": "DDR4 PHY (Inner Column)", "labelZh": "DDR4 PHY (内列)", "type": "mem", "points": [[1118, 25], [1250, 25], [1250, 1082], [1118, 1082]]},
+    {"label": "DDR4 PHY (Outer Column)", "labelZh": "DDR4 PHY (外列)", "type": "mem", "points": [[1250, 25], [1378, 25], [1378, 1082], [1250, 1082]]},
+    {"label": "PCIe SerDes (2x 8 lanes)", "labelZh": "PCIe SerDes (2x 8 通道)", "type": "io", "points": [[9, 640], [145, 640], [145, 1124], [9, 1124]]},
+    {"label": "PCIe Controller Logic (2 copies)", "labelZh": "PCIe 控制器逻辑 (两份)", "type": "io", "points": [[146, 640], [257, 640], [257, 1124], [146, 1124]]},
+    {"label": "Display PHY 0", "labelZh": "显示 PHY 0", "type": "io", "points": [[13, 1293], [97, 1293], [97, 1410], [13, 1410]]},
+    {"label": "Display PHY 1", "labelZh": "显示 PHY 1", "type": "io", "points": [[13, 1410], [97, 1410], [97, 1527], [13, 1527]]},
+    {"label": "Display PHY 2", "labelZh": "显示 PHY 2", "type": "io", "points": [[13, 1549], [97, 1549], [97, 1663], [13, 1663]]},
+    {"label": "I/O PHY (Top Left)", "labelZh": "I/O PHY (左上)", "type": "io", "points": [[18, 15], [238, 15], [238, 119], [18, 119]]},
+    {"label": "4-Lane SerDes (below DDR PHY)", "labelZh": "4 通道 SerDes (DDR PHY 下方)", "type": "mem", "points": [[1119, 1175], [1349, 1175], [1349, 1250], [1119, 1250]]}
+  ],
+  "contours": {}
+}

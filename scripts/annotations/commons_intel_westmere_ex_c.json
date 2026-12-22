@@ -1,0 +1,30 @@
+{
+  "slug": "commons_intel_westmere_ex_c",
+  "image": "commons_intel_westmere_ex_c.jpg",
+  "imageSize": [2048, 1659],
+  "dieAreaMm2": 511.6,
+  "dieBox": [8, 8, 2039, 1652],
+  "dieSizeMm": [25.13, 20.36],
+  "regions": [
+    {"label": "Westmere Core 0 + 256KB L2", "labelZh": "Westmere 核心 0 + 256KB L2", "type": "cpu", "points": [[14, 131], [487, 131], [487, 371], [14, 371]]},
+    {"label": "Westmere Core 1 + 256KB L2", "labelZh": "Westmere 核心 1 + 256KB L2", "type": "cpu", "points": [[14, 371], [487, 371], [487, 613], [14, 613]]},
+    {"label": "Westmere Core 2 + 256KB L2", "labelZh": "Westmere 核心 2 + 256KB L2", "type": "cpu", "points": [[14, 813], [487, 813], [487, 1054], [14, 1054]]},
+    {"label": "Westmere Core 3 + 256KB L2", "labelZh": "Westmere 核心 3 + 256KB L2", "type": "cpu", "points": [[14, 1054], [487, 1054], [487, 1295], [14, 1295]]},
+    {"label": "Westmere Core 4 + 256KB L2", "labelZh": "Westmere 核心 4 + 256KB L2", "type": "cpu", "points": [[14, 1295], [487, 1295], [487, 1536], [14, 1536]]},
+    {"label": "Westmere Core 5 + 256KB L2", "labelZh": "Westmere 核心 5 + 256KB L2", "type": "cpu", "points": [[1561, 131], [2034, 131], [2034, 371], [1561, 371]]},
+    {"label": "Westmere Core 6 + 256KB L2", "labelZh": "Westmere 核心 6 + 256KB L2", "type": "cpu", "points": [[1561, 371], [2034, 371], [2034, 613], [1561, 613]]},
+    {"label": "Westmere Core 7 + 256KB L2", "labelZh": "Westmere 核心 7 + 256KB L2", "type": "cpu", "points": [[1561, 813], [2034, 813], [2034, 1054], [1561, 1054]]},
+    {"label": "Westmere Core 8 + 256KB L2", "labelZh": "Westmere 核心 8 + 256KB L2", "type": "cpu", "points": [[1561, 1054], [2034, 1054], [2034, 1295], [1561, 1295]]},
+    {"label": "Westmere Core 9 + 256KB L2", "labelZh": "Westmere 核心 9 + 256KB L2", "type": "cpu", "points": [[1561, 1295], [2034, 1295], [2034, 1536], [1561, 1536]]},
+    {"label": "L3 Cache Array (Top)", "labelZh": "L3 缓存阵列(上)", "type": "cache", "points": [[522, 131], [1526, 131], [1526, 613], [522, 613]]},
+    {"label": "L3 Cache Array (Bottom)", "labelZh": "L3 缓存阵列(下)", "type": "cache", "points": [[522, 813], [1526, 813], [1526, 1536], [522, 1536]]},
+    {"label": "Ring Bus / L3 Control Column", "labelZh": "环形总线 / L3 控制列", "type": "other", "points": [[733, 131], [820, 131], [820, 613], [733, 613]]},
+    {"label": "Ring Bus / L3 Control Column", "labelZh": "环形总线 / L3 控制列", "type": "other", "points": [[1228, 131], [1315, 131], [1315, 613], [1228, 613]]},
+    {"label": "Ring Bus / L3 Control Column", "labelZh": "环形总线 / L3 控制列", "type": "other", "points": [[733, 813], [820, 813], [820, 1536], [733, 1536]]},
+    {"label": "Ring Bus / L3 Control Column", "labelZh": "环形总线 / L3 控制列", "type": "other", "points": [[1228, 813], [1315, 813], [1315, 1536], [1228, 1536]]},
+    {"label": "Central Uncore (Router, Home Agents, Memory Controllers)", "labelZh": "中央非核心区(路由、归属代理、内存控制器)", "type": "other", "points": [[14, 613], [2034, 613], [2034, 813], [14, 813]]},
+    {"label": "Serial I/O PHY Row (Top, QPI / SMI)", "labelZh": "顶部串行 I/O PHY(QPI / SMI)", "type": "io", "points": [[8, 8], [2039, 8], [2039, 76], [8, 76]]},
+    {"label": "Serial I/O PHY Row (Bottom, QPI / SMI)", "labelZh": "底部串行 I/O PHY(QPI / SMI)", "type": "io", "points": [[8, 1583], [2039, 1583], [2039, 1652], [8, 1652]]}
+  ],
+  "contours": {}
+}

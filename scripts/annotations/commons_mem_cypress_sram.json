@@ -1,0 +1,23 @@
+{
+  "slug": "commons_mem_cypress_sram",
+  "image": "commons_mem_cypress_sram.jpg",
+  "imageSize": [1907, 2048],
+  "dieAreaMm2": 24.5,
+  "dieBox": [23, 24, 1877, 2021],
+  "regions": [
+    {"label": "Top Pad Row & I/O Buffers", "labelZh": "顶部焊盘行与 I/O 缓冲", "type": "io", "points": [[37, 34], [1862, 34], [1862, 72], [37, 72]]},
+    {"label": "Top Column Periphery", "labelZh": "顶部列外围电路", "type": "other", "points": [[37, 72], [1862, 72], [1862, 127], [37, 127]]},
+    {"label": "SRAM Array Left 1", "labelZh": "SRAM 阵列 左 1", "type": "mem", "points": [[37, 127], [937, 127], [937, 575], [37, 575]]},
+    {"label": "SRAM Array Right 1", "labelZh": "SRAM 阵列 右 1", "type": "mem", "points": [[957, 127], [1862, 127], [1862, 575], [957, 575]]},
+    {"label": "SRAM Array Left 2", "labelZh": "SRAM 阵列 左 2", "type": "mem", "points": [[37, 575], [937, 575], [937, 1023], [37, 1023]]},
+    {"label": "SRAM Array Right 2", "labelZh": "SRAM 阵列 右 2", "type": "mem", "points": [[957, 575], [1862, 575], [1862, 1023], [957, 1023]]},
+    {"label": "SRAM Array Left 3", "labelZh": "SRAM 阵列 左 3", "type": "mem", "points": [[37, 1023], [937, 1023], [937, 1467], [37, 1467]]},
+    {"label": "SRAM Array Right 3", "labelZh": "SRAM 阵列 右 3", "type": "mem", "points": [[957, 1023], [1862, 1023], [1862, 1467], [957, 1467]]},
+    {"label": "SRAM Array Left 4", "labelZh": "SRAM 阵列 左 4", "type": "mem", "points": [[37, 1467], [937, 1467], [937, 1911], [37, 1911]]},
+    {"label": "SRAM Array Right 4", "labelZh": "SRAM 阵列 右 4", "type": "mem", "points": [[957, 1467], [1862, 1467], [1862, 1911], [957, 1911]]},
+    {"label": "Central Decoder Spine", "labelZh": "中央译码器脊柱", "type": "other", "points": [[937, 127], [957, 127], [957, 1911], [937, 1911]]},
+    {"label": "Bottom Column Periphery", "labelZh": "底部列外围电路", "type": "other", "points": [[37, 1911], [1862, 1911], [1862, 1963], [37, 1963]]},
+    {"label": "Bottom Pad Row & I/O Buffers", "labelZh": "底部焊盘行与 I/O 缓冲", "type": "io", "points": [[37, 1963], [1862, 1963], [1862, 2008], [37, 2008]]}
+  ],
+  "contours": {}
+}

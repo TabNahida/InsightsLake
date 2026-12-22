@@ -1,0 +1,26 @@
+{
+  "slug": "intel_cannon_lake_10nm",
+  "image": "intel_cannon_lake_10nm.jpg",
+  "imageSize": [1959, 2048],
+  "dieAreaMm2": 70.5,
+  "dieBox": [14, 12, 1943, 2034],
+  "regions": [
+    {"label": "Gen10 iGPU", "labelZh": "Gen10 核显", "type": "gpu", "points": [[19, 20], [963, 20], [963, 1337], [902, 1337], [902, 1901], [19, 1901]]},
+    {"label": "EU Arrays (Top)", "labelZh": "EU 阵列(上)", "type": "gpu", "points": [[19, 20], [608, 20], [608, 297], [19, 297]]},
+    {"label": "EU Arrays (Bottom)", "labelZh": "EU 阵列(下)", "type": "gpu", "points": [[19, 1624], [902, 1624], [902, 1901], [19, 1901]]},
+    {"label": "Palm Cove Core 0 (incl. L2)", "labelZh": "Palm Cove 核心 0(含 L2)", "type": "cpu", "points": [[967, 22], [1312, 22], [1312, 622], [967, 622]]},
+    {"label": "L3 Cache Slice 0", "labelZh": "L3 缓存切片 0", "type": "cache", "points": [[967, 622], [1303, 622], [1303, 856], [967, 856]]},
+    {"label": "Ring / L3 Controller", "labelZh": "环形总线 / L3 控制器", "type": "other", "points": [[967, 856], [1303, 856], [1303, 1056], [967, 1056]]},
+    {"label": "L3 Cache Slice 1", "labelZh": "L3 缓存切片 1", "type": "cache", "points": [[967, 1056], [1303, 1056], [1303, 1289], [967, 1289]]},
+    {"label": "Palm Cove Core 1 (incl. L2)", "labelZh": "Palm Cove 核心 1(含 L2)", "type": "cpu", "points": [[965, 1289], [1311, 1289], [1311, 1889], [965, 1889]]},
+    {"label": "System Agent Logic", "labelZh": "系统代理逻辑", "type": "other", "points": [[1311, 1205], [1427, 1205], [1427, 1889], [1311, 1889]]},
+    {"label": "LPDDR4 / DDR4 PHY", "labelZh": "LPDDR4 / DDR4 物理层", "type": "mem", "points": [[30, 1902], [1821, 1902], [1821, 2027], [30, 2027]]},
+    {"label": "Display Engine (tentative)", "labelZh": "显示引擎(推测)", "type": "other", "points": [[1327, 275], [1768, 275], [1768, 380], [1798, 380], [1798, 709], [1601, 709], [1601, 726], [1452, 726], [1452, 709], [1327, 709]]},
+    {"label": "IPU (tentative)", "labelZh": "图像处理单元 IPU(推测)", "type": "other", "points": [[1473, 968], [1798, 968], [1798, 1003], [1815, 1003], [1815, 1075], [1938, 1075], [1938, 1902], [1430, 1902], [1430, 1251], [1473, 1251]]},
+    {"label": "SoC Logic", "labelZh": "SoC 逻辑", "type": "other", "points": [[1454, 745], [1797, 745], [1797, 945], [1454, 945]]},
+    {"label": "High-Speed I/O PHY (Top)", "labelZh": "高速 I/O 物理层(上)", "type": "io", "points": [[1339, 20], [1776, 20], [1776, 191], [1339, 191]]},
+    {"label": "High-Speed I/O PHY (Right)", "labelZh": "高速 I/O 物理层(右)", "type": "io", "points": [[1868, 31], [1938, 31], [1938, 386], [1868, 386]]},
+    {"label": "I/O PHY (Lower Right)", "labelZh": "I/O 物理层(右下)", "type": "io", "points": [[1865, 740], [1938, 740], [1938, 1062], [1865, 1062]]}
+  ],
+  "contours": {}
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "commons_amd_phenom_k10",
+  "image": "commons_amd_phenom_k10.jpg",
+  "imageSize": [1059, 1202],
+  "dieAreaMm2": 285.0,
+  "dieBox": [8, 0, 1053, 1202],
+  "regions": [
+    {"label": "K10 Core 0 (incl. L1)", "labelZh": "K10 核心 0 (含 L1)", "type": "cpu", "points": [[88, 124], [461, 124], [461, 429], [88, 429]]},
+    {"label": "Core 0 L2 (512KB)", "labelZh": "核心 0 L2 (512KB)", "type": "cache", "points": [[111, 429], [461, 429], [461, 540], [111, 540]]},
+    {"label": "K10 Core 1 (incl. L1)", "labelZh": "K10 核心 1 (含 L1)", "type": "cpu", "points": [[600, 124], [974, 124], [974, 429], [600, 429]]},
+    {"label": "Core 1 L2 (512KB)", "labelZh": "核心 1 L2 (512KB)", "type": "cache", "points": [[600, 429], [951, 429], [951, 540], [600, 540]]},
+    {"label": "K10 Core 2 (incl. L1)", "labelZh": "K10 核心 2 (含 L1)", "type": "cpu", "points": [[86, 677], [461, 677], [461, 987], [86, 987]]},
+    {"label": "Core 2 L2 (512KB)", "labelZh": "核心 2 L2 (512KB)", "type": "cache", "points": [[111, 566], [461, 566], [461, 677], [111, 677]]},
+    {"label": "K10 Core 3 (incl. L1)", "labelZh": "K10 核心 3 (含 L1)", "type": "cpu", "points": [[601, 677], [976, 677], [976, 987], [601, 987]]},
+    {"label": "Core 3 L2 (512KB)", "labelZh": "核心 3 L2 (512KB)", "type": "cache", "points": [[601, 566], [952, 566], [952, 677], [601, 677]]},
+    {"label": "Core 0 64KB L1 Array A", "labelZh": "核心 0 64KB L1 阵列 A", "type": "cache", "points": [[187, 297], [277, 297], [277, 410], [187, 410]]},
+    {"label": "Core 0 64KB L1 Array B", "labelZh": "核心 0 64KB L1 阵列 B", "type": "cache", "points": [[371, 314], [459, 314], [459, 417], [371, 417]]},
+    {"label": "Shared L3 (Left Half, 1MB)", "labelZh": "共享 L3 (左半, 1MB)", "type": "cache", "points": [[15, 799], [49, 799], [49, 999], [486, 999], [486, 1100], [460, 1100], [460, 1150], [15, 1150]]},
+    {"label": "Shared L3 (Right Half, 1MB)", "labelZh": "共享 L3 (右半, 1MB)", "type": "cache", "points": [[1015, 799], [1048, 799], [1048, 1150], [601, 1150], [601, 1100], [574, 1100], [574, 999], [1015, 999]]},
+    {"label": "Northbridge / Crossbar / Memory Controller", "labelZh": "北桥 / 交叉开关 / 内存控制器", "type": "other", "points": [[516, 235], [552, 235], [552, 273], [573, 273], [573, 933], [488, 933], [488, 292], [516, 292]]},
+    {"label": "DDR2 PHY", "labelZh": "DDR2 PHY", "type": "mem", "points": [[19, 17], [1046, 17], [1046, 266], [979, 266], [979, 101], [86, 101], [86, 266], [19, 266]]},
+    {"label": "HyperTransport PHY (Left)", "labelZh": "HyperTransport PHY (左)", "type": "io", "points": [[24, 488], [84, 488], [84, 792], [24, 792]]},
+    {"label": "HyperTransport PHY (Right)", "labelZh": "HyperTransport PHY (右)", "type": "io", "points": [[980, 488], [1040, 488], [1040, 792], [980, 792]]},
+    {"label": "HyperTransport PHY (Bottom Left)", "labelZh": "HyperTransport PHY (下左)", "type": "io", "points": [[24, 1159], [529, 1159], [529, 1191], [24, 1191]]},
+    {"label": "HyperTransport PHY (Bottom Right)", "labelZh": "HyperTransport PHY (下右)", "type": "io", "points": [[531, 1159], [1038, 1159], [1038, 1191], [531, 1191]]}
+  ],
+  "contours": {}
+}

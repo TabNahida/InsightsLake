@@ -1,0 +1,24 @@
+{
+  "slug": "commons_intel_xeon_tulsa",
+  "image": "commons_intel_xeon_tulsa.jpg",
+  "imageSize": [1875, 2048],
+  "dieAreaMm2": 435.0,
+  "dieBox": [7, 8, 1867, 2040],
+  "regions": [
+    {"label": "NetBurst Core 0 (Cedar Mill)", "labelZh": "NetBurst 核心 0 (Cedar Mill)", "type": "cpu", "points": [[66, 25], [588, 25], [588, 774], [101, 774], [101, 370], [112, 370], [112, 61], [66, 61]]},
+    {"label": "NetBurst Core 1 (Cedar Mill)", "labelZh": "NetBurst 核心 1 (Cedar Mill)", "type": "cpu", "points": [[1288, 25], [1809, 25], [1809, 61], [1762, 61], [1762, 370], [1773, 370], [1773, 774], [1288, 774]]},
+    {"label": "L2 Cache (Core 0)", "labelZh": "L2 缓存(核心 0)", "type": "cache", "points": [[588, 122], [777, 122], [777, 774], [588, 774]]},
+    {"label": "L2 Cache (Core 1)", "labelZh": "L2 缓存(核心 1)", "type": "cache", "points": [[1098, 122], [1288, 122], [1288, 774], [1098, 774]]},
+    {"label": "Analog / Clock Block (Core 0)", "labelZh": "模拟 / 时钟模块(核心 0)", "type": "other", "points": [[588, 25], [777, 25], [777, 122], [588, 122]]},
+    {"label": "Analog / Clock Block (Core 1)", "labelZh": "模拟 / 时钟模块(核心 1)", "type": "other", "points": [[1098, 25], [1288, 25], [1288, 122], [1098, 122]]},
+    {"label": "Uncore: Bus & L3 Control Logic", "labelZh": "非核心区: 总线与 L3 控制逻辑", "type": "other", "points": [[777, 9], [1098, 9], [1098, 774], [1810, 774], [1810, 896], [1582, 896], [1582, 940], [1177, 940], [1177, 1144], [699, 1144], [699, 940], [295, 940], [295, 896], [66, 896], [66, 774], [777, 774]]},
+    {"label": "L3 Tag Arrays (Left)", "labelZh": "L3 标签阵列(左)", "type": "cache", "points": [[295, 940], [699, 940], [699, 1144], [295, 1144]]},
+    {"label": "L3 Tag Arrays (Right)", "labelZh": "L3 标签阵列(右)", "type": "cache", "points": [[1177, 940], [1582, 940], [1582, 1144], [1177, 1144]]},
+    {"label": "16MB L3 Data Array (Left Half)", "labelZh": "16MB L3 数据阵列(左半)", "type": "cache", "points": [[101, 896], [295, 896], [295, 1144], [883, 1144], [883, 2039], [411, 2039], [411, 1916], [101, 1916], [101, 1531], [66, 1531], [66, 1277], [101, 1277]]},
+    {"label": "16MB L3 Data Array (Right Half)", "labelZh": "16MB L3 数据阵列(右半)", "type": "cache", "points": [[1773, 896], [1582, 896], [1582, 1144], [993, 1144], [993, 2039], [1465, 2039], [1465, 1916], [1773, 1916], [1773, 1531], [1810, 1531], [1810, 1277], [1773, 1277]]},
+    {"label": "L3 Center Channel", "labelZh": "L3 中央通道", "type": "other", "points": [[883, 1144], [993, 1144], [993, 2039], [883, 2039]]},
+    {"label": "FSB I/O (Left)", "labelZh": "前端总线 I/O(左)", "type": "io", "points": [[9, 446], [66, 446], [66, 1256], [9, 1256]]},
+    {"label": "FSB I/O (Right)", "labelZh": "前端总线 I/O(右)", "type": "io", "points": [[1810, 371], [1867, 371], [1867, 1250], [1810, 1250]]}
+  ],
+  "contours": {}
+}

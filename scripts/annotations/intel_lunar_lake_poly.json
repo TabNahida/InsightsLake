@@ -1,0 +1,31 @@
+{
+  "slug": "intel_lunar_lake_poly",
+  "image": "intel_lunar_lake_poly.jpg",
+  "imageSize": [2011, 2048],
+  "dieAreaMm2": 767.2,
+  "dieBox": [17, 17, 1993, 2030],
+  "regions": [
+    {"label": "LPDDR5X Package (Left)", "labelZh": "LPDDR5X 封装(左)", "type": "mem", "points": [[70, 71], [981, 71], [981, 585], [70, 585]]},
+    {"label": "LPDDR5X Package (Right)", "labelZh": "LPDDR5X 封装(右)", "type": "mem", "points": [[1032, 71], [1943, 71], [1943, 585], [1032, 585]]},
+    {"label": "Foveros Base Tile", "labelZh": "Foveros 基底晶片", "type": "other", "points": [[398, 748], [1624, 748], [1624, 1704], [398, 1704]]},
+    {"label": "Compute Tile (TSMC N3B)", "labelZh": "计算晶片 (TSMC N3B)", "type": "cpu", "points": [[415, 766], [1605, 766], [1605, 1394], [415, 1394]]},
+    {"label": "Platform Controller Tile (TSMC N6)", "labelZh": "平台控制晶片 (TSMC N6)", "type": "io", "points": [[757, 1398], [1601, 1398], [1601, 1686], [757, 1686]]},
+    {"label": "Filler Silicon", "labelZh": "填充硅片", "type": "other", "points": [[414, 1397], [755, 1397], [755, 1687], [414, 1687]]},
+    {"label": "LPDDR5X PHY", "labelZh": "LPDDR5X 物理层", "type": "mem", "points": [[428, 770], [1592, 770], [1592, 800], [428, 800]]},
+    {"label": "Xe2 GPU (8 Xe Cores)", "labelZh": "Xe2 核显(8 个 Xe 核心)", "type": "gpu", "points": [[428, 823], [766, 823], [766, 1390], [428, 1390]]},
+    {"label": "GPU Cache Arrays (Top)", "labelZh": "GPU 缓存阵列(上)", "type": "cache", "points": [[687, 823], [766, 823], [766, 978], [687, 978]]},
+    {"label": "GPU Cache Arrays (Bottom)", "labelZh": "GPU 缓存阵列(下)", "type": "cache", "points": [[687, 1235], [766, 1235], [766, 1390], [687, 1390]]},
+    {"label": "Media Engine", "labelZh": "媒体引擎", "type": "other", "points": [[770, 811], [1083, 811], [1083, 984], [770, 984]]},
+    {"label": "Memory-Side Cache (8MB) & Memory Controller", "labelZh": "内存侧缓存 (8MB) 与内存控制器", "type": "cache", "points": [[1083, 811], [1297, 811], [1297, 984], [1083, 984]]},
+    {"label": "NPU 4 (6 Neural Compute Engines)", "labelZh": "NPU 4(6 个神经计算引擎)", "type": "npu", "points": [[766, 1020], [991, 1020], [991, 1390], [766, 1390]]},
+    {"label": "Skymont E-Cluster (4C + 4MB L2)", "labelZh": "Skymont 小核簇(4 核 + 4MB L2)", "type": "ecore", "points": [[1048, 1036], [1241, 1036], [1241, 1226], [1048, 1226]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "other", "points": [[996, 1230], [1241, 1230], [1241, 1369], [996, 1369]]},
+    {"label": "Lion Cove P-Core 0 (incl. L2)", "labelZh": "Lion Cove 大核 0(含 L2)", "type": "cpu", "points": [[1300, 813], [1438, 813], [1438, 978], [1300, 978]]},
+    {"label": "Lion Cove P-Core 1 (incl. L2)", "labelZh": "Lion Cove 大核 1(含 L2)", "type": "cpu", "points": [[1448, 813], [1591, 813], [1591, 978], [1448, 978]]},
+    {"label": "Lion Cove P-Core 2 (incl. L2)", "labelZh": "Lion Cove 大核 2(含 L2)", "type": "cpu", "points": [[1300, 1117], [1438, 1117], [1438, 1282], [1300, 1282]]},
+    {"label": "Lion Cove P-Core 3 (incl. L2)", "labelZh": "Lion Cove 大核 3(含 L2)", "type": "cpu", "points": [[1448, 1117], [1591, 1117], [1591, 1282], [1448, 1282]]},
+    {"label": "L3 Cache (12MB)", "labelZh": "L3 缓存 (12MB)", "type": "cache", "points": [[1300, 978], [1591, 978], [1591, 1117], [1300, 1117]]},
+    {"label": "IPU (Image Processing Unit)", "labelZh": "IPU 图像处理单元", "type": "other", "points": [[1300, 1290], [1550, 1290], [1550, 1390], [1300, 1390]]}
+  ],
+  "contours": {}
+}

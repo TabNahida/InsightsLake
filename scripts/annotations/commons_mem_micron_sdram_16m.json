@@ -1,0 +1,20 @@
+{
+  "slug": "commons_mem_micron_sdram_16m",
+  "image": "commons_mem_micron_sdram_16m.jpg",
+  "imageSize": [1089, 2048],
+  "dieAreaMm2": 28.5,
+  "dieBox": [34, 32, 1055, 2016],
+  "regions": [
+    {"label": "Top Bond Pads & Control Logic", "labelZh": "顶部焊盘与控制逻辑", "type": "io", "points": [[65, 64], [1023, 64], [1023, 177], [65, 177]]},
+    {"label": "DRAM Array 1 (64 Kbit)", "labelZh": "DRAM 阵列 1 (64 Kbit)", "type": "mem", "points": [[95, 177], [288, 177], [288, 1671], [95, 1671]]},
+    {"label": "Array Strip (Left)", "labelZh": "阵列间条带 (左)", "type": "other", "points": [[288, 177], [310, 177], [310, 1671], [288, 1671]]},
+    {"label": "DRAM Array 2 (64 Kbit)", "labelZh": "DRAM 阵列 2 (64 Kbit)", "type": "mem", "points": [[310, 177], [505, 177], [505, 1671], [310, 1671]]},
+    {"label": "Central Decoder Spine", "labelZh": "中央译码器脊柱", "type": "other", "points": [[505, 177], [584, 177], [584, 1671], [505, 1671]]},
+    {"label": "DRAM Array 3 (64 Kbit)", "labelZh": "DRAM 阵列 3 (64 Kbit)", "type": "mem", "points": [[584, 177], [779, 177], [779, 1671], [584, 1671]]},
+    {"label": "Array Strip (Right)", "labelZh": "阵列间条带 (右)", "type": "other", "points": [[779, 177], [801, 177], [801, 1671], [779, 1671]]},
+    {"label": "DRAM Array 4 (64 Kbit)", "labelZh": "DRAM 阵列 4 (64 Kbit)", "type": "mem", "points": [[801, 177], [996, 177], [996, 1671], [801, 1671]]},
+    {"label": "Sense Amps & Column Circuits", "labelZh": "灵敏放大器与列电路", "type": "other", "points": [[95, 1671], [996, 1671], [996, 1798], [95, 1798]]},
+    {"label": "Bottom Control Logic & Bond Pads", "labelZh": "底部控制逻辑与焊盘", "type": "io", "points": [[65, 1798], [1023, 1798], [1023, 1983], [65, 1983]]}
+  ],
+  "contours": {}
+}

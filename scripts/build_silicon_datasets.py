@@ -6,6 +6,7 @@
 import csv
 import json
 import shutil
+import sys
 from pathlib import Path
 from batch3_audited_data import (
     BATCH3_DIESHOTS,
@@ -22,6 +23,14 @@ from batch4_audited_and_boxes import (
     SILICON_IP_BOXES,
     classify_nm_tier,
 )
+
+if "--overwrite" not in sys.argv:
+    sys.exit(
+        "This is the original v0.5 seed build. It rewrites the published datasets of the repo named in ROOT, wherever "
+        "it is run from, and drops every later fix to names, captions and sources.\n"
+        "To republish contours and areas run: python scripts/apply_annotations.py\n"
+        "To rebuild from the seed anyway, pass --overwrite."
+    )
 
 ROOT = Path(r"D:\Project\Web\InsightsLake")
 IMG_DIR = ROOT / "docs" / "assets" / "img" / "dieshots"
@@ -1655,3 +1664,9 @@ for fp in IMG_DIR.glob("*.*"):
 print(f"Built v0.5.1 datasets: dieshots={len(DIESHOTS)}, cpu_ppa={len(CPU_PPA)}, silicon_ip={len(SILICON_IP)}")
 print("Unique artist groups:", sorted({d["artistGroup"] for d in DIESHOTS}))
 print("Multi-source chip groups:", sorted({g for g in {d["chipGroup"] for d in DIESHOTS} if g and sum(1 for d in DIESHOTS if d["chipGroup"] == g) > 1}))
+
+# Contours always come from scripts/annotations/*.json (pixel-accurate, one file per die).
+# This overrides the regions and bboxes assembled above.
+import apply_annotations  # noqa: E402
+
+apply_annotations.main()

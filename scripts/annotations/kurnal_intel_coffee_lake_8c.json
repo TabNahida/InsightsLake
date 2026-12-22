@@ -1,0 +1,46 @@
+{
+  "slug": "kurnal_intel_coffee_lake_8c",
+  "image": "kurnal_intel_coffee_lake_8c.webp",
+  "imageSize": [2048, 959],
+  "dieAreaMm2": 176.3,
+  "dieBox": [6, 6, 2041, 952],
+  "dieSizeMm": [19.39, 9.09],
+  "notes": {"cpu:intel_skylake_6700k": {"en": "Upper-left core (Core 1) of the Coffee Lake 8C die, a close Skylake derivative. The first outline excludes the L2 corner, the second adds it, and the third adds the 2MB L3 slice, whose arrays flank the core, plus its half of the ring stop row.", "zh": "Coffee Lake 8 核芯片左上角的核心 1（Skylake 的近亲衍生）。第一条轮廓不含右下角的 L2，第二条加入 L2，第三条再加入核心两侧的 2MB L3 切片及其对应的半排环形总线站点。"}},
+  "regions": [
+    {"label": "Coffee Lake Core 1 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 1（含 L1/L2）", "type": "cpu", "points": [[294, 71], [528, 71], [528, 453], [294, 453]]},
+    {"label": "L3 Slice 1 (2MB) + Ring Stop", "labelZh": "L3 切片 1（2MB）+ 环形总线站点", "type": "cache", "points": [[261, 71], [294, 71], [294, 453], [528, 453], [528, 71], [562, 71], [562, 512], [261, 512]]},
+    {"label": "Coffee Lake Core 2 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 2（含 L1/L2）", "type": "cpu", "points": [[596, 71], [829, 71], [829, 453], [596, 453]]},
+    {"label": "L3 Slice 2 (2MB) + Ring Stop", "labelZh": "L3 切片 2（2MB）+ 环形总线站点", "type": "cache", "points": [[562, 71], [596, 71], [596, 453], [829, 453], [829, 71], [863, 71], [863, 512], [562, 512]]},
+    {"label": "Coffee Lake Core 3 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 3（含 L1/L2）", "type": "cpu", "points": [[897, 71], [1130, 71], [1130, 453], [897, 453]]},
+    {"label": "L3 Slice 3 (2MB) + Ring Stop", "labelZh": "L3 切片 3（2MB）+ 环形总线站点", "type": "cache", "points": [[863, 71], [897, 71], [897, 453], [1130, 453], [1130, 71], [1164, 71], [1164, 512], [863, 512]]},
+    {"label": "Coffee Lake Core 4 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 4（含 L1/L2）", "type": "cpu", "points": [[1198, 71], [1431, 71], [1431, 453], [1198, 453]]},
+    {"label": "L3 Slice 4 (2MB) + Ring Stop", "labelZh": "L3 切片 4（2MB）+ 环形总线站点", "type": "cache", "points": [[1164, 71], [1198, 71], [1198, 453], [1431, 453], [1431, 71], [1465, 71], [1465, 512], [1164, 512]]},
+    {"label": "Coffee Lake Core 5 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 5（含 L1/L2）", "type": "cpu", "points": [[294, 568], [528, 568], [528, 949], [294, 949]]},
+    {"label": "L3 Slice 5 (2MB) + Ring Stop", "labelZh": "L3 切片 5（2MB）+ 环形总线站点", "type": "cache", "points": [[261, 512], [562, 512], [562, 949], [528, 949], [528, 568], [294, 568], [294, 949], [261, 949]]},
+    {"label": "Coffee Lake Core 6 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 6（含 L1/L2）", "type": "cpu", "points": [[596, 568], [829, 568], [829, 949], [596, 949]]},
+    {"label": "L3 Slice 6 (2MB) + Ring Stop", "labelZh": "L3 切片 6（2MB）+ 环形总线站点", "type": "cache", "points": [[562, 512], [863, 512], [863, 949], [829, 949], [829, 568], [596, 568], [596, 949], [562, 949]]},
+    {"label": "Coffee Lake Core 7 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 7（含 L1/L2）", "type": "cpu", "points": [[897, 568], [1130, 568], [1130, 949], [897, 949]]},
+    {"label": "L3 Slice 7 (2MB) + Ring Stop", "labelZh": "L3 切片 7（2MB）+ 环形总线站点", "type": "cache", "points": [[863, 512], [1164, 512], [1164, 949], [1130, 949], [1130, 568], [897, 568], [897, 949], [863, 949]]},
+    {"label": "Coffee Lake Core 8 (incl. L1/L2)", "labelZh": "Coffee Lake 核心 8（含 L1/L2）", "type": "cpu", "points": [[1198, 568], [1431, 568], [1431, 949], [1198, 949]]},
+    {"label": "L3 Slice 8 (2MB) + Ring Stop", "labelZh": "L3 切片 8（2MB）+ 环形总线站点", "type": "cache", "points": [[1164, 512], [1465, 512], [1465, 949], [1431, 949], [1431, 568], [1198, 568], [1198, 949], [1164, 949]]},
+    {"label": "DDR4 PHY (Dual Channel)", "labelZh": "DDR4 PHY（双通道）", "type": "mem", "points": [[10, 10], [1034, 10], [1034, 70], [103, 70], [103, 204], [10, 204]]},
+    {"label": "PCIe 3.0 x16 / DMI 3.0 PHY", "labelZh": "PCIe 3.0 x16 / DMI 3.0 PHY", "type": "io", "points": [[10, 221], [111, 221], [111, 587], [10, 587]]},
+    {"label": "System Agent (IMC, PCIe, Fabric)", "labelZh": "系统代理（内存控制器、PCIe、互连）", "type": "other", "points": [[124, 78], [258, 78], [258, 596], [111, 596], [111, 221], [124, 221]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "io", "points": [[126, 608], [258, 608], [258, 863], [137, 863], [137, 757], [86, 757], [86, 632], [126, 632]]},
+    {"label": "Display PHY (DDI / eDP)", "labelZh": "显示 PHY（DDI / eDP）", "type": "io", "points": [[9, 760], [124, 760], [124, 940], [9, 940]]},
+    {"label": "GPU Unslice (Media, Fixed Function)", "labelZh": "GPU Unslice（媒体与固定功能）", "type": "gpu", "points": [[1470, 80], [1668, 80], [1668, 949], [1467, 949], [1467, 600], [1533, 600], [1533, 433], [1470, 433]]},
+    {"label": "GPU Ring Agent", "labelZh": "GPU 环形总线站点", "type": "other", "points": [[1467, 433], [1533, 433], [1533, 568], [1467, 568]]},
+    {"label": "GPU Subslice 1 (8 EU)", "labelZh": "GPU 子切片 1（8 EU）", "type": "gpu", "points": [[1668, 80], [1851, 80], [1851, 449], [1668, 449]]},
+    {"label": "GPU Subslice 2 (8 EU)", "labelZh": "GPU 子切片 2（8 EU）", "type": "gpu", "points": [[1851, 80], [2036, 80], [2036, 449], [1851, 449]]},
+    {"label": "GPU Subslice 3 (8 EU)", "labelZh": "GPU 子切片 3（8 EU）", "type": "gpu", "points": [[1668, 579], [1851, 579], [1851, 949], [1668, 949]]},
+    {"label": "GPU Slice Common (Raster / Pixel Backend)", "labelZh": "GPU 切片公共逻辑（光栅 / 像素后端）", "type": "gpu", "points": [[1668, 449], [2036, 449], [2036, 770], [1851, 770], [1851, 579], [1668, 579]]},
+    {"label": "GPU L3 Cache", "labelZh": "GPU L3 缓存", "type": "cache", "points": [[1851, 770], [2036, 770], [2036, 949], [1851, 949]]}
+  ],
+  "contours": {
+    "cpu:intel_skylake_6700k": [
+      {"label": "Core + L1", "labelZh": "核心 + L1", "color": "#14b8a6", "points": [[294, 71], [528, 71], [528, 379], [411, 379], [411, 453], [294, 453]]},
+      {"label": "+ 256KB L2", "labelZh": "+ 256KB L2", "color": "#38bdf8", "points": [[294, 71], [528, 71], [528, 453], [294, 453]]},
+      {"label": "+ 2MB L3 Slice", "labelZh": "+ 2MB L3 切片", "color": "#f59e0b", "points": [[261, 71], [562, 71], [562, 512], [261, 512]]}
+    ]
+  }
+}

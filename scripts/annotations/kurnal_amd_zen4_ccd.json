@@ -1,0 +1,32 @@
+{
+  "slug": "kurnal_amd_zen4_ccd",
+  "image": "kurnal_amd_zen4_ccd.webp",
+  "imageSize": [2048, 1324],
+  "dieAreaMm2": 69.5,
+  "dieBox": [14, 18, 2030, 1312],
+  "dieSizeMm": [10.36, 6.71],
+  "notes": {"cpu:amd_zen4_7950x": {"en": "Top-left Zen 4 core on the standard 8-core Zen 4 CCD: the core, its 1MB L2, then the adjoining eighth of the on-die 32MB L3. The stacked V-Cache die of X3D parts is not shown.", "zh": "标准 8 核 Zen 4 CCD 左上角的核心: 核心本体, 其 1MB L2, 以及相邻的片上 32MB L3 八分之一。X3D 型号堆叠的 V-Cache 芯片未显示。"}},
+  "regions": [
+    {"label": "Zen 4 Core 0", "labelZh": "Zen 4 核心 0", "type": "cpu", "points": [[23, 240], [424, 240], [424, 502], [23, 502]]},
+    {"label": "Zen 4 Core 1", "labelZh": "Zen 4 核心 1", "type": "cpu", "points": [[23, 502], [424, 502], [424, 768], [23, 768]]},
+    {"label": "Zen 4 Core 2", "labelZh": "Zen 4 核心 2", "type": "cpu", "points": [[23, 768], [424, 768], [424, 1035], [23, 1035]]},
+    {"label": "Zen 4 Core 3", "labelZh": "Zen 4 核心 3", "type": "cpu", "points": [[23, 1035], [424, 1035], [424, 1300], [23, 1300]]},
+    {"label": "L2 Cache, left (4x 1MB)", "labelZh": "L2 缓存 左列 (4x 1MB)", "type": "cache", "points": [[424, 240], [583, 240], [583, 1300], [424, 1300]]},
+    {"label": "Shared L3 Cache (32MB)", "labelZh": "共享 L3 缓存 (32MB)", "type": "cache", "points": [[583, 240], [1460, 240], [1460, 1300], [583, 1300]]},
+    {"label": "L2 Cache, right (4x 1MB)", "labelZh": "L2 缓存 右列 (4x 1MB)", "type": "cache", "points": [[1460, 240], [1619, 240], [1619, 1300], [1460, 1300]]},
+    {"label": "Zen 4 Core 4", "labelZh": "Zen 4 核心 4", "type": "cpu", "points": [[1619, 240], [2021, 240], [2021, 502], [1619, 502]]},
+    {"label": "Zen 4 Core 5", "labelZh": "Zen 4 核心 5", "type": "cpu", "points": [[1619, 502], [2021, 502], [2021, 768], [1619, 768]]},
+    {"label": "Zen 4 Core 6", "labelZh": "Zen 4 核心 6", "type": "cpu", "points": [[1619, 768], [2021, 768], [2021, 1035], [1619, 1035]]},
+    {"label": "Zen 4 Core 7", "labelZh": "Zen 4 核心 7", "type": "cpu", "points": [[1619, 1035], [2021, 1035], [2021, 1300], [1619, 1300]]},
+    {"label": "GMI3 / IFOP PHY 0", "labelZh": "GMI3 / IFOP PHY 0", "type": "io", "points": [[80, 27], [640, 27], [640, 191], [80, 191]]},
+    {"label": "GMI3 / IFOP PHY 1", "labelZh": "GMI3 / IFOP PHY 1", "type": "io", "points": [[705, 27], [1262, 27], [1262, 191], [705, 191]]},
+    {"label": "System Management, Clock & Test Logic", "labelZh": "系统管理, 时钟与测试逻辑", "type": "other", "points": [[1265, 27], [2015, 27], [2015, 238], [1265, 238]]}
+  ],
+  "contours": {
+    "cpu:amd_zen4_7950x": [
+      {"label": "Zen 4 core (L1 only)", "labelZh": "Zen 4 核心 (仅 L1)", "color": "#14b8a6", "points": [[23, 240], [424, 240], [424, 502], [23, 502]]},
+      {"label": "+ 1MB L2", "labelZh": "+ 1MB L2", "color": "#38bdf8", "points": [[23, 240], [583, 240], [583, 502], [23, 502]]},
+      {"label": "+ 4MB L3 share", "labelZh": "+ 4MB L3 份额", "color": "#f59e0b", "points": [[23, 240], [1021, 240], [1021, 502], [23, 502]]}
+    ]
+  }
+}

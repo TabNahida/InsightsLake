@@ -1,0 +1,33 @@
+{
+  "slug": "nvidia_tu104_rtx2080",
+  "image": "nvidia_tu104_rtx2080.jpg",
+  "imageSize": [2048, 1895],
+  "dieAreaMm2": 545.0,
+  "dieBox": [3, 3, 2046, 1892],
+  "notes": {"ip:gpu_tu104_sm": {"en": "One TPC in the top left GPC of TU104, containing two Turing SMs and their half of the shared center column. The two SMs are interleaved and no dividing line is visible in the polysilicon, so the pair is outlined together.", "zh": "所示为 TU104 左上 GPC 中的一组 TPC，包含两个 Turing SM 以及它们所占的半条共用中央逻辑带。两个 SM 的电路相互交错，多晶硅层上看不到分界线，因此一并框出。"}},
+  "regions": [
+    {"label": "GPC 0 (top left, 8 Turing SMs)", "labelZh": "GPC 0 (左上，8 个 Turing SM)", "type": "gpu", "points": [[122, 127], [715, 127], [715, 722], [122, 722]]},
+    {"label": "GPC 1 (top center, 8 Turing SMs)", "labelZh": "GPC 1 (中上，8 个 Turing SM)", "type": "gpu", "points": [[715, 127], [1308, 127], [1308, 722], [715, 722]]},
+    {"label": "GPC 2 (top right, 8 Turing SMs)", "labelZh": "GPC 2 (右上，8 个 Turing SM)", "type": "gpu", "points": [[1328, 127], [1920, 127], [1920, 722], [1328, 722]]},
+    {"label": "GPC 3 (bottom left, 8 Turing SMs)", "labelZh": "GPC 3 (左下，8 个 Turing SM)", "type": "gpu", "points": [[120, 1057], [712, 1057], [712, 1650], [120, 1650]]},
+    {"label": "GPC 4 (bottom center, 8 Turing SMs)", "labelZh": "GPC 4 (中下，8 个 Turing SM)", "type": "gpu", "points": [[745, 1057], [1338, 1057], [1338, 1650], [745, 1650]]},
+    {"label": "GPC 5 (bottom right, 8 Turing SMs)", "labelZh": "GPC 5 (右下，8 个 Turing SM)", "type": "gpu", "points": [[1338, 1057], [1930, 1057], [1930, 1650], [1338, 1650]]},
+    {"label": "L2 Cache & ROP Partitions (left half of 4MB)", "labelZh": "L2 缓存与 ROP 分区 (4MB 左半)", "type": "cache", "points": [[122, 722], [715, 722], [715, 743], [872, 743], [872, 1033], [712, 1033], [712, 1057], [122, 1057]]},
+    {"label": "L2 Cache & ROP Partitions (right half of 4MB)", "labelZh": "L2 缓存与 ROP 分区 (4MB 右半)", "type": "cache", "points": [[1169, 743], [1328, 743], [1328, 722], [1920, 722], [1920, 889], [1930, 889], [1930, 1057], [1338, 1057], [1338, 1033], [1180, 1033], [1180, 889], [1169, 889]]},
+    {"label": "Central Crossbar", "labelZh": "中央交叉开关", "type": "gpu", "points": [[872, 722], [1169, 722], [1169, 889], [1180, 889], [1180, 1057], [872, 1057]]},
+    {"label": "Media, Display & Host Interface Logic", "labelZh": "媒体、显示与主机接口逻辑", "type": "other", "points": [[13, 1587], [119, 1587], [119, 1650], [2025, 1650], [2025, 1792], [1048, 1792], [1048, 1845], [650, 1845], [650, 1792], [122, 1792], [122, 1842], [13, 1842]]},
+    {"label": "GDDR6 PHY (top left)", "labelZh": "GDDR6 PHY (左上)", "type": "mem", "points": [[6, 13], [537, 13], [537, 95], [6, 95]]},
+    {"label": "GDDR6 PHY (left)", "labelZh": "GDDR6 PHY (左)", "type": "mem", "points": [[6, 95], [88, 95], [88, 1513], [6, 1513]]},
+    {"label": "GDDR6 PHY (top right)", "labelZh": "GDDR6 PHY (右上)", "type": "mem", "points": [[1041, 13], [2044, 13], [2044, 95], [1041, 95]]},
+    {"label": "GDDR6 PHY (right)", "labelZh": "GDDR6 PHY (右)", "type": "mem", "points": [[1960, 95], [2044, 95], [2044, 1021], [1960, 1021]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[122, 1814], [640, 1814], [640, 1883], [122, 1883]]},
+    {"label": "NVLink 2.0 SerDes", "labelZh": "NVLink 2.0 SerDes", "type": "io", "points": [[1974, 1365], [2042, 1365], [2042, 1640], [1974, 1640]]},
+    {"label": "Display Output PHY", "labelZh": "显示输出 PHY", "type": "io", "points": [[1053, 1822], [1435, 1822], [1435, 1883], [1053, 1883]]},
+    {"label": "High-Speed PHY (bottom right)", "labelZh": "高速 PHY (右下)", "type": "io", "points": [[1435, 1814], [1730, 1814], [1730, 1883], [1435, 1883]]}
+  ],
+  "contours": {
+    "ip:gpu_tu104_sm": [
+      {"label": "1x TPC (2 Turing SMs)", "labelZh": "单组 TPC (2 个 Turing SM)", "color": "#4ade80", "points": [[122, 127], [418, 127], [418, 383], [122, 383]]}
+    ]
+  }
+}

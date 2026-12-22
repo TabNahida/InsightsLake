@@ -1,0 +1,23 @@
+{
+  "slug": "kurnal_intel_x58",
+  "image": "kurnal_intel_x58.webp",
+  "imageSize": [2048, 1570],
+  "dieAreaMm2": 144.8,
+  "dieBox": [5, 9, 2040, 1561],
+  "dieSizeMm": [13.76, 10.52],
+  "regions": [
+    {"label": "PCIe 2.0 and ESI SerDes PHY (upper half)", "labelZh": "PCIe 2.0 与 ESI SerDes 物理层 (上半)", "type": "io", "points": [[6, 34], [310, 34], [310, 663], [6, 663]]},
+    {"label": "PCIe 2.0 and ESI SerDes PHY (lower half)", "labelZh": "PCIe 2.0 与 ESI SerDes 物理层 (下半)", "type": "io", "points": [[6, 688], [310, 688], [310, 1527], [6, 1527]]},
+    {"label": "QPI PHY (bottom link)", "labelZh": "QPI 物理层 (底部链路)", "type": "io", "points": [[651, 1233], [1541, 1233], [1541, 1559], [651, 1559]]},
+    {"label": "QPI PHY (right link)", "labelZh": "QPI 物理层 (右侧链路)", "type": "io", "points": [[1711, 634], [2037, 634], [2037, 1526], [1711, 1526]]},
+    {"label": "I/O Hub Core Logic (PCIe root ports, QPI protocol, switch)", "labelZh": "I/O Hub 核心逻辑 (PCIe 根端口、QPI 协议、交换)", "type": "other", "points": [[310, 12], [533, 12], [533, 238], [2037, 238], [2037, 372], [1794, 372], [1794, 614], [1711, 614], [1711, 1233], [651, 1233], [651, 1200], [566, 1200], [566, 1383], [512, 1383], [512, 1559], [310, 1559]]},
+    {"label": "Miscellaneous I/O Bank (top left)", "labelZh": "杂项 I/O 组 (左上)", "type": "io", "points": [[535, 18], [922, 18], [922, 205], [535, 205]]},
+    {"label": "Auxiliary I/O PHY (top middle, unidentified)", "labelZh": "辅助 I/O 物理层 (中上, 未识别)", "type": "io", "points": [[977, 9], [1145, 9], [1145, 222], [977, 222]]},
+    {"label": "Miscellaneous I/O Bank (top middle)", "labelZh": "杂项 I/O 组 (中上)", "type": "io", "points": [[1420, 18], [1588, 18], [1588, 205], [1420, 205]]},
+    {"label": "Auxiliary I/O PHY (top right, unidentified)", "labelZh": "辅助 I/O 物理层 (右上, 未识别)", "type": "io", "points": [[1605, 9], [2030, 9], [2030, 222], [1605, 222]]},
+    {"label": "Miscellaneous I/O Bank (right)", "labelZh": "杂项 I/O 组 (右)", "type": "io", "points": [[1826, 388], [2030, 388], [2030, 535], [1826, 535]]},
+    {"label": "Analog / PLL Block (right)", "labelZh": "模拟 / PLL 模块 (右)", "type": "other", "points": [[1826, 535], [2030, 535], [2030, 611], [1826, 611]]},
+    {"label": "Analog / PLL Block (bottom)", "labelZh": "模拟 / PLL 模块 (底部)", "type": "other", "points": [[570, 1292], [646, 1292], [646, 1552], [534, 1552], [534, 1402], [570, 1402]]}
+  ],
+  "contours": {}
+}

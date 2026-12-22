@@ -1,0 +1,25 @@
+{
+  "slug": "kurnal_intel_atom_n280",
+  "image": "kurnal_intel_atom_n280.webp",
+  "imageSize": [800, 1964],
+  "dieAreaMm2": 25.7,
+  "dieBox": [8, 8, 788, 1958],
+  "dieSizeMm": [3.25, 7.92],
+  "regions": [
+    {"label": "Clock / PLL & Analog Blocks", "labelZh": "时钟 / PLL 与模拟模块", "type": "io", "points": [[41, 14], [422, 14], [422, 108], [41, 108]]},
+    {"label": "Analog / Power Array (unidentified)", "labelZh": "模拟 / 供电阵列 (未确认)", "type": "other", "points": [[422, 14], [756, 14], [756, 108], [422, 108]]},
+    {"label": "Left I/O Pad Column (FSB)", "labelZh": "左侧 I/O 焊盘列 (FSB)", "type": "io", "points": [[35, 216], [105, 216], [105, 1900], [35, 1900]]},
+    {"label": "Right I/O Pad Column (FSB)", "labelZh": "右侧 I/O 焊盘列 (FSB)", "type": "io", "points": [[690, 118], [764, 118], [764, 1924], [690, 1924]]},
+    {"label": "512KB L2 Cache", "labelZh": "512KB L2 缓存", "type": "cache", "points": [[159, 119], [636, 119], [636, 660], [159, 660]]},
+    {"label": "L2 Tag Arrays", "labelZh": "L2 标签阵列", "type": "cache", "points": [[164, 140], [220, 140], [220, 649], [164, 649]]},
+    {"label": "L2 Data Arrays, Left", "labelZh": "L2 数据阵列 (左)", "type": "cache", "points": [[227, 119], [400, 119], [400, 660], [227, 660]]},
+    {"label": "L2 Data Arrays, Right", "labelZh": "L2 数据阵列 (右)", "type": "cache", "points": [[433, 119], [607, 119], [607, 660], [433, 660]]},
+    {"label": "L2 Control & Sense Logic", "labelZh": "L2 控制与读写逻辑", "type": "cache", "points": [[159, 660], [636, 660], [636, 801], [159, 801]]},
+    {"label": "Bus Interface Unit", "labelZh": "总线接口单元", "type": "other", "points": [[159, 801], [636, 801], [636, 991], [159, 991]]},
+    {"label": "Bonnell Core (incl. L1)", "labelZh": "Bonnell 核心 (含 L1)", "type": "cpu", "points": [[159, 1002], [637, 1002], [637, 1935], [159, 1935]]},
+    {"label": "Core SRAM Array (L1, upper)", "labelZh": "核内 SRAM 阵列 (L1, 上)", "type": "cache", "points": [[169, 1052], [412, 1052], [412, 1172], [169, 1172]]},
+    {"label": "Core SRAM Array (L1, lower)", "labelZh": "核内 SRAM 阵列 (L1, 下)", "type": "cache", "points": [[159, 1766], [374, 1766], [374, 1935], [159, 1935]]},
+    {"label": "Core Array Block (right)", "labelZh": "核内阵列模块 (右)", "type": "cpu", "points": [[424, 1680], [637, 1680], [637, 1810], [424, 1810]]}
+  ],
+  "contours": {}
+}

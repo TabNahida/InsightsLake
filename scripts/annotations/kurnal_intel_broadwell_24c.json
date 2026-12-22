@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_intel_broadwell_24c",
+  "image": "kurnal_intel_broadwell_24c.webp",
+  "imageSize": [2048, 1466],
+  "dieAreaMm2": 464.9,
+  "dieBox": [12, 5, 2036, 1459],
+  "dieSizeMm": [25.49, 18.24],
+  "regions": [
+    {"label": "Broadwell Core Column 0 (6 cores)", "labelZh": "Broadwell 核心列 0 (6 核)", "type": "cpu", "points": [[13, 287], [296, 287], [296, 1195], [13, 1195]]},
+    {"label": "L3 Column 0 (6 x 2.5MB)", "labelZh": "L3 列 0 (6 x 2.5MB)", "type": "cache", "points": [[310, 288], [512, 288], [512, 1190], [310, 1190]]},
+    {"label": "Broadwell Core Column 1 (6 cores)", "labelZh": "Broadwell 核心列 1 (6 核)", "type": "cpu", "points": [[739, 287], [1020, 287], [1020, 1194], [739, 1194]]},
+    {"label": "L3 Column 1 (6 x 2.5MB)", "labelZh": "L3 列 1 (6 x 2.5MB)", "type": "cache", "points": [[526, 288], [726, 288], [726, 1190], [526, 1190]]},
+    {"label": "Broadwell Core Column 2 (6 cores)", "labelZh": "Broadwell 核心列 2 (6 核)", "type": "cpu", "points": [[1245, 286], [1526, 286], [1526, 1193], [1245, 1193]]},
+    {"label": "L3 Column 2 (6 x 2.5MB)", "labelZh": "L3 列 2 (6 x 2.5MB)", "type": "cache", "points": [[1029, 288], [1232, 288], [1232, 1190], [1029, 1190]]},
+    {"label": "Broadwell Core Column 3 (6 cores)", "labelZh": "Broadwell 核心列 3 (6 核)", "type": "cpu", "points": [[1751, 286], [2034, 286], [2034, 1193], [1751, 1193]]},
+    {"label": "L3 Column 3 (6 x 2.5MB)", "labelZh": "L3 列 3 (6 x 2.5MB)", "type": "cache", "points": [[1536, 287], [1738, 287], [1738, 1190], [1536, 1190]]},
+    {"label": "Representative Broadwell Core", "labelZh": "代表性 Broadwell 核心", "type": "cpu", "points": [[13, 287], [296, 287], [296, 427], [13, 427]]},
+    {"label": "Core L2 (256KB) & Control", "labelZh": "核心 L2 (256KB) 与控制", "type": "cache", "points": [[232, 287], [290, 287], [290, 370], [232, 370]]},
+    {"label": "Representative L3 Slice (2.5MB)", "labelZh": "代表性 L3 切片 (2.5MB)", "type": "cache", "points": [[310, 288], [512, 288], [512, 422], [310, 422]]},
+    {"label": "PCIe / QPI SerDes PHY (left)", "labelZh": "PCIe / QPI SerDes PHY (左)", "type": "io", "points": [[13, 8], [603, 8], [603, 73], [13, 73]]},
+    {"label": "PCIe / QPI SerDes PHY (centre)", "labelZh": "PCIe / QPI SerDes PHY (中)", "type": "io", "points": [[612, 8], [1196, 8], [1196, 72], [612, 72]]},
+    {"label": "PCIe / QPI SerDes PHY (right)", "labelZh": "PCIe / QPI SerDes PHY (右)", "type": "io", "points": [[1196, 8], [1526, 8], [1526, 72], [1196, 72]]},
+    {"label": "I/O Controller Logic", "labelZh": "I/O 控制器逻辑", "type": "other", "points": [[704, 78], [1145, 78], [1145, 201], [756, 201], [756, 144], [680, 144], [680, 113], [704, 113]]},
+    {"label": "Uncore Logic (left)", "labelZh": "非核心逻辑 (左)", "type": "other", "points": [[387, 127], [516, 127], [516, 189], [387, 189]]},
+    {"label": "Uncore Logic (right)", "labelZh": "非核心逻辑 (右)", "type": "other", "points": [[1195, 121], [1323, 121], [1323, 183], [1195, 183]]},
+    {"label": "Misc I/O Pads", "labelZh": "杂项 I/O 焊盘", "type": "io", "points": [[12, 104], [103, 104], [103, 253], [12, 253]]},
+    {"label": "DDR4 PHY (left)", "labelZh": "DDR4 PHY (左)", "type": "mem", "points": [[16, 1264], [470, 1264], [470, 1459], [16, 1459]]},
+    {"label": "DDR4 Memory Controller 0 Logic", "labelZh": "DDR4 内存控制器 0 逻辑", "type": "other", "points": [[505, 1269], [746, 1269], [746, 1452], [505, 1452]]},
+    {"label": "DDR4 Memory Controller 1 Logic", "labelZh": "DDR4 内存控制器 1 逻辑", "type": "other", "points": [[1273, 1268], [1513, 1268], [1513, 1451], [1273, 1451]]},
+    {"label": "DDR4 PHY (right)", "labelZh": "DDR4 PHY (右)", "type": "mem", "points": [[1545, 1263], [1998, 1263], [1998, 1458], [1545, 1458]]}
+  ],
+  "contours": {}
+}

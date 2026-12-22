@@ -1,0 +1,38 @@
+{
+  "slug": "kurnal_nvidia_ga102",
+  "image": "kurnal_nvidia_ga102.webp",
+  "imageSize": [1792, 2048],
+  "dieAreaMm2": 642.3,
+  "dieBox": [8, 8, 1784, 2040],
+  "dieSizeMm": [23.7, 27.1],
+  "notes": {"ip:gpu_ga102_sm": {"en": "The topmost of the 12 stacked SMs in the leftmost GPC of GA102. The two SMs of a TPC are mirror images, and the lower edge of the outline is their mirror line.", "zh": "所示为 GA102 最左侧 GPC 中纵向排列的 12 组 SM 里最上方的一组。同一 TPC 内的两组 SM 互为镜像，轮廓下边缘即两者的镜像分界线。"}},
+  "regions": [
+    {"label": "GPC #1 (12 SM)", "labelZh": "GPC #1（12 组 SM）", "type": "gpu", "points": [[137, 125], [352, 125], [352, 1312], [137, 1312]]},
+    {"label": "GPC #2 (12 SM)", "labelZh": "GPC #2（12 组 SM）", "type": "gpu", "points": [[352, 125], [566, 125], [566, 1312], [352, 1312]]},
+    {"label": "GPC #3 (12 SM)", "labelZh": "GPC #3（12 组 SM）", "type": "gpu", "points": [[566, 125], [780, 125], [780, 1312], [566, 1312]]},
+    {"label": "GPC #4 (12 SM)", "labelZh": "GPC #4（12 组 SM）", "type": "gpu", "points": [[780, 125], [996, 125], [996, 1312], [780, 1312]]},
+    {"label": "GPC #5 (12 SM)", "labelZh": "GPC #5（12 组 SM）", "type": "gpu", "points": [[996, 125], [1209, 125], [1209, 1312], [996, 1312]]},
+    {"label": "GPC #6 (12 SM)", "labelZh": "GPC #6（12 组 SM）", "type": "gpu", "points": [[1209, 125], [1423, 125], [1423, 1312], [1209, 1312]]},
+    {"label": "GPC #7 (12 SM)", "labelZh": "GPC #7（12 组 SM）", "type": "gpu", "points": [[1423, 125], [1638, 125], [1638, 1312], [1423, 1312]]},
+    {"label": "GPC Raster Engines & ROPs", "labelZh": "GPC 光栅引擎与 ROP", "type": "gpu", "points": [[137, 1312], [1638, 1312], [1638, 1511], [137, 1511]]},
+    {"label": "L2 Cache (left)", "labelZh": "二级缓存（左）", "type": "cache", "points": [[262, 1511], [660, 1511], [660, 1841], [262, 1841]]},
+    {"label": "L2 Cache (right)", "labelZh": "二级缓存（右）", "type": "cache", "points": [[1115, 1511], [1516, 1511], [1516, 1861], [1115, 1861]]},
+    {"label": "Memory Controllers (left)", "labelZh": "内存控制器（左）", "type": "mem", "points": [[144, 1511], [262, 1511], [262, 1841], [144, 1841]]},
+    {"label": "Memory Controllers (right)", "labelZh": "内存控制器（右）", "type": "mem", "points": [[1516, 1511], [1632, 1511], [1632, 1861], [1516, 1861]]},
+    {"label": "Crossbar (left)", "labelZh": "交叉开关（左）", "type": "other", "points": [[660, 1511], [780, 1511], [780, 1861], [660, 1861]]},
+    {"label": "Crossbar (right)", "labelZh": "交叉开关（右）", "type": "other", "points": [[996, 1511], [1115, 1511], [1115, 1861], [996, 1861]]},
+    {"label": "Central Hub Logic", "labelZh": "中央枢纽逻辑", "type": "other", "points": [[780, 1511], [996, 1511], [996, 1835], [780, 1835]]},
+    {"label": "Media, Display & System Logic", "labelZh": "媒体、显示与系统逻辑", "type": "other", "points": [[144, 1841], [325, 1841], [325, 1861], [1648, 1861], [1648, 1740], [1752, 1740], [1752, 1972], [1486, 1972], [1486, 1962], [1160, 1962], [1160, 1969], [947, 1969], [947, 1956], [296, 1956], [296, 2028], [205, 2028], [205, 1968], [144, 1968]]},
+    {"label": "GDDR6X PHY (top)", "labelZh": "GDDR6X PHY（顶部）", "type": "mem", "points": [[97, 20], [1234, 20], [1234, 103], [97, 103]]},
+    {"label": "GDDR6X PHY (left)", "labelZh": "GDDR6X PHY（左侧）", "type": "mem", "points": [[25, 103], [104, 103], [104, 1995], [25, 1995]]},
+    {"label": "GDDR6X PHY (right)", "labelZh": "GDDR6X PHY（右侧）", "type": "mem", "points": [[1688, 219], [1766, 219], [1766, 1717], [1688, 1717]]},
+    {"label": "NVLink 3.0 SerDes", "labelZh": "NVLink 3.0 SerDes", "type": "io", "points": [[1241, 11], [1708, 11], [1708, 75], [1241, 75]]},
+    {"label": "PCIe 4.0 x16 SerDes", "labelZh": "PCIe 4.0 x16 SerDes", "type": "io", "points": [[310, 1972], [777, 1972], [777, 2036], [310, 2036]]},
+    {"label": "Display PHYs", "labelZh": "显示输出 PHY", "type": "io", "points": [[1165, 1976], [1477, 1976], [1477, 2036], [1165, 2036]]}
+  ],
+  "contours": {
+    "ip:gpu_ga102_sm": [
+      {"label": "1x Ampere SM (GPC #1)", "labelZh": "单组 Ampere SM（GPC #1）", "color": "#4ade80", "points": [[137, 125], [352, 125], [352, 225], [137, 225]]}
+    ]
+  }
+}

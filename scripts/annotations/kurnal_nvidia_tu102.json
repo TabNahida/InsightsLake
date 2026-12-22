@@ -1,0 +1,28 @@
+{
+  "slug": "kurnal_nvidia_tu102",
+  "image": "kurnal_nvidia_tu102.webp",
+  "imageSize": [1638, 2048],
+  "dieAreaMm2": 764.3,
+  "dieBox": [0, 0, 1638, 2048],
+  "dieSizeMm": [24.72, 30.92],
+  "regions": [
+    {"label": "GPC 0 (top left, 12 Turing SMs)", "labelZh": "GPC 0 (左上，12 个 Turing SM)", "type": "gpu", "points": [[103, 106], [575, 106], [575, 783], [103, 783]]},
+    {"label": "GPC 1 (top center, 12 Turing SMs)", "labelZh": "GPC 1 (中上，12 个 Turing SM)", "type": "gpu", "points": [[575, 106], [1045, 106], [1045, 783], [575, 783]]},
+    {"label": "GPC 2 (top right, 12 Turing SMs)", "labelZh": "GPC 2 (右上，12 个 Turing SM)", "type": "gpu", "points": [[1064, 106], [1535, 106], [1535, 783], [1064, 783]]},
+    {"label": "GPC 3 (bottom left, 12 Turing SMs)", "labelZh": "GPC 3 (左下，12 个 Turing SM)", "type": "gpu", "points": [[98, 1180], [568, 1180], [568, 1853], [98, 1853]]},
+    {"label": "GPC 4 (bottom center, 12 Turing SMs)", "labelZh": "GPC 4 (中下，12 个 Turing SM)", "type": "gpu", "points": [[594, 1180], [1064, 1180], [1064, 1853], [594, 1853]]},
+    {"label": "GPC 5 (bottom right, 12 Turing SMs)", "labelZh": "GPC 5 (右下，12 个 Turing SM)", "type": "gpu", "points": [[1064, 1180], [1535, 1180], [1535, 1853], [1064, 1853]]},
+    {"label": "L2 Cache & ROP Partitions (left half of 6MB)", "labelZh": "L2 缓存与 ROP 分区 (6MB 左半)", "type": "cache", "points": [[98, 783], [575, 783], [575, 800], [697, 800], [697, 1163], [568, 1163], [568, 1180], [98, 1180]]},
+    {"label": "L2 Cache & ROP Partitions (right half of 6MB)", "labelZh": "L2 缓存与 ROP 分区 (6MB 右半)", "type": "cache", "points": [[1064, 783], [1535, 783], [1535, 1180], [1063, 1180], [1063, 1163], [938, 1163], [938, 800], [1064, 800]]},
+    {"label": "Central Crossbar", "labelZh": "中央交叉开关", "type": "gpu", "points": [[697, 783], [938, 783], [938, 1178], [697, 1178]]},
+    {"label": "Media, Display & Host Interface Logic", "labelZh": "媒体、显示与主机接口逻辑", "type": "other", "points": [[98, 1853], [1608, 1853], [1608, 1966], [98, 1966]]},
+    {"label": "GDDR6 PHY (left)", "labelZh": "GDDR6 PHY (左)", "type": "mem", "points": [[8, 66], [72, 66], [72, 1955], [8, 1955]]},
+    {"label": "GDDR6 PHY (top)", "labelZh": "GDDR6 PHY (上)", "type": "mem", "points": [[72, 12], [1570, 12], [1570, 76], [72, 76]]},
+    {"label": "GDDR6 PHY (right, upper)", "labelZh": "GDDR6 PHY (右上)", "type": "mem", "points": [[1570, 67], [1634, 67], [1634, 432], [1570, 432]]},
+    {"label": "GDDR6 PHY (right, center)", "labelZh": "GDDR6 PHY (右中)", "type": "mem", "points": [[1570, 571], [1634, 571], [1634, 1293], [1570, 1293]]},
+    {"label": "NVLink 2.0 SerDes", "labelZh": "NVLink 2.0 SerDes", "type": "io", "points": [[1580, 1423], [1634, 1423], [1634, 1832], [1580, 1832]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[99, 1985], [511, 1985], [511, 2037], [99, 2037]]},
+    {"label": "Display Output & Misc PHYs", "labelZh": "显示输出与其他 PHY", "type": "io", "points": [[837, 1984], [1373, 1984], [1373, 2038], [837, 2038]]}
+  ],
+  "contours": {}
+}

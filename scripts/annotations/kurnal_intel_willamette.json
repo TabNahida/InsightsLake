@@ -1,0 +1,28 @@
+{
+  "slug": "kurnal_intel_willamette",
+  "image": "kurnal_intel_willamette.webp",
+  "imageSize": [2048, 1761],
+  "dieAreaMm2": 200.0,
+  "dieBox": [6, 6, 2041, 1755],
+  "dieSizeMm": [15.23, 13.13],
+  "regions": [
+    {"label": "Front-Side Bus I/O Pads (top)", "labelZh": "前端总线 I/O 焊盘 (上)", "type": "io", "points": [[80, 12], [1765, 12], [1765, 57], [80, 57]]},
+    {"label": "Front-Side Bus I/O Pads (bottom)", "labelZh": "前端总线 I/O 焊盘 (下)", "type": "io", "points": [[82, 1704], [1846, 1704], [1846, 1748], [82, 1748]]},
+    {"label": "Bus Interface Logic (probable)", "labelZh": "总线接口逻辑 (推测)", "type": "io", "points": [[80, 57], [690, 57], [690, 440], [505, 440], [505, 372], [80, 372]]},
+    {"label": "L2 Cache (256KB)", "labelZh": "L2 缓存 (256KB)", "type": "cache", "points": [[690, 57], [1968, 57], [1968, 440], [690, 440]]},
+    {"label": "L2 Data Array (left)", "labelZh": "L2 数据阵列 (左)", "type": "cache", "points": [[698, 57], [1081, 57], [1081, 423], [698, 423]]},
+    {"label": "L2 Data Array (right)", "labelZh": "L2 数据阵列 (右)", "type": "cache", "points": [[1573, 57], [1963, 57], [1963, 423], [1573, 423]]},
+    {"label": "L2 Tags, Control and Data Path", "labelZh": "L2 标签、控制与数据通路", "type": "cache", "points": [[1110, 57], [1540, 57], [1540, 440], [1110, 440]]},
+    {"label": "Front-End BTB and ITLB Arrays (probable)", "labelZh": "前端 BTB 与 ITLB 阵列 (推测)", "type": "cpu", "points": [[15, 398], [267, 398], [267, 905], [15, 905]]},
+    {"label": "Front-End Decode Logic (probable)", "labelZh": "前端译码逻辑 (推测)", "type": "cpu", "points": [[15, 905], [282, 905], [282, 1029], [590, 1029], [590, 1704], [15, 1704]]},
+    {"label": "Execution Trace Cache (12K uops)", "labelZh": "执行追踪缓存 (12K uops)", "type": "cache", "points": [[590, 1093], [836, 1093], [836, 1257], [822, 1257], [822, 1704], [605, 1704], [605, 1257], [590, 1257]]},
+    {"label": "Microcode ROM (probable)", "labelZh": "微码 ROM (推测)", "type": "cpu", "points": [[961, 1525], [1125, 1525], [1125, 1645], [961, 1645]]},
+    {"label": "Integer Core (probable)", "labelZh": "整数核心 (推测)", "type": "cpu", "points": [[953, 487], [1690, 487], [1690, 795], [1370, 795], [1370, 890], [953, 890]]},
+    {"label": "L1 Data Cache Array (8KB, probable)", "labelZh": "L1 数据缓存阵列 (8KB, 推测)", "type": "cache", "points": [[1007, 543], [1123, 543], [1123, 793], [1007, 793]]},
+    {"label": "FP / MMX / SSE2 Unit", "labelZh": "浮点 / MMX / SSE2 单元", "type": "cpu", "points": [[838, 925], [1387, 925], [1387, 1487], [838, 1487]]},
+    {"label": "FP Register File (probable)", "labelZh": "浮点寄存器堆 (推测)", "type": "cpu", "points": [[1205, 1083], [1365, 1083], [1365, 1205], [1205, 1205]]},
+    {"label": "Rename, Scheduling and Retirement Logic (probable)", "labelZh": "重命名、调度与退休逻辑 (推测)", "type": "cpu", "points": [[1702, 487], [2035, 487], [2035, 1704], [1390, 1704], [1390, 832], [1702, 832]]},
+    {"label": "Core Logic (function not identified)", "labelZh": "核心逻辑 (功能未识别)", "type": "other", "points": [[282, 398], [480, 398], [480, 466], [945, 466], [945, 895], [815, 895], [815, 1003], [282, 1003]]}
+  ],
+  "contours": {}
+}

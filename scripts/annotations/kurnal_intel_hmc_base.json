@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_intel_hmc_base",
+  "image": "kurnal_intel_hmc_base.webp",
+  "imageSize": [1466, 2048],
+  "dieAreaMm2": 106.9,
+  "dieBox": [13, 11, 1456, 2037],
+  "dieSizeMm": [8.75, 12.22],
+  "regions": [
+    {"label": "Vault Controller Logic (Left Half)", "labelZh": "存储库控制器逻辑（左半）", "type": "mem", "points": [[22, 20], [697, 20], [697, 1697], [636, 1697], [636, 1742], [22, 1742]]},
+    {"label": "Central Spine Logic", "labelZh": "中央主干逻辑", "type": "other", "points": [[697, 20], [770, 20], [770, 1697], [697, 1697]]},
+    {"label": "Vault Controller Logic (Right Half)", "labelZh": "存储库控制器逻辑（右半）", "type": "mem", "points": [[770, 20], [1446, 20], [1446, 1742], [832, 1742], [832, 1697], [770, 1697]]},
+    {"label": "Vault TSV Field 1", "labelZh": "存储库 TSV 阵列 1", "type": "mem", "points": [[44, 228], [354, 228], [354, 291], [44, 291]]},
+    {"label": "Vault TSV Field 2", "labelZh": "存储库 TSV 阵列 2", "type": "mem", "points": [[389, 228], [696, 228], [696, 291], [389, 291]]},
+    {"label": "Vault TSV Field 3", "labelZh": "存储库 TSV 阵列 3", "type": "mem", "points": [[774, 228], [1080, 228], [1080, 291], [774, 291]]},
+    {"label": "Vault TSV Field 4", "labelZh": "存储库 TSV 阵列 4", "type": "mem", "points": [[1119, 228], [1425, 228], [1425, 291], [1119, 291]]},
+    {"label": "Vault TSV Field 5", "labelZh": "存储库 TSV 阵列 5", "type": "mem", "points": [[44, 685], [354, 685], [354, 748], [44, 748]]},
+    {"label": "Vault TSV Field 6", "labelZh": "存储库 TSV 阵列 6", "type": "mem", "points": [[389, 685], [696, 685], [696, 748], [389, 748]]},
+    {"label": "Vault TSV Field 7", "labelZh": "存储库 TSV 阵列 7", "type": "mem", "points": [[774, 685], [1080, 685], [1080, 748], [774, 748]]},
+    {"label": "Vault TSV Field 8", "labelZh": "存储库 TSV 阵列 8", "type": "mem", "points": [[1119, 685], [1425, 685], [1425, 748], [1119, 748]]},
+    {"label": "Vault TSV Field 9", "labelZh": "存储库 TSV 阵列 9", "type": "mem", "points": [[44, 1142], [354, 1142], [354, 1203], [44, 1203]]},
+    {"label": "Vault TSV Field 10", "labelZh": "存储库 TSV 阵列 10", "type": "mem", "points": [[389, 1142], [696, 1142], [696, 1203], [389, 1203]]},
+    {"label": "Vault TSV Field 11", "labelZh": "存储库 TSV 阵列 11", "type": "mem", "points": [[774, 1142], [1080, 1142], [1080, 1203], [774, 1203]]},
+    {"label": "Vault TSV Field 12", "labelZh": "存储库 TSV 阵列 12", "type": "mem", "points": [[1119, 1142], [1425, 1142], [1425, 1203], [1119, 1203]]},
+    {"label": "Vault TSV Field 13", "labelZh": "存储库 TSV 阵列 13", "type": "mem", "points": [[44, 1599], [354, 1599], [354, 1660], [44, 1660]]},
+    {"label": "Vault TSV Field 14", "labelZh": "存储库 TSV 阵列 14", "type": "mem", "points": [[389, 1599], [696, 1599], [696, 1660], [389, 1660]]},
+    {"label": "Vault TSV Field 15", "labelZh": "存储库 TSV 阵列 15", "type": "mem", "points": [[774, 1599], [1080, 1599], [1080, 1660], [774, 1660]]},
+    {"label": "Vault TSV Field 16", "labelZh": "存储库 TSV 阵列 16", "type": "mem", "points": [[1119, 1599], [1425, 1599], [1425, 1660], [1119, 1660]]},
+    {"label": "SerDes Link PHY (Left Bank)", "labelZh": "SerDes 链路 PHY（左组）", "type": "io", "points": [[22, 1742], [636, 1742], [636, 2031], [22, 2031]]},
+    {"label": "SerDes Common Block", "labelZh": "SerDes 公共模块", "type": "io", "points": [[636, 1697], [832, 1697], [832, 2031], [636, 2031]]},
+    {"label": "SerDes Link PHY (Right Bank)", "labelZh": "SerDes 链路 PHY（右组）", "type": "io", "points": [[832, 1742], [1446, 1742], [1446, 2031], [832, 2031]]}
+  ],
+  "contours": {}
+}

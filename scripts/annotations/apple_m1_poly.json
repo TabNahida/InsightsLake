@@ -1,0 +1,59 @@
+{
+  "slug": "apple_m1_poly",
+  "image": "apple_m1_poly.jpg",
+  "imageSize": [1024, 980],
+  "dieAreaMm2": 123.0,
+  "dieBox": [0, 0, 1024, 980],
+  "dieSizeMm": [11.34, 10.85],
+  "notes": {"cpu:apple_m1_p_linux": {"en": "One Firestorm P-core on the Apple M1 die (lower right of the P-cluster), then the same core with the 3MB L2 bank and control logic directly above it. The third outline is one 2MB SLC slice with its tag logic, which sits apart from the core.", "zh": "Apple M1 裸片上性能核簇右下角的一个 Firestorm 核心; 第二框加上其正上方的 3MB L2 阵列与控制逻辑。第三框是一个 2MB SLC 分片 (含标签逻辑), 与核心不相邻, 因此单独框出。"}, "ip:gpu_m1_core": {"en": "The top-left GPU core of the eight on the Apple M1 die. Shared GPU front-end and cache logic is not included.", "zh": "Apple M1 裸片 8 个 GPU 核心中左上角的一个, 不含 GPU 共享前端与缓存逻辑。"}, "ip:mem_m1_lp4x": {"en": "All eight 16-bit LPDDR4X PHYs of the Apple M1: one on the left edge, four along the top and three on the right. The memory controller logic is not included.", "zh": "Apple M1 的全部 8 组 16-bit LPDDR4X PHY：左边缘 1 组、顶边 4 组、右边缘 3 组。内存控制器逻辑未计入。"}},
+  "regions": [
+    {"label": "Firestorm P-Core 1", "labelZh": "Firestorm 性能核 1", "type": "cpu", "points": [[24, 286], [151, 286], [151, 431], [24, 431]]},
+    {"label": "Firestorm P-Core 2", "labelZh": "Firestorm 性能核 2", "type": "cpu", "points": [[151, 286], [279, 286], [279, 431], [151, 431]]},
+    {"label": "Firestorm P-Core 3", "labelZh": "Firestorm 性能核 3", "type": "cpu", "points": [[24, 630], [151, 630], [151, 775], [24, 775]]},
+    {"label": "Firestorm P-Core 4", "labelZh": "Firestorm 性能核 4", "type": "cpu", "points": [[151, 630], [279, 630], [279, 775], [151, 775]]},
+    {"label": "P-Cluster L2 Cache (12MB)", "labelZh": "性能核簇 L2 缓存 (12MB)", "type": "cache", "points": [[24, 431], [274, 431], [274, 455], [172, 455], [172, 514], [179, 514], [179, 557], [280, 557], [280, 630], [24, 630]]},
+    {"label": "P-Cluster AMX", "labelZh": "性能核簇 AMX 矩阵单元", "type": "cpu", "points": [[172, 455], [309, 455], [309, 514], [172, 514]]},
+    {"label": "Icestorm E-Core 1", "labelZh": "Icestorm 能效核 1", "type": "ecore", "points": [[537, 509], [612, 509], [612, 575], [537, 575]]},
+    {"label": "Icestorm E-Core 2", "labelZh": "Icestorm 能效核 2", "type": "ecore", "points": [[612, 509], [688, 509], [688, 575], [612, 575]]},
+    {"label": "Icestorm E-Core 3", "labelZh": "Icestorm 能效核 3", "type": "ecore", "points": [[477, 676], [552, 676], [552, 741], [477, 741]]},
+    {"label": "Icestorm E-Core 4", "labelZh": "Icestorm 能效核 4", "type": "ecore", "points": [[552, 676], [628, 676], [628, 741], [552, 741]]},
+    {"label": "E-Cluster L2 Cache (4MB)", "labelZh": "能效核簇 L2 缓存 (4MB)", "type": "cache", "points": [[538, 579], [699, 579], [699, 676], [538, 676]]},
+    {"label": "E-Cluster AMX", "labelZh": "能效核簇 AMX 矩阵单元", "type": "ecore", "points": [[488, 600], [538, 600], [538, 676], [488, 676]]},
+    {"label": "SLC Slice 1 (2MB)", "labelZh": "系统级缓存 SLC 分片 1 (2MB)", "type": "cache", "points": [[290, 399], [466, 399], [466, 451], [290, 451]]},
+    {"label": "SLC Slice 2 (2MB)", "labelZh": "系统级缓存 SLC 分片 2 (2MB)", "type": "cache", "points": [[309, 452], [486, 452], [486, 502], [309, 502]]},
+    {"label": "SLC Slice 3 (2MB)", "labelZh": "系统级缓存 SLC 分片 3 (2MB)", "type": "cache", "points": [[533, 396], [710, 396], [710, 447], [533, 447]]},
+    {"label": "SLC Slice 4 (2MB)", "labelZh": "系统级缓存 SLC 分片 4 (2MB)", "type": "cache", "points": [[533, 457], [710, 457], [710, 507], [533, 507]]},
+    {"label": "GPU Core 1", "labelZh": "GPU 核心 1", "type": "gpu", "points": [[59, 61], [243, 61], [243, 172], [59, 172]]},
+    {"label": "GPU Core 2", "labelZh": "GPU 核心 2", "type": "gpu", "points": [[243, 61], [426, 61], [426, 172], [243, 172]]},
+    {"label": "GPU Core 3", "labelZh": "GPU 核心 3", "type": "gpu", "points": [[522, 61], [705, 61], [705, 169], [522, 169]]},
+    {"label": "GPU Core 4", "labelZh": "GPU 核心 4", "type": "gpu", "points": [[62, 174], [247, 174], [247, 284], [62, 284]]},
+    {"label": "GPU Core 5", "labelZh": "GPU 核心 5", "type": "gpu", "points": [[247, 174], [430, 174], [430, 284], [247, 284]]},
+    {"label": "GPU Core 6", "labelZh": "GPU 核心 6", "type": "gpu", "points": [[541, 170], [723, 170], [723, 281], [541, 281]]},
+    {"label": "GPU Core 7", "labelZh": "GPU 核心 7", "type": "gpu", "points": [[282, 286], [467, 286], [467, 397], [282, 397]]},
+    {"label": "GPU Core 8", "labelZh": "GPU 核心 8", "type": "gpu", "points": [[546, 283], [730, 283], [730, 395], [546, 395]]},
+    {"label": "GPU Shared Logic", "labelZh": "GPU 共享逻辑", "type": "gpu", "points": [[426, 61], [522, 61], [522, 169], [541, 169], [541, 283], [546, 283], [546, 354], [467, 354], [467, 285], [430, 285], [430, 172], [426, 172]]},
+    {"label": "16-Core Neural Engine", "labelZh": "16 核神经网络引擎", "type": "npu", "points": [[280, 526], [333, 526], [333, 514], [488, 514], [488, 676], [477, 676], [477, 741], [420, 741], [420, 723], [347, 723], [347, 736], [335, 736], [335, 752], [280, 752]]},
+    {"label": "LPDDR4X PHY (Left, 1x16)", "labelZh": "LPDDR4X PHY (左侧, 1x16)", "type": "mem", "points": [[6, 20], [40, 20], [40, 58], [57, 58], [57, 226], [6, 226]]},
+    {"label": "LPDDR4X PHY (Top, 4x16)", "labelZh": "LPDDR4X PHY (顶部, 4x16)", "type": "mem", "points": [[44, 8], [868, 8], [868, 61], [44, 61]]},
+    {"label": "LPDDR4X PHY (Right, 3x16)", "labelZh": "LPDDR4X PHY (右侧, 3x16)", "type": "mem", "points": [[970, 18], [1018, 18], [1018, 638], [970, 638]]},
+    {"label": "High-Speed SerDes PHY 1", "labelZh": "高速 SerDes PHY 1", "type": "io", "points": [[107, 885], [283, 885], [283, 971], [107, 971]]},
+    {"label": "High-Speed SerDes PHY 2", "labelZh": "高速 SerDes PHY 2", "type": "io", "points": [[313, 893], [510, 893], [510, 971], [313, 971]]},
+    {"label": "Twin I/O Controllers", "labelZh": "成对 I/O 控制器", "type": "io", "points": [[15, 780], [294, 780], [294, 879], [15, 879]]},
+    {"label": "I/O PHY (Bottom Right)", "labelZh": "I/O PHY (右下)", "type": "io", "points": [[793, 862], [931, 862], [931, 971], [793, 971]]}
+  ],
+  "contours": {
+    "cpu:apple_m1_p_linux": [
+      {"label": "P-core incl. L1", "labelZh": "P 核 (含 L1)", "color": "#14b8a6", "points": [[151, 630], [279, 630], [279, 775], [151, 775]]},
+      {"label": "+ 3MB L2 share", "labelZh": "+ 3MB L2 份额", "color": "#38bdf8", "points": [[151, 557], [279, 557], [279, 775], [151, 775]]},
+      {"label": "2MB SLC slice (separate block)", "labelZh": "2MB SLC 分片 (不相邻, 单独框出)", "color": "#f59e0b", "points": [[290, 399], [466, 399], [466, 451], [290, 451]]}
+    ],
+    "ip:gpu_m1_core": [
+      {"label": "1x G13 GPU core", "labelZh": "1 个 G13 GPU 核心", "color": "#38bdf8", "points": [[59, 61], [243, 61], [243, 172], [59, 172]]}
+    ],
+    "ip:mem_m1_lp4x": [
+      {"label": "LPDDR4X PHY (Left, 1x16)", "labelZh": "LPDDR4X PHY (左侧, 1x16)", "color": "#fbbf24", "points": [[6, 20], [40, 20], [40, 58], [57, 58], [57, 226], [6, 226]]},
+      {"label": "LPDDR4X PHY (Top, 4x16)", "labelZh": "LPDDR4X PHY (顶部, 4x16)", "color": "#fbbf24", "points": [[44, 8], [868, 8], [868, 61], [44, 61]]},
+      {"label": "LPDDR4X PHY (Right, 3x16)", "labelZh": "LPDDR4X PHY (右侧, 3x16)", "color": "#fbbf24", "points": [[970, 18], [1018, 18], [1018, 638], [970, 638]]}
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "kurnal_intel_arrow_compute",
+  "image": "kurnal_intel_arrow_compute.webp",
+  "imageSize": [2048, 1066],
+  "dieAreaMm2": 117.4,
+  "dieBox": [0, 0, 2048, 1066],
+  "dieSizeMm": [15.01, 7.82],
+  "notes": {"cpu:intel_lion_270k_plus": {"en": "Lion Cove P-core 0 (top left) on the Arrow Lake-S N3B compute tile. The first outline leaves out the two L2 banks at the bottom corners, the second includes them, the third adds the 3MB L3 data slice below the core.", "zh": "Arrow Lake-S N3B 计算模块左上角的 Lion Cove 性能核 0。第一条轮廓不含底部两角的 L2 阵列，第二条将其包含，第三条再加上核心下方的 3MB L3 数据切片。"}, "cpu:intel_skymont_270k_plus": {"en": "Top left Skymont core of E-cluster 0 on the Arrow Lake-S N3B compute tile. The second outline is one quarter of the cluster and so includes a quarter of the shared 4MB L2; the third is a separate block showing a quarter of the 3MB L3 slice below the cluster.", "zh": "Arrow Lake-S N3B 计算模块能效核簇 0 左上角的 Skymont 核心。第二条轮廓为整簇的四分之一，因此包含共享 4MB L2 的四分之一；第三条是独立区块，表示该簇下方 3MB L3 切片的四分之一。"}, "cpu:intel_cougar_358h": {"en": "Reference die only: this is not Panther Lake. Cougar Cove is represented by its predecessor on Arrow Lake. Lion Cove P-core 0 (top left) on the Arrow Lake-S N3B compute tile. The first outline leaves out the two L2 banks at the bottom corners, the second includes them, the third adds the 3MB L3 data slice below the core.", "zh": "仅为参考芯片，并非 Panther Lake：以 Arrow Lake 上的前代核心代替 Cougar Cove。Arrow Lake-S N3B 计算模块左上角的 Lion Cove 性能核 0。第一条轮廓不含底部两角的 L2 阵列，第二条将其包含，第三条再加上核心下方的 3MB L3 数据切片。"}, "cpu:intel_darkmont_358h_e": {"en": "Reference die only: this is not Panther Lake. Darkmont is represented by its predecessor on Arrow Lake. Top left Skymont core of E-cluster 0 on the Arrow Lake-S N3B compute tile. The second outline is one quarter of the cluster and so includes a quarter of the shared 4MB L2; the third is a separate block showing a quarter of the 3MB L3 slice below the cluster.", "zh": "仅为参考芯片，并非 Panther Lake：以 Arrow Lake 上的前代核心代替 Darkmont。Arrow Lake-S N3B 计算模块能效核簇 0 左上角的 Skymont 核心。第二条轮廓为整簇的四分之一，因此包含共享 4MB L2 的四分之一；第三条是独立区块，表示该簇下方 3MB L3 切片的四分之一。"}},
+  "regions": [
+    {"label": "Lion Cove P-Core 0 (incl. L2)", "labelZh": "Lion Cove 性能核 0 (含 L2)", "type": "cpu", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [61, 365]]},
+    {"label": "P-Core 0 L2, Left Bank", "labelZh": "性能核 0 L2 左侧阵列", "type": "cache", "points": [[61, 258], [170, 258], [170, 365], [61, 365]]},
+    {"label": "P-Core 0 L2, Right Bank", "labelZh": "性能核 0 L2 右侧阵列", "type": "cache", "points": [[236, 204], [330, 204], [330, 327], [223, 327], [223, 220], [236, 220]]},
+    {"label": "Lion Cove P-Core 1 (incl. L2)", "labelZh": "Lion Cove 性能核 1 (含 L2)", "type": "cpu", "points": [[747, 44], [1002, 44], [1002, 206], [1017, 206], [1017, 367], [747, 367]]},
+    {"label": "Lion Cove P-Core 2 (incl. L2)", "labelZh": "Lion Cove 性能核 2 (含 L2)", "type": "cpu", "points": [[1044, 44], [1302, 44], [1302, 206], [1316, 206], [1316, 367], [1044, 367]]},
+    {"label": "Lion Cove P-Core 3 (incl. L2)", "labelZh": "Lion Cove 性能核 3 (含 L2)", "type": "cpu", "points": [[1732, 15], [1988, 15], [1988, 176], [2000, 176], [2000, 339], [1732, 339]]},
+    {"label": "Lion Cove P-Core 4 (incl. L2)", "labelZh": "Lion Cove 性能核 4 (含 L2)", "type": "cpu", "points": [[60, 1024], [316, 1024], [316, 862], [330, 862], [330, 700], [60, 700]]},
+    {"label": "Lion Cove P-Core 5 (incl. L2)", "labelZh": "Lion Cove 性能核 5 (含 L2)", "type": "cpu", "points": [[747, 1024], [1002, 1024], [1002, 860], [1017, 860], [1017, 699], [747, 699]]},
+    {"label": "Lion Cove P-Core 6 (incl. L2)", "labelZh": "Lion Cove 性能核 6 (含 L2)", "type": "cpu", "points": [[1046, 1024], [1302, 1024], [1302, 860], [1316, 860], [1316, 699], [1046, 699]]},
+    {"label": "Lion Cove P-Core 7 (incl. L2)", "labelZh": "Lion Cove 性能核 7 (含 L2)", "type": "cpu", "points": [[1732, 1053], [1988, 1053], [1988, 890], [2000, 890], [2000, 729], [1732, 729]]},
+    {"label": "Skymont E-Core Cluster 0 (4 cores)", "labelZh": "Skymont 能效核簇 0 (4 核)", "type": "ecore", "points": [[361, 14], [716, 14], [716, 371], [361, 371]]},
+    {"label": "E-Cluster 0 L2 (4MB)", "labelZh": "能效核簇 0 L2 (4MB)", "type": "cache", "points": [[361, 148], [514, 148], [514, 14], [566, 14], [566, 149], [716, 149], [716, 237], [566, 237], [566, 159], [512, 159], [512, 237], [361, 237]]},
+    {"label": "Skymont E-Core Cluster 1 (4 cores)", "labelZh": "Skymont 能效核簇 1 (4 核)", "type": "ecore", "points": [[1345, 15], [1700, 15], [1700, 371], [1345, 371]]},
+    {"label": "E-Cluster 1 L2 (4MB)", "labelZh": "能效核簇 1 L2 (4MB)", "type": "cache", "points": [[1345, 149], [1496, 149], [1496, 15], [1549, 15], [1549, 149], [1700, 149], [1700, 238], [1547, 238], [1547, 159], [1495, 159], [1495, 238], [1345, 238]]},
+    {"label": "Skymont E-Core Cluster 2 (4 cores)", "labelZh": "Skymont 能效核簇 2 (4 核)", "type": "ecore", "points": [[361, 1053], [717, 1053], [717, 695], [361, 695]]},
+    {"label": "E-Cluster 2 L2 (4MB)", "labelZh": "能效核簇 2 L2 (4MB)", "type": "cache", "points": [[361, 918], [513, 918], [513, 1053], [565, 1053], [565, 918], [717, 918], [717, 829], [565, 829], [565, 907], [512, 907], [512, 828], [361, 828]]},
+    {"label": "Skymont E-Core Cluster 3 (4 cores)", "labelZh": "Skymont 能效核簇 3 (4 核)", "type": "ecore", "points": [[1345, 1052], [1699, 1052], [1699, 696], [1345, 696]]},
+    {"label": "E-Cluster 3 L2 (4MB)", "labelZh": "能效核簇 3 L2 (4MB)", "type": "cache", "points": [[1345, 918], [1497, 918], [1497, 1052], [1549, 1052], [1549, 919], [1699, 919], [1699, 829], [1549, 829], [1549, 907], [1495, 907], [1495, 829], [1345, 829]]},
+    {"label": "L3 Slice 0 (3MB)", "labelZh": "L3 切片 0 (3MB)", "type": "cache", "points": [[133, 387], [306, 387], [306, 487], [69, 487], [69, 408], [133, 408]]},
+    {"label": "L3 Slice 1 (3MB)", "labelZh": "L3 切片 1 (3MB)", "type": "cache", "points": [[512, 387], [689, 387], [689, 487], [452, 487], [452, 408], [512, 408]]},
+    {"label": "L3 Slice 2 (3MB)", "labelZh": "L3 切片 2 (3MB)", "type": "cache", "points": [[820, 387], [991, 387], [991, 487], [755, 487], [755, 408], [820, 408]]},
+    {"label": "L3 Slice 3 (3MB)", "labelZh": "L3 切片 3 (3MB)", "type": "cache", "points": [[1118, 387], [1290, 387], [1290, 487], [1054, 487], [1054, 408], [1118, 408]]},
+    {"label": "L3 Slice 4 (3MB)", "labelZh": "L3 切片 4 (3MB)", "type": "cache", "points": [[1419, 387], [1590, 387], [1590, 487], [1356, 487], [1356, 408], [1419, 408]]},
+    {"label": "L3 Slice 5 (3MB)", "labelZh": "L3 切片 5 (3MB)", "type": "cache", "points": [[1607, 385], [1641, 385], [1641, 429], [1719, 429], [1719, 409], [1889, 409], [1889, 489], [1607, 489]]},
+    {"label": "L3 Slice 6 (3MB)", "labelZh": "L3 切片 6 (3MB)", "type": "cache", "points": [[134, 679], [306, 679], [306, 579], [69, 579], [69, 658], [134, 658]]},
+    {"label": "L3 Slice 7 (3MB)", "labelZh": "L3 切片 7 (3MB)", "type": "cache", "points": [[512, 679], [688, 679], [688, 579], [452, 579], [452, 658], [512, 658]]},
+    {"label": "L3 Slice 8 (3MB)", "labelZh": "L3 切片 8 (3MB)", "type": "cache", "points": [[820, 679], [991, 679], [991, 579], [755, 579], [755, 658], [820, 658]]},
+    {"label": "L3 Slice 9 (3MB)", "labelZh": "L3 切片 9 (3MB)", "type": "cache", "points": [[1118, 679], [1290, 679], [1290, 579], [1054, 579], [1054, 658], [1118, 658]]},
+    {"label": "L3 Slice 10 (3MB)", "labelZh": "L3 切片 10 (3MB)", "type": "cache", "points": [[1419, 679], [1590, 679], [1590, 579], [1354, 579], [1354, 658], [1419, 658]]},
+    {"label": "L3 Slice 11 (3MB)", "labelZh": "L3 切片 11 (3MB)", "type": "cache", "points": [[1607, 682], [1640, 682], [1640, 641], [1720, 641], [1720, 657], [1889, 657], [1889, 578], [1607, 578]]},
+    {"label": "Ring Bus & L3 Tag Arrays", "labelZh": "环形总线与 L3 标签阵列", "type": "cache", "points": [[59, 494], [1889, 494], [1889, 574], [59, 574]]},
+    {"label": "Uncore / Fabric Interface Logic", "labelZh": "非核心 / 互连接口逻辑", "type": "other", "points": [[1889, 339], [2000, 339], [2000, 729], [1889, 729]]}
+  ],
+  "contours": {
+    "cpu:intel_lion_270k_plus": [
+      {"label": "Core incl. L1", "labelZh": "核心 (含 L1)", "color": "#14b8a6", "points": [[61, 42], [317, 42], [317, 204], [236, 204], [236, 220], [223, 220], [223, 327], [330, 327], [330, 365], [170, 365], [170, 258], [61, 258]]},
+      {"label": "+ 3MB private L2", "labelZh": "+ 3MB 私有 L2", "color": "#38bdf8", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [61, 365]]},
+      {"label": "+ 3MB L3 slice", "labelZh": "+ 3MB L3 切片", "color": "#f59e0b", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [306, 365], [306, 487], [69, 487], [69, 408], [133, 408], [133, 365], [61, 365]]}
+    ],
+    "cpu:intel_skymont_270k_plus": [
+      {"label": "Core incl. L1", "labelZh": "核心 (含 L1)", "color": "#14b8a6", "points": [[361, 14], [514, 14], [514, 148], [361, 148]]},
+      {"label": "+ 1/4 of cluster L2", "labelZh": "+ 1/4 簇共享 L2", "color": "#38bdf8", "points": [[361, 14], [540, 14], [540, 192], [361, 192]]},
+      {"label": "1/4 of a 3MB L3 slice (separate block)", "labelZh": "3MB L3 切片的 1/4 (独立区块)", "color": "#f59e0b", "points": [[637, 387], [689, 387], [689, 487], [637, 487]]}
+    ],
+    "cpu:intel_cougar_358h": [
+      {"label": "Core incl. L1 (reference)", "labelZh": "核心 (含 L1) (参考)", "color": "#14b8a6", "points": [[61, 42], [317, 42], [317, 204], [236, 204], [236, 220], [223, 220], [223, 327], [330, 327], [330, 365], [170, 365], [170, 258], [61, 258]]},
+      {"label": "+ 3MB private L2 (reference)", "labelZh": "+ 3MB 私有 L2 (参考)", "color": "#38bdf8", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [61, 365]]},
+      {"label": "+ 3MB L3 slice (reference)", "labelZh": "+ 3MB L3 切片 (参考)", "color": "#f59e0b", "points": [[61, 42], [317, 42], [317, 204], [330, 204], [330, 365], [306, 365], [306, 487], [69, 487], [69, 408], [133, 408], [133, 365], [61, 365]]}
+    ],
+    "cpu:intel_darkmont_358h_e": [
+      {"label": "Core incl. L1 (reference)", "labelZh": "核心 (含 L1) (参考)", "color": "#14b8a6", "points": [[361, 14], [514, 14], [514, 148], [361, 148]]},
+      {"label": "+ 1/4 of cluster L2 (reference)", "labelZh": "+ 1/4 簇共享 L2 (参考)", "color": "#38bdf8", "points": [[361, 14], [540, 14], [540, 192], [361, 192]]},
+      {"label": "1/4 of a 3MB L3 slice (separate block) (reference)", "labelZh": "3MB L3 切片的 1/4 (独立区块) (参考)", "color": "#f59e0b", "points": [[637, 387], [689, 387], [689, 487], [637, 487]]}
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "pauli_arm610",
+  "image": "pauli_arm610.jpg",
+  "imageSize": [2048, 2003],
+  "dieAreaMm2": 72.0,
+  "dieBox": [22, 24, 2024, 1984],
+  "regions": [
+    {"label": "Cache Data RAM Bank 0 (1 KB)", "labelZh": "缓存数据 RAM 阵列 0 (1 KB)", "type": "cache", "points": [[716, 1053], [969, 1053], [969, 1807], [716, 1807]]},
+    {"label": "Cache Data RAM Bank 1 (1 KB)", "labelZh": "缓存数据 RAM 阵列 1 (1 KB)", "type": "cache", "points": [[969, 1053], [1215, 1053], [1215, 1807], [969, 1807]]},
+    {"label": "Cache Data RAM Bank 2 (1 KB)", "labelZh": "缓存数据 RAM 阵列 2 (1 KB)", "type": "cache", "points": [[1215, 1053], [1463, 1053], [1463, 1807], [1215, 1807]]},
+    {"label": "Cache Data RAM Bank 3 (1 KB)", "labelZh": "缓存数据 RAM 阵列 3 (1 KB)", "type": "cache", "points": [[1463, 1053], [1716, 1053], [1716, 1807], [1463, 1807]]},
+    {"label": "Cache Tag CAM Bank 0 (likely)", "labelZh": "缓存标签 CAM 阵列 0 (推测)", "type": "cache", "points": [[174, 945], [658, 945], [658, 1160], [174, 1160]]},
+    {"label": "Cache Tag CAM Bank 1 (likely)", "labelZh": "缓存标签 CAM 阵列 1 (推测)", "type": "cache", "points": [[174, 1160], [658, 1160], [658, 1378], [174, 1378]]},
+    {"label": "Cache Tag CAM Bank 2 (likely)", "labelZh": "缓存标签 CAM 阵列 2 (推测)", "type": "cache", "points": [[174, 1378], [658, 1378], [658, 1600], [174, 1600]]},
+    {"label": "Cache Tag CAM Bank 3 (likely)", "labelZh": "缓存标签 CAM 阵列 3 (推测)", "type": "cache", "points": [[174, 1600], [658, 1600], [658, 1815], [174, 1815]]},
+    {"label": "MMU TLB Array (Left, likely)", "labelZh": "MMU TLB 阵列 (左, 推测)", "type": "cache", "points": [[342, 478], [492, 478], [492, 882], [342, 882]]},
+    {"label": "MMU TLB Array (Right, likely)", "labelZh": "MMU TLB 阵列 (右, 推测)", "type": "cache", "points": [[498, 540], [662, 540], [662, 882], [498, 882]]},
+    {"label": "MMU Logic (likely)", "labelZh": "MMU 逻辑 (推测)", "type": "other", "points": [[410, 290], [696, 290], [696, 465], [410, 465]]},
+    {"label": "Control Logic Block (Top Left)", "labelZh": "控制逻辑模块 (左上)", "type": "other", "points": [[190, 182], [346, 182], [346, 430], [190, 430]]},
+    {"label": "Address / Bus Logic (Left, likely)", "labelZh": "地址 / 总线逻辑 (左侧, 推测)", "type": "other", "points": [[184, 478], [272, 478], [272, 884], [184, 884]]},
+    {"label": "ARM6 32-bit Datapath", "labelZh": "ARM6 32 位数据通路", "type": "cpu", "points": [[820, 185], [1806, 185], [1806, 470], [820, 470]]},
+    {"label": "Register Bank", "labelZh": "寄存器组", "type": "cpu", "points": [[862, 185], [1156, 185], [1156, 470], [862, 470]]},
+    {"label": "ARM6 Control Logic and Decode PLAs", "labelZh": "ARM6 控制逻辑与译码 PLA", "type": "cpu", "points": [[820, 470], [1752, 470], [1752, 845], [1822, 845], [1822, 975], [762, 975], [762, 870], [820, 870]]},
+    {"label": "Write Buffer Array (likely)", "labelZh": "写缓冲阵列 (推测)", "type": "cache", "points": [[1716, 1158], [1806, 1158], [1806, 1330], [1716, 1330]]},
+    {"label": "Bus Interface Control Logic", "labelZh": "总线接口控制逻辑", "type": "other", "points": [[1718, 1345], [1824, 1345], [1824, 1810], [1718, 1810]]},
+    {"label": "Pads and I/O Drivers (Top)", "labelZh": "焊盘与 I/O 驱动 (顶部)", "type": "io", "points": [[190, 32], [1846, 32], [1846, 132], [190, 132]]},
+    {"label": "Pads and I/O Drivers (Left)", "labelZh": "焊盘与 I/O 驱动 (左侧)", "type": "io", "points": [[30, 180], [130, 180], [130, 1812], [30, 1812]]},
+    {"label": "Pads and I/O Drivers (Right)", "labelZh": "焊盘与 I/O 驱动 (右侧)", "type": "io", "points": [[1915, 178], [2016, 178], [2016, 1828], [1915, 1828]]},
+    {"label": "Pads and I/O Drivers (Bottom)", "labelZh": "焊盘与 I/O 驱动 (底部)", "type": "io", "points": [[200, 1872], [1862, 1872], [1862, 1978], [200, 1978]]}
+  ],
+  "contours": {}
+}

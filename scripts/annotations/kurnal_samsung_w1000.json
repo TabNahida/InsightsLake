@@ -1,0 +1,33 @@
+{
+  "slug": "kurnal_samsung_w1000",
+  "image": "kurnal_samsung_w1000.webp",
+  "imageSize": [2048, 1555],
+  "dieAreaMm2": 18.0,
+  "dieBox": [35, 27, 2012, 1528],
+  "dieSizeMm": [4.87, 3.7],
+  "regions": [
+    {"label": "Cortex-A78 Core & L2", "labelZh": "Cortex-A78 大核与 L2", "type": "cpu", "points": [[875, 1003], [1217, 1003], [1217, 1333], [875, 1333]]},
+    {"label": "Cortex-A55 #1", "labelZh": "Cortex-A55 小核 #1", "type": "ecore", "points": [[488, 783], [651, 783], [651, 965], [488, 965]]},
+    {"label": "Cortex-A55 #2", "labelZh": "Cortex-A55 小核 #2", "type": "ecore", "points": [[651, 783], [815, 783], [815, 965], [651, 965]]},
+    {"label": "Cortex-A55 #3", "labelZh": "Cortex-A55 小核 #3", "type": "ecore", "points": [[488, 1182], [651, 1182], [651, 1362], [488, 1362]]},
+    {"label": "Cortex-A55 #4", "labelZh": "Cortex-A55 小核 #4", "type": "ecore", "points": [[651, 1182], [815, 1182], [815, 1362], [651, 1362]]},
+    {"label": "L3 Cache & DSU", "labelZh": "L3 缓存与 DSU", "type": "cache", "points": [[488, 965], [875, 965], [875, 1362], [815, 1362], [815, 1182], [488, 1182]]},
+    {"label": "Mali-G68 MP2 GPU", "labelZh": "Mali-G68 MP2 GPU", "type": "gpu", "points": [[1363, 228], [1717, 228], [1717, 933], [1363, 933], [1363, 700], [1240, 700], [1240, 350], [1363, 350]]},
+    {"label": "Mali-G68 Shader Core #1", "labelZh": "Mali-G68 着色器核心 #1", "type": "gpu", "points": [[1363, 228], [1717, 228], [1717, 580], [1363, 580]]},
+    {"label": "Mali-G68 Shader Core #2", "labelZh": "Mali-G68 着色器核心 #2", "type": "gpu", "points": [[1363, 580], [1717, 580], [1717, 933], [1363, 933]]},
+    {"label": "SRAM Array (top)", "labelZh": "SRAM 阵列 (上)", "type": "cache", "points": [[658, 152], [1060, 152], [1060, 213], [1074, 213], [1074, 530], [1025, 530], [1025, 372], [658, 372]]},
+    {"label": "SRAM Array (centre)", "labelZh": "SRAM 阵列 (中)", "type": "cache", "points": [[616, 418], [932, 418], [932, 471], [985, 471], [985, 636], [767, 636], [767, 690], [616, 690]]},
+    {"label": "SRAM Array (bottom 1)", "labelZh": "SRAM 阵列 (下 1)", "type": "cache", "points": [[1439, 1055], [1540, 1055], [1540, 1113], [1594, 1113], [1594, 1497], [1439, 1497]]},
+    {"label": "SRAM Array (bottom 2)", "labelZh": "SRAM 阵列 (下 2)", "type": "cache", "points": [[1622, 1258], [1728, 1258], [1728, 1415], [1781, 1415], [1781, 1473], [1622, 1473]]},
+    {"label": "SRAM Array (bottom 3)", "labelZh": "SRAM 阵列 (下 3)", "type": "cache", "points": [[1770, 1210], [1980, 1210], [1980, 1473], [1820, 1473], [1820, 1262], [1770, 1262]]},
+    {"label": "DRAM Interface PHY (tentative)", "labelZh": "DRAM 接口物理层 (推测)", "type": "io", "points": [[752, 30], [1535, 30], [1535, 128], [752, 128]]},
+    {"label": "Analog Block 1", "labelZh": "模拟模块 1", "type": "io", "points": [[68, 397], [222, 397], [222, 562], [212, 562], [212, 640], [68, 640]]},
+    {"label": "Analog Blocks 2 and 3", "labelZh": "模拟模块 2 与 3", "type": "io", "points": [[68, 645], [270, 645], [270, 1043], [68, 1043]]},
+    {"label": "Analog Block 4", "labelZh": "模拟模块 4", "type": "io", "points": [[68, 1185], [220, 1185], [220, 1345], [68, 1345]]},
+    {"label": "4x Repeated Analog Macro (likely regulators)", "labelZh": "4x 重复模拟宏单元 (可能为稳压器)", "type": "io", "points": [[1074, 268], [1210, 268], [1210, 633], [1074, 633]]},
+    {"label": "Mixed-Signal PHY (bottom)", "labelZh": "混合信号物理层 (下)", "type": "io", "points": [[1305, 1035], [1439, 1035], [1439, 1497], [1305, 1497]]},
+    {"label": "Mixed-Signal PHY (right 1)", "labelZh": "混合信号物理层 (右 1)", "type": "io", "points": [[1787, 500], [1963, 500], [1963, 630], [1787, 630]]},
+    {"label": "Mixed-Signal PHY (right 2)", "labelZh": "混合信号物理层 (右 2)", "type": "io", "points": [[1825, 1000], [1990, 1000], [1990, 1193], [1825, 1193]]}
+  ],
+  "contours": {}
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "kurnal_amd_strix_halo_cpu",
+  "image": "kurnal_amd_strix_halo_cpu.webp",
+  "imageSize": [2048, 1678],
+  "dieAreaMm2": 67.1,
+  "dieBox": [13, 6, 2034, 1643],
+  "dieSizeMm": [9.04, 7.42],
+  "notes": {"cpu:amd_zen5_strix_halo": {"en": "Zen 5 core 5 on the Strix Halo CPU die: the core with its L1 caches, then its private 1MB L2 strip (including the core clocking block), then the adjacent 4MB slice of the 32MB L3.", "zh": "框出 Strix Halo CPU 芯片上的 Zen 5 核心 5：含 L1 的核心、其私有 1MB L2 条带 (含核心时钟模块)，以及相邻的 4MB L3 分片 (共 32MB)。"}, "ip:d2d_ucie_adv": {"en": "The fan-out die-to-die interface (IFOP) along the top edge of the Strix Halo CPU die, as outlined by the photographer. It is an AMD proprietary link shown as a reference for advanced package PHYs, not a UCIe PHY.", "zh": "框出 Strix Halo CPU 芯片顶边的扇出型芯粒互连接口 (IFOP)，边界取自摄影者标注。这是 AMD 专有互连，仅作先进封装 PHY 的参考，并非 UCIe PHY。"}},
+  "regions": [
+    {"label": "IFOP (Fan-Out Die-to-Die with TSV)", "labelZh": "IFOP (扇出型芯粒互连, 含 TSV)", "type": "io", "points": [[361, 12], [1888, 12], [1888, 100], [361, 100]]},
+    {"label": "SoC Logic, Clocking & Test I/O", "labelZh": "SoC 逻辑、时钟与测试 I/O", "type": "other", "points": [[81, 12], [361, 12], [361, 100], [498, 100], [498, 120], [1888, 120], [1888, 12], [2018, 12], [2018, 224], [52, 224], [52, 76], [81, 76]]},
+    {"label": "Zen 5 Core 1", "labelZh": "Zen 5 核心 1", "type": "cpu", "points": [[31, 224], [571, 224], [571, 574], [31, 574]]},
+    {"label": "Zen 5 Core 2", "labelZh": "Zen 5 核心 2", "type": "cpu", "points": [[31, 574], [571, 574], [571, 926], [31, 926]]},
+    {"label": "Zen 5 Core 3", "labelZh": "Zen 5 核心 3", "type": "cpu", "points": [[31, 926], [571, 926], [571, 1278], [31, 1278]]},
+    {"label": "Zen 5 Core 4", "labelZh": "Zen 5 核心 4", "type": "cpu", "points": [[31, 1278], [571, 1278], [571, 1639], [31, 1639]]},
+    {"label": "Zen 5 Core 5", "labelZh": "Zen 5 核心 5", "type": "cpu", "points": [[1475, 224], [2018, 224], [2018, 574], [1475, 574]]},
+    {"label": "Zen 5 Core 6", "labelZh": "Zen 5 核心 6", "type": "cpu", "points": [[1475, 574], [2018, 574], [2018, 926], [1475, 926]]},
+    {"label": "Zen 5 Core 7", "labelZh": "Zen 5 核心 7", "type": "cpu", "points": [[1475, 926], [2018, 926], [2018, 1278], [1475, 1278]]},
+    {"label": "Zen 5 Core 8", "labelZh": "Zen 5 核心 8", "type": "cpu", "points": [[1475, 1278], [2018, 1278], [2018, 1639], [1475, 1639]]},
+    {"label": "Core 1: FPU", "labelZh": "核心 1: 浮点单元", "type": "cpu", "points": [[31, 224], [209, 224], [209, 574], [31, 574]]},
+    {"label": "Core 1: L1I, uCode ROM & INT", "labelZh": "核心 1: L1I、微码 ROM 与整数单元", "type": "cpu", "points": [[209, 224], [396, 224], [396, 399], [366, 399], [366, 478], [384, 478], [384, 574], [209, 574]]},
+    {"label": "Core 1: Branch Predictor, L1D & Load/Store", "labelZh": "核心 1: 分支预测、L1D 与加载/存储", "type": "cpu", "points": [[396, 224], [571, 224], [571, 574], [384, 574], [384, 478], [366, 478], [366, 399], [396, 399]]},
+    {"label": "L2 Cache (Cores 1 to 4, 4x 1MB)", "labelZh": "L2 缓存 (核心 1 至 4, 4x 1MB)", "type": "cache", "points": [[571, 224], [734, 224], [734, 1639], [571, 1639]]},
+    {"label": "L2 Cache (Cores 5 to 8, 4x 1MB)", "labelZh": "L2 缓存 (核心 5 至 8, 4x 1MB)", "type": "cache", "points": [[1311, 224], [1475, 224], [1475, 1639], [1311, 1639]]},
+    {"label": "L3 Cache (32MB)", "labelZh": "L3 缓存 (32MB)", "type": "cache", "points": [[734, 224], [1311, 224], [1311, 1639], [734, 1639]]}
+  ],
+  "contours": {
+    "cpu:amd_zen5_strix_halo": [
+      {"label": "Zen 5 Core 5 (incl. L1)", "labelZh": "Zen 5 核心 5 (含 L1)", "color": "#14b8a6", "points": [[1475, 224], [2018, 224], [2018, 574], [1475, 574]]},
+      {"label": "+ 1MB L2", "labelZh": "+ 1MB L2", "color": "#38bdf8", "points": [[1311, 224], [2018, 224], [2018, 574], [1311, 574]]},
+      {"label": "+ 1/8 L3 (4MB)", "labelZh": "+ 1/8 L3 (4MB)", "color": "#f59e0b", "points": [[1023, 224], [2018, 224], [2018, 574], [1023, 574]]}
+    ],
+    "ip:d2d_ucie_adv": [
+      {"label": "Fan-out IFOP (reference)", "labelZh": "扇出型 IFOP (参考)", "color": "#2dd4bf", "points": [[361, 12], [1888, 12], [1888, 100], [361, 100]]}
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_intel_cannon_lake_10nm",
+  "image": "kurnal_intel_cannon_lake_10nm.webp",
+  "imageSize": [1953, 2048],
+  "dieAreaMm2": 70.5,
+  "dieBox": [19, 17, 1936, 2031],
+  "regions": [
+    {"label": "Palm Cove Core 0", "labelZh": "Palm Cove 核心 0", "type": "cpu", "points": [[646, 148], [994, 148], [994, 355], [986, 355], [986, 760], [646, 760]]},
+    {"label": "Core 0 L2 (256KB) & Control", "labelZh": "核心 0 L2 (256KB) 与控制", "type": "cache", "points": [[781, 601], [978, 601], [978, 737], [781, 737]]},
+    {"label": "Palm Cove Core 1", "labelZh": "Palm Cove 核心 1", "type": "cpu", "points": [[646, 1423], [987, 1423], [987, 2024], [641, 2024], [641, 1827], [646, 1827]]},
+    {"label": "Core 1 L2 (256KB) & Control", "labelZh": "核心 1 L2 (256KB) 与控制", "type": "cache", "points": [[654, 1447], [852, 1447], [852, 1578], [654, 1578]]},
+    {"label": "L3 Slice 0 (2MB)", "labelZh": "L3 切片 0 (2MB)", "type": "cache", "points": [[658, 768], [976, 768], [976, 988], [658, 988]]},
+    {"label": "L3 Slice 1 (2MB)", "labelZh": "L3 切片 1 (2MB)", "type": "cache", "points": [[657, 1195], [974, 1195], [974, 1416], [657, 1416]]},
+    {"label": "Ring Bus & L3 Control", "labelZh": "环形总线与 L3 控制", "type": "cache", "points": [[662, 1026], [980, 1026], [980, 1150], [662, 1150]]},
+    {"label": "Gen10 iGPU (fused off)", "labelZh": "Gen10 核显 (已屏蔽)", "type": "gpu", "points": [[1054, 150], [1929, 150], [1929, 2025], [994, 2025], [994, 712], [1054, 712]]},
+    {"label": "GPU EU Array (upper)", "labelZh": "GPU EU 阵列 (上)", "type": "gpu", "points": [[1054, 150], [1929, 150], [1929, 425], [1054, 425]]},
+    {"label": "GPU EU Array (lower)", "labelZh": "GPU EU 阵列 (下)", "type": "gpu", "points": [[1344, 1750], [1929, 1750], [1929, 2025], [1344, 2025]]},
+    {"label": "GPU Unslice / Media Logic", "labelZh": "GPU 非切片 / 媒体逻辑", "type": "gpu", "points": [[994, 712], [1344, 712], [1344, 2025], [994, 2025]]},
+    {"label": "LPDDR4 / DDR4 Memory PHY", "labelZh": "LPDDR4 / DDR4 内存 PHY", "type": "mem", "points": [[139, 20], [1931, 20], [1931, 139], [139, 139]]},
+    {"label": "System Agent Logic", "labelZh": "系统代理逻辑", "type": "other", "points": [[530, 148], [646, 148], [646, 844], [530, 844]]},
+    {"label": "Quad-Cluster Logic Block (unidentified)", "labelZh": "四簇对称逻辑块 (未确认)", "type": "other", "points": [[24, 148], [530, 148], [530, 552], [24, 552]]},
+    {"label": "SoC Logic (unidentified)", "labelZh": "SoC 逻辑 (未确认)", "type": "other", "points": [[24, 552], [530, 552], [530, 795], [485, 795], [485, 1079], [157, 1079], [157, 970], [24, 970]]},
+    {"label": "Display Engine (likely)", "labelZh": "显示引擎 (推测)", "type": "gpu", "points": [[160, 1337], [356, 1337], [356, 1320], [505, 1320], [505, 1337], [631, 1337], [631, 1768], [190, 1768], [190, 1661], [160, 1661]]},
+    {"label": "Left Edge PHY (upper)", "labelZh": "左侧边缘 PHY (上)", "type": "io", "points": [[22, 984], [95, 984], [95, 1302], [22, 1302]]},
+    {"label": "Left Edge Analog Block", "labelZh": "左侧边缘模拟模块", "type": "io", "points": [[21, 1538], [115, 1538], [115, 1662], [21, 1662]]},
+    {"label": "Left Edge PHY (lower)", "labelZh": "左侧边缘 PHY (下)", "type": "io", "points": [[21, 1662], [92, 1662], [92, 2012], [21, 2012]]},
+    {"label": "Bottom Edge PHY", "labelZh": "底部边缘 PHY", "type": "io", "points": [[184, 1866], [460, 1866], [460, 1852], [617, 1852], [617, 2024], [184, 2024]]}
+  ],
+  "contours": {}
+}

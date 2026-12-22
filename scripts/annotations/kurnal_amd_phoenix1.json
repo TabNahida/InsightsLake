@@ -1,0 +1,45 @@
+{
+  "slug": "kurnal_amd_phoenix1",
+  "image": "kurnal_amd_phoenix1.webp",
+  "imageSize": [1430, 2048],
+  "dieAreaMm2": 176.8,
+  "dieBox": [0, 0, 1430, 2048],
+  "dieSizeMm": [11.11, 15.91],
+  "notes": {"cpu:amd_zen4_8700g": {"en": "Zen 4 core 1 on the Phoenix 1 die: the core with its L1 caches, then its private 1MB L2, then the adjacent 2MB slice of the 16MB L3.", "zh": "框出 Phoenix 1 芯片上的 Zen 4 核心 1：含 L1 的核心、其私有 1MB L2，以及相邻的 2MB L3 分片 (共 16MB)。"}},
+  "regions": [
+    {"label": "Zen 4 Core 1", "labelZh": "Zen 4 核心 1", "type": "cpu", "points": [[306, 108], [565, 108], [565, 279], [306, 279]]},
+    {"label": "Zen 4 Core 2", "labelZh": "Zen 4 核心 2", "type": "cpu", "points": [[306, 279], [565, 279], [565, 449], [306, 449]]},
+    {"label": "Zen 4 Core 3", "labelZh": "Zen 4 核心 3", "type": "cpu", "points": [[306, 449], [565, 449], [565, 620], [306, 620]]},
+    {"label": "Zen 4 Core 4", "labelZh": "Zen 4 核心 4", "type": "cpu", "points": [[306, 620], [565, 620], [565, 791], [306, 791]]},
+    {"label": "Zen 4 Core 5", "labelZh": "Zen 4 核心 5", "type": "cpu", "points": [[1065, 108], [1324, 108], [1324, 279], [1065, 279]]},
+    {"label": "Zen 4 Core 6", "labelZh": "Zen 4 核心 6", "type": "cpu", "points": [[1065, 279], [1324, 279], [1324, 449], [1065, 449]]},
+    {"label": "Zen 4 Core 7", "labelZh": "Zen 4 核心 7", "type": "cpu", "points": [[1065, 449], [1324, 449], [1324, 620], [1065, 620]]},
+    {"label": "Zen 4 Core 8", "labelZh": "Zen 4 核心 8", "type": "cpu", "points": [[1065, 620], [1324, 620], [1324, 791], [1065, 791]]},
+    {"label": "L2 Cache (Cores 1 to 4, 4x 1MB)", "labelZh": "L2 缓存 (核心 1 至 4, 4x 1MB)", "type": "cache", "points": [[565, 108], [668, 108], [668, 791], [565, 791]]},
+    {"label": "L2 Cache (Cores 5 to 8, 4x 1MB)", "labelZh": "L2 缓存 (核心 5 至 8, 4x 1MB)", "type": "cache", "points": [[963, 108], [1065, 108], [1065, 791], [963, 791]]},
+    {"label": "L3 Cache (16MB)", "labelZh": "L3 缓存 (16MB)", "type": "cache", "points": [[668, 108], [963, 108], [963, 791], [668, 791]]},
+    {"label": "RDNA 3 Shader Array (6 WGP / 12 CU)", "labelZh": "RDNA 3 着色器阵列 (6 WGP / 12 CU)", "type": "gpu", "points": [[316, 1000], [741, 1000], [741, 1620], [316, 1620]]},
+    {"label": "GPU Render Backends & Rasterizer", "labelZh": "GPU 渲染后端与光栅器", "type": "gpu", "points": [[244, 799], [652, 799], [652, 827], [836, 827], [836, 848], [880, 848], [880, 908], [778, 908], [778, 1000], [244, 1000]]},
+    {"label": "GPU L2 Cache", "labelZh": "GPU L2 缓存", "type": "cache", "points": [[880, 848], [1044, 848], [1044, 1038], [1036, 1038], [1036, 1122], [1027, 1122], [1027, 1179], [920, 1179], [920, 1187], [818, 1187], [818, 1008], [778, 1008], [778, 908], [880, 908]]},
+    {"label": "GPU Front-End & Uncore Logic", "labelZh": "GPU 前端与非核心逻辑", "type": "other", "points": [[741, 1008], [818, 1008], [818, 1187], [920, 1187], [920, 1179], [1027, 1179], [1027, 1226], [1127, 1226], [1127, 1467], [1031, 1467], [1031, 1545], [917, 1545], [917, 1581], [905, 1581], [905, 1627], [741, 1627]]},
+    {"label": "Media Engine (VCN)", "labelZh": "媒体引擎 (VCN)", "type": "io", "points": [[813, 1317], [916, 1317], [916, 1370], [1009, 1370], [1009, 1458], [1031, 1458], [1031, 1545], [917, 1545], [917, 1581], [798, 1581], [798, 1490], [813, 1490]]},
+    {"label": "XDNA NPU", "labelZh": "XDNA NPU", "type": "npu", "points": [[1030, 1549], [1308, 1549], [1308, 1863], [1030, 1863]]},
+    {"label": "NPU Memory Tiles", "labelZh": "NPU 内存块", "type": "cache", "points": [[1052, 1549], [1127, 1549], [1127, 1863], [1052, 1863]]},
+    {"label": "Display Engine (DCN)", "labelZh": "显示引擎 (DCN)", "type": "io", "points": [[1127, 1136], [1329, 1136], [1329, 1361], [1230, 1361], [1230, 1430], [1127, 1430]]},
+    {"label": "Memory Controllers (UMC)", "labelZh": "内存控制器 (UMC)", "type": "other", "points": [[1147, 792], [1329, 792], [1329, 1136], [1147, 1136]]},
+    {"label": "LPDDR5X / DDR5 PHY (128-bit)", "labelZh": "LPDDR5X / DDR5 PHY (128-bit)", "type": "mem", "points": [[1347, 43], [1424, 43], [1424, 1884], [1347, 1884]]},
+    {"label": "PCIe 4.0 PHY (5x4 Lanes)", "labelZh": "PCIe 4.0 PHY (5x4 通道)", "type": "io", "points": [[21, 855], [155, 855], [155, 1681], [21, 1681]]},
+    {"label": "USB4 PHY", "labelZh": "USB4 PHY", "type": "io", "points": [[329, 1924], [650, 1924], [650, 2028], [329, 2028]]},
+    {"label": "Display PHY", "labelZh": "显示 PHY", "type": "io", "points": [[1050, 1924], [1214, 1924], [1214, 2028], [1050, 2028]]},
+    {"label": "USB 3.2 PHY", "labelZh": "USB 3.2 PHY", "type": "io", "points": [[21, 1943], [195, 1943], [195, 2028], [21, 2028]]},
+    {"label": "GPIO & I/O Pads (North)", "labelZh": "GPIO 与 I/O 焊盘区 (北)", "type": "io", "points": [[21, 20], [1272, 20], [1272, 84], [1192, 84], [1192, 101], [1082, 101], [1082, 90], [970, 90], [970, 60], [254, 60], [254, 90], [183, 90], [183, 101], [21, 101]]},
+    {"label": "System Control SRAM & Logic", "labelZh": "系统控制 SRAM 与逻辑", "type": "other", "points": [[149, 191], [293, 191], [293, 472], [276, 472], [276, 609], [131, 609], [131, 472], [140, 472], [140, 302], [149, 302]]}
+  ],
+  "contours": {
+    "cpu:amd_zen4_8700g": [
+      {"label": "Zen 4 Core 1 (incl. L1)", "labelZh": "Zen 4 核心 1 (含 L1)", "color": "#14b8a6", "points": [[306, 108], [565, 108], [565, 279], [306, 279]]},
+      {"label": "+ 1MB L2", "labelZh": "+ 1MB L2", "color": "#38bdf8", "points": [[306, 108], [668, 108], [668, 279], [306, 279]]},
+      {"label": "+ 1/8 L3 (2MB)", "labelZh": "+ 1/8 L3 (2MB)", "color": "#f59e0b", "points": [[306, 108], [816, 108], [816, 279], [306, 279]]}
+    ]
+  }
+}

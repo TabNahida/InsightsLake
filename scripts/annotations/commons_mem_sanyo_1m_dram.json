@@ -1,0 +1,21 @@
+{
+  "slug": "commons_mem_sanyo_1m_dram",
+  "image": "commons_mem_sanyo_1m_dram.jpg",
+  "imageSize": [1280, 632],
+  "dieAreaMm2": 44.0,
+  "dieBox": [3, 8, 1274, 627],
+  "regions": [
+    {"label": "Left Bond Pads", "labelZh": "左侧焊盘", "type": "io", "points": [[8, 12], [98, 12], [98, 42], [48, 42], [48, 592], [98, 592], [98, 620], [8, 620]]},
+    {"label": "Left Control Logic", "labelZh": "左侧控制逻辑", "type": "other", "points": [[48, 42], [104, 42], [104, 592], [48, 592]]},
+    {"label": "Array Edge Strip (Left)", "labelZh": "阵列边缘条带 (左)", "type": "other", "points": [[104, 24], [122, 24], [122, 614], [104, 614]]},
+    {"label": "Upper DRAM Array (256 Kbit)", "labelZh": "上部 DRAM 阵列 (256 Kbit)", "type": "mem", "points": [[122, 24], [1001, 24], [1001, 143], [122, 143]]},
+    {"label": "Upper Sense Amp / Decoder Strip", "labelZh": "上部灵敏放大器与译码条带", "type": "other", "points": [[122, 143], [1001, 143], [1001, 199], [122, 199]]},
+    {"label": "Center DRAM Array (512 Kbit)", "labelZh": "中部 DRAM 阵列 (512 Kbit)", "type": "mem", "points": [[122, 199], [1001, 199], [1001, 437], [122, 437]]},
+    {"label": "Lower Sense Amp / Decoder Strip", "labelZh": "下部灵敏放大器与译码条带", "type": "other", "points": [[122, 437], [1001, 437], [1001, 493], [122, 493]]},
+    {"label": "Lower DRAM Array (256 Kbit)", "labelZh": "下部 DRAM 阵列 (256 Kbit)", "type": "mem", "points": [[122, 493], [1001, 493], [1001, 614], [122, 614]]},
+    {"label": "Decoder & Driver Column (Right)", "labelZh": "译码与驱动列 (右)", "type": "other", "points": [[1001, 20], [1061, 20], [1061, 618], [1001, 618]]},
+    {"label": "Right Control & I/O Logic", "labelZh": "右侧控制与 I/O 逻辑", "type": "other", "points": [[1061, 44], [1232, 44], [1232, 586], [1061, 586]]},
+    {"label": "Right Bond Pads", "labelZh": "右侧焊盘", "type": "io", "points": [[1064, 12], [1265, 12], [1265, 620], [1064, 620], [1064, 586], [1232, 586], [1232, 44], [1064, 44]]}
+  ],
+  "contours": {}
+}

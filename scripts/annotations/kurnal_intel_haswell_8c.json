@@ -1,0 +1,36 @@
+{
+  "slug": "kurnal_intel_haswell_8c",
+  "image": "kurnal_intel_haswell_8c.webp",
+  "imageSize": [1786, 2048],
+  "dieAreaMm2": 354.6,
+  "dieBox": [9, 11, 1775, 2034],
+  "dieSizeMm": [17.6, 20.15],
+  "notes": {"cpu:intel_haswell_4790k": {"en": "Top-left core of the Haswell-EP 8C server die, used as a reference for the Core i7-4790K, which has the same core design but is a different die. The first outline leaves out the L2 block in the upper right corner, the second adds it, and the third adds the neighbouring 2.5MB L3 slice with its ring stop. The desktop chip has 2MB per slice.", "zh": "Haswell-EP 8 核服务器芯片左上角的核心，作为 Core i7-4790K 的参考：两者核心设计相同，但不是同一颗芯片。第一条轮廓不含右上角的 L2 模块，第二条加入 L2，第三条再加入相邻的 2.5MB L3 切片及环形总线站点。桌面版每个切片为 2MB。"}},
+  "regions": [
+    {"label": "Haswell Core 1 (incl. 256KB L2)", "labelZh": "Haswell 核心 1（含 256KB L2）", "type": "cpu", "points": [[14, 482], [484, 482], [484, 765], [14, 765]]},
+    {"label": "Haswell Core 2 (incl. 256KB L2)", "labelZh": "Haswell 核心 2（含 256KB L2）", "type": "cpu", "points": [[14, 782], [484, 782], [484, 1063], [14, 1063]]},
+    {"label": "Haswell Core 3 (incl. 256KB L2)", "labelZh": "Haswell 核心 3（含 256KB L2）", "type": "cpu", "points": [[14, 1080], [484, 1080], [484, 1361], [14, 1361]]},
+    {"label": "Haswell Core 4 (incl. 256KB L2)", "labelZh": "Haswell 核心 4（含 256KB L2）", "type": "cpu", "points": [[14, 1378], [484, 1378], [484, 1660], [14, 1660]]},
+    {"label": "Haswell Core 5 (incl. 256KB L2)", "labelZh": "Haswell 核心 5（含 256KB L2）", "type": "cpu", "points": [[1146, 482], [1616, 482], [1616, 765], [1146, 765]]},
+    {"label": "Haswell Core 6 (incl. 256KB L2)", "labelZh": "Haswell 核心 6（含 256KB L2）", "type": "cpu", "points": [[1146, 782], [1616, 782], [1616, 1063], [1146, 1063]]},
+    {"label": "Haswell Core 7 (incl. 256KB L2)", "labelZh": "Haswell 核心 7（含 256KB L2）", "type": "cpu", "points": [[1146, 1080], [1616, 1080], [1616, 1361], [1146, 1361]]},
+    {"label": "Haswell Core 8 (incl. 256KB L2)", "labelZh": "Haswell 核心 8（含 256KB L2）", "type": "cpu", "points": [[1146, 1378], [1616, 1378], [1616, 1660], [1146, 1660]]},
+    {"label": "256KB L2 Block (Core 1)", "labelZh": "256KB L2 模块（核心 1）", "type": "cache", "points": [[380, 482], [484, 482], [484, 645], [380, 645]]},
+    {"label": "L3 Cache, 8 Slices (20MB) + Ring", "labelZh": "L3 缓存 8 切片（20MB）+ 环形总线", "type": "cache", "points": [[484, 482], [1146, 482], [1146, 1660], [484, 1660]]},
+    {"label": "Representative L3 Slice (2.5MB)", "labelZh": "代表 L3 切片（2.5MB）", "type": "cache", "points": [[484, 482], [814, 482], [814, 765], [484, 765]]},
+    {"label": "QPI PHY (2 Links)", "labelZh": "QPI PHY（2 链路）", "type": "io", "points": [[65, 14], [902, 14], [902, 105], [65, 105]]},
+    {"label": "PCIe 3.0 x40 + DMI PHY", "labelZh": "PCIe 3.0 x40 + DMI PHY", "type": "io", "points": [[918, 14], [1760, 14], [1760, 105], [918, 105]]},
+    {"label": "PCIe Root Complex (IIO)", "labelZh": "PCIe 根复合体（IIO）", "type": "io", "points": [[903, 106], [1769, 106], [1769, 350], [1110, 350], [1110, 238], [955, 238], [955, 196], [903, 196]]},
+    {"label": "Uncore Logic", "labelZh": "非核心逻辑", "type": "other", "points": [[607, 196], [955, 196], [955, 238], [1110, 238], [1110, 350], [546, 350], [546, 261], [607, 261]]},
+    {"label": "DDR4 PHY (Left, 2 Channels)", "labelZh": "DDR4 PHY（左，2 通道）", "type": "mem", "points": [[36, 1786], [610, 1786], [610, 2030], [36, 2030]]},
+    {"label": "Memory Controller & Home Agent", "labelZh": "内存控制器与 Home Agent", "type": "mem", "points": [[617, 1784], [1161, 1784], [1161, 2027], [617, 2027]]},
+    {"label": "DDR4 PHY (Right, 2 Channels)", "labelZh": "DDR4 PHY（右，2 通道）", "type": "mem", "points": [[1182, 1785], [1757, 1785], [1757, 2029], [1182, 2029]]}
+  ],
+  "contours": {
+    "cpu:intel_haswell_4790k": [
+      {"label": "Core + L1", "labelZh": "核心 + L1", "color": "#14b8a6", "points": [[14, 482], [380, 482], [380, 645], [484, 645], [484, 765], [14, 765]]},
+      {"label": "+ 256KB L2", "labelZh": "+ 256KB L2", "color": "#38bdf8", "points": [[14, 482], [484, 482], [484, 765], [14, 765]]},
+      {"label": "+ 2.5MB L3 Slice", "labelZh": "+ 2.5MB L3 切片", "color": "#f59e0b", "points": [[14, 482], [814, 482], [814, 765], [14, 765]]}
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "commons_amd_athlonxp_barton",
+  "image": "commons_amd_athlonxp_barton.jpg",
+  "imageSize": [2048, 1109],
+  "dieAreaMm2": 101.4,
+  "dieBox": [5, 3, 2036, 1103],
+  "regions": [
+    {"label": "512KB L2 Cache (Upper Array)", "labelZh": "512KB L2 缓存 (上半阵列)", "type": "cache", "points": [[81, 68], [742, 68], [742, 497], [81, 497]]},
+    {"label": "L2 Control & Sense Logic", "labelZh": "L2 控制与读写逻辑", "type": "cache", "points": [[81, 497], [742, 497], [742, 611], [81, 611]]},
+    {"label": "512KB L2 Cache (Lower Array)", "labelZh": "512KB L2 缓存 (下半阵列)", "type": "cache", "points": [[81, 611], [742, 611], [742, 1038], [81, 1038]]},
+    {"label": "64KB L1 Cache Array A", "labelZh": "64KB L1 缓存阵列 A", "type": "cache", "points": [[777, 84], [1090, 84], [1090, 408], [777, 408]]},
+    {"label": "64KB L1 Cache Array B", "labelZh": "64KB L1 缓存阵列 B", "type": "cache", "points": [[1447, 99], [1726, 99], [1726, 454], [1447, 454]]},
+    {"label": "SRAM Array beside L1 A", "labelZh": "L1 A 旁辅助 SRAM 阵列", "type": "cache", "points": [[776, 525], [924, 525], [924, 786], [776, 786]]},
+    {"label": "Small SRAM Array", "labelZh": "小型 SRAM 阵列", "type": "cache", "points": [[837, 801], [920, 801], [920, 918], [837, 918]]},
+    {"label": "SRAM Array beside L1 B", "labelZh": "L1 B 旁辅助 SRAM 阵列", "type": "cache", "points": [[1550, 462], [1705, 462], [1705, 546], [1550, 546]]},
+    {"label": "K7 Core Logic Column 1", "labelZh": "K7 核心逻辑列 1", "type": "cpu", "points": [[776, 412], [925, 412], [925, 1038], [776, 1038]]},
+    {"label": "K7 Core Logic Column 2", "labelZh": "K7 核心逻辑列 2", "type": "cpu", "points": [[1094, 70], [1190, 70], [1190, 1038], [950, 1038], [950, 412], [1094, 412]]},
+    {"label": "K7 Core Logic Column 3", "labelZh": "K7 核心逻辑列 3", "type": "cpu", "points": [[1352, 69], [1410, 69], [1410, 1038], [1214, 1038], [1214, 208], [1352, 208]]},
+    {"label": "K7 Core Logic Column 4", "labelZh": "K7 核心逻辑列 4", "type": "cpu", "points": [[1438, 455], [1727, 455], [1727, 1038], [1438, 1038]]},
+    {"label": "K7 Core Logic Column 5", "labelZh": "K7 核心逻辑列 5", "type": "cpu", "points": [[1752, 70], [1960, 70], [1960, 1038], [1752, 1038]]},
+    {"label": "Large ROM / Register Array", "labelZh": "大型 ROM / 寄存器阵列", "type": "cpu", "points": [[1818, 667], [1959, 667], [1959, 802], [1818, 802]]},
+    {"label": "PLL / Analog Block", "labelZh": "PLL / 模拟模块", "type": "io", "points": [[1215, 69], [1352, 69], [1352, 208], [1215, 208]]},
+    {"label": "EV6 Bus I/O Pad Ring", "labelZh": "EV6 总线 I/O 焊盘环", "type": "io", "points": [[698, 5], [1990, 5], [2036, 30], [2036, 1070], [2000, 1103], [698, 1103], [698, 1052], [1985, 1052], [1985, 56], [698, 56]]}
+  ],
+  "contours": {}
+}

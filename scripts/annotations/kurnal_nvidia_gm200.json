@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_nvidia_gm200",
+  "image": "kurnal_nvidia_gm200.webp",
+  "imageSize": [2048, 2035],
+  "dieAreaMm2": 609.1,
+  "dieBox": [2, 9, 2045, 2027],
+  "dieSizeMm": [24.76, 24.6],
+  "regions": [
+    {"label": "GPC (upper left, 4 SMM)", "labelZh": "GPC（左上，4 组 SMM）", "type": "gpu", "points": [[100, 107], [827, 107], [827, 586], [791, 586], [791, 618], [100, 618]]},
+    {"label": "GPC (upper right, 4 SMM)", "labelZh": "GPC（右上，4 组 SMM）", "type": "gpu", "points": [[1949, 618], [1258, 618], [1258, 586], [1222, 586], [1222, 107], [1949, 107]]},
+    {"label": "GPC (middle left, 4 SMM)", "labelZh": "GPC（左中，4 组 SMM）", "type": "gpu", "points": [[100, 781], [791, 781], [791, 813], [827, 813], [827, 1293], [100, 1293]]},
+    {"label": "GPC (middle right, 4 SMM)", "labelZh": "GPC（右中，4 组 SMM）", "type": "gpu", "points": [[1949, 1293], [1222, 1293], [1222, 813], [1258, 813], [1258, 781], [1949, 781]]},
+    {"label": "GPC (lower left, 4 SMM)", "labelZh": "GPC（左下，4 组 SMM）", "type": "gpu", "points": [[100, 1293], [791, 1293], [791, 1325], [827, 1325], [827, 1804], [100, 1804]]},
+    {"label": "GPC (lower right, 4 SMM)", "labelZh": "GPC（右下，4 组 SMM）", "type": "gpu", "points": [[1949, 1804], [1222, 1804], [1222, 1325], [1258, 1325], [1258, 1293], [1949, 1293]]},
+    {"label": "1x SMM", "labelZh": "单组 SMM", "type": "gpu", "points": [[100, 107], [463, 107], [463, 316], [100, 316]]},
+    {"label": "Memory Partition (left, L2 + ROP)", "labelZh": "存储分区（左，L2 + ROP）", "type": "cache", "points": [[100, 618], [741, 618], [741, 689], [735, 689], [735, 781], [100, 781]]},
+    {"label": "Memory Partition (right, L2 + ROP)", "labelZh": "存储分区（右，L2 + ROP）", "type": "cache", "points": [[1949, 781], [1314, 781], [1314, 689], [1308, 689], [1308, 618], [1949, 618]]},
+    {"label": "Memory Partition (upper center left, L2 + ROP)", "labelZh": "存储分区（中上左，L2 + ROP）", "type": "cache", "points": [[841, 122], [1013, 122], [1013, 720], [867, 720], [867, 586], [827, 586], [827, 240], [841, 240]]},
+    {"label": "Memory Partition (upper center right, L2 + ROP)", "labelZh": "存储分区（中上右，L2 + ROP）", "type": "cache", "points": [[1208, 240], [1222, 240], [1222, 586], [1182, 586], [1182, 720], [1036, 720], [1036, 122], [1208, 122]]},
+    {"label": "Memory Partition (lower center left, L2 + ROP)", "labelZh": "存储分区（中下左，L2 + ROP）", "type": "cache", "points": [[867, 1191], [1013, 1191], [1013, 1788], [841, 1788], [841, 1670], [827, 1670], [827, 1325], [867, 1325]]},
+    {"label": "Memory Partition (lower center right, L2 + ROP)", "labelZh": "存储分区（中下右，L2 + ROP）", "type": "cache", "points": [[1182, 1325], [1222, 1325], [1222, 1670], [1208, 1670], [1208, 1788], [1036, 1788], [1036, 1191], [1182, 1191]]},
+    {"label": "Crossbar & Central Hub", "labelZh": "交叉开关与中央枢纽", "type": "other", "points": [[867, 1191], [867, 1325], [791, 1325], [791, 1293], [827, 1293], [827, 813], [791, 813], [791, 781], [735, 781], [735, 689], [741, 689], [741, 618], [791, 618], [791, 586], [867, 586], [867, 720], [1182, 720], [1182, 586], [1258, 586], [1258, 618], [1308, 618], [1308, 689], [1314, 689], [1314, 781], [1258, 781], [1258, 813], [1222, 813], [1222, 1293], [1258, 1293], [1258, 1325], [1182, 1325], [1182, 1191]]},
+    {"label": "Display, Video & System Logic", "labelZh": "显示、视频与系统逻辑", "type": "other", "points": [[100, 1819], [1576, 1819], [1576, 1957], [846, 1957], [846, 1986], [745, 1986], [745, 1957], [100, 1957], [100, 2009], [24, 2009], [24, 1912], [100, 1912]]},
+    {"label": "GDDR5 PHY (top)", "labelZh": "GDDR5 PHY（顶部）", "type": "mem", "points": [[125, 10], [1943, 10], [1943, 74], [125, 74]]},
+    {"label": "GDDR5 PHY (left)", "labelZh": "GDDR5 PHY（左侧）", "type": "mem", "points": [[3, 62], [68, 62], [68, 1898], [3, 1898]]},
+    {"label": "GDDR5 PHY (right)", "labelZh": "GDDR5 PHY（右侧）", "type": "mem", "points": [[1980, 133], [2044, 133], [2044, 1948], [1980, 1948]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[106, 1962], [699, 1962], [699, 2026], [106, 2026]]},
+    {"label": "Display PHYs", "labelZh": "显示输出 PHY", "type": "io", "points": [[965, 1965], [1528, 1965], [1528, 2026], [965, 2026]]}
+  ],
+  "contours": {}
+}

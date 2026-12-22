@@ -1,0 +1,37 @@
+{
+  "slug": "kurnal_intel_sandy_bridge_e",
+  "image": "kurnal_intel_sandy_bridge_e.webp",
+  "imageSize": [2048, 1389],
+  "dieAreaMm2": 283.2,
+  "dieBox": [11, 9, 2036, 1378],
+  "dieSizeMm": [20.43, 13.86],
+  "notes": {"cpu:intel_sandy_2600k": {"en": "Sibling die: one Sandy Bridge core at the upper left of the server Sandy Bridge-E (Core i7-3820) die, not the desktop i7-2600K die. The largest outline adds the ring stop column and the 2.5MB L3 slice beside the core; the 2600K has 2MB per core.", "zh": "同架构参考晶圆：图中为服务器版 Sandy Bridge-E (Core i7-3820) 左上角的一个 Sandy Bridge 核心，并非桌面版 i7-2600K。最大轮廓加入了环形总线列和核心旁的 2.5MB L3 切片；2600K 每核心为 2MB。"}},
+  "regions": [
+    {"label": "Sandy Bridge Core 0", "labelZh": "Sandy Bridge 核心 0", "type": "cpu", "points": [[13, 431], [573, 431], [573, 757], [13, 757]]},
+    {"label": "Sandy Bridge Core 1", "labelZh": "Sandy Bridge 核心 1", "type": "cpu", "points": [[13, 757], [573, 757], [573, 1084], [13, 1084]]},
+    {"label": "Sandy Bridge Core 2", "labelZh": "Sandy Bridge 核心 2", "type": "cpu", "points": [[1474, 431], [2036, 431], [2036, 757], [1474, 757]]},
+    {"label": "Sandy Bridge Core 3", "labelZh": "Sandy Bridge 核心 3", "type": "cpu", "points": [[1474, 757], [2036, 757], [2036, 1084], [1474, 1084]]},
+    {"label": "Core 0 L2 (256KB)", "labelZh": "核心 0 L2 (256KB)", "type": "cache", "points": [[430, 431], [573, 431], [573, 556], [430, 556]]},
+    {"label": "Core 1 L2 (256KB)", "labelZh": "核心 1 L2 (256KB)", "type": "cache", "points": [[430, 757], [573, 757], [573, 882], [430, 882]]},
+    {"label": "Core 2 L2 (256KB)", "labelZh": "核心 2 L2 (256KB)", "type": "cache", "points": [[1474, 431], [1617, 431], [1617, 556], [1474, 556]]},
+    {"label": "Core 3 L2 (256KB)", "labelZh": "核心 3 L2 (256KB)", "type": "cache", "points": [[1474, 757], [1617, 757], [1617, 882], [1474, 882]]},
+    {"label": "L3 Cache (10MB, 4 slices)", "labelZh": "L3 缓存 (10MB, 4 片)", "type": "cache", "points": [[617, 431], [1430, 431], [1430, 1084], [617, 1084]]},
+    {"label": "Ring Bus (left)", "labelZh": "环形总线 (左)", "type": "other", "points": [[573, 431], [617, 431], [617, 1084], [573, 1084]]},
+    {"label": "Ring Bus (right)", "labelZh": "环形总线 (右)", "type": "other", "points": [[1430, 431], [1474, 431], [1474, 1084], [1430, 1084]]},
+    {"label": "QPI SerDes PHY (2 links)", "labelZh": "QPI SerDes 物理层 (2 条链路)", "type": "io", "points": [[100, 11], [1020, 11], [1020, 120], [100, 120]]},
+    {"label": "PCIe 3.0 and DMI SerDes PHY", "labelZh": "PCIe 3.0 与 DMI SerDes 物理层", "type": "io", "points": [[1081, 11], [2002, 11], [2002, 120], [1081, 120]]},
+    {"label": "QPI Link Logic", "labelZh": "QPI 链路逻辑", "type": "io", "points": [[13, 120], [1028, 120], [1028, 222], [781, 222], [781, 316], [608, 316], [608, 277], [157, 277], [157, 431], [13, 431]]},
+    {"label": "Uncore / System Agent Logic", "labelZh": "非核心 / 系统代理逻辑", "type": "other", "points": [[157, 277], [608, 277], [608, 316], [781, 316], [781, 222], [1028, 222], [1028, 252], [1267, 252], [1267, 320], [1351, 320], [1351, 431], [157, 431]]},
+    {"label": "PCIe / Integrated I/O Logic", "labelZh": "PCIe / 集成 I/O 逻辑", "type": "io", "points": [[1028, 120], [2036, 120], [2036, 431], [1351, 431], [1351, 320], [1267, 320], [1267, 252], [1028, 252]]},
+    {"label": "DDR3 PHY (left, 2 channels)", "labelZh": "DDR3 物理层 (左, 2 通道)", "type": "mem", "points": [[13, 1084], [565, 1084], [565, 1107], [682, 1107], [682, 1377], [13, 1377]]},
+    {"label": "DDR3 PHY (right, 2 channels)", "labelZh": "DDR3 物理层 (右, 2 通道)", "type": "mem", "points": [[1483, 1084], [2036, 1084], [2036, 1377], [1364, 1377], [1364, 1107], [1483, 1107]]},
+    {"label": "Memory Controller (IMC)", "labelZh": "内存控制器 (IMC)", "type": "mem", "points": [[565, 1084], [1483, 1084], [1483, 1107], [1364, 1107], [1364, 1377], [682, 1377], [682, 1107], [565, 1107]]}
+  ],
+  "contours": {
+    "cpu:intel_sandy_2600k": [
+      {"label": "Core with L1", "labelZh": "核心含 L1", "color": "#14b8a6", "points": [[13, 431], [430, 431], [430, 556], [573, 556], [573, 757], [13, 757]]},
+      {"label": "+ 256KB L2", "labelZh": "+ 256KB L2", "color": "#38bdf8", "points": [[13, 431], [573, 431], [573, 757], [13, 757]]},
+      {"label": "+ 2.5MB L3 slice", "labelZh": "+ 2.5MB L3 切片", "color": "#f59e0b", "points": [[13, 431], [1023, 431], [1023, 757], [13, 757]]}
+    ]
+  }
+}

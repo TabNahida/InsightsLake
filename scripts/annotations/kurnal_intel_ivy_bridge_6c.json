@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_intel_ivy_bridge_6c",
+  "image": "kurnal_intel_ivy_bridge_6c.webp",
+  "imageSize": [2048, 1799],
+  "dieAreaMm2": 255.9,
+  "dieBox": [16, 15, 2030, 1781],
+  "dieSizeMm": [17.08, 14.98],
+  "regions": [
+    {"label": "Ivy Bridge Core 1 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 1（含 256KB L2）", "type": "cpu", "points": [[39, 475], [585, 475], [585, 725], [522, 725], [522, 784], [39, 784]]},
+    {"label": "Ivy Bridge Core 2 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 2（含 256KB L2）", "type": "cpu", "points": [[39, 784], [585, 784], [585, 1033], [522, 1033], [522, 1092], [39, 1092]]},
+    {"label": "Ivy Bridge Core 3 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 3（含 256KB L2）", "type": "cpu", "points": [[39, 1092], [585, 1092], [585, 1341], [522, 1341], [522, 1400], [39, 1400]]},
+    {"label": "Ivy Bridge Core 4 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 4（含 256KB L2）", "type": "cpu", "points": [[1468, 475], [2014, 475], [2014, 784], [1531, 784], [1531, 725], [1468, 725]]},
+    {"label": "Ivy Bridge Core 5 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 5（含 256KB L2）", "type": "cpu", "points": [[1468, 784], [2014, 784], [2014, 1092], [1531, 1092], [1531, 1033], [1468, 1033]]},
+    {"label": "Ivy Bridge Core 6 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 6（含 256KB L2）", "type": "cpu", "points": [[1468, 1092], [2014, 1092], [2014, 1400], [1531, 1400], [1531, 1341], [1468, 1341]]},
+    {"label": "256KB L2 Block (Core 1)", "labelZh": "256KB L2 模块（核心 1）", "type": "cache", "points": [[442, 475], [585, 475], [585, 590], [442, 590]]},
+    {"label": "L3 Cache, Left Column (3 Slices, 7.5MB)", "labelZh": "L3 缓存左列（3 切片，7.5MB）", "type": "cache", "points": [[600, 475], [1019, 475], [1019, 1400], [600, 1400]]},
+    {"label": "Representative L3 Slice (2.5MB)", "labelZh": "代表 L3 切片（2.5MB）", "type": "cache", "points": [[600, 475], [1019, 475], [1019, 784], [600, 784]]},
+    {"label": "L3 Cache, Right Column (3 Slices, 7.5MB)", "labelZh": "L3 缓存右列（3 切片，7.5MB）", "type": "cache", "points": [[1035, 475], [1454, 475], [1454, 1400], [1035, 1400]]},
+    {"label": "QPI PHY (2 Links)", "labelZh": "QPI PHY（2 链路）", "type": "io", "points": [[18, 33], [998, 33], [998, 148], [18, 148]]},
+    {"label": "PCIe 3.0 x40 + DMI PHY", "labelZh": "PCIe 3.0 x40 + DMI PHY", "type": "io", "points": [[1010, 33], [2025, 33], [2025, 147], [1010, 147]]},
+    {"label": "PCIe Root Complex (IIO)", "labelZh": "PCIe 根复合体（IIO）", "type": "io", "points": [[1016, 147], [2028, 147], [2028, 169], [2000, 169], [2000, 254], [1951, 254], [1951, 316], [1978, 316], [1978, 451], [1566, 451], [1566, 468], [1471, 468], [1471, 445], [1354, 445], [1354, 421], [1339, 421], [1339, 316], [1256, 316], [1256, 272], [1074, 272], [1074, 252], [1016, 252]]},
+    {"label": "QPI Link Logic", "labelZh": "QPI 链路逻辑", "type": "io", "points": [[162, 158], [856, 158], [856, 234], [162, 234]]},
+    {"label": "Uncore Logic", "labelZh": "非核心逻辑", "type": "other", "points": [[620, 296], [777, 296], [777, 284], [1252, 284], [1252, 316], [1339, 316], [1339, 421], [1312, 421], [1312, 449], [620, 449]]},
+    {"label": "Uncore Misc Logic & PLLs", "labelZh": "非核心杂项逻辑与 PLL", "type": "other", "points": [[264, 320], [620, 320], [620, 474], [264, 474]]},
+    {"label": "Miscellaneous I/O & Array Block", "labelZh": "杂项 I/O 与阵列模块", "type": "io", "points": [[21, 241], [264, 241], [264, 474], [21, 474]]},
+    {"label": "DDR3 PHY (Left, 2 Channels)", "labelZh": "DDR3 PHY（左，2 通道）", "type": "mem", "points": [[27, 1437], [690, 1437], [690, 1779], [27, 1779]]},
+    {"label": "Memory Controller & Home Agent", "labelZh": "内存控制器与 Home Agent", "type": "mem", "points": [[690, 1428], [1351, 1428], [1351, 1779], [690, 1779]]},
+    {"label": "DDR3 PHY (Right, 2 Channels)", "labelZh": "DDR3 PHY（右，2 通道）", "type": "mem", "points": [[1351, 1434], [2013, 1434], [2013, 1779], [1351, 1779]]}
+  ],
+  "contours": {}
+}

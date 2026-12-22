@@ -1,0 +1,49 @@
+{
+  "slug": "kurnal_amd_cezanne",
+  "image": "kurnal_amd_cezanne.webp",
+  "imageSize": [1903, 2048],
+  "dieAreaMm2": 179.6,
+  "dieBox": [0, 0, 1903, 2048],
+  "dieSizeMm": [12.91, 13.91],
+  "notes": {"cpu:amd_zen3_5950x": {"en": "Outlined on the Cezanne APU die (same Zen 3 core as the 5950X, but a smaller 16MB L3): top left core, then with its 512KB L2, then with the 2MB L3 slice next to it. Sibling die used as reference, so the L3 share is half the size of the 5950X share.", "zh": "标注于 Cezanne APU 晶片 (与 5950X 同为 Zen 3 核心, 但 L3 仅 16MB): 左上核心, 加 512KB L2, 再加相邻的 2MB L3 切片。此为同代参考晶片, L3 分摊只有 5950X 的一半。"}},
+  "regions": [
+    {"label": "Zen 3 Core 0", "labelZh": "Zen 3 核心 0", "type": "cpu", "points": [[180, 82], [490, 82], [490, 306], [180, 306]]},
+    {"label": "Core 0 L2 (512KB)", "labelZh": "核心 0 L2 (512KB)", "type": "cache", "points": [[490, 82], [568, 82], [568, 306], [490, 306]]},
+    {"label": "Zen 3 Core 1", "labelZh": "Zen 3 核心 1", "type": "cpu", "points": [[180, 306], [490, 306], [490, 537], [180, 537]]},
+    {"label": "Core 1 L2 (512KB)", "labelZh": "核心 1 L2 (512KB)", "type": "cache", "points": [[490, 306], [568, 306], [568, 537], [490, 537]]},
+    {"label": "Zen 3 Core 2", "labelZh": "Zen 3 核心 2", "type": "cpu", "points": [[180, 537], [490, 537], [490, 762], [180, 762]]},
+    {"label": "Core 2 L2 (512KB)", "labelZh": "核心 2 L2 (512KB)", "type": "cache", "points": [[490, 537], [568, 537], [568, 762], [490, 762]]},
+    {"label": "Zen 3 Core 3", "labelZh": "Zen 3 核心 3", "type": "cpu", "points": [[180, 762], [490, 762], [490, 987], [180, 987]]},
+    {"label": "Core 3 L2 (512KB)", "labelZh": "核心 3 L2 (512KB)", "type": "cache", "points": [[490, 762], [568, 762], [568, 987], [490, 987]]},
+    {"label": "Zen 3 Core 4", "labelZh": "Zen 3 核心 4", "type": "cpu", "points": [[1089, 82], [1398, 82], [1398, 306], [1089, 306]]},
+    {"label": "Core 4 L2 (512KB)", "labelZh": "核心 4 L2 (512KB)", "type": "cache", "points": [[1010, 82], [1089, 82], [1089, 306], [1010, 306]]},
+    {"label": "Zen 3 Core 5", "labelZh": "Zen 3 核心 5", "type": "cpu", "points": [[1089, 306], [1398, 306], [1398, 537], [1089, 537]]},
+    {"label": "Core 5 L2 (512KB)", "labelZh": "核心 5 L2 (512KB)", "type": "cache", "points": [[1010, 306], [1089, 306], [1089, 537], [1010, 537]]},
+    {"label": "Zen 3 Core 6", "labelZh": "Zen 3 核心 6", "type": "cpu", "points": [[1089, 537], [1398, 537], [1398, 762], [1089, 762]]},
+    {"label": "Core 6 L2 (512KB)", "labelZh": "核心 6 L2 (512KB)", "type": "cache", "points": [[1010, 537], [1089, 537], [1089, 762], [1010, 762]]},
+    {"label": "Zen 3 Core 7", "labelZh": "Zen 3 核心 7", "type": "cpu", "points": [[1089, 762], [1398, 762], [1398, 987], [1089, 987]]},
+    {"label": "Core 7 L2 (512KB)", "labelZh": "核心 7 L2 (512KB)", "type": "cache", "points": [[1010, 762], [1089, 762], [1089, 987], [1010, 987]]},
+    {"label": "Unified 16MB L3 Cache", "labelZh": "统一 16MB L3 缓存", "type": "cache", "points": [[568, 79], [1010, 79], [1010, 987], [568, 987]]},
+    {"label": "Vega iGPU", "labelZh": "Vega 核显", "type": "gpu", "points": [[480, 990], [1322, 990], [1322, 1661], [535, 1661], [535, 1545], [575, 1545], [575, 1292], [480, 1292]]},
+    {"label": "8 Vega Compute Units", "labelZh": "8 个 Vega 计算单元", "type": "gpu", "points": [[575, 1078], [1109, 1078], [1109, 1545], [575, 1545]]},
+    {"label": "DDR4 / LPDDR4X PHY (128-bit)", "labelZh": "DDR4 / LPDDR4X PHY (128-bit)", "type": "mem", "points": [[1599, 34], [1888, 34], [1888, 1122], [1599, 1122]]},
+    {"label": "Memory Controller Logic (8 tiles, likely)", "labelZh": "内存控制器逻辑 (8 块, 推测)", "type": "mem", "points": [[1436, 704], [1587, 704], [1587, 1116], [1436, 1116]]},
+    {"label": "Multimedia, Display & SoC Logic", "labelZh": "多媒体, 显示与 SoC 逻辑", "type": "other", "points": [[1436, 1117], [1589, 1117], [1589, 1124], [1676, 1124], [1676, 1143], [1800, 1143], [1800, 1333], [1738, 1333], [1738, 1772], [1642, 1772], [1642, 1841], [1561, 1841], [1561, 1814], [1503, 1814], [1503, 1802], [1424, 1802], [1424, 1219], [1436, 1219]]},
+    {"label": "SoC Logic & SRAM (South Strip)", "labelZh": "SoC 逻辑与 SRAM (南侧条带)", "type": "other", "points": [[84, 1697], [290, 1697], [290, 1680], [1200, 1680], [1200, 1801], [290, 1801], [290, 1808], [84, 1808]]},
+    {"label": "FCH / SoC Logic (West)", "labelZh": "FCH / SoC 逻辑 (西侧)", "type": "other", "points": [[45, 1034], [198, 1034], [198, 1381], [253, 1381], [253, 1651], [84, 1651], [84, 1606], [50, 1606], [50, 1344], [80, 1344], [80, 1260], [87, 1260], [87, 1188], [45, 1188]]},
+    {"label": "PCIe SerDes (Main Group)", "labelZh": "PCIe SerDes (主组)", "type": "io", "points": [[829, 1878], [1563, 1878], [1563, 2028], [829, 2028]]},
+    {"label": "SerDes (Right Group)", "labelZh": "SerDes (右组)", "type": "io", "points": [[1566, 1878], [1866, 1878], [1866, 2028], [1566, 2028]]},
+    {"label": "SerDes (Left Group A)", "labelZh": "SerDes (左组 A)", "type": "io", "points": [[137, 1877], [284, 1877], [284, 2028], [137, 2028]]},
+    {"label": "SerDes (Left Group B)", "labelZh": "SerDes (左组 B)", "type": "io", "points": [[407, 1877], [558, 1877], [558, 2028], [407, 2028]]},
+    {"label": "Small I/O PHY Macros A (4x)", "labelZh": "小型 I/O PHY 宏 A (4 个)", "type": "io", "points": [[16, 1863], [127, 1863], [127, 2014], [16, 2014]]},
+    {"label": "Small I/O PHY Macros B (4x)", "labelZh": "小型 I/O PHY 宏 B (4 个)", "type": "io", "points": [[290, 1876], [402, 1876], [402, 2025], [290, 2025]]},
+    {"label": "Low-Speed I/O Pads (West)", "labelZh": "低速 I/O 焊盘 (西侧)", "type": "io", "points": [[10, 29], [71, 29], [71, 400], [37, 400], [37, 501], [71, 501], [71, 723], [10, 723]]}
+  ],
+  "contours": {
+    "cpu:amd_zen3_5950x": [
+      {"label": "Core incl. L1 (Core 0)", "labelZh": "核心含 L1 (核心 0)", "color": "#14b8a6", "points": [[180, 82], [490, 82], [490, 306], [180, 306]]},
+      {"label": "+ 512KB L2", "labelZh": "+ 512KB L2", "color": "#38bdf8", "points": [[180, 82], [568, 82], [568, 306], [180, 306]]},
+      {"label": "+ 1/8 of the 16MB L3 (2MB slice)", "labelZh": "+ 16MB L3 的 1/8 (2MB 切片)", "color": "#f59e0b", "points": [[180, 82], [787, 82], [787, 306], [180, 306]]}
+    ]
+  }
+}

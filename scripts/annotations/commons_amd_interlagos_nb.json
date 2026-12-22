@@ -1,0 +1,22 @@
+{
+  "slug": "commons_amd_interlagos_nb",
+  "image": "commons_amd_interlagos_nb.jpg",
+  "imageSize": [2048, 340],
+  "dieAreaMm2": 50.9,
+  "dieBox": [0, 0, 2048, 340],
+  "regions": [
+    {"label": "PLL / Analog Block (Upper)", "labelZh": "PLL / 模拟模块 (上)", "type": "io", "points": [[44, 105], [193, 105], [193, 207], [44, 207]]},
+    {"label": "PLL / Analog Block (Lower)", "labelZh": "PLL / 模拟模块 (下)", "type": "io", "points": [[46, 211], [294, 211], [294, 314], [46, 314]]},
+    {"label": "NB Control Logic (Left)", "labelZh": "北桥控制逻辑 (左)", "type": "other", "points": [[196, 108], [428, 108], [428, 317], [299, 317], [299, 203], [196, 203]]},
+    {"label": "NB Synthesized Logic Block A", "labelZh": "北桥综合逻辑块 A", "type": "other", "points": [[399, 11], [688, 11], [688, 212], [428, 212], [428, 108], [399, 108]]},
+    {"label": "NB Synthesized Logic Block B", "labelZh": "北桥综合逻辑块 B", "type": "other", "points": [[463, 212], [688, 212], [688, 317], [463, 317]]},
+    {"label": "Northbridge Crossbar & Queues", "labelZh": "北桥交叉开关与队列", "type": "other", "points": [[700, 11], [1259, 11], [1259, 318], [700, 318]]},
+    {"label": "NB Buffer SRAM Array", "labelZh": "北桥缓冲 SRAM 阵列", "type": "cache", "points": [[902, 235], [1022, 235], [1022, 318], [902, 318]]},
+    {"label": "NB Port Slice 0 (1 of 4 identical)", "labelZh": "北桥端口切片 0 (4 份相同之一)", "type": "io", "points": [[1262, 11], [1413, 11], [1413, 319], [1262, 319]]},
+    {"label": "NB Port Slice 1 (1 of 4 identical)", "labelZh": "北桥端口切片 1 (4 份相同之一)", "type": "io", "points": [[1413, 11], [1560, 11], [1560, 319], [1413, 319]]},
+    {"label": "NB Port Slice 2 (1 of 4 identical)", "labelZh": "北桥端口切片 2 (4 份相同之一)", "type": "io", "points": [[1560, 11], [1707, 11], [1707, 319], [1560, 319]]},
+    {"label": "NB Port Slice 3 (1 of 4 identical)", "labelZh": "北桥端口切片 3 (4 份相同之一)", "type": "io", "points": [[1707, 11], [1853, 11], [1853, 319], [1707, 319]]},
+    {"label": "NB Synthesized Logic (Right)", "labelZh": "北桥综合逻辑 (右)", "type": "other", "points": [[1853, 12], [2034, 12], [2034, 320], [1853, 320]]}
+  ],
+  "contours": {}
+}

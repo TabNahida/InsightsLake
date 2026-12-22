@@ -1,0 +1,27 @@
+{
+  "slug": "kurnal_intel_broadwell_gt4",
+  "image": "kurnal_intel_broadwell_gt4.webp",
+  "imageSize": [2048, 922],
+  "dieAreaMm2": 80.8,
+  "dieBox": [11, 3, 2037, 916],
+  "dieSizeMm": [13.43, 6.02],
+  "regions": [
+    {"label": "Broadwell Core 0", "labelZh": "Broadwell 核心 0", "type": "cpu", "points": [[342, 373], [608, 373], [608, 909], [342, 909]]},
+    {"label": "L3 Slice 0 (2MB)", "labelZh": "L3 切片 0 (2MB)", "type": "cache", "points": [[343, 92], [580, 92], [580, 361], [343, 361]]},
+    {"label": "Broadwell Core 1", "labelZh": "Broadwell 核心 1", "type": "cpu", "points": [[634, 373], [899, 373], [899, 908], [634, 908]]},
+    {"label": "L3 Slice 1 (2MB)", "labelZh": "L3 切片 1 (2MB)", "type": "cache", "points": [[636, 92], [871, 92], [871, 361], [636, 361]]},
+    {"label": "GPU EU Array (3 x 8 EU)", "labelZh": "GPU EU 阵列 (3 x 8 EU)", "type": "gpu", "points": [[1214, 104], [1998, 104], [1998, 417], [1214, 417]]},
+    {"label": "GPU Subslice Logic & Samplers", "labelZh": "GPU 子切片逻辑与采样器", "type": "gpu", "points": [[1214, 417], [1998, 417], [1998, 644], [1214, 644]]},
+    {"label": "GPU Slice Common & L3", "labelZh": "GPU 切片公共逻辑与 L3", "type": "gpu", "points": [[1187, 644], [1998, 644], [1998, 912], [1187, 912]]},
+    {"label": "GPU L3 Array (left)", "labelZh": "GPU L3 阵列 (左)", "type": "cache", "points": [[1194, 652], [1265, 652], [1265, 912], [1194, 912]]},
+    {"label": "GPU L3 Array (right)", "labelZh": "GPU L3 阵列 (右)", "type": "cache", "points": [[1919, 667], [1990, 667], [1990, 912], [1919, 912]]},
+    {"label": "GPU Unslice / Media Logic", "labelZh": "GPU 非切片 / 媒体逻辑", "type": "gpu", "points": [[996, 104], [1159, 104], [1159, 349], [1187, 349], [1187, 912], [926, 912], [926, 401], [980, 401], [980, 163], [996, 163]]},
+    {"label": "DDR3L / LPDDR3 Memory PHY", "labelZh": "DDR3L / LPDDR3 内存 PHY", "type": "mem", "points": [[114, 8], [1802, 8], [1802, 88], [114, 88]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "gpu", "points": [[32, 394], [314, 394], [314, 733], [165, 733], [165, 648], [95, 648], [95, 526], [32, 526]]},
+    {"label": "System Agent & Memory Controller", "labelZh": "系统代理与内存控制器", "type": "other", "points": [[115, 98], [248, 98], [248, 154], [325, 154], [325, 382], [140, 382], [140, 207], [115, 207]]},
+    {"label": "Upper Left I/O Pads", "labelZh": "左上 I/O 焊盘", "type": "io", "points": [[13, 6], [75, 6], [75, 213], [13, 213]]},
+    {"label": "Lower Left Mixed-Signal I/O", "labelZh": "左下混合信号 I/O", "type": "io", "points": [[13, 659], [158, 659], [158, 890], [13, 890]]},
+    {"label": "Right Edge I/O Pads", "labelZh": "右侧边缘 I/O 焊盘", "type": "io", "points": [[1998, 246], [2036, 246], [2036, 912], [1998, 912]]}
+  ],
+  "contours": {}
+}

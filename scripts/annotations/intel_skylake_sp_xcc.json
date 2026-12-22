@@ -1,0 +1,30 @@
+{
+  "slug": "intel_skylake_sp_xcc",
+  "image": "intel_skylake_sp_xcc.jpg",
+  "imageSize": [2048, 1371],
+  "dieAreaMm2": 698.0,
+  "dieBox": [6, 6, 2041, 1367],
+  "regions": [
+    {"label": "Core Tile Row 0 (6 Tiles)", "labelZh": "核心瓦片第 0 行(6 个)", "type": "cpu", "points": [[101, 214], [1946, 214], [1946, 442], [101, 442]]},
+    {"label": "Core Tile Row 1 (4 Tiles)", "labelZh": "核心瓦片第 1 行(4 个)", "type": "cpu", "points": [[412, 442], [1635, 442], [1635, 671], [412, 671]]},
+    {"label": "Core Tile Row 2 (6 Tiles)", "labelZh": "核心瓦片第 2 行(6 个)", "type": "cpu", "points": [[101, 671], [1946, 671], [1946, 898], [101, 898]]},
+    {"label": "Core Tile Row 3 (6 Tiles)", "labelZh": "核心瓦片第 3 行(6 个)", "type": "cpu", "points": [[101, 898], [1946, 898], [1946, 1126], [101, 1126]]},
+    {"label": "Core Tile Row 4 (6 Tiles)", "labelZh": "核心瓦片第 4 行(6 个)", "type": "cpu", "points": [[101, 1126], [1946, 1126], [1946, 1354], [101, 1354]]},
+    {"label": "Representative Tile: L3 Slice (1.375MB)", "labelZh": "代表瓦片: L3 切片 (1.375MB)", "type": "cache", "points": [[101, 214], [308, 214], [308, 286], [184, 286], [184, 250], [101, 250]]},
+    {"label": "Representative Tile: CHA & Mesh Stop", "labelZh": "代表瓦片: CHA 与网格节点", "type": "other", "points": [[308, 214], [400, 214], [400, 286], [308, 286]]},
+    {"label": "Representative Tile: Skylake-SP Core", "labelZh": "代表瓦片: Skylake-SP 核心", "type": "cpu", "points": [[101, 250], [184, 250], [184, 286], [334, 286], [334, 428], [101, 428]]},
+    {"label": "Representative Tile: L2 Expansion Array", "labelZh": "代表瓦片: L2 扩展阵列", "type": "cache", "points": [[334, 286], [400, 286], [400, 388], [334, 388]]},
+    {"label": "Memory Controller (Left)", "labelZh": "内存控制器(左)", "type": "mem", "points": [[101, 442], [400, 442], [400, 646], [101, 646]]},
+    {"label": "Memory Controller (Right)", "labelZh": "内存控制器(右)", "type": "mem", "points": [[1647, 442], [1946, 442], [1946, 646], [1647, 646]]},
+    {"label": "DDR4 PHY (Left, 3 Channels)", "labelZh": "DDR4 物理层(左, 3 通道)", "type": "mem", "points": [[9, 154], [100, 154], [100, 917], [9, 917]]},
+    {"label": "DDR4 PHY (Right, 3 Channels)", "labelZh": "DDR4 物理层(右, 3 通道)", "type": "mem", "points": [[1948, 154], [2037, 154], [2037, 917], [1948, 917]]},
+    {"label": "Serial I/O PHY 0 (PCIe / UPI)", "labelZh": "串行 I/O 物理层 0(PCIe / UPI)", "type": "io", "points": [[114, 8], [519, 8], [519, 62], [114, 62]]},
+    {"label": "Serial I/O PHY 1 (PCIe / UPI)", "labelZh": "串行 I/O 物理层 1(PCIe / UPI)", "type": "io", "points": [[532, 8], [919, 8], [919, 62], [532, 62]]},
+    {"label": "Serial I/O PHY 2 (PCIe / UPI)", "labelZh": "串行 I/O 物理层 2(PCIe / UPI)", "type": "io", "points": [[1152, 8], [1357, 8], [1357, 40], [1339, 40], [1339, 62], [1152, 62]]},
+    {"label": "Serial I/O PHY 3 (PCIe / UPI)", "labelZh": "串行 I/O 物理层 3(PCIe / UPI)", "type": "io", "points": [[1361, 8], [1584, 8], [1584, 62], [1361, 62]]},
+    {"label": "Serial I/O PHY 4 (PCIe / UPI)", "labelZh": "串行 I/O 物理层 4(PCIe / UPI)", "type": "io", "points": [[1766, 8], [1971, 8], [1971, 40], [1952, 40], [1952, 62], [1766, 62]]},
+    {"label": "Misc I/O (Top Left)", "labelZh": "杂项 I/O(左上)", "type": "io", "points": [[8, 8], [112, 8], [112, 90], [8, 90]]},
+    {"label": "PCIe / UPI Controllers & Uncore", "labelZh": "PCIe / UPI 控制器与非核心逻辑", "type": "other", "points": [[114, 62], [919, 62], [919, 13], [1110, 13], [1110, 62], [1946, 62], [1946, 212], [101, 212], [101, 92], [114, 92]]}
+  ],
+  "contours": {}
+}

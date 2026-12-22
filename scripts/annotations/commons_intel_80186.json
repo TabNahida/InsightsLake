@@ -1,0 +1,33 @@
+{
+  "slug": "commons_intel_80186",
+  "image": "commons_intel_80186.jpg",
+  "imageSize": [2048, 1830],
+  "dieAreaMm2": 42.0,
+  "dieBox": [33, 35, 2016, 1797],
+  "regions": [
+    {"label": "Microcode ROM", "labelZh": "微码 ROM", "type": "cache", "points": [[138, 690], [444, 690], [444, 1100], [138, 1100]]},
+    {"label": "Microcode ROM Column Select", "labelZh": "微码 ROM 列选择电路", "type": "other", "points": [[220, 612], [444, 612], [444, 690], [220, 690]]},
+    {"label": "Decode PLA A", "labelZh": "译码 PLA A", "type": "other", "points": [[628, 578], [816, 578], [816, 708], [628, 708]]},
+    {"label": "Decode PLA B", "labelZh": "译码 PLA B", "type": "other", "points": [[600, 746], [738, 746], [738, 834], [600, 834]]},
+    {"label": "Decode PLA C", "labelZh": "译码 PLA C", "type": "other", "points": [[1468, 520], [1582, 520], [1582, 588], [1722, 588], [1722, 682], [1520, 682], [1520, 600], [1468, 600]]},
+    {"label": "16 bit Datapath Array (left)", "labelZh": "16 位数据通路阵列（左）", "type": "cpu", "points": [[706, 940], [954, 940], [954, 1294], [706, 1294]]},
+    {"label": "Datapath Array (center)", "labelZh": "数据通路阵列（中）", "type": "cpu", "points": [[1054, 776], [1560, 776], [1560, 1004], [1054, 1004]]},
+    {"label": "Datapath Array (right)", "labelZh": "数据通路阵列（右）", "type": "cpu", "points": [[1632, 742], [1772, 742], [1772, 1000], [1632, 1000]]},
+    {"label": "Register and Datapath Array (lower center)", "labelZh": "寄存器与数据通路阵列（中下）", "type": "cpu", "points": [[1060, 1098], [1322, 1098], [1322, 1352], [1060, 1352]]},
+    {"label": "Register and Datapath Array (lower right)", "labelZh": "寄存器与数据通路阵列（右下）", "type": "cpu", "points": [[1454, 1122], [1848, 1122], [1848, 1380], [1542, 1380], [1542, 1396], [1454, 1396]]},
+    {"label": "Datapath Array (bottom)", "labelZh": "数据通路阵列（底部）", "type": "cpu", "points": [[664, 1452], [774, 1452], [774, 1652], [664, 1652]]},
+    {"label": "Control Logic (top left)", "labelZh": "控制逻辑（左上）", "type": "other", "points": [[158, 158], [950, 158], [950, 300], [920, 320], [920, 570], [158, 570]]},
+    {"label": "Control Logic (top right)", "labelZh": "控制逻辑（右上）", "type": "other", "points": [[1092, 165], [1816, 165], [1816, 512], [1092, 512]]},
+    {"label": "PLA D", "labelZh": "PLA D", "type": "other", "points": [[1478, 196], [1552, 196], [1552, 266], [1478, 266]]},
+    {"label": "PLA E", "labelZh": "PLA E", "type": "other", "points": [[1672, 204], [1762, 204], [1762, 284], [1672, 284]]},
+    {"label": "PLA F", "labelZh": "PLA F", "type": "other", "points": [[1195, 670], [1292, 670], [1292, 742], [1195, 742]]},
+    {"label": "Control Logic (bottom left)", "labelZh": "控制逻辑（左下）", "type": "other", "points": [[178, 1160], [626, 1160], [626, 1655], [178, 1655]]},
+    {"label": "Control Logic (bottom right)", "labelZh": "控制逻辑（右下）", "type": "other", "points": [[1612, 1402], [1846, 1402], [1846, 1612], [1612, 1612]]},
+    {"label": "PLA G", "labelZh": "PLA G", "type": "other", "points": [[1312, 1530], [1368, 1530], [1368, 1650], [1312, 1650]]},
+    {"label": "Pad Ring (top)", "labelZh": "焊盘环（上）", "type": "io", "points": [[33, 35], [2016, 35], [2016, 150], [33, 150]]},
+    {"label": "Pad Ring (left)", "labelZh": "焊盘环（左）", "type": "io", "points": [[33, 150], [158, 150], [158, 606], [100, 606], [100, 1112], [158, 1112], [158, 1696], [33, 1696]]},
+    {"label": "Pad Ring (bottom)", "labelZh": "焊盘环（下）", "type": "io", "points": [[33, 1696], [1868, 1696], [1868, 1797], [33, 1797]]},
+    {"label": "Pad Ring (right)", "labelZh": "焊盘环（右）", "type": "io", "points": [[1868, 150], [2016, 150], [2016, 1797], [1868, 1797]]}
+  ],
+  "contours": {}
+}

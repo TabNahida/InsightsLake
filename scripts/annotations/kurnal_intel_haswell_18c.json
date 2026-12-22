@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_intel_haswell_18c",
+  "image": "kurnal_intel_haswell_18c.webp",
+  "imageSize": [2048, 1333],
+  "dieAreaMm2": 660.5,
+  "dieBox": [6, 7, 2041, 1326],
+  "dieSizeMm": [31.91, 20.7],
+  "regions": [
+    {"label": "Haswell Cores 1-4 (Column 1)", "labelZh": "Haswell 核心 1-4（第1列）", "type": "cpu", "points": [[8, 312], [308, 312], [308, 1060], [8, 1060]]},
+    {"label": "Haswell Cores 5-8 (Column 2)", "labelZh": "Haswell 核心 5-8（第2列）", "type": "cpu", "points": [[726, 312], [1021, 312], [1021, 1060], [726, 1060]]},
+    {"label": "Haswell Cores 9-12 (Column 3)", "labelZh": "Haswell 核心 9-12（第3列）", "type": "cpu", "points": [[1232, 312], [1530, 312], [1530, 1060], [1232, 1060]]},
+    {"label": "Haswell Cores 13-18 (Column 4)", "labelZh": "Haswell 核心 13-18（第4列）", "type": "cpu", "points": [[1741, 122], [2039, 122], [2039, 1250], [1741, 1250]]},
+    {"label": "Representative Core (incl. 256KB L2)", "labelZh": "代表核心（含 256KB L2）", "type": "cpu", "points": [[8, 312], [308, 312], [308, 490], [8, 490]]},
+    {"label": "256KB L2 Block", "labelZh": "256KB L2 模块", "type": "cache", "points": [[242, 312], [308, 312], [308, 413], [242, 413]]},
+    {"label": "L3 Cache, 8 Slices (20MB) + Ring", "labelZh": "L3 缓存 8 切片（20MB）+ 环形总线", "type": "cache", "points": [[308, 312], [726, 312], [726, 1060], [308, 1060]]},
+    {"label": "Representative L3 Slice (2.5MB)", "labelZh": "代表 L3 切片（2.5MB）", "type": "cache", "points": [[308, 312], [517, 312], [517, 490], [308, 490]]},
+    {"label": "L3 Cache, 4 Slices (10MB) + Ring", "labelZh": "L3 缓存 4 切片（10MB）+ 环形总线", "type": "cache", "points": [[1023, 312], [1232, 312], [1232, 1060], [1023, 1060]]},
+    {"label": "L3 Cache, 6 Slices (15MB) + Ring", "labelZh": "L3 缓存 6 切片（15MB）+ 环形总线", "type": "cache", "points": [[1530, 121], [1741, 121], [1741, 1250], [1530, 1250]]},
+    {"label": "QPI PHY (Left, 2 Links)", "labelZh": "QPI PHY（左侧，2 链路）", "type": "io", "points": [[42, 17], [574, 17], [574, 74], [42, 74]]},
+    {"label": "PCIe 3.0 x40 + DMI PHY", "labelZh": "PCIe 3.0 x40 + DMI PHY", "type": "io", "points": [[583, 17], [1112, 17], [1112, 74], [583, 74]]},
+    {"label": "QPI PHY (Right, 1 Link)", "labelZh": "QPI PHY（右侧，1 链路）", "type": "io", "points": [[1173, 17], [1474, 17], [1474, 74], [1173, 74]]},
+    {"label": "PCIe Root Complex (IIO)", "labelZh": "PCIe 根复合体（IIO）", "type": "io", "points": [[572, 75], [1118, 75], [1118, 229], [705, 229], [705, 158], [606, 158], [606, 114], [572, 114]]},
+    {"label": "Uncore Logic (Left)", "labelZh": "非核心逻辑（左）", "type": "other", "points": [[385, 122], [606, 122], [606, 158], [705, 158], [705, 229], [345, 229], [345, 172], [385, 172]]},
+    {"label": "Uncore Logic (Right)", "labelZh": "非核心逻辑（右）", "type": "other", "points": [[1168, 127], [1360, 127], [1360, 229], [1168, 229]]},
+    {"label": "DDR4 PHY (Left, 2 Channels)", "labelZh": "DDR4 PHY（左，2 通道）", "type": "mem", "points": [[20, 1138], [386, 1138], [386, 1292], [20, 1292]]},
+    {"label": "Memory Controller & Home Agent (Left)", "labelZh": "内存控制器与 Home Agent（左）", "type": "mem", "points": [[392, 1137], [735, 1137], [735, 1290], [392, 1290]]},
+    {"label": "DDR4 PHY (Right, 2 Channels)", "labelZh": "DDR4 PHY（右，2 通道）", "type": "mem", "points": [[747, 1138], [1109, 1138], [1109, 1292], [747, 1292]]},
+    {"label": "Memory Controller & Home Agent (Right)", "labelZh": "内存控制器与 Home Agent（右）", "type": "mem", "points": [[1116, 1137], [1461, 1137], [1461, 1290], [1116, 1290]]}
+  ],
+  "contours": {}
+}

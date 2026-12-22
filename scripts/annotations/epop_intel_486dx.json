@@ -1,0 +1,26 @@
+{
+  "slug": "epop_intel_486dx",
+  "image": "epop_intel_486dx.jpg",
+  "imageSize": [2048, 1206],
+  "dieAreaMm2": 173.0,
+  "dieBox": [25, 15, 2033, 1188],
+  "regions": [
+    {"label": "Standard-Cell Control Logic (Top Left)", "labelZh": "标准单元控制逻辑(左上)", "type": "other", "points": [[184, 113], [705, 113], [705, 366], [302, 366], [302, 322], [184, 322]]},
+    {"label": "Control PLA Arrays", "labelZh": "控制 PLA 阵列", "type": "other", "points": [[705, 142], [982, 142], [982, 366], [705, 366]]},
+    {"label": "Standard-Cell Control Logic (Top Center)", "labelZh": "标准单元控制逻辑(上中)", "type": "other", "points": [[982, 113], [1345, 113], [1345, 363], [982, 363]]},
+    {"label": "Standard-Cell Control Logic (Top Right)", "labelZh": "标准单元控制逻辑(右上)", "type": "other", "points": [[1384, 103], [1564, 103], [1564, 212], [1690, 212], [1690, 366], [1384, 366]]},
+    {"label": "32-bit Integer Datapath (Registers, ALU, Shifter)", "labelZh": "32 位整数数据通路(寄存器、ALU、移位器)", "type": "cpu", "points": [[112, 398], [1041, 398], [1072, 424], [1320, 424], [1320, 560], [112, 560]]},
+    {"label": "Paging Unit Logic", "labelZh": "分页单元逻辑", "type": "other", "points": [[186, 586], [392, 586], [392, 745], [186, 745]]},
+    {"label": "TLB Array", "labelZh": "TLB 阵列", "type": "cache", "points": [[130, 745], [350, 745], [350, 1024], [130, 1024]]},
+    {"label": "8KB Unified L1 Cache", "labelZh": "8KB 统一 L1 缓存", "type": "cache", "points": [[394, 584], [1272, 584], [1272, 1102], [394, 1102]]},
+    {"label": "L1 Data Array (Left)", "labelZh": "L1 数据阵列(左)", "type": "cache", "points": [[394, 584], [679, 584], [679, 1102], [394, 1102]]},
+    {"label": "L1 Tag Array", "labelZh": "L1 标签阵列", "type": "cache", "points": [[782, 584], [875, 584], [875, 1024], [782, 1024]]},
+    {"label": "L1 Data Array (Right)", "labelZh": "L1 数据阵列(右)", "type": "cache", "points": [[987, 584], [1272, 584], [1272, 1102], [987, 1102]]},
+    {"label": "x87 FPU Datapath", "labelZh": "x87 浮点数据通路", "type": "cpu", "points": [[1712, 125], [1945, 125], [1945, 744], [1712, 744]]},
+    {"label": "FPU Control & Exponent Logic", "labelZh": "FPU 控制与指数逻辑", "type": "cpu", "points": [[1384, 424], [1712, 424], [1712, 744], [1384, 744]]},
+    {"label": "ROM / PLA Array (Left)", "labelZh": "ROM / PLA 阵列(左)", "type": "other", "points": [[1337, 768], [1403, 768], [1403, 1102], [1337, 1102]]},
+    {"label": "Microcode Control ROM", "labelZh": "微码控制 ROM", "type": "other", "points": [[1674, 778], [1919, 778], [1919, 1102], [1648, 1102], [1648, 1018], [1674, 975]]},
+    {"label": "ROM Sequencing Logic", "labelZh": "ROM 时序控制逻辑", "type": "other", "points": [[1417, 773], [1650, 773], [1650, 898], [1417, 898]]}
+  ],
+  "contours": {}
+}

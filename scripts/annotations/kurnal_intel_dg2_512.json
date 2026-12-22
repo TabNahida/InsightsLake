@@ -1,0 +1,45 @@
+{
+  "slug": "kurnal_intel_dg2_512",
+  "image": "kurnal_intel_dg2_512.webp",
+  "imageSize": [2048, 1347],
+  "dieAreaMm2": 404.4,
+  "dieBox": [8, 6, 2038, 1339],
+  "dieSizeMm": [24.84, 16.28],
+  "notes": {"ip:gpu_bmg_xe2": {"en": "One Xe-Core in the top-left render slice of the Intel DG2-512 (Alchemist) die. It is a previous-generation reference, not the Xe2-Core of the Battlemage BMG-G21 die.", "zh": "Intel DG2-512（Alchemist）芯片左上角渲染切片中的一个 Xe 核心。这是上一代的参考对象，并非 Battlemage BMG-G21 上的 Xe2 核心。"}},
+  "regions": [
+    {"label": "Render Slice 1 (4 Xe-Cores)", "labelZh": "渲染切片 1（4 个 Xe 核心）", "type": "gpu", "points": [[151, 160], [482, 160], [482, 684], [151, 684]]},
+    {"label": "Render Slice 2 (4 Xe-Cores)", "labelZh": "渲染切片 2（4 个 Xe 核心）", "type": "gpu", "points": [[482, 160], [811, 160], [811, 684], [482, 684]]},
+    {"label": "Render Slice 3 (4 Xe-Cores)", "labelZh": "渲染切片 3（4 个 Xe 核心）", "type": "gpu", "points": [[1234, 160], [1564, 160], [1564, 684], [1234, 684]]},
+    {"label": "Render Slice 4 (4 Xe-Cores)", "labelZh": "渲染切片 4（4 个 Xe 核心）", "type": "gpu", "points": [[1564, 160], [1895, 160], [1895, 684], [1564, 684]]},
+    {"label": "Render Slice 5 (4 Xe-Cores)", "labelZh": "渲染切片 5（4 个 Xe 核心）", "type": "gpu", "points": [[151, 694], [482, 694], [482, 1219], [151, 1219]]},
+    {"label": "Render Slice 6 (4 Xe-Cores)", "labelZh": "渲染切片 6（4 个 Xe 核心）", "type": "gpu", "points": [[482, 694], [811, 694], [811, 1219], [482, 1219]]},
+    {"label": "Render Slice 7 (4 Xe-Cores)", "labelZh": "渲染切片 7（4 个 Xe 核心）", "type": "gpu", "points": [[1234, 694], [1564, 694], [1564, 1219], [1234, 1219]]},
+    {"label": "Render Slice 8 (4 Xe-Cores)", "labelZh": "渲染切片 8（4 个 Xe 核心）", "type": "gpu", "points": [[1564, 694], [1895, 694], [1895, 1219], [1564, 1219]]},
+    {"label": "Representative Xe-Core", "labelZh": "代表 Xe 核心", "type": "gpu", "points": [[151, 160], [317, 160], [317, 355], [151, 355]]},
+    {"label": "Render Slice 1 Fixed Function", "labelZh": "渲染切片 1 固定功能单元", "type": "gpu", "points": [[151, 355], [482, 355], [482, 489], [151, 489]]},
+    {"label": "Memory Fabric & GPU Uncore", "labelZh": "内存互连与 GPU 非核心逻辑", "type": "other", "points": [[811, 161], [1234, 161], [1234, 1086], [811, 1086]]},
+    {"label": "L2 Cache Bank 1 (2MB)", "labelZh": "L2 缓存区块 1（2MB）", "type": "cache", "points": [[822, 293], [1005, 293], [1005, 376], [822, 376]]},
+    {"label": "L2 Cache Bank 2 (2MB)", "labelZh": "L2 缓存区块 2（2MB）", "type": "cache", "points": [[1041, 293], [1224, 293], [1224, 376], [1041, 376]]},
+    {"label": "L2 Cache Bank 3 (2MB)", "labelZh": "L2 缓存区块 3（2MB）", "type": "cache", "points": [[822, 530], [1005, 530], [1005, 614], [822, 614]]},
+    {"label": "L2 Cache Bank 4 (2MB)", "labelZh": "L2 缓存区块 4（2MB）", "type": "cache", "points": [[1041, 530], [1224, 530], [1224, 614], [1041, 614]]},
+    {"label": "L2 Cache Bank 5 (2MB)", "labelZh": "L2 缓存区块 5（2MB）", "type": "cache", "points": [[822, 765], [1005, 765], [1005, 848], [822, 848]]},
+    {"label": "L2 Cache Bank 6 (2MB)", "labelZh": "L2 缓存区块 6（2MB）", "type": "cache", "points": [[1041, 765], [1224, 765], [1224, 848], [1041, 848]]},
+    {"label": "L2 Cache Bank 7 (2MB)", "labelZh": "L2 缓存区块 7（2MB）", "type": "cache", "points": [[822, 1003], [1005, 1003], [1005, 1086], [822, 1086]]},
+    {"label": "L2 Cache Bank 8 (2MB)", "labelZh": "L2 缓存区块 8（2MB）", "type": "cache", "points": [[1041, 1003], [1224, 1003], [1224, 1086], [1041, 1086]]},
+    {"label": "Uncore Logic (8 Repeated Units)", "labelZh": "非核心逻辑（8 个重复单元）", "type": "other", "points": [[865, 80], [1181, 80], [1181, 161], [865, 161]]},
+    {"label": "GDDR6 PHY (Top Left, 64-bit)", "labelZh": "GDDR6 PHY（左上 64 位）", "type": "mem", "points": [[146, 8], [833, 8], [833, 96], [146, 96]]},
+    {"label": "GDDR6 PHY (Top Right, 64-bit)", "labelZh": "GDDR6 PHY（右上 64 位）", "type": "mem", "points": [[1214, 9], [1902, 9], [1902, 96], [1214, 96]]},
+    {"label": "GDDR6 PHY (Left, 64-bit)", "labelZh": "GDDR6 PHY（左侧 64 位）", "type": "mem", "points": [[10, 41], [99, 41], [99, 729], [10, 729]]},
+    {"label": "GDDR6 PHY (Right, 64-bit)", "labelZh": "GDDR6 PHY（右侧 64 位）", "type": "mem", "points": [[1948, 42], [2037, 42], [2037, 730], [1948, 730]]},
+    {"label": "Xe Media Engine 1 (AV1)", "labelZh": "Xe 媒体引擎 1（AV1）", "type": "other", "points": [[17, 767], [150, 767], [150, 1118], [17, 1118]]},
+    {"label": "Xe Media Engine 2 (AV1)", "labelZh": "Xe 媒体引擎 2（AV1）", "type": "other", "points": [[1896, 769], [2029, 769], [2029, 1119], [1896, 1119]]},
+    {"label": "PCIe 4.0 x16 PHY", "labelZh": "PCIe 4.0 x16 PHY", "type": "io", "points": [[164, 1257], [545, 1257], [545, 1336], [164, 1336]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "io", "points": [[848, 1189], [1181, 1189], [1181, 1336], [848, 1336]]},
+    {"label": "Display PHY (DP / HDMI)", "labelZh": "显示 PHY（DP / HDMI）", "type": "io", "points": [[1637, 1254], [1957, 1254], [1957, 1336], [1637, 1336]]}
+  ],
+  "contours": {
+    "ip:gpu_bmg_xe2": [
+      {"label": "Xe-Core (Alchemist, reference)", "labelZh": "Xe 核心（Alchemist，参考）", "color": "#60a5fa", "points": [[151, 160], [317, 160], [317, 355], [151, 355]]}
+    ]
+  }
+}

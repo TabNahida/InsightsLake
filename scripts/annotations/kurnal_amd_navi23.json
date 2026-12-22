@@ -1,0 +1,32 @@
+{
+  "slug": "kurnal_amd_navi23",
+  "image": "kurnal_amd_navi23.webp",
+  "imageSize": [2048, 1766],
+  "dieAreaMm2": 237.0,
+  "dieBox": [0, 0, 2048, 1766],
+  "regions": [
+    {"label": "Shader Engine West: 8x WGP", "labelZh": "西侧着色引擎: 8x WGP", "type": "gpu", "points": [[282, 700], [1025, 700], [1025, 1423], [282, 1423]]},
+    {"label": "Shader Engine West: RB & Rasterizer", "labelZh": "西侧着色引擎: 渲染后端与光栅器", "type": "gpu", "points": [[282, 455], [1025, 455], [1025, 700], [282, 700]]},
+    {"label": "Shader Engine East: 8x WGP", "labelZh": "东侧着色引擎: 8x WGP", "type": "gpu", "points": [[1025, 700], [1767, 700], [1767, 1423], [1025, 1423]]},
+    {"label": "Shader Engine East: RB & Rasterizer", "labelZh": "东侧着色引擎: 渲染后端与光栅器", "type": "gpu", "points": [[1025, 455], [1767, 455], [1767, 700], [1025, 700]]},
+    {"label": "1x RDNA 2 WGP (2 CU)", "labelZh": "1x RDNA 2 WGP (2 CU)", "type": "gpu", "points": [[282, 700], [652, 700], [652, 881], [282, 881]]},
+    {"label": "GPU L2, Command Processor & Geometry", "labelZh": "GPU L2、命令处理器与几何引擎", "type": "gpu", "points": [[433, 143], [1603, 143], [1603, 380], [433, 380]]},
+    {"label": "Infinity Cache NW (8MB)", "labelZh": "Infinity Cache 西北 (8MB)", "type": "cache", "points": [[0, 22], [223, 22], [223, 443], [0, 443]]},
+    {"label": "Infinity Cache W Upper (4MB)", "labelZh": "Infinity Cache 西侧上 (4MB)", "type": "cache", "points": [[129, 452], [222, 452], [222, 841], [129, 841]]},
+    {"label": "Infinity Cache W Lower (4MB)", "labelZh": "Infinity Cache 西侧下 (4MB)", "type": "cache", "points": [[129, 1086], [222, 1086], [222, 1477], [129, 1477]]},
+    {"label": "Infinity Cache NE (8MB)", "labelZh": "Infinity Cache 东北 (8MB)", "type": "cache", "points": [[1814, 20], [2041, 20], [2041, 443], [1814, 443]]},
+    {"label": "Infinity Cache E Upper (4MB)", "labelZh": "Infinity Cache 东侧上 (4MB)", "type": "cache", "points": [[1814, 450], [1908, 450], [1908, 841], [1814, 841]]},
+    {"label": "Infinity Cache E Lower (4MB)", "labelZh": "Infinity Cache 东侧下 (4MB)", "type": "cache", "points": [[1814, 1086], [1908, 1086], [1908, 1477], [1814, 1477]]},
+    {"label": "32-bit GDDR6 PHY (Top 1)", "labelZh": "32-bit GDDR6 PHY (顶部 1)", "type": "mem", "points": [[224, 20], [960, 20], [960, 113], [224, 113]]},
+    {"label": "32-bit GDDR6 PHY (Top 2)", "labelZh": "32-bit GDDR6 PHY (顶部 2)", "type": "mem", "points": [[1075, 20], [1813, 20], [1813, 113], [1075, 113]]},
+    {"label": "32-bit GDDR6 PHY (West)", "labelZh": "32-bit GDDR6 PHY (西)", "type": "mem", "points": [[0, 551], [81, 551], [81, 1335], [0, 1335]]},
+    {"label": "32-bit GDDR6 PHY (East)", "labelZh": "32-bit GDDR6 PHY (东)", "type": "mem", "points": [[1957, 551], [2037, 551], [2037, 1335], [1957, 1335]]},
+    {"label": "PCIe 4.0 PHY (Upper x4)", "labelZh": "PCIe 4.0 PHY (上 x4)", "type": "io", "points": [[0, 1485], [141, 1485], [141, 1598], [0, 1598]]},
+    {"label": "PCIe 4.0 PHY (Lower x4)", "labelZh": "PCIe 4.0 PHY (下 x4)", "type": "io", "points": [[20, 1643], [164, 1643], [164, 1754], [20, 1754]]},
+    {"label": "Display PHY (South)", "labelZh": "显示 PHY (南)", "type": "io", "points": [[599, 1634], [760, 1634], [760, 1749], [599, 1749]]},
+    {"label": "Display PHY (South-East)", "labelZh": "显示 PHY (东南)", "type": "io", "points": [[1772, 1640], [2016, 1640], [2016, 1754], [1772, 1754]]},
+    {"label": "Display Engine & SoC Logic", "labelZh": "显示引擎与 SoC 逻辑", "type": "other", "points": [[467, 1471], [820, 1471], [820, 1456], [1352, 1456], [1352, 1643], [820, 1643], [820, 1597], [467, 1597]]},
+    {"label": "Media Engine (VCN)", "labelZh": "媒体引擎 (VCN)", "type": "io", "points": [[1352, 1456], [1664, 1456], [1664, 1700], [1352, 1700]]}
+  ],
+  "contours": {}
+}

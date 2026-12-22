@@ -1,0 +1,39 @@
+{
+  "slug": "amd_zen2_matisse_ccd_ir",
+  "image": "amd_zen2_matisse_ccd_ir.jpg",
+  "imageSize": [2048, 1458],
+  "dieAreaMm2": 74.0,
+  "dieBox": [0, 0, 2048, 1458],
+  "notes": {"cpu:amd_zen2_3600": {"en": "Outlines the upper left core of the Matisse Zen 2 CCD, then its private L2, then the adjacent quarter of the 16MB L3 in the same CCX.", "zh": "勾勒 Matisse Zen 2 CCD 左上角的核心，依次加入其私有 L2，以及同一 CCX 中 16MB L3 里与之相邻的四分之一。"}},
+  "regions": [
+    {"label": "Zen 2 core 0", "labelZh": "Zen 2 核心 0", "type": "cpu", "points": [[24, 43], [386, 43], [386, 328], [24, 328]]},
+    {"label": "L2 cache, core 0 (512KB)", "labelZh": "L2 缓存，核心 0（512KB）", "type": "cache", "points": [[386, 43], [489, 43], [489, 328], [386, 328]]},
+    {"label": "Zen 2 core 1", "labelZh": "Zen 2 核心 1", "type": "cpu", "points": [[24, 328], [386, 328], [386, 634], [24, 634]]},
+    {"label": "L2 cache, core 1 (512KB)", "labelZh": "L2 缓存，核心 1（512KB）", "type": "cache", "points": [[386, 328], [489, 328], [489, 634], [386, 634]]},
+    {"label": "Zen 2 core 2", "labelZh": "Zen 2 核心 2", "type": "cpu", "points": [[24, 823], [386, 823], [386, 1128], [24, 1128]]},
+    {"label": "L2 cache, core 2 (512KB)", "labelZh": "L2 缓存，核心 2（512KB）", "type": "cache", "points": [[386, 823], [489, 823], [489, 1128], [386, 1128]]},
+    {"label": "Zen 2 core 3", "labelZh": "Zen 2 核心 3", "type": "cpu", "points": [[24, 1128], [386, 1128], [386, 1434], [24, 1434]]},
+    {"label": "L2 cache, core 3 (512KB)", "labelZh": "L2 缓存，核心 3（512KB）", "type": "cache", "points": [[386, 1128], [489, 1128], [489, 1434], [386, 1434]]},
+    {"label": "Zen 2 core 4", "labelZh": "Zen 2 核心 4", "type": "cpu", "points": [[1661, 43], [2021, 43], [2021, 328], [1661, 328]]},
+    {"label": "L2 cache, core 4 (512KB)", "labelZh": "L2 缓存，核心 4（512KB）", "type": "cache", "points": [[1558, 43], [1661, 43], [1661, 328], [1558, 328]]},
+    {"label": "Zen 2 core 5", "labelZh": "Zen 2 核心 5", "type": "cpu", "points": [[1661, 328], [2021, 328], [2021, 634], [1661, 634]]},
+    {"label": "L2 cache, core 5 (512KB)", "labelZh": "L2 缓存，核心 5（512KB）", "type": "cache", "points": [[1558, 328], [1661, 328], [1661, 634], [1558, 634]]},
+    {"label": "Zen 2 core 6", "labelZh": "Zen 2 核心 6", "type": "cpu", "points": [[1661, 823], [2021, 823], [2021, 1128], [1661, 1128]]},
+    {"label": "L2 cache, core 6 (512KB)", "labelZh": "L2 缓存，核心 6（512KB）", "type": "cache", "points": [[1558, 823], [1661, 823], [1661, 1128], [1558, 1128]]},
+    {"label": "Zen 2 core 7", "labelZh": "Zen 2 核心 7", "type": "cpu", "points": [[1661, 1128], [2021, 1128], [2021, 1434], [1661, 1434]]},
+    {"label": "L2 cache, core 7 (512KB)", "labelZh": "L2 缓存，核心 7（512KB）", "type": "cache", "points": [[1558, 1128], [1661, 1128], [1661, 1434], [1558, 1434]]},
+    {"label": "L3 cache, CCX 0 (16MB)", "labelZh": "L3 缓存，CCX 0（16MB）", "type": "cache", "points": [[489, 43], [1558, 43], [1558, 634], [489, 634]]},
+    {"label": "L3 cache, CCX 1 (16MB)", "labelZh": "L3 缓存，CCX 1（16MB）", "type": "cache", "points": [[489, 823], [1558, 823], [1558, 1434], [489, 1434]]},
+    {"label": "Infinity Fabric on-package PHY (IFOP)", "labelZh": "Infinity Fabric 封装内 PHY（IFOP）", "type": "io", "points": [[1578, 634], [2035, 634], [2035, 823], [1578, 823]]},
+    {"label": "Fabric / uncore logic", "labelZh": "Fabric / 非核心逻辑", "type": "other", "points": [[500, 634], [1578, 634], [1578, 823], [500, 823]]},
+    {"label": "Uncore SRAM and control logic (function unconfirmed)", "labelZh": "非核心 SRAM 与控制逻辑（功能未确认）", "type": "other", "points": [[9, 634], [500, 634], [500, 823], [142, 823], [142, 692], [9, 692]]},
+    {"label": "Analog / clock macros (function unconfirmed)", "labelZh": "模拟 / 时钟宏单元（功能未确认）", "type": "other", "points": [[9, 692], [142, 692], [142, 823], [9, 823]]}
+  ],
+  "contours": {
+    "cpu:amd_zen2_3600": [
+      {"label": "Zen 2 core + L1", "labelZh": "Zen 2 核心 + L1", "color": "#14b8a6", "points": [[24, 43], [386, 43], [386, 328], [24, 328]]},
+      {"label": "+ 512KB L2", "labelZh": "+ 512KB L2", "color": "#38bdf8", "points": [[24, 43], [489, 43], [489, 328], [24, 328]]},
+      {"label": "+ 4MB L3 slice", "labelZh": "+ 4MB L3 切片", "color": "#f59e0b", "points": [[24, 43], [1023, 43], [1023, 328], [24, 328]]}
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "commons_intel_xeon_woodcrest",
+  "image": "commons_intel_xeon_woodcrest.jpg",
+  "imageSize": [2048, 1566],
+  "dieAreaMm2": 143.0,
+  "dieBox": [9, 16, 2031, 1553],
+  "regions": [
+    {"label": "CPU Core 0 (Core microarchitecture)", "labelZh": "CPU 核心 0 (Core 微架构)", "type": "cpu", "points": [[968, 105], [1756, 105], [1756, 38], [2026, 38], [2026, 787], [1385, 787], [1385, 745], [1292, 745], [1292, 616], [968, 616]]},
+    {"label": "CPU Core 1 (Core microarchitecture)", "labelZh": "CPU 核心 1 (Core 微架构)", "type": "cpu", "points": [[968, 955], [1292, 955], [1292, 831], [1385, 831], [1385, 787], [2028, 787], [2028, 1526], [1783, 1526], [1783, 1466], [1056, 1466], [1056, 1381], [968, 1381]]},
+    {"label": "Shared L2 Cache (4MB)", "labelZh": "共享 L2 缓存(4MB)", "type": "cache", "points": [[13, 134], [912, 134], [912, 1462], [13, 1462]]},
+    {"label": "L2 Center Strip (Tags / Status)", "labelZh": "L2 中央条带(标签 / 状态)", "type": "cache", "points": [[13, 737], [912, 737], [912, 852], [13, 852]]},
+    {"label": "Shared L2 Control & Bus Interface", "labelZh": "共享 L2 控制与总线接口", "type": "other", "points": [[912, 616], [1292, 616], [1292, 745], [1385, 745], [1385, 831], [1292, 831], [1292, 955], [912, 955]]},
+    {"label": "FSB I/O (Top)", "labelZh": "前端总线 I/O(上)", "type": "io", "points": [[466, 45], [479, 45], [479, 21], [1684, 21], [1684, 103], [466, 103]]},
+    {"label": "FSB I/O (Bottom)", "labelZh": "前端总线 I/O(下)", "type": "io", "points": [[462, 1467], [1661, 1467], [1661, 1550], [479, 1550], [479, 1526], [462, 1526]]},
+    {"label": "PLL / Analog (Left)", "labelZh": "PLL / 模拟模块(左)", "type": "other", "points": [[968, 1381], [1056, 1381], [1056, 1466], [968, 1466]]},
+    {"label": "PLL / Analog (Bottom)", "labelZh": "PLL / 模拟模块(下)", "type": "other", "points": [[1661, 1466], [1783, 1466], [1783, 1552], [1661, 1552]]}
+  ],
+  "contours": {}
+}

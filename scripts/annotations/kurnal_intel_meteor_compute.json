@@ -1,0 +1,41 @@
+{
+  "slug": "kurnal_intel_meteor_compute",
+  "image": "kurnal_intel_meteor_compute.webp",
+  "imageSize": [2048, 1243],
+  "dieAreaMm2": 39.5,
+  "dieBox": [14, 13, 2032, 1236],
+  "notes": {"cpu:intel_redwood_155h": {"en": "Top-left Redwood Cove P-core on the Meteor Lake-U (2P+8E) compute tile, a sibling of the 6P+8E tile used in the Core Ultra 7 155H. The contours add the 2MB L2 block and then the neighbouring 3MB L3 slice with its tag and ring section.", "zh": "Meteor Lake-U（2P+8E）计算模块左上角的 Redwood Cove 性能核，该模块与 Core Ultra 7 155H 所用的 6P+8E 模块为同系列。轮廓依次加入 2MB L2 模块，以及相邻的 3MB L3 切片（含标签与环形总线部分）。"}, "cpu:intel_crestmont_155h": {"en": "Bottom-left Crestmont E-core of the left cluster on the Meteor Lake-U (2P+8E) compute tile, a sibling of the tile in the Core Ultra 7 155H. The second contour adds a quarter of the shared 2MB L2; the third marks only a representative L3 share, because the L3 does not touch this core.", "zh": "Meteor Lake-U（2P+8E）计算模块左侧集群左下角的 Crestmont 能效核，该模块与 Core Ultra 7 155H 所用模块为同系列。第二条轮廓加入四分之一的共享 2MB L2；由于 L3 与该核心不相邻，第三条仅标出具有代表性的 L3 份额。"}},
+  "regions": [
+    {"label": "Redwood Cove P-Core 0 (incl. 2MB L2)", "labelZh": "Redwood Cove 性能核 0（含 2MB L2）", "type": "cpu", "points": [[18, 81], [789, 81], [789, 529], [18, 529]]},
+    {"label": "P-Core 0 L2 Cache (2MB)", "labelZh": "性能核 0 L2 缓存（2MB）", "type": "cache", "points": [[677, 191], [789, 191], [789, 529], [496, 529], [496, 214], [677, 214]]},
+    {"label": "Redwood Cove P-Core 1 (incl. 2MB L2)", "labelZh": "Redwood Cove 性能核 1（含 2MB L2）", "type": "cpu", "points": [[1259, 81], [2028, 81], [2028, 530], [1259, 530]]},
+    {"label": "P-Core 1 L2 Cache (2MB)", "labelZh": "性能核 1 L2 缓存（2MB）", "type": "cache", "points": [[1259, 191], [1370, 191], [1370, 214], [1551, 214], [1551, 530], [1259, 530]]},
+    {"label": "12MB L3 Cache & Ring (4 Slices)", "labelZh": "12MB L3 缓存与环形总线（4 切片）", "type": "cache", "points": [[795, 92], [1255, 92], [1255, 534], [1327, 534], [1327, 577], [1292, 577], [1292, 880], [1366, 880], [1366, 947], [1292, 947], [1292, 976], [755, 976], [755, 947], [680, 947], [680, 880], [755, 880], [755, 577], [720, 577], [720, 534], [795, 534]]},
+    {"label": "Representative L3 Slice (3MB)", "labelZh": "代表 L3 切片（3MB）", "type": "cache", "points": [[795, 92], [1255, 92], [1255, 343], [795, 343]]},
+    {"label": "Crestmont E-Core 0", "labelZh": "Crestmont 能效核 0", "type": "ecore", "points": [[132, 582], [386, 582], [386, 857], [132, 857]]},
+    {"label": "Crestmont E-Core 1", "labelZh": "Crestmont 能效核 1", "type": "ecore", "points": [[386, 582], [640, 582], [640, 857], [386, 857]]},
+    {"label": "Crestmont E-Core 2", "labelZh": "Crestmont 能效核 2", "type": "ecore", "points": [[132, 944], [386, 944], [386, 1217], [132, 1217]]},
+    {"label": "Crestmont E-Core 3", "labelZh": "Crestmont 能效核 3", "type": "ecore", "points": [[386, 944], [640, 944], [640, 1217], [386, 1217]]},
+    {"label": "Crestmont E-Core 4", "labelZh": "Crestmont 能效核 4", "type": "ecore", "points": [[1407, 582], [1660, 582], [1660, 857], [1407, 857]]},
+    {"label": "Crestmont E-Core 5", "labelZh": "Crestmont 能效核 5", "type": "ecore", "points": [[1660, 582], [1914, 582], [1914, 857], [1660, 857]]},
+    {"label": "Crestmont E-Core 6", "labelZh": "Crestmont 能效核 6", "type": "ecore", "points": [[1407, 944], [1660, 944], [1660, 1217], [1407, 1217]]},
+    {"label": "Crestmont E-Core 7", "labelZh": "Crestmont 能效核 7", "type": "ecore", "points": [[1660, 944], [1914, 944], [1914, 1217], [1660, 1217]]},
+    {"label": "E-Core Cluster 0 L2 Cache (2MB)", "labelZh": "能效核集群 0 L2 缓存（2MB）", "type": "cache", "points": [[50, 590], [132, 590], [132, 857], [300, 857], [300, 944], [132, 944], [132, 1208], [50, 1208]]},
+    {"label": "E-Core Cluster 1 L2 Cache (2MB)", "labelZh": "能效核集群 1 L2 缓存（2MB）", "type": "cache", "points": [[1914, 590], [1997, 590], [1997, 1208], [1914, 1208], [1914, 944], [1747, 944], [1747, 857], [1914, 857]]},
+    {"label": "Cluster 0 Shared L2 Control", "labelZh": "集群 0 共享 L2 控制逻辑", "type": "ecore", "points": [[300, 857], [640, 857], [640, 944], [300, 944]]},
+    {"label": "Cluster 1 Shared L2 Control", "labelZh": "集群 1 共享 L2 控制逻辑", "type": "ecore", "points": [[1407, 857], [1747, 857], [1747, 944], [1407, 944]]},
+    {"label": "Die-to-Die Interface & Uncore", "labelZh": "芯粒间互连接口与非核心逻辑", "type": "io", "points": [[645, 980], [1402, 980], [1402, 1218], [645, 1218]]}
+  ],
+  "contours": {
+    "cpu:intel_redwood_155h": [
+      {"label": "Redwood Cove core (L1 only)", "labelZh": "Redwood Cove 核心（仅 L1）", "color": "#14b8a6", "points": [[18, 81], [789, 81], [789, 191], [677, 191], [677, 214], [496, 214], [496, 529], [18, 529]]},
+      {"label": "+ 2MB private L2", "labelZh": "+ 2MB 私有 L2", "color": "#38bdf8", "points": [[18, 81], [789, 81], [789, 529], [18, 529]]},
+      {"label": "+ one 3MB L3 slice", "labelZh": "+ 一个 3MB L3 切片", "color": "#f59e0b", "points": [[18, 81], [789, 81], [789, 92], [1255, 92], [1255, 343], [789, 343], [789, 529], [18, 529]]}
+    ],
+    "cpu:intel_crestmont_155h": [
+      {"label": "Crestmont E-core (L1 only)", "labelZh": "Crestmont 能效核（仅 L1）", "color": "#14b8a6", "points": [[132, 944], [386, 944], [386, 1217], [132, 1217]]},
+      {"label": "+ 1/4 of shared 2MB L2", "labelZh": "+ 1/4 共享 2MB L2", "color": "#38bdf8", "points": [[50, 1007], [132, 1007], [132, 944], [386, 944], [386, 1217], [132, 1217], [132, 1208], [50, 1208]]},
+      {"label": "0.75MB L3 share (separate block)", "labelZh": "0.75MB L3 份额（独立区块）", "color": "#f59e0b", "points": [[755, 840], [942, 840], [942, 976], [755, 976], [755, 947], [680, 947], [680, 880], [755, 880]]}
+    ]
+  }
+}

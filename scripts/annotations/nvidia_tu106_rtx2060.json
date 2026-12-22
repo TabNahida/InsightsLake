@@ -1,0 +1,23 @@
+{
+  "slug": "nvidia_tu106_rtx2060",
+  "image": "nvidia_tu106_rtx2060.jpg",
+  "imageSize": [2048, 1563],
+  "dieAreaMm2": 445.0,
+  "dieBox": [4, 3, 2045, 1560],
+  "regions": [
+    {"label": "GPC 0 (left, 12 Turing SMs)", "labelZh": "GPC 0 (左，12 个 Turing SM)", "type": "gpu", "points": [[130, 126], [727, 126], [727, 982], [130, 982]]},
+    {"label": "GPC 1 (center, 12 Turing SMs)", "labelZh": "GPC 1 (中，12 个 Turing SM)", "type": "gpu", "points": [[727, 126], [1323, 126], [1323, 982], [727, 982]]},
+    {"label": "GPC 2 (right, 12 Turing SMs)", "labelZh": "GPC 2 (右，12 个 Turing SM)", "type": "gpu", "points": [[1323, 126], [1919, 126], [1919, 982], [1323, 982]]},
+    {"label": "L2 Cache & ROP Partitions (left half of 4MB)", "labelZh": "L2 缓存与 ROP 分区 (4MB 左半)", "type": "cache", "points": [[130, 982], [727, 982], [727, 1003], [885, 1003], [885, 1295], [727, 1295], [727, 1319], [130, 1319]]},
+    {"label": "L2 Cache & ROP Partitions (right half of 4MB)", "labelZh": "L2 缓存与 ROP 分区 (4MB 右半)", "type": "cache", "points": [[1163, 1003], [1323, 1003], [1323, 982], [1919, 982], [1919, 1150], [1929, 1150], [1929, 1319], [1333, 1319], [1333, 1295], [1173, 1295], [1173, 1150], [1163, 1150]]},
+    {"label": "Central Crossbar", "labelZh": "中央交叉开关", "type": "gpu", "points": [[885, 982], [1163, 982], [1163, 1150], [1173, 1150], [1173, 1319], [885, 1319]]},
+    {"label": "Media, Display & Host Interface Logic", "labelZh": "媒体、显示与主机接口逻辑", "type": "other", "points": [[12, 1068], [120, 1068], [120, 1319], [2035, 1319], [2035, 1461], [1565, 1461], [1565, 1468], [1052, 1468], [1052, 1515], [651, 1515], [651, 1460], [122, 1460], [122, 1545], [47, 1545], [47, 1512], [12, 1512]]},
+    {"label": "GDDR6 PHY (top)", "labelZh": "GDDR6 PHY (上)", "type": "mem", "points": [[5, 11], [2044, 11], [2044, 93], [5, 93]]},
+    {"label": "GDDR6 PHY (left)", "labelZh": "GDDR6 PHY (左)", "type": "mem", "points": [[5, 93], [87, 93], [87, 1057], [5, 1057]]},
+    {"label": "GDDR6 PHY (right)", "labelZh": "GDDR6 PHY (右)", "type": "mem", "points": [[1960, 93], [2043, 93], [2043, 1025], [1960, 1025]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[125, 1485], [643, 1485], [643, 1552], [125, 1552]]},
+    {"label": "Display Output PHY", "labelZh": "显示输出 PHY", "type": "io", "points": [[1060, 1494], [1443, 1494], [1443, 1552], [1060, 1552]]},
+    {"label": "High-Speed PHY (bottom right)", "labelZh": "高速 PHY (右下)", "type": "io", "points": [[1443, 1486], [1738, 1486], [1738, 1552], [1443, 1552]]}
+  ],
+  "contours": {}
+}

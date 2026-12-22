@@ -1,0 +1,52 @@
+{
+  "slug": "kurnal_google_tensor_g4",
+  "image": "kurnal_google_tensor_g4.webp",
+  "imageSize": [2048, 1740],
+  "dieAreaMm2": 136.2,
+  "dieBox": [0, 0, 2048, 1740],
+  "notes": {"cpu:arm_x4_tensor_g4": {"en": "Cortex-X4 on the Google Tensor G4 die: the core logic with its L1 arrays, then its private L2 arrays on both sides, then the block of shared L3 / DSU arrays that touches the core from above.", "zh": "Google Tensor G4 裸片上的 Cortex-X4: 先是含 L1 的核心逻辑, 再加两侧的私有 L2 阵列, 最后加上核心上方紧邻的共享 L3 / DSU 阵列块。"}},
+  "dieSizeMm": [12.68, 10.74],
+  "regions": [
+    {"label": "Cortex-X4 Core (3.1 GHz)", "labelZh": "Cortex-X4 核心 (3.1 GHz)", "type": "cpu", "points": [[1389, 641], [1450, 641], [1450, 668], [1476, 668], [1476, 810], [1531, 810], [1531, 935], [1261, 935], [1261, 810], [1307, 810], [1307, 667], [1389, 667]]},
+    {"label": "Cortex-X4 L2 Cache (Bank 0)", "labelZh": "Cortex-X4 L2 缓存 (Bank 0)", "type": "cache", "points": [[1261, 641], [1389, 641], [1389, 667], [1307, 667], [1307, 810], [1261, 810]]},
+    {"label": "Cortex-X4 L2 Cache (Bank 1)", "labelZh": "Cortex-X4 L2 缓存 (Bank 1)", "type": "cache", "points": [[1476, 668], [1548, 668], [1548, 810], [1476, 810]]},
+    {"label": "Cortex-A720 Core 0 + L2", "labelZh": "Cortex-A720 核心 0 与 L2", "type": "cpu", "points": [[1367, 175], [1548, 175], [1548, 385], [1458, 385], [1458, 373], [1367, 373]]},
+    {"label": "Cortex-A720 Core 1 + L2", "labelZh": "Cortex-A720 核心 1 与 L2", "type": "cpu", "points": [[1548, 175], [1731, 175], [1731, 373], [1641, 373], [1641, 385], [1548, 385]]},
+    {"label": "Cortex-A720 Core 2 + L2", "labelZh": "Cortex-A720 核心 2 与 L2", "type": "cpu", "points": [[1731, 175], [1913, 175], [1913, 385], [1819, 385], [1819, 373], [1731, 373]]},
+    {"label": "Cortex-A520 Dual-Core Complex 0", "labelZh": "Cortex-A520 双核簇 0", "type": "ecore", "points": [[1548, 575], [1733, 575], [1733, 740], [1548, 740]]},
+    {"label": "Cortex-A520 Dual-Core Complex 1", "labelZh": "Cortex-A520 双核簇 1", "type": "ecore", "points": [[1733, 575], [1925, 575], [1925, 740], [1733, 740]]},
+    {"label": "L3 Cache + DSU", "labelZh": "L3 缓存与 DSU", "type": "cache", "points": [[1289, 175], [1367, 175], [1367, 373], [1458, 373], [1458, 385], [1641, 385], [1641, 373], [1819, 373], [1819, 385], [1913, 385], [1913, 575], [1548, 575], [1548, 668], [1450, 668], [1450, 641], [1395, 641], [1395, 517], [1264, 517], [1264, 338], [1289, 338]]},
+    {"label": "Mali-G715 MP7 GPU", "labelZh": "Mali-G715 MP7 GPU", "type": "gpu", "points": [[480, 1126], [690, 1126], [690, 1045], [886, 1045], [886, 873], [1132, 873], [1132, 990], [1536, 990], [1536, 1488], [1215, 1488], [1215, 1510], [724, 1510], [724, 1474], [480, 1474]]},
+    {"label": "Mali-G715 Shader Core 1", "labelZh": "Mali-G715 着色器核心 1", "type": "gpu", "points": [[480, 1126], [724, 1126], [724, 1300], [480, 1300]]},
+    {"label": "Mali-G715 Shader Core 2", "labelZh": "Mali-G715 着色器核心 2", "type": "gpu", "points": [[480, 1300], [724, 1300], [724, 1474], [480, 1474]]},
+    {"label": "Mali-G715 Shader Core 3", "labelZh": "Mali-G715 着色器核心 3", "type": "gpu", "points": [[724, 1336], [970, 1336], [970, 1510], [724, 1510]]},
+    {"label": "Mali-G715 Shader Core 4", "labelZh": "Mali-G715 着色器核心 4", "type": "gpu", "points": [[970, 1336], [1215, 1336], [1215, 1510], [970, 1510]]},
+    {"label": "Mali-G715 Shader Core 5", "labelZh": "Mali-G715 着色器核心 5", "type": "gpu", "points": [[886, 944], [1132, 944], [1132, 1117], [886, 1117]]},
+    {"label": "Mali-G715 Shader Core 6", "labelZh": "Mali-G715 着色器核心 6", "type": "gpu", "points": [[1132, 990], [1383, 990], [1383, 1163], [1132, 1163]]},
+    {"label": "Mali-G715 Shader Core 7", "labelZh": "Mali-G715 着色器核心 7", "type": "gpu", "points": [[1147, 1163], [1391, 1163], [1391, 1336], [1147, 1336]]},
+    {"label": "GPU L2 Cache + Common Logic", "labelZh": "GPU L2 缓存与公共逻辑", "type": "cache", "points": [[690, 1045], [886, 1045], [886, 1117], [1132, 1117], [1132, 1163], [1147, 1163], [1147, 1336], [724, 1336], [724, 1126], [690, 1126]]},
+    {"label": "System Level Cache (tentative)", "labelZh": "系统级缓存 (推测)", "type": "cache", "points": [[624, 350], [1194, 350], [1194, 555], [1184, 555], [1184, 587], [1170, 587], [1170, 618], [1194, 618], [1194, 808], [1060, 808], [1060, 820], [881, 820], [881, 761], [724, 761], [724, 736], [583, 736], [583, 545], [624, 545]]},
+    {"label": "Google Edge TPU (tentative)", "labelZh": "Google Edge TPU (推测)", "type": "npu", "points": [[134, 178], [460, 178], [460, 270], [624, 270], [624, 545], [583, 545], [583, 755], [640, 755], [640, 911], [602, 911], [602, 1045], [478, 1045], [478, 1060], [445, 1060], [445, 1016], [60, 1016], [60, 592], [134, 592]]},
+    {"label": "TPU Compute Array 1", "labelZh": "TPU 计算阵列 1", "type": "npu", "points": [[134, 178], [460, 178], [460, 592], [134, 592]]},
+    {"label": "TPU Compute Array 2", "labelZh": "TPU 计算阵列 2", "type": "npu", "points": [[60, 592], [380, 592], [380, 1016], [60, 1016]]},
+    {"label": "Large SRAM Array Left (function unconfirmed)", "labelZh": "大容量 SRAM 阵列 左 (功能未确认)", "type": "cache", "points": [[651, 68], [841, 68], [841, 319], [651, 319]]},
+    {"label": "Large SRAM Array Right (function unconfirmed)", "labelZh": "大容量 SRAM 阵列 右 (功能未确认)", "type": "cache", "points": [[1041, 68], [1232, 68], [1232, 319], [1041, 319]]},
+    {"label": "Logic + SRAM Block (unidentified)", "labelZh": "逻辑与 SRAM 模块 (未识别)", "type": "other", "points": [[145, 1034], [411, 1034], [411, 1088], [459, 1088], [459, 1126], [480, 1126], [480, 1484], [145, 1484]]},
+    {"label": "LPDDR5X PHY (Left Top)", "labelZh": "LPDDR5X PHY (左上)", "type": "mem", "points": [[15, 188], [115, 188], [115, 573], [15, 573]]},
+    {"label": "LPDDR5X PHY (Left Bottom)", "labelZh": "LPDDR5X PHY (左下)", "type": "mem", "points": [[15, 1045], [115, 1045], [115, 1434], [15, 1434]]},
+    {"label": "LPDDR5X PHY (Right Top)", "labelZh": "LPDDR5X PHY (右上)", "type": "mem", "points": [[1933, 188], [2032, 188], [2032, 581], [1969, 581], [1969, 558], [1933, 558]]},
+    {"label": "LPDDR5X PHY (Right Bottom)", "labelZh": "LPDDR5X PHY (右下)", "type": "mem", "points": [[1969, 1011], [2032, 1011], [2032, 1402], [1933, 1402], [1933, 1047], [1969, 1047]]},
+    {"label": "High-Speed SerDes PHY (Bottom, 3 macros)", "labelZh": "高速 SerDes PHY (底部, 3 组)", "type": "io", "points": [[672, 1610], [1038, 1610], [1038, 1714], [672, 1714]]},
+    {"label": "High-Speed SerDes PHY (Top Left)", "labelZh": "高速 SerDes PHY (左上)", "type": "io", "points": [[185, 24], [340, 24], [340, 130], [185, 130]]},
+    {"label": "High-Speed SerDes PHY (Top Center)", "labelZh": "高速 SerDes PHY (顶部中央)", "type": "io", "points": [[541, 26], [647, 26], [647, 215], [541, 215]]},
+    {"label": "MIPI PHY (Bottom Right, probable)", "labelZh": "MIPI PHY (右下, 推测)", "type": "io", "points": [[1144, 1657], [1910, 1657], [1910, 1714], [1144, 1714]]},
+    {"label": "MIPI PHY (Bottom Left, probable)", "labelZh": "MIPI PHY (左下, 推测)", "type": "io", "points": [[48, 1660], [356, 1660], [356, 1714], [48, 1714]]}
+  ],
+  "contours": {
+    "cpu:arm_x4_tensor_g4": [
+      {"label": "X4 core, L1 only", "labelZh": "X4 核心, 仅 L1", "color": "#14b8a6", "points": [[1389, 641], [1450, 641], [1450, 668], [1476, 668], [1476, 810], [1531, 810], [1531, 935], [1261, 935], [1261, 810], [1307, 810], [1307, 667], [1389, 667]]},
+      {"label": "+ private L2", "labelZh": "+ 私有 L2", "color": "#38bdf8", "points": [[1261, 641], [1450, 641], [1450, 668], [1548, 668], [1548, 810], [1531, 810], [1531, 935], [1261, 935]]},
+      {"label": "+ adjacent slice of shared L3 / DSU", "labelZh": "+ 相邻的共享 L3 / DSU 切片", "color": "#f59e0b", "points": [[1261, 641], [1450, 641], [1450, 577], [1548, 577], [1548, 810], [1531, 810], [1531, 935], [1261, 935]]}
+    ]
+  }
+}

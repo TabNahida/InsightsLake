@@ -1,0 +1,25 @@
+{
+  "slug": "intel_13900k_ecore_poly_ff",
+  "image": "intel_13900k_ecore_poly_ff.jpg",
+  "imageSize": [2048, 1963],
+  "dieAreaMm2": 2.77,
+  "dieBox": [0, 0, 2048, 1963],
+  "regions": [
+    {"label": "E-Core Logic & Arrays (Gracemont)", "labelZh": "小核逻辑与阵列 (Gracemont)", "type": "ecore", "points": [[0, 0], [2048, 0], [2048, 946], [1698, 946], [1698, 1963], [0, 1963]]},
+    {"label": "Large Cache Array Column (likely L2)", "labelZh": "大容量缓存阵列列(可能为 L2)", "type": "cache", "points": [[1698, 946], [2048, 946], [2048, 1963], [1698, 1963]]},
+    {"label": "SRAM Array (Upper Right, L1 class)", "labelZh": "SRAM 阵列(右上, L1 级)", "type": "cache", "points": [[1752, 2], [2048, 2], [2048, 469], [1752, 469]]},
+    {"label": "SRAM Array (Lower Left, L1 class)", "labelZh": "SRAM 阵列(左下, L1 级)", "type": "cache", "points": [[2, 1053], [270, 1053], [270, 1487], [2, 1487]]},
+    {"label": "SRAM Bank (Center Upper)", "labelZh": "SRAM 存储体(中上)", "type": "cache", "points": [[343, 4], [632, 4], [632, 397], [343, 397]]},
+    {"label": "SRAM Bank (Center Lower)", "labelZh": "SRAM 存储体(中下)", "type": "cache", "points": [[348, 527], [634, 527], [634, 930], [348, 930]]},
+    {"label": "SRAM Bank (Upper Left)", "labelZh": "SRAM 存储体(左上)", "type": "cache", "points": [[2, 3], [304, 3], [304, 166], [2, 166]]},
+    {"label": "SRAM Bank (Middle Left)", "labelZh": "SRAM 存储体(左中)", "type": "cache", "points": [[2, 887], [290, 887], [290, 1051], [2, 1051]]},
+    {"label": "SRAM Bank (Top Center)", "labelZh": "SRAM 存储体(顶部中央)", "type": "cache", "points": [[861, 4], [1024, 4], [1024, 180], [861, 180]]},
+    {"label": "SRAM Bank (Bottom Left)", "labelZh": "SRAM 存储体(底部左)", "type": "cache", "points": [[730, 1776], [874, 1776], [874, 1963], [730, 1963]]},
+    {"label": "SRAM Bank (Bottom Right)", "labelZh": "SRAM 存储体(底部右)", "type": "cache", "points": [[995, 1776], [1138, 1776], [1138, 1963], [995, 1963]]},
+    {"label": "Multi-Port Array Cluster (Register File class)", "labelZh": "多端口阵列群(寄存器堆类)", "type": "ecore", "points": [[636, 592], [730, 592], [730, 583], [923, 583], [923, 648], [906, 648], [906, 779], [892, 779], [892, 914], [740, 914], [740, 929], [636, 929]]},
+    {"label": "Queue Array (Upper)", "labelZh": "队列阵列(上)", "type": "ecore", "points": [[1038, 4], [1171, 4], [1171, 269], [1038, 269]]},
+    {"label": "Queue Array (Lower)", "labelZh": "队列阵列(下)", "type": "ecore", "points": [[1040, 524], [1166, 524], [1166, 641], [1040, 641]]},
+    {"label": "Multi-Port Array (Lower Center)", "labelZh": "多端口阵列(中下)", "type": "ecore", "points": [[730, 1555], [824, 1555], [824, 1766], [730, 1766]]}
+  ],
+  "contours": {}
+}

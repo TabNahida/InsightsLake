@@ -1,0 +1,56 @@
+{
+  "slug": "kurnal_qc_8elite",
+  "image": "kurnal_qc_8elite.webp",
+  "imageSize": [800, 707],
+  "dieAreaMm2": 124.1,
+  "dieBox": [0, 0, 800, 707],
+  "dieSizeMm": [11.85, 10.47],
+  "notes": {"cpu:qc_oryon2_8e_p": {"en": "Snapdragon 8 Elite die: Oryon-L core #1 (left of the two), then the core plus the left half of the 12 MB L cluster L2 directly below it. The third outline is the SLC share alone: half of slice #1 (1 MB of 8 MB), which does not touch the core.", "zh": "骁龙 8 Elite 实物: 两颗 Oryon-L 中左侧的 #1 核心, 以及核心加上正下方 12 MB L 簇 L2 的左半部分。第三个轮廓仅为 SLC 分摊块: 切片 #1 的一半 (8 MB 中的 1 MB), 与核心不相邻。"}, "cpu:qc_oryon2_8e_e": {"en": "Snapdragon 8 Elite die: the lower left Oryon-M core, then the core plus one sixth of the 12 MB M cluster L2 taken from the array directly above it. The third outline is the SLC share alone: half of slice #3 (1 MB of 8 MB), which does not touch the core.", "zh": "骁龙 8 Elite 实物: 左下方的 Oryon-M 核心, 以及核心加上正上方 12 MB M 簇 L2 的六分之一。第三个轮廓仅为 SLC 分摊块: 切片 #3 的一半 (8 MB 中的 1 MB), 与核心不相邻。"}},
+  "regions": [
+    {"label": "Qualcomm Spectra ISP", "labelZh": "高通 Spectra ISP", "type": "io", "points": [[4, 17], [10, 17], [10, 10], [38, 10], [38, 38], [226, 38], [226, 50], [251, 50], [251, 235], [131, 235], [131, 208], [42, 208], [42, 137], [39, 137], [39, 93], [4, 93]]},
+    {"label": "MIPI CSI PHYs (6x)", "labelZh": "MIPI CSI 物理层 (6x)", "type": "io", "points": [[38, 12], [219, 12], [219, 38], [38, 38]]},
+    {"label": "Adreno 8-series DPU", "labelZh": "Adreno 8 系 DPU 显示引擎", "type": "io", "points": [[13, 202], [39, 202], [39, 211], [127, 211], [127, 240], [269, 240], [269, 248], [264, 248], [264, 299], [203, 299], [203, 292], [37, 292], [37, 277], [13, 277]]},
+    {"label": "Adreno 8-series VPU", "labelZh": "Adreno 8 系 VPU 视频引擎", "type": "io", "points": [[251, 109], [367, 109], [367, 153], [364, 153], [364, 241], [360, 241], [360, 312], [354, 312], [354, 346], [307, 346], [307, 340], [264, 340], [264, 248], [269, 248], [269, 240], [251, 240]]},
+    {"label": "Unidentified Logic + 4.5 MB SRAM", "labelZh": "未识别逻辑与 4.5 MB SRAM", "type": "other", "points": [[226, 22], [499, 22], [499, 43], [549, 43], [549, 16], [600, 16], [600, 87], [546, 87], [546, 76], [381, 76], [381, 87], [371, 87], [371, 109], [251, 109], [251, 50], [226, 50]]},
+    {"label": "Oryon-L Core #1", "labelZh": "Oryon-L 超大核 #1", "type": "cpu", "points": [[381, 76], [464, 76], [464, 180], [371, 180], [371, 87], [381, 87]]},
+    {"label": "Oryon-L Core #2", "labelZh": "Oryon-L 超大核 #2", "type": "cpu", "points": [[464, 76], [546, 76], [546, 87], [557, 87], [557, 180], [464, 180]]},
+    {"label": "Oryon-L L2 Cache (12 MB)", "labelZh": "Oryon-L L2 缓存 (12 MB)", "type": "cache", "points": [[366, 180], [562, 180], [562, 316], [366, 316]]},
+    {"label": "Oryon-M Core #1", "labelZh": "Oryon-M 核心 #1", "type": "cpu", "points": [[601, 23], [666, 23], [666, 87], [601, 87]]},
+    {"label": "Oryon-M Core #2", "labelZh": "Oryon-M 核心 #2", "type": "cpu", "points": [[666, 23], [730, 23], [730, 87], [666, 87]]},
+    {"label": "Oryon-M Core #3", "labelZh": "Oryon-M 核心 #3", "type": "cpu", "points": [[730, 23], [796, 23], [796, 87], [730, 87]]},
+    {"label": "Oryon-M L2 Cache (12 MB)", "labelZh": "Oryon-M L2 缓存 (12 MB)", "type": "cache", "points": [[562, 87], [757, 87], [757, 224], [562, 224]]},
+    {"label": "Oryon-M Core #4", "labelZh": "Oryon-M 核心 #4", "type": "cpu", "points": [[600, 224], [664, 224], [664, 286], [600, 286]]},
+    {"label": "Oryon-M Core #5", "labelZh": "Oryon-M 核心 #5", "type": "cpu", "points": [[664, 224], [728, 224], [728, 286], [664, 286]]},
+    {"label": "Oryon-M Core #6", "labelZh": "Oryon-M 核心 #6", "type": "cpu", "points": [[728, 223], [792, 223], [792, 286], [728, 286]]},
+    {"label": "System Level Cache (8 MB) + Controller", "labelZh": "系统级缓存 (8 MB) 与控制器", "type": "cache", "points": [[358, 319], [470, 319], [470, 342], [474, 342], [474, 347], [552, 347], [552, 339], [663, 339], [663, 322], [667, 322], [667, 292], [784, 292], [784, 382], [697, 382], [697, 383], [668, 383], [668, 387], [625, 387], [625, 374], [550, 374], [550, 385], [508, 385], [508, 409], [357, 409], [357, 403], [346, 403], [346, 365], [358, 365]]},
+    {"label": "Hexagon V79 NPU (DSP + eNPU5)", "labelZh": "Hexagon V79 NPU (DSP 与 eNPU5)", "type": "npu", "points": [[37, 292], [204, 292], [204, 299], [263, 299], [263, 340], [300, 340], [300, 358], [234, 358], [234, 380], [5, 380], [5, 334], [37, 334]]},
+    {"label": "LPI Memory (low-power SRAM)", "labelZh": "LPI 低功耗内存 (SRAM)", "type": "cache", "points": [[5, 380], [172, 380], [172, 488], [67, 488], [67, 483], [15, 483], [15, 472], [5, 472]]},
+    {"label": "Hexagon Vector Units (3x)", "labelZh": "Hexagon 向量单元 (3x)", "type": "npu", "points": [[15, 483], [67, 483], [67, 488], [171, 488], [171, 516], [66, 516], [66, 510], [15, 510]]},
+    {"label": "Qualcomm Sensing Hub", "labelZh": "高通传感器中枢", "type": "npu", "points": [[234, 358], [300, 358], [300, 363], [317, 363], [317, 452], [172, 452], [172, 380], [234, 380]]},
+    {"label": "Snapdragon X80 5G Modem", "labelZh": "骁龙 X80 5G 基带", "type": "io", "points": [[172, 452], [330, 452], [330, 483], [326, 483], [326, 489], [309, 489], [309, 492], [302, 492], [302, 507], [313, 507], [313, 528], [309, 528], [309, 614], [287, 614], [287, 669], [262, 669], [262, 674], [132, 674], [132, 696], [9, 696], [9, 690], [5, 690], [5, 622], [39, 622], [39, 582], [43, 582], [43, 522], [169, 522], [169, 516], [172, 516]]},
+    {"label": "Qlink RF Interface", "labelZh": "Qlink 射频接口", "type": "io", "points": [[132, 674], [262, 674], [262, 696], [132, 696]]},
+    {"label": "Adreno 830 GPU", "labelZh": "Adreno 830 GPU", "type": "gpu", "points": [[437, 459], [465, 459], [465, 457], [480, 457], [480, 446], [531, 446], [531, 442], [577, 442], [577, 394], [781, 394], [781, 540], [759, 540], [759, 684], [554, 684], [554, 660], [352, 660], [352, 515], [437, 515]]},
+    {"label": "Adreno 830 Slice #1", "labelZh": "Adreno 830 切片 #1", "type": "gpu", "points": [[578, 394], [781, 394], [781, 540], [604, 540], [604, 503], [578, 503]]},
+    {"label": "Adreno 830 Slice #2", "labelZh": "Adreno 830 切片 #2", "type": "gpu", "points": [[352, 515], [530, 515], [530, 552], [554, 552], [554, 660], [352, 660]]},
+    {"label": "Adreno 830 Slice #3", "labelZh": "Adreno 830 切片 #3", "type": "gpu", "points": [[580, 540], [759, 540], [759, 684], [555, 684], [555, 576], [580, 576]]},
+    {"label": "LPDDR5X PHY 4x16-bit (Top Left)", "labelZh": "LPDDR5X PHY 4x16 位 (左上)", "type": "mem", "points": [[6, 93], [39, 93], [39, 202], [6, 202]]},
+    {"label": "LPDDR5X PHY 4x16-bit (Bottom Left)", "labelZh": "LPDDR5X PHY 4x16 位 (左下)", "type": "mem", "points": [[7, 512], [39, 512], [39, 622], [7, 622]]},
+    {"label": "LPDDR5X PHY 4x16-bit (Top Right)", "labelZh": "LPDDR5X PHY 4x16 位 (右上)", "type": "mem", "points": [[761, 87], [796, 87], [796, 198], [761, 198]]},
+    {"label": "LPDDR5X PHY 4x16-bit (Bottom Right)", "labelZh": "LPDDR5X PHY 4x16 位 (右下)", "type": "mem", "points": [[759, 545], [794, 545], [794, 652], [759, 652]]},
+    {"label": "MIPI DSI PHYs (2x)", "labelZh": "MIPI DSI 物理层 (2x)", "type": "io", "points": [[5, 282], [36, 282], [36, 330], [5, 330]]},
+    {"label": "PCIe 3.0 x2 PHY", "labelZh": "PCIe 3.0 x2 物理层", "type": "io", "points": [[504, 12], [546, 12], [546, 38], [504, 38]]},
+    {"label": "USB 3.1 / UFS / DisplayPort PHYs", "labelZh": "USB 3.1 / UFS / DisplayPort 物理层", "type": "io", "points": [[410, 666], [550, 666], [550, 697], [410, 697]]}
+  ],
+  "contours": {
+    "cpu:qc_oryon2_8e_p": [
+      {"label": "Oryon-L core #1 (incl. L1)", "labelZh": "Oryon-L 核心 #1 (含 L1)", "color": "#14b8a6", "points": [[381, 76], [464, 76], [464, 180], [371, 180], [371, 87], [381, 87]]},
+      {"label": "+ 1/2 of 12 MB L-cluster L2", "labelZh": "+ 1/2 L 簇 12 MB L2", "color": "#38bdf8", "points": [[381, 76], [464, 76], [464, 316], [366, 316], [366, 180], [371, 180], [371, 87], [381, 87]]},
+      {"label": "SLC share (half of 2 MB slice #1)", "labelZh": "SLC 分摊 (2 MB 切片 #1 的一半)", "color": "#f59e0b", "points": [[358, 319], [468, 319], [468, 340], [358, 340]]}
+    ],
+    "cpu:qc_oryon2_8e_e": [
+      {"label": "Oryon-M core (incl. L1)", "labelZh": "Oryon-M 核心 (含 L1)", "color": "#14b8a6", "points": [[600, 224], [664, 224], [664, 286], [600, 286]]},
+      {"label": "+ 1/6 of 12 MB M-cluster L2", "labelZh": "+ 1/6 M 簇 12 MB L2", "color": "#38bdf8", "points": [[600, 154], [664, 154], [664, 286], [600, 286]]},
+      {"label": "SLC share (half of 2 MB slice #3)", "labelZh": "SLC 分摊 (2 MB 切片 #3 的一半)", "color": "#f59e0b", "points": [[674, 293], [784, 293], [784, 315], [674, 315]]}
+    ]
+  }
+}

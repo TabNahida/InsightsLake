@@ -1,0 +1,26 @@
+{
+  "slug": "nvidia_tu116_gtx1660_ff",
+  "image": "nvidia_tu116_gtx1660_ff.jpg",
+  "imageSize": [2048, 1171],
+  "dieAreaMm2": 284.0,
+  "dieBox": [4, 3, 2045, 1169],
+  "regions": [
+    {"label": "GPC 0 (left, 8 Turing SMs)", "labelZh": "GPC 0 (左，8 个 Turing SM)", "type": "gpu", "points": [[128, 302], [710, 302], [710, 908], [128, 908]]},
+    {"label": "GPC 1 (center, 8 Turing SMs)", "labelZh": "GPC 1 (中，8 个 Turing SM)", "type": "gpu", "points": [[743, 302], [1325, 302], [1325, 908], [743, 908]]},
+    {"label": "GPC 2 (right, 8 Turing SMs)", "labelZh": "GPC 2 (右，8 个 Turing SM)", "type": "gpu", "points": [[1325, 302], [1906, 302], [1906, 908], [1325, 908]]},
+    {"label": "L2 Cache & ROP Partitions (left)", "labelZh": "L2 缓存与 ROP 分区 (左)", "type": "cache", "points": [[128, 134], [703, 134], [703, 302], [128, 302]]},
+    {"label": "Crossbar", "labelZh": "交叉开关", "type": "gpu", "points": [[703, 134], [840, 134], [840, 302], [703, 302]]},
+    {"label": "L2 Cache & ROP Partitions (right)", "labelZh": "L2 缓存与 ROP 分区 (右)", "type": "cache", "points": [[840, 134], [1906, 134], [1906, 302], [840, 302]]},
+    {"label": "Logic Block (top, unidentified)", "labelZh": "逻辑模块 (上，未识别)", "type": "other", "points": [[1160, 20], [1343, 20], [1343, 134], [1160, 134]]},
+    {"label": "Media, Display & Host Interface Logic", "labelZh": "媒体、显示与主机接口逻辑", "type": "other", "points": [[1906, 597], [2035, 597], [2035, 808], [1985, 808], [1985, 1068], [1330, 1068], [1330, 1077], [1142, 1077], [1142, 1120], [705, 1120], [705, 1064], [128, 1064], [128, 908], [1906, 908]]},
+    {"label": "GDDR6 PHY (top left)", "labelZh": "GDDR6 PHY (左上)", "type": "mem", "points": [[5, 8], [1118, 8], [1118, 98], [5, 98]]},
+    {"label": "GDDR6 PHY (left)", "labelZh": "GDDR6 PHY (左)", "type": "mem", "points": [[5, 98], [95, 98], [95, 1100], [5, 1100]]},
+    {"label": "GDDR6 PHY (top right)", "labelZh": "GDDR6 PHY (右上)", "type": "mem", "points": [[1433, 8], [2043, 8], [2043, 98], [1433, 98]]},
+    {"label": "GDDR6 PHY (right)", "labelZh": "GDDR6 PHY (右)", "type": "mem", "points": [[1953, 98], [2043, 98], [2043, 587], [1953, 587]]},
+    {"label": "PCIe 3.0 x16 SerDes", "labelZh": "PCIe 3.0 x16 SerDes", "type": "io", "points": [[134, 1089], [697, 1089], [697, 1163], [134, 1163]]},
+    {"label": "Display Output PHY", "labelZh": "显示输出 PHY", "type": "io", "points": [[1150, 1098], [1566, 1098], [1566, 1163], [1150, 1163]]},
+    {"label": "High-Speed PHY (bottom right)", "labelZh": "高速 PHY (右下)", "type": "io", "points": [[1566, 1088], [1885, 1088], [1885, 1163], [1566, 1163]]},
+    {"label": "I/O Pads (right)", "labelZh": "I/O 焊盘 (右)", "type": "io", "points": [[2008, 816], [2043, 816], [2043, 1040], [2008, 1040]]}
+  ],
+  "contours": {}
+}

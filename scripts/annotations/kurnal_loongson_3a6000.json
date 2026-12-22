@@ -1,0 +1,41 @@
+{
+  "slug": "kurnal_loongson_3a6000",
+  "image": "kurnal_loongson_3a6000.webp",
+  "imageSize": [2048, 1767],
+  "dieAreaMm2": 115.7,
+  "dieBox": [0, 0, 2048, 1767],
+  "dieSizeMm": [11.59, 9.98],
+  "notes": {"cpu:loongson_la664": {"en": "Top-left LA664 core of the Loongson 3A6000: the core with its L1 caches, then with the L2 strip along its lower edge, then with the adjacent quarter of the central L3. The core to L2 boundary is read from the array layout, not from a label on the photo.", "zh": "龙芯 3A6000 左上角的 LA664 核心：依次为含 L1 的核心、加上核心下缘的 L2 条带、再加上相邻的四分之一 L3。核心与 L2 的分界根据阵列布局判断，照片上没有标注。"}},
+  "regions": [
+    {"label": "LA664 Core 0", "labelZh": "LA664 核心 0", "type": "cpu", "points": [[47, 341], [417, 341], [417, 775], [385, 775], [385, 868], [47, 868]]},
+    {"label": "Core 0 L2 Cache (256KB)", "labelZh": "核心 0 L2 缓存 (256KB)", "type": "cache", "points": [[47, 755], [178, 755], [178, 733], [366, 733], [366, 775], [385, 775], [385, 868], [47, 868]]},
+    {"label": "LA664 Core 1", "labelZh": "LA664 核心 1", "type": "cpu", "points": [[1591, 318], [1962, 318], [1962, 844], [1624, 844], [1624, 750], [1591, 750]]},
+    {"label": "Core 1 L2 Cache (256KB)", "labelZh": "核心 1 L2 缓存 (256KB)", "type": "cache", "points": [[1962, 733], [1832, 733], [1832, 709], [1645, 709], [1645, 750], [1624, 750], [1624, 844], [1962, 844]]},
+    {"label": "LA664 Core 2", "labelZh": "LA664 核心 2", "type": "cpu", "points": [[47, 1408], [417, 1408], [417, 974], [385, 974], [385, 881], [47, 881]]},
+    {"label": "Core 2 L2 Cache (256KB)", "labelZh": "核心 2 L2 缓存 (256KB)", "type": "cache", "points": [[47, 994], [178, 994], [178, 1016], [366, 1016], [366, 974], [385, 974], [385, 881], [47, 881]]},
+    {"label": "LA664 Core 3", "labelZh": "LA664 核心 3", "type": "cpu", "points": [[1591, 1407], [1962, 1407], [1962, 881], [1624, 881], [1624, 975], [1591, 975]]},
+    {"label": "Core 3 L2 Cache (256KB)", "labelZh": "核心 3 L2 缓存 (256KB)", "type": "cache", "points": [[1962, 992], [1832, 992], [1832, 1016], [1645, 1016], [1645, 975], [1624, 975], [1624, 881], [1962, 881]]},
+    {"label": "L3 Cache Slice 0 (4MB)", "labelZh": "L3 缓存切片 0 (4MB)", "type": "cache", "points": [[420, 341], [923, 341], [923, 866], [420, 866]]},
+    {"label": "L3 Cache Slice 1 (4MB)", "labelZh": "L3 缓存切片 1 (4MB)", "type": "cache", "points": [[1085, 318], [1588, 318], [1588, 842], [1085, 842]]},
+    {"label": "L3 Cache Slice 2 (4MB)", "labelZh": "L3 缓存切片 2 (4MB)", "type": "cache", "points": [[420, 883], [923, 883], [923, 1408], [420, 1408]]},
+    {"label": "L3 Cache Slice 3 (4MB)", "labelZh": "L3 缓存切片 3 (4MB)", "type": "cache", "points": [[1085, 883], [1588, 883], [1588, 1408], [1085, 1408]]},
+    {"label": "Crossbar / Interconnect", "labelZh": "交叉开关 / 片上互连", "type": "other", "points": [[923, 318], [1085, 318], [1085, 1250], [1000, 1250], [1000, 1408], [923, 1408]]},
+    {"label": "PLL / Clock Macros", "labelZh": "PLL / 时钟宏单元", "type": "other", "points": [[1000, 1250], [1085, 1250], [1085, 1405], [1000, 1405]]},
+    {"label": "HyperTransport PHY", "labelZh": "HyperTransport PHY", "type": "io", "points": [[14, 18], [1057, 18], [1057, 157], [14, 157]]},
+    {"label": "I/O Controller Logic and Buffers (Left)", "labelZh": "I/O 控制器逻辑与缓冲 (左)", "type": "io", "points": [[18, 157], [923, 157], [923, 341], [18, 341]]},
+    {"label": "I/O Controller Logic and Buffers (Right)", "labelZh": "I/O 控制器逻辑与缓冲 (右)", "type": "io", "points": [[1070, 46], [1710, 46], [1710, 318], [1070, 318]]},
+    {"label": "DDR4 Channel A PHY (Left)", "labelZh": "DDR4 通道 A PHY (左)", "type": "mem", "points": [[30, 1457], [531, 1457], [531, 1475], [777, 1475], [777, 1586], [30, 1586]]},
+    {"label": "DDR4 Channel A PHY (Right)", "labelZh": "DDR4 通道 A PHY (右)", "type": "mem", "points": [[1145, 1475], [1391, 1475], [1391, 1457], [2012, 1457], [2012, 1586], [1145, 1586]]},
+    {"label": "DDR4 Channel B PHY (Left)", "labelZh": "DDR4 通道 B PHY (左)", "type": "mem", "points": [[30, 1623], [531, 1623], [531, 1641], [777, 1641], [777, 1746], [30, 1746]]},
+    {"label": "DDR4 Channel B PHY (Right)", "labelZh": "DDR4 通道 B PHY (右)", "type": "mem", "points": [[1145, 1641], [1391, 1641], [1391, 1623], [2012, 1623], [2012, 1746], [1145, 1746]]},
+    {"label": "DDR4 Channel A Control Logic", "labelZh": "DDR4 通道 A 控制逻辑", "type": "mem", "points": [[777, 1411], [1145, 1411], [1145, 1578], [777, 1578]]},
+    {"label": "DDR4 Channel B Control Logic", "labelZh": "DDR4 通道 B 控制逻辑", "type": "mem", "points": [[777, 1590], [1145, 1590], [1145, 1746], [777, 1746]]}
+  ],
+  "contours": {
+    "cpu:loongson_la664": [
+      {"label": "LA664 core incl. L1", "labelZh": "LA664 核心 (含 L1)", "color": "#14b8a6", "points": [[47, 341], [417, 341], [417, 775], [366, 775], [366, 733], [178, 733], [178, 755], [47, 755]]},
+      {"label": "Core + 256KB L2", "labelZh": "核心 + 256KB L2", "color": "#38bdf8", "points": [[47, 341], [417, 341], [417, 775], [385, 775], [385, 868], [47, 868]]},
+      {"label": "Core + L2 + 4MB L3 slice", "labelZh": "核心 + L2 + 4MB L3 切片", "color": "#f59e0b", "points": [[47, 341], [923, 341], [923, 866], [417, 866], [417, 775], [385, 775], [385, 868], [47, 868]]}
+    ]
+  }
+}

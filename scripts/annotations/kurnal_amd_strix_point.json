@@ -1,0 +1,53 @@
+{
+  "slug": "kurnal_amd_strix_point",
+  "image": "kurnal_amd_strix_point.webp",
+  "imageSize": [1322, 2048],
+  "dieAreaMm2": 225.6,
+  "dieBox": [6, 3, 1316, 2042],
+  "dieSizeMm": [12.06, 18.71],
+  "notes": {"cpu:amd_zen5_hx370": {"en": "Top Zen 5 core of the Ryzen AI 9 HX 370 (Strix Point) die: the core, then its 1MB L2, then the adjoining quarter of the 16MB L3.", "zh": "锐龙 AI 9 HX 370 (Strix Point) 芯片最上方的 Zen 5 核心: 依次为核心本体, 其 1MB L2, 以及相邻的 16MB L3 四分之一。"}, "cpu:amd_zen5c_h350": {"en": "Top-left Zen 5c core on the Strix Point die: the core, its 1MB L2, then the adjoining eighth of the 8MB L3. Strix Point is a sibling die, used here as the reference for Krackan Point (Ryzen AI 7 350).", "zh": "Strix Point 芯片左上角的 Zen 5c 核心: 核心本体, 其 1MB L2, 以及相邻的 8MB L3 八分之一。Strix Point 为同代兄弟芯片, 此处作为 Krackan Point (锐龙 AI 7 350) 的参考。"}},
+  "regions": [
+    {"label": "Zen 5 Core 0", "labelZh": "Zen 5 核心 0", "type": "cpu", "points": [[994, 89], [1211, 89], [1211, 259], [994, 259]]},
+    {"label": "Zen 5 Core 1", "labelZh": "Zen 5 核心 1", "type": "cpu", "points": [[994, 259], [1211, 259], [1211, 429], [994, 429]]},
+    {"label": "Zen 5 Core 2", "labelZh": "Zen 5 核心 2", "type": "cpu", "points": [[994, 429], [1211, 429], [1211, 599], [994, 599]]},
+    {"label": "Zen 5 Core 3", "labelZh": "Zen 5 核心 3", "type": "cpu", "points": [[994, 599], [1211, 599], [1211, 768], [994, 768]]},
+    {"label": "Zen 5 L2 Cache (4x 1MB)", "labelZh": "Zen 5 L2 缓存 (4x 1MB)", "type": "cache", "points": [[920, 89], [994, 89], [994, 768], [920, 768]]},
+    {"label": "Zen 5 L3 Cache (16MB)", "labelZh": "Zen 5 L3 缓存 (16MB)", "type": "cache", "points": [[747, 89], [920, 89], [920, 768], [747, 768]]},
+    {"label": "Zen 5c Core 0", "labelZh": "Zen 5c 核心 0", "type": "ecore", "points": [[193, 102], [335, 102], [335, 271], [193, 271]]},
+    {"label": "Zen 5c Core 1", "labelZh": "Zen 5c 核心 1", "type": "ecore", "points": [[193, 271], [335, 271], [335, 441], [193, 441]]},
+    {"label": "Zen 5c Core 2", "labelZh": "Zen 5c 核心 2", "type": "ecore", "points": [[193, 441], [335, 441], [335, 611], [193, 611]]},
+    {"label": "Zen 5c Core 3", "labelZh": "Zen 5c 核心 3", "type": "ecore", "points": [[193, 611], [335, 611], [335, 780], [193, 780]]},
+    {"label": "Zen 5c L2 Cache, left (4x 1MB)", "labelZh": "Zen 5c L2 缓存 左列 (4x 1MB)", "type": "cache", "points": [[335, 102], [408, 102], [408, 780], [335, 780]]},
+    {"label": "Zen 5c L3 Cache (8MB)", "labelZh": "Zen 5c L3 缓存 (8MB)", "type": "cache", "points": [[408, 102], [531, 102], [531, 780], [408, 780]]},
+    {"label": "Zen 5c L2 Cache, right (4x 1MB)", "labelZh": "Zen 5c L2 缓存 右列 (4x 1MB)", "type": "cache", "points": [[531, 102], [604, 102], [604, 780], [531, 780]]},
+    {"label": "Zen 5c Core 4", "labelZh": "Zen 5c 核心 4", "type": "ecore", "points": [[604, 102], [746, 102], [746, 271], [604, 271]]},
+    {"label": "Zen 5c Core 5", "labelZh": "Zen 5c 核心 5", "type": "ecore", "points": [[604, 271], [746, 271], [746, 441], [604, 441]]},
+    {"label": "Zen 5c Core 6", "labelZh": "Zen 5c 核心 6", "type": "ecore", "points": [[604, 441], [746, 441], [746, 611], [604, 611]]},
+    {"label": "Zen 5c Core 7", "labelZh": "Zen 5c 核心 7", "type": "ecore", "points": [[604, 611], [746, 611], [746, 780], [604, 780]]},
+    {"label": "RDNA 3.5 WGP Array (16 CU)", "labelZh": "RDNA 3.5 WGP 阵列 (16 CU)", "type": "gpu", "points": [[335, 1029], [768, 1029], [768, 1700], [335, 1700]]},
+    {"label": "GPU Front-End & Shared Logic", "labelZh": "GPU 前端与共享逻辑", "type": "gpu", "points": [[335, 791], [398, 791], [398, 831], [552, 831], [552, 841], [778, 841], [778, 1029], [335, 1029]]},
+    {"label": "GPU SRAM Slices (render back-end / L2, likely)", "labelZh": "GPU SRAM 切片 (渲染后端/L2, 推测)", "type": "gpu", "points": [[778, 841], [945, 841], [945, 1013], [967, 1013], [967, 1131], [768, 1131], [768, 1029], [778, 1029]]},
+    {"label": "XDNA 2 NPU (32 AI tiles)", "labelZh": "XDNA 2 NPU (32 个 AI 单元)", "type": "npu", "points": [[905, 1431], [1215, 1431], [1215, 1897], [905, 1897]]},
+    {"label": "NPU Memory Tiles", "labelZh": "NPU 存储单元", "type": "npu", "points": [[927, 1431], [987, 1431], [987, 1897], [927, 1897]]},
+    {"label": "Display Engine (likely)", "labelZh": "显示引擎 (推测)", "type": "io", "points": [[1030, 1120], [1096, 1120], [1096, 1150], [1215, 1150], [1215, 1412], [1030, 1412]]},
+    {"label": "Media Engine (likely)", "labelZh": "媒体引擎 (推测)", "type": "io", "points": [[609, 1788], [732, 1788], [732, 1762], [871, 1762], [871, 1898], [1004, 1898], [1004, 1973], [871, 1973], [871, 2031], [609, 2031]]},
+    {"label": "Large SRAM Block A (function unconfirmed)", "labelZh": "大型 SRAM 块 A (功能未确认)", "type": "other", "points": [[989, 769], [1215, 769], [1215, 834], [1084, 834], [1084, 852], [989, 852]]},
+    {"label": "Large SRAM Block B (function unconfirmed)", "labelZh": "大型 SRAM 块 B (功能未确认)", "type": "other", "points": [[989, 1004], [1084, 1004], [1084, 1023], [1215, 1023], [1215, 1087], [989, 1087]]},
+    {"label": "LPDDR5X / DDR5 PHY (128-bit)", "labelZh": "LPDDR5X / DDR5 PHY (128-bit)", "type": "mem", "points": [[1227, 118], [1316, 118], [1316, 1718], [1227, 1718]]},
+    {"label": "Left-Edge SerDes PHYs (PCIe / USB4 / DP)", "labelZh": "左侧 SerDes PHY (PCIe / USB4 / DP)", "type": "io", "points": [[20, 1095], [135, 1095], [135, 1863], [20, 1863]]},
+    {"label": "Bottom-Left SerDes PHYs (PCIe / USB4 / DP)", "labelZh": "左下 SerDes PHY (PCIe / USB4 / DP)", "type": "io", "points": [[10, 1950], [541, 1950], [541, 2040], [10, 2040]]},
+    {"label": "Top-Edge I/O PHYs", "labelZh": "顶部 I/O PHY", "type": "io", "points": [[244, 6], [1277, 6], [1277, 78], [244, 78]]}
+  ],
+  "contours": {
+    "cpu:amd_zen5_hx370": [
+      {"label": "Zen 5 core (L1 only)", "labelZh": "Zen 5 核心 (仅 L1)", "color": "#14b8a6", "points": [[994, 89], [1211, 89], [1211, 259], [994, 259]]},
+      {"label": "+ 1MB L2", "labelZh": "+ 1MB L2", "color": "#38bdf8", "points": [[920, 89], [1211, 89], [1211, 259], [920, 259]]},
+      {"label": "+ 4MB L3 share", "labelZh": "+ 4MB L3 份额", "color": "#f59e0b", "points": [[833, 89], [1211, 89], [1211, 259], [833, 259]]}
+    ],
+    "cpu:amd_zen5c_h350": [
+      {"label": "Zen 5c core (L1 only)", "labelZh": "Zen 5c 核心 (仅 L1)", "color": "#14b8a6", "points": [[193, 102], [335, 102], [335, 271], [193, 271]]},
+      {"label": "+ 1MB L2", "labelZh": "+ 1MB L2", "color": "#38bdf8", "points": [[193, 102], [408, 102], [408, 271], [193, 271]]},
+      {"label": "+ 1MB L3 share", "labelZh": "+ 1MB L3 份额", "color": "#f59e0b", "points": [[193, 102], [469, 102], [469, 271], [193, 271]]}
+    ]
+  }
+}

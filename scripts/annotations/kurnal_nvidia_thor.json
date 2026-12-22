@@ -1,0 +1,44 @@
+{
+  "slug": "kurnal_nvidia_thor",
+  "image": "kurnal_nvidia_thor.webp",
+  "imageSize": [2048, 1252],
+  "dieAreaMm2": 402.2,
+  "dieBox": [0, 0, 2048, 1252],
+  "notes": {"cpu:arm_v3ae_thor": {"en": "One Neoverse V3AE core of the upper cluster on the NVIDIA Thor die: core with L1, then the core with its private L2. The third box is half of one SLC slice, a separate block below the cluster, close to one core's share of the shared SLC.", "zh": "NVIDIA Thor 裸片上方集群中的一个 Neoverse V3AE 核心：先是含 L1 的核心，再是加上私有 L2 的核心。第三个框是集群下方独立的半个 SLC 切片，接近每核应分得的共享 SLC。"}},
+  "dieSizeMm": [25.6, 15.71],
+  "regions": [
+    {"label": "Neoverse V3AE Core 0 + L2", "labelZh": "Neoverse V3AE 核心 0 + L2", "type": "cpu", "points": [[1353, 192], [1467, 192], [1467, 159], [1484, 159], [1484, 49], [1353, 49]]},
+    {"label": "Neoverse V3AE Core 1 + L2", "labelZh": "Neoverse V3AE 核心 1 + L2", "type": "cpu", "points": [[1632, 192], [1518, 192], [1518, 159], [1502, 159], [1502, 49], [1632, 49]]},
+    {"label": "Neoverse V3AE Core 2 + L2", "labelZh": "Neoverse V3AE 核心 2 + L2", "type": "cpu", "points": [[1632, 192], [1746, 192], [1746, 159], [1763, 159], [1763, 49], [1632, 49]]},
+    {"label": "Neoverse V3AE Core 3 + L2", "labelZh": "Neoverse V3AE 核心 3 + L2", "type": "cpu", "points": [[1913, 192], [1798, 192], [1798, 159], [1782, 159], [1782, 49], [1913, 49]]},
+    {"label": "Neoverse V3AE Core 4 + L2", "labelZh": "Neoverse V3AE 核心 4 + L2", "type": "cpu", "points": [[1353, 192], [1467, 192], [1467, 225], [1484, 225], [1484, 335], [1353, 335]]},
+    {"label": "Neoverse V3AE Core 5 + L2", "labelZh": "Neoverse V3AE 核心 5 + L2", "type": "cpu", "points": [[1632, 192], [1518, 192], [1518, 225], [1502, 225], [1502, 335], [1632, 335]]},
+    {"label": "Neoverse V3AE Core 6 + L2", "labelZh": "Neoverse V3AE 核心 6 + L2", "type": "cpu", "points": [[1632, 192], [1746, 192], [1746, 225], [1763, 225], [1763, 335], [1632, 335]]},
+    {"label": "Neoverse V3AE Core 7 + L2", "labelZh": "Neoverse V3AE 核心 7 + L2", "type": "cpu", "points": [[1913, 192], [1798, 192], [1798, 225], [1782, 225], [1782, 335], [1913, 335]]},
+    {"label": "Neoverse V3AE Core 8 + L2", "labelZh": "Neoverse V3AE 核心 8 + L2", "type": "cpu", "points": [[1630, 767], [1517, 767], [1517, 734], [1500, 734], [1500, 625], [1630, 625]]},
+    {"label": "Neoverse V3AE Core 9 + L2", "labelZh": "Neoverse V3AE 核心 9 + L2", "type": "cpu", "points": [[1630, 767], [1744, 767], [1744, 734], [1761, 734], [1761, 625], [1630, 625]]},
+    {"label": "Neoverse V3AE Core 10 + L2", "labelZh": "Neoverse V3AE 核心 10 + L2", "type": "cpu", "points": [[1910, 767], [1796, 767], [1796, 734], [1779, 734], [1779, 625], [1910, 625]]},
+    {"label": "Neoverse V3AE Core 11 + L2", "labelZh": "Neoverse V3AE 核心 11 + L2", "type": "cpu", "points": [[1630, 767], [1517, 767], [1517, 800], [1500, 800], [1500, 910], [1630, 910]]},
+    {"label": "Neoverse V3AE Core 12 + L2", "labelZh": "Neoverse V3AE 核心 12 + L2", "type": "cpu", "points": [[1630, 767], [1744, 767], [1744, 800], [1761, 800], [1761, 910], [1630, 910]]},
+    {"label": "Neoverse V3AE Core 13 + L2", "labelZh": "Neoverse V3AE 核心 13 + L2", "type": "cpu", "points": [[1910, 767], [1796, 767], [1796, 800], [1779, 800], [1779, 910], [1910, 910]]},
+    {"label": "System Level Cache (16MB SLC)", "labelZh": "系统级缓存 (16MB SLC)", "type": "cache", "points": [[1368, 363], [1964, 363], [1964, 597], [1368, 597]]},
+    {"label": "Blackwell GPU SM Block A", "labelZh": "Blackwell GPU SM 模块 A", "type": "gpu", "points": [[92, 50], [490, 50], [490, 573], [92, 573]]},
+    {"label": "Blackwell GPU SM Block B", "labelZh": "Blackwell GPU SM 模块 B", "type": "gpu", "points": [[490, 50], [886, 50], [886, 573], [490, 573]]},
+    {"label": "Blackwell GPU SM Block C", "labelZh": "Blackwell GPU SM 模块 C", "type": "gpu", "points": [[886, 140], [1282, 140], [1282, 662], [1048, 662], [1048, 400], [886, 400]]},
+    {"label": "GPU Front End Logic", "labelZh": "GPU 前端逻辑", "type": "gpu", "points": [[886, 400], [1048, 400], [1048, 662], [886, 662]]},
+    {"label": "SRAM-Rich Logic Array (3 identical rows)", "labelZh": "高密度 SRAM 逻辑阵列 (3 行相同)", "type": "other", "points": [[86, 690], [590, 690], [590, 985], [86, 985]]},
+    {"label": "LPDDR5X PHY (left)", "labelZh": "LPDDR5X PHY (左)", "type": "mem", "points": [[9, 63], [70, 63], [70, 960], [9, 960]]},
+    {"label": "LPDDR5X PHY (right)", "labelZh": "LPDDR5X PHY (右)", "type": "mem", "points": [[1982, 67], [2041, 67], [2041, 962], [1982, 962]]},
+    {"label": "High-Speed PHY (top)", "labelZh": "高速 PHY (上)", "type": "io", "points": [[921, 12], [1130, 12], [1130, 80], [921, 80]]},
+    {"label": "SerDes PHY (bottom left)", "labelZh": "SerDes PHY (左下)", "type": "io", "points": [[500, 1153], [846, 1153], [846, 1240], [500, 1240]]},
+    {"label": "SerDes PHY (bottom center)", "labelZh": "SerDes PHY (中下)", "type": "io", "points": [[943, 1153], [1260, 1153], [1260, 1240], [943, 1240]]},
+    {"label": "SerDes PHY (bottom right)", "labelZh": "SerDes PHY (右下)", "type": "io", "points": [[1535, 1164], [1785, 1164], [1785, 1242], [1535, 1242]]}
+  ],
+  "contours": {
+    "cpu:arm_v3ae_thor": [
+      {"label": "Core incl. L1", "labelZh": "核心含 L1", "color": "#14b8a6", "points": [[1632, 240], [1557, 240], [1557, 245], [1538, 245], [1538, 273], [1502, 273], [1502, 335], [1632, 335]]},
+      {"label": "+ L2 (private)", "labelZh": "+ 私有 L2", "color": "#38bdf8", "points": [[1518, 192], [1632, 192], [1632, 335], [1502, 335], [1502, 225], [1518, 225]]},
+      {"label": "SLC half slice (separate block)", "labelZh": "SLC 半切片 (独立模块)", "color": "#f59e0b", "points": [[1443, 363], [1517, 363], [1517, 480], [1443, 480]]}
+    ]
+  }
+}

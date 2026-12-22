@@ -1,0 +1,32 @@
+{
+  "slug": "nvidia_ad102_ir_ff",
+  "image": "nvidia_ad102_ir_ff.jpg",
+  "imageSize": [1811, 2048],
+  "dieAreaMm2": 616.0,
+  "dieBox": [6, 2, 1808, 2044],
+  "dieSizeMm": [23.37, 26.36],
+  "regions": [
+    {"label": "GPC 0 (top row, 12 SM)", "labelZh": "GPC 0 (上排，12 SM)", "type": "gpu", "points": [[141, 140], [394, 140], [394, 755], [141, 755]]},
+    {"label": "GPC 1 (top row, 12 SM)", "labelZh": "GPC 1 (上排，12 SM)", "type": "gpu", "points": [[394, 140], [646, 140], [646, 755], [394, 755]]},
+    {"label": "GPC 2 (top row, 12 SM)", "labelZh": "GPC 2 (上排，12 SM)", "type": "gpu", "points": [[646, 140], [900, 140], [900, 755], [646, 755]]},
+    {"label": "GPC 3 (top row, 12 SM)", "labelZh": "GPC 3 (上排，12 SM)", "type": "gpu", "points": [[917, 140], [1170, 140], [1170, 755], [917, 755]]},
+    {"label": "GPC 4 (top row, 12 SM)", "labelZh": "GPC 4 (上排，12 SM)", "type": "gpu", "points": [[1170, 140], [1422, 140], [1422, 755], [1170, 755]]},
+    {"label": "GPC 5 (top row, 12 SM)", "labelZh": "GPC 5 (上排，12 SM)", "type": "gpu", "points": [[1422, 140], [1676, 140], [1676, 755], [1422, 755]]},
+    {"label": "GPC 6 (bottom row, 12 SM)", "labelZh": "GPC 6 (下排，12 SM)", "type": "gpu", "points": [[132, 1203], [385, 1203], [385, 1817], [132, 1817]]},
+    {"label": "GPC 7 (bottom row, 12 SM)", "labelZh": "GPC 7 (下排，12 SM)", "type": "gpu", "points": [[385, 1203], [637, 1203], [637, 1817], [385, 1817]]},
+    {"label": "GPC 8 (bottom row, 12 SM)", "labelZh": "GPC 8 (下排，12 SM)", "type": "gpu", "points": [[637, 1203], [890, 1203], [890, 1817], [637, 1817]]},
+    {"label": "GPC 9 (bottom row, 12 SM)", "labelZh": "GPC 9 (下排，12 SM)", "type": "gpu", "points": [[917, 1203], [1170, 1203], [1170, 1817], [917, 1817]]},
+    {"label": "GPC 10 (bottom row, 12 SM)", "labelZh": "GPC 10 (下排，12 SM)", "type": "gpu", "points": [[1170, 1203], [1422, 1203], [1422, 1817], [1170, 1817]]},
+    {"label": "GPC 11 (bottom row, 12 SM)", "labelZh": "GPC 11 (下排，12 SM)", "type": "gpu", "points": [[1422, 1203], [1676, 1203], [1676, 1817], [1422, 1817]]},
+    {"label": "L2 Cache (left half of 96MB)", "labelZh": "L2 缓存 (96MB 左半)", "type": "cache", "points": [[192, 755], [768, 755], [768, 905], [761, 905], [761, 1203], [184, 1203], [184, 905], [192, 905]]},
+    {"label": "L2 Cache (right half of 96MB)", "labelZh": "L2 缓存 (96MB 右半)", "type": "cache", "points": [[1049, 755], [1625, 755], [1625, 1203], [1049, 1203]]},
+    {"label": "Central Crossbar", "labelZh": "中央交叉开关", "type": "gpu", "points": [[768, 755], [1049, 755], [1049, 1203], [761, 1203], [761, 905], [768, 905]]},
+    {"label": "Media, Display & Host Logic", "labelZh": "媒体、显示与主机逻辑", "type": "other", "points": [[18, 1752], [132, 1752], [132, 1817], [1676, 1817], [1676, 1882], [1207, 1882], [1207, 1922], [1029, 1922], [1029, 2010], [740, 2010], [740, 1958], [388, 1958], [388, 1980], [18, 1980]]},
+    {"label": "GDDR6X PHY (top)", "labelZh": "GDDR6X PHY (上)", "type": "mem", "points": [[422, 16], [1706, 16], [1706, 107], [422, 107]]},
+    {"label": "GDDR6X PHY (left)", "labelZh": "GDDR6X PHY (左)", "type": "mem", "points": [[17, 152], [106, 152], [106, 1728], [17, 1728]]},
+    {"label": "GDDR6X PHY (right)", "labelZh": "GDDR6X PHY (右)", "type": "mem", "points": [[1706, 107], [1796, 107], [1796, 2003], [1706, 2003]]},
+    {"label": "PCIe 4.0 x16 PHY", "labelZh": "PCIe 4.0 x16 PHY", "type": "io", "points": [[1037, 1938], [1520, 1938], [1520, 2039], [1037, 2039]]},
+    {"label": "Display Output PHY", "labelZh": "显示输出 PHY", "type": "io", "points": [[395, 1971], [668, 1971], [668, 2039], [395, 2039]]}
+  ],
+  "contours": {}
+}

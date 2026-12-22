@@ -1,0 +1,39 @@
+{
+  "slug": "amd_zen5_iod_poly_ff",
+  "image": "amd_zen5_iod_poly_ff.jpg",
+  "imageSize": [2048, 1579],
+  "dieAreaMm2": 122.0,
+  "dieBox": [0, 0, 2048, 1579],
+  "notes": {"ip:pcie_raphael_gen5": {"en": "The PCIe 5.0 SerDes lanes in the lower left of the Ryzen 7000/9000 client I/O die: 24 lanes along the bottom edge and 4 on the left edge, joined by the strip of digital lane logic directly above them.", "zh": "Ryzen 7000/9000 客户端 I/O 芯片左下方的 PCIe 5.0 SerDes：底边 24 条通道、左边缘 4 条通道，以及紧邻其上方的数字通道逻辑带。"}, "ip:pcie_genoa_gen5": {"en": "The PCIe 5.0 SerDes lanes in the lower left of the Ryzen 7000/9000 client I/O die: 24 lanes along the bottom edge and 4 on the left edge, joined by the strip of digital lane logic directly above them. Shown as a sibling reference: this is not the EPYC Genoa server I/O die itself.", "zh": "Ryzen 7000/9000 客户端 I/O 芯片左下方的 PCIe 5.0 SerDes：底边 24 条通道、左边缘 4 条通道，以及紧邻其上方的数字通道逻辑带。此处为同代参考，并非 EPYC Genoa 服务器 I/O 芯片本身。"}, "ip:mem_raphael_ddr5": {"en": "The two DDR5 channel PHY columns on the right side of the Ryzen 7000/9000 client I/O die, plus the memory controller block to their left.", "zh": "Ryzen 7000/9000 客户端 I/O 芯片右侧的两列 DDR5 通道 PHY，以及其左侧的内存控制器模块。"}, "ip:mem_genoa_ddr5": {"en": "The two DDR5 channel PHY columns on the right side of the Ryzen 7000/9000 client I/O die, plus the memory controller block to their left. Shown as a sibling reference: this is not the EPYC Genoa server I/O die itself.", "zh": "Ryzen 7000/9000 客户端 I/O 芯片右侧的两列 DDR5 通道 PHY，以及其左侧的内存控制器模块。此处为同代参考，并非 EPYC Genoa 服务器 I/O 芯片本身。"}},
+  "regions": [
+    {"label": "DDR5 PHY (Inner Channel)", "labelZh": "DDR5 PHY（内侧通道）", "type": "mem", "points": [[1681, 18], [1875, 18], [1875, 1313], [1681, 1313]]},
+    {"label": "DDR5 PHY (Outer Channel)", "labelZh": "DDR5 PHY（外侧通道）", "type": "mem", "points": [[1875, 47], [2038, 47], [2038, 1286], [1875, 1286]]},
+    {"label": "DDR5 Memory Controllers", "labelZh": "DDR5 内存控制器", "type": "mem", "points": [[1378, 370], [1681, 370], [1681, 748], [1346, 748], [1346, 639], [1378, 639]]},
+    {"label": "GMI3 (IFOP) CCD Link 0 PHY", "labelZh": "GMI3（IFOP）CCD 链路 0 PHY", "type": "io", "points": [[595, 18], [1104, 18], [1104, 156], [595, 156]]},
+    {"label": "GMI3 (IFOP) CCD Link 1 PHY", "labelZh": "GMI3（IFOP）CCD 链路 1 PHY", "type": "io", "points": [[1169, 18], [1679, 18], [1679, 156], [1169, 156]]},
+    {"label": "PCIe 5.0 SerDes PHY (16 Lanes)", "labelZh": "PCIe 5.0 SerDes PHY（16 通道）", "type": "io", "points": [[397, 1344], [1018, 1344], [1018, 1562], [397, 1562]]},
+    {"label": "PCIe 5.0 SerDes PHY (8 Lanes)", "labelZh": "PCIe 5.0 SerDes PHY（8 通道）", "type": "io", "points": [[62, 1344], [375, 1344], [375, 1562], [62, 1562]]},
+    {"label": "PCIe 5.0 SerDes PHY (4 Lanes)", "labelZh": "PCIe 5.0 SerDes PHY（4 通道）", "type": "io", "points": [[25, 1071], [190, 1071], [190, 1284], [25, 1284]]},
+    {"label": "PCIe Controller Logic", "labelZh": "PCIe 控制器逻辑", "type": "io", "points": [[207, 1071], [873, 1071], [873, 1281], [207, 1281]]},
+    {"label": "RDNA 2 iGPU (2 CU)", "labelZh": "RDNA 2 核显（2 CU）", "type": "gpu", "points": [[584, 191], [896, 191], [896, 225], [1361, 225], [1361, 463], [1311, 463], [1311, 622], [1297, 622], [1297, 757], [1223, 757], [1223, 914], [639, 914], [639, 801], [694, 801], [694, 673], [584, 673]]},
+    {"label": "Display / Media Logic (Unconfirmed)", "labelZh": "显示 / 媒体逻辑（未确认）", "type": "other", "points": [[121, 187], [240, 187], [240, 157], [579, 157], [579, 592], [486, 592], [486, 600], [121, 600], [121, 547], [141, 547], [141, 250], [121, 250]]},
+    {"label": "Data Fabric Logic", "labelZh": "Data Fabric 互连逻辑", "type": "other", "points": [[1392, 748], [1681, 748], [1681, 1175], [1392, 1175]]},
+    {"label": "USB and Display PHY Row", "labelZh": "USB 与显示 PHY 阵列", "type": "io", "points": [[1039, 1389], [1610, 1389], [1610, 1485], [1713, 1485], [1713, 1563], [1039, 1563]]},
+    {"label": "USB / Display PHY (Right)", "labelZh": "USB / 显示 PHY（右侧）", "type": "io", "points": [[1913, 1372], [2016, 1372], [2016, 1543], [1913, 1543]]},
+    {"label": "Microcontroller SRAM", "labelZh": "微控制器 SRAM", "type": "cache", "points": [[47, 950], [349, 950], [349, 1070], [47, 1070]]}
+  ],
+  "contours": {
+    "ip:pcie_raphael_gen5": [
+      {"label": "PCIe 5.0 x28 SerDes PHY", "labelZh": "PCIe 5.0 x28 SerDes PHY", "color": "#fb7185", "points": [[25, 1071], [190, 1071], [190, 1296], [1018, 1296], [1018, 1562], [62, 1562], [62, 1344], [25, 1344]]}
+    ],
+    "ip:pcie_genoa_gen5": [
+      {"label": "N6 PCIe 5.0 SerDes, client IOD (reference)", "labelZh": "N6 PCIe 5.0 SerDes，客户端 IOD（参考）", "color": "#fb7185", "points": [[25, 1071], [190, 1071], [190, 1296], [1018, 1296], [1018, 1562], [62, 1562], [62, 1344], [25, 1344]]}
+    ],
+    "ip:mem_raphael_ddr5": [
+      {"label": "Dual-channel DDR5 PHY + MC", "labelZh": "双通道 DDR5 PHY 与内存控制器", "color": "#fbbf24", "points": [[1681, 18], [1875, 18], [1875, 47], [2038, 47], [2038, 1286], [1875, 1286], [1875, 1313], [1681, 1313], [1681, 748], [1346, 748], [1346, 639], [1378, 639], [1378, 370], [1681, 370]]}
+    ],
+    "ip:mem_genoa_ddr5": [
+      {"label": "N6 DDR5 PHY + MC, client IOD (reference)", "labelZh": "N6 DDR5 PHY 与控制器，客户端 IOD（参考）", "color": "#fbbf24", "points": [[1681, 18], [1875, 18], [1875, 47], [2038, 47], [2038, 1286], [1875, 1286], [1875, 1313], [1681, 1313], [1681, 748], [1346, 748], [1346, 639], [1378, 639], [1378, 370], [1681, 370]]}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "kurnal_intel_clarkdale_cpu",
+  "image": "kurnal_intel_clarkdale_cpu.webp",
+  "imageSize": [1837, 2048],
+  "dieAreaMm2": 77.5,
+  "dieBox": [9, 6, 1828, 2034],
+  "dieSizeMm": [8.33, 9.3],
+  "regions": [
+    {"label": "Westmere Core 0", "labelZh": "Westmere 核心 0", "type": "cpu", "points": [[319, 784], [668, 784], [668, 793], [970, 793], [970, 2014], [319, 2014]]},
+    {"label": "Core 0 L2 (256KB) & Control", "labelZh": "核心 0 L2 (256KB) 与控制", "type": "cache", "points": [[323, 805], [522, 805], [522, 1264], [323, 1264]]},
+    {"label": "Westmere Core 1", "labelZh": "Westmere 核心 1", "type": "cpu", "points": [[970, 785], [1318, 785], [1318, 793], [1625, 793], [1625, 2014], [970, 2014]]},
+    {"label": "Core 1 L2 (256KB) & Control", "labelZh": "核心 1 L2 (256KB) 与控制", "type": "cache", "points": [[970, 805], [1173, 805], [1173, 1264], [970, 1264]]},
+    {"label": "L3 Half 0 (2MB)", "labelZh": "L3 半区 0 (2MB)", "type": "cache", "points": [[320, 40], [970, 40], [970, 731], [320, 731]]},
+    {"label": "L3 Tag Arrays 0", "labelZh": "L3 标签阵列 0", "type": "cache", "points": [[324, 72], [439, 72], [439, 697], [324, 697]]},
+    {"label": "L3 Half 1 (2MB)", "labelZh": "L3 半区 1 (2MB)", "type": "cache", "points": [[970, 40], [1624, 40], [1624, 731], [970, 731]]},
+    {"label": "L3 Tag Arrays 1", "labelZh": "L3 标签阵列 1", "type": "cache", "points": [[975, 72], [1090, 72], [1090, 697], [975, 697]]},
+    {"label": "Core Clock / PLL Strip", "labelZh": "核心时钟 / PLL 带", "type": "other", "points": [[319, 737], [1625, 737], [1625, 793], [1318, 793], [1318, 785], [970, 785], [970, 793], [668, 793], [668, 784], [319, 784]]},
+    {"label": "Uncore Logic (Global Queue / Power Control)", "labelZh": "非核心逻辑 (全局队列 / 电源控制)", "type": "other", "points": [[32, 38], [303, 38], [303, 764], [32, 764]]},
+    {"label": "Uncore PLL / Clocking", "labelZh": "非核心 PLL / 时钟", "type": "other", "points": [[32, 780], [319, 780], [319, 958], [32, 958]]},
+    {"label": "Left I/O Lanes", "labelZh": "左侧 I/O 通道", "type": "io", "points": [[15, 1106], [170, 1106], [170, 2000], [15, 2000]]},
+    {"label": "Right I/O Lanes (upper)", "labelZh": "右侧 I/O 通道 (上)", "type": "io", "points": [[1674, 78], [1825, 78], [1825, 285], [1674, 285]]},
+    {"label": "Right I/O Lanes (upper middle)", "labelZh": "右侧 I/O 通道 (中上)", "type": "io", "points": [[1674, 407], [1824, 407], [1824, 612], [1674, 612]]},
+    {"label": "Right I/O Lanes (lower middle)", "labelZh": "右侧 I/O 通道 (中下)", "type": "io", "points": [[1674, 646], [1824, 646], [1824, 849], [1674, 849]]},
+    {"label": "Right I/O Lanes (lower)", "labelZh": "右侧 I/O 通道 (下)", "type": "io", "points": [[1674, 1052], [1828, 1052], [1828, 1254], [1674, 1254]]},
+    {"label": "Analog / Misc I/O", "labelZh": "模拟 / 杂项 I/O", "type": "io", "points": [[1682, 1322], [1826, 1322], [1826, 2012], [1682, 2012]]}
+  ],
+  "contours": {}
+}

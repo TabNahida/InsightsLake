@@ -1,0 +1,17 @@
+{
+  "slug": "commons_intel_wolfdale_e8400",
+  "image": "commons_intel_wolfdale_e8400.jpg",
+  "imageSize": [2048, 1459],
+  "dieAreaMm2": 107.0,
+  "dieBox": [68, 70, 1967, 1396],
+  "regions": [
+    {"label": "CPU Core 0 (Penryn)", "labelZh": "CPU 核心 0 (Penryn)", "type": "cpu", "points": [[1088, 150], [1752, 150], [1752, 113], [1959, 113], [1959, 727], [1398, 727], [1398, 694], [1352, 694], [1352, 575], [1088, 575]]},
+    {"label": "CPU Core 1 (Penryn)", "labelZh": "CPU 核心 1 (Penryn)", "type": "cpu", "points": [[1088, 1306], [1756, 1306], [1756, 1346], [1951, 1346], [1963, 1333], [1963, 727], [1398, 727], [1398, 760], [1352, 760], [1352, 883], [1088, 883]]},
+    {"label": "Shared L2 Cache (6MB)", "labelZh": "共享 L2 缓存(6MB)", "type": "cache", "points": [[71, 253], [1029, 253], [1029, 1213], [71, 1213]]},
+    {"label": "L2 Center Strip (Tags / Status)", "labelZh": "L2 中央条带(标签 / 状态)", "type": "cache", "points": [[71, 675], [1029, 675], [1029, 778], [71, 778]]},
+    {"label": "Shared L2 Control & Bus Interface", "labelZh": "共享 L2 控制与总线接口", "type": "other", "points": [[1029, 575], [1352, 575], [1352, 694], [1398, 694], [1398, 760], [1352, 760], [1352, 883], [1029, 883]]},
+    {"label": "FSB I/O (Top)", "labelZh": "前端总线 I/O(上)", "type": "io", "points": [[545, 72], [1722, 72], [1722, 147], [545, 147]]},
+    {"label": "FSB I/O (Bottom)", "labelZh": "前端总线 I/O(下)", "type": "io", "points": [[551, 1317], [1680, 1317], [1680, 1395], [551, 1395]]}
+  ],
+  "contours": {}
+}

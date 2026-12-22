@@ -1,0 +1,32 @@
+{
+  "slug": "kurnal_nvidia_ad103",
+  "image": "kurnal_nvidia_ad103.webp",
+  "imageSize": [2048, 1291],
+  "dieAreaMm2": 386.0,
+  "dieBox": [5, 8, 2042, 1281],
+  "dieSizeMm": [24.76, 15.59],
+  "regions": [
+    {"label": "GPC 1 (12 SMs)", "labelZh": "GPC 1 (12 个 SM)", "type": "gpu", "points": [[146, 139], [416, 139], [416, 794], [146, 794]]},
+    {"label": "GPC 2 (12 SMs)", "labelZh": "GPC 2 (12 个 SM)", "type": "gpu", "points": [[416, 139], [685, 139], [685, 794], [416, 794]]},
+    {"label": "GPC 3 (12 SMs)", "labelZh": "GPC 3 (12 个 SM)", "type": "gpu", "points": [[685, 139], [955, 139], [955, 794], [685, 794]]},
+    {"label": "GPC 4 (12 SMs)", "labelZh": "GPC 4 (12 个 SM)", "type": "gpu", "points": [[1096, 139], [1366, 139], [1366, 794], [1096, 794]]},
+    {"label": "GPC 5 (12 SMs)", "labelZh": "GPC 5 (12 个 SM)", "type": "gpu", "points": [[1366, 139], [1635, 139], [1635, 794], [1366, 794]]},
+    {"label": "GPC 6 (12 SMs)", "labelZh": "GPC 6 (12 个 SM)", "type": "gpu", "points": [[1635, 139], [1904, 139], [1904, 794], [1635, 794]]},
+    {"label": "GPC 7 (8 SMs, rotated)", "labelZh": "GPC 7 (8 个 SM, 旋转布局)", "type": "gpu", "points": [[955, 21], [1096, 21], [1096, 794], [1133, 794], [1133, 864], [1096, 864], [1096, 936], [955, 936], [955, 884], [918, 884], [918, 794], [955, 794]]},
+    {"label": "GPC 1 Raster Engine / 3D FF", "labelZh": "GPC 1 光栅引擎 / 3D 固定功能", "type": "gpu", "points": [[146, 708], [416, 708], [416, 794], [146, 794]]},
+    {"label": "GPC 1 TPC Pair (4 SMs)", "labelZh": "GPC 1 的 TPC 对 (4 个 SM)", "type": "gpu", "points": [[146, 139], [416, 139], [416, 330], [146, 330]]},
+    {"label": "L2 Cache (left, 32MB)", "labelZh": "L2 缓存 (左, 32MB)", "type": "cache", "points": [[200, 794], [813, 794], [813, 951], [845, 951], [845, 1111], [233, 1111], [233, 951], [200, 951]]},
+    {"label": "L2 Cache (right, 32MB)", "labelZh": "L2 缓存 (右, 32MB)", "type": "cache", "points": [[1238, 794], [1850, 794], [1850, 951], [1818, 951], [1818, 1111], [1205, 1111], [1205, 951], [1238, 951]]},
+    {"label": "L2 Interconnect Logic (probable crossbar)", "labelZh": "L2 互连逻辑 (推测为交叉开关)", "type": "other", "points": [[845, 936], [1205, 936], [1205, 1104], [845, 1104]]},
+    {"label": "Memory Controllers (left)", "labelZh": "内存控制器 (左)", "type": "mem", "points": [[146, 794], [200, 794], [200, 951], [233, 951], [233, 1111], [178, 1111], [178, 951], [146, 951]]},
+    {"label": "Memory Controllers (right)", "labelZh": "内存控制器 (右)", "type": "mem", "points": [[1850, 794], [1904, 794], [1904, 951], [1872, 951], [1872, 1111], [1818, 1111], [1818, 951], [1850, 951]]},
+    {"label": "GDDR6X PHY (left, 2x 32-bit)", "labelZh": "GDDR6X 物理层 (左, 2x 32 位)", "type": "mem", "points": [[8, 172], [113, 172], [113, 981], [8, 981]]},
+    {"label": "GDDR6X PHY (top left, 2x 32-bit)", "labelZh": "GDDR6X 物理层 (上左, 2x 32 位)", "type": "mem", "points": [[133, 10], [940, 10], [940, 116], [133, 116]]},
+    {"label": "GDDR6X PHY (top right, 2x 32-bit)", "labelZh": "GDDR6X 物理层 (上右, 2x 32 位)", "type": "mem", "points": [[1117, 10], [1921, 10], [1921, 116], [1117, 116]]},
+    {"label": "GDDR6X PHY (right, 2x 32-bit)", "labelZh": "GDDR6X 物理层 (右, 2x 32 位)", "type": "mem", "points": [[1935, 145], [2040, 145], [2040, 953], [1935, 953]]},
+    {"label": "PCIe 4.0 x16 PHY", "labelZh": "PCIe 4.0 x16 物理层", "type": "io", "points": [[431, 1171], [940, 1171], [940, 1281], [431, 1281]]},
+    {"label": "Display PHY", "labelZh": "显示物理层", "type": "io", "points": [[1336, 1205], [1626, 1205], [1626, 1281], [1336, 1281]]},
+    {"label": "Media, Display and PCIe Control Logic", "labelZh": "媒体、显示与 PCIe 控制逻辑", "type": "other", "points": [[20, 985], [145, 985], [145, 1078], [170, 1078], [170, 1111], [1882, 1111], [1882, 1067], [1906, 1067], [1906, 972], [2030, 972], [2030, 1235], [1945, 1235], [1945, 1213], [1626, 1213], [1626, 1205], [1270, 1205], [1270, 1228], [1068, 1228], [1068, 1258], [955, 1258], [955, 1156], [403, 1156], [403, 1278], [20, 1278]]}
+  ],
+  "contours": {}
+}

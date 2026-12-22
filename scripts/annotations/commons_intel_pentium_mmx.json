@@ -1,0 +1,28 @@
+{
+  "slug": "commons_intel_pentium_mmx",
+  "image": "commons_intel_pentium_mmx.jpg",
+  "imageSize": [2048, 1749],
+  "dieAreaMm2": 141.0,
+  "dieBox": [121, 73, 1964, 1662],
+  "regions": [
+    {"label": "L1 Instruction Cache (likely)", "labelZh": "L1 指令缓存（推测）", "type": "cache", "points": [[238, 1138], [606, 1138], [606, 1540], [238, 1540]]},
+    {"label": "L1 Data Cache (likely)", "labelZh": "L1 数据缓存（推测）", "type": "cache", "points": [[1338, 1098], [1762, 1098], [1762, 1524], [1338, 1524]]},
+    {"label": "Instruction Cache Tags and TLB (likely)", "labelZh": "指令缓存标签与 TLB（推测）", "type": "cache", "points": [[700, 1356], [794, 1356], [794, 1540], [700, 1540]]},
+    {"label": "Data Cache Tags and TLB (likely)", "labelZh": "数据缓存标签与 TLB（推测）", "type": "cache", "points": [[1238, 1152], [1332, 1152], [1332, 1414], [1238, 1414]]},
+    {"label": "Microcode ROM (likely)", "labelZh": "微码 ROM（推测）", "type": "cache", "points": [[236, 169], [449, 169], [449, 905], [236, 905]]},
+    {"label": "Core Logic (upper left)", "labelZh": "核心逻辑（左上）", "type": "cpu", "points": [[466, 168], [820, 168], [820, 905], [466, 905]]},
+    {"label": "Core Logic (upper center)", "labelZh": "核心逻辑（中上）", "type": "cpu", "points": [[820, 154], [1342, 154], [1342, 535], [820, 535]]},
+    {"label": "Core Datapath (upper right)", "labelZh": "核心数据通路（右上）", "type": "cpu", "points": [[1342, 154], [1876, 154], [1876, 535], [1342, 535]]},
+    {"label": "Core Datapath (center)", "labelZh": "核心数据通路（中央）", "type": "cpu", "points": [[830, 554], [1320, 554], [1320, 950], [830, 950]]},
+    {"label": "Core Datapath (center right)", "labelZh": "核心数据通路（中右）", "type": "cpu", "points": [[1320, 554], [1874, 554], [1874, 950], [1320, 950]]},
+    {"label": "Core Logic (middle band)", "labelZh": "核心逻辑（中部条带）", "type": "cpu", "points": [[238, 975], [1318, 975], [1318, 1108], [238, 1108]]},
+    {"label": "Core Logic (lower center)", "labelZh": "核心逻辑（中下）", "type": "cpu", "points": [[800, 1135], [1236, 1135], [1236, 1532], [800, 1532]]},
+    {"label": "Core Logic (lower right)", "labelZh": "核心逻辑（右下）", "type": "cpu", "points": [[1766, 1098], [1868, 1098], [1868, 1530], [1766, 1530]]},
+    {"label": "Pad Ring (top)", "labelZh": "焊盘环（上）", "type": "io", "points": [[121, 73], [1964, 73], [1964, 134], [121, 134]]},
+    {"label": "Pad Ring (left)", "labelZh": "焊盘环（左）", "type": "io", "points": [[121, 134], [190, 134], [190, 1612], [121, 1612]]},
+    {"label": "Analog and Clock Block (likely)", "labelZh": "模拟与时钟模块（推测）", "type": "other", "points": [[121, 893], [190, 893], [190, 1129], [121, 1129]]},
+    {"label": "Pad Ring (bottom)", "labelZh": "焊盘环（下）", "type": "io", "points": [[121, 1612], [1964, 1612], [1964, 1662], [121, 1662]]},
+    {"label": "Pad Ring (right)", "labelZh": "焊盘环（右）", "type": "io", "points": [[1908, 530], [1964, 530], [1964, 1612], [1908, 1612]]}
+  ],
+  "contours": {}
+}

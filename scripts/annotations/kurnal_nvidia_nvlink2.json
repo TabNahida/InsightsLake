@@ -1,0 +1,42 @@
+{
+  "slug": "kurnal_nvidia_nvlink2",
+  "image": "kurnal_nvidia_nvlink2.webp",
+  "imageSize": [2048, 421],
+  "dieAreaMm2": 114.5,
+  "dieBox": [3, 5, 2044, 417],
+  "dieSizeMm": [23.65, 4.84],
+  "notes": {"ip:d2d_nvlink4": {"en": "The three NVLink 2.0 port banks of the first NVSwitch, shown as a reference because this is not a GH100 die. The left and right outlines include the controller logic between the SerDes rows, the bottom outline covers the SerDes only.", "zh": "所示为初代 NVSwitch 的三组 NVLink 2.0 端口阵列，此处仅作参考，并非 GH100 裸片。左右两组轮廓包含 SerDes 各行之间的控制器逻辑，底部轮廓仅含 SerDes。"}},
+  "regions": [
+    {"label": "NVLink 2.0 SerDes (left, row 1, 2 ports)", "labelZh": "NVLink 2.0 SerDes（左侧第 1 行，2 端口）", "type": "io", "points": [[55, 6], [593, 6], [593, 75], [55, 75]]},
+    {"label": "NVLink 2.0 SerDes (left, row 2, 2 ports)", "labelZh": "NVLink 2.0 SerDes（左侧第 2 行，2 端口）", "type": "io", "points": [[55, 112], [593, 112], [593, 182], [55, 182]]},
+    {"label": "NVLink 2.0 SerDes (left, row 3, 2 ports)", "labelZh": "NVLink 2.0 SerDes（左侧第 3 行，2 端口）", "type": "io", "points": [[55, 241], [593, 241], [593, 311], [55, 311]]},
+    {"label": "NVLink 2.0 SerDes (left, row 4, 2 ports)", "labelZh": "NVLink 2.0 SerDes（左侧第 4 行，2 端口）", "type": "io", "points": [[55, 347], [593, 347], [593, 416], [55, 416]]},
+    {"label": "NVLink Controller Logic (left, 1)", "labelZh": "NVLink 控制器逻辑（左侧 1）", "type": "other", "points": [[55, 75], [593, 75], [593, 112], [55, 112]]},
+    {"label": "NVLink Controller Logic (left, 2)", "labelZh": "NVLink 控制器逻辑（左侧 2）", "type": "other", "points": [[55, 182], [593, 182], [593, 241], [55, 241]]},
+    {"label": "NVLink Controller Logic (left, 3)", "labelZh": "NVLink 控制器逻辑（左侧 3）", "type": "other", "points": [[55, 311], [593, 311], [593, 347], [55, 347]]},
+    {"label": "NVLink 2.0 SerDes (right, row 1, 2 ports)", "labelZh": "NVLink 2.0 SerDes（右侧第 1 行，2 端口）", "type": "io", "points": [[1456, 6], [1993, 6], [1993, 75], [1456, 75]]},
+    {"label": "NVLink 2.0 SerDes (right, row 2, 2 ports)", "labelZh": "NVLink 2.0 SerDes（右侧第 2 行，2 端口）", "type": "io", "points": [[1456, 112], [1993, 112], [1993, 182], [1456, 182]]},
+    {"label": "NVLink 2.0 SerDes (right, row 3, 2 ports)", "labelZh": "NVLink 2.0 SerDes（右侧第 3 行，2 端口）", "type": "io", "points": [[1456, 241], [1993, 241], [1993, 311], [1456, 311]]},
+    {"label": "NVLink 2.0 SerDes (right, row 4, 2 ports)", "labelZh": "NVLink 2.0 SerDes（右侧第 4 行，2 端口）", "type": "io", "points": [[1456, 347], [1993, 347], [1993, 416], [1456, 416]]},
+    {"label": "NVLink Controller Logic (right, 1)", "labelZh": "NVLink 控制器逻辑（右侧 1）", "type": "other", "points": [[1456, 75], [1993, 75], [1993, 112], [1456, 112]]},
+    {"label": "NVLink Controller Logic (right, 2)", "labelZh": "NVLink 控制器逻辑（右侧 2）", "type": "other", "points": [[1456, 182], [1993, 182], [1993, 241], [1456, 241]]},
+    {"label": "NVLink Controller Logic (right, 3)", "labelZh": "NVLink 控制器逻辑（右侧 3）", "type": "other", "points": [[1456, 311], [1993, 311], [1993, 347], [1456, 347]]},
+    {"label": "NVLink 2.0 SerDes (bottom center, 2 ports)", "labelZh": "NVLink 2.0 SerDes（底部中央，2 端口）", "type": "io", "points": [[771, 345], [1300, 345], [1300, 415], [771, 415]]},
+    {"label": "NVLink Controller Logic (bottom center)", "labelZh": "NVLink 控制器逻辑（底部中央）", "type": "other", "points": [[771, 300], [1300, 300], [1300, 345], [771, 345]]},
+    {"label": "Port Logic & Buffers (left)", "labelZh": "端口逻辑与缓冲（左）", "type": "other", "points": [[593, 7], [697, 7], [697, 415], [593, 415]]},
+    {"label": "Port Logic & Buffers (right)", "labelZh": "端口逻辑与缓冲（右）", "type": "other", "points": [[1353, 7], [1456, 7], [1456, 415], [1353, 415]]},
+    {"label": "Crossbar", "labelZh": "交叉开关", "type": "other", "points": [[697, 98], [1353, 98], [1353, 300], [697, 300]]},
+    {"label": "Host Interface SerDes", "labelZh": "主机接口 SerDes", "type": "io", "points": [[1196, 8], [1353, 8], [1353, 77], [1196, 77]]},
+    {"label": "GPIO & Misc I/O", "labelZh": "GPIO 与杂项 I/O", "type": "io", "points": [[703, 8], [1068, 8], [1068, 40], [703, 40]]},
+    {"label": "Management & System Logic", "labelZh": "管理与系统逻辑", "type": "other", "points": [[697, 40], [1164, 40], [1164, 77], [1353, 77], [1353, 98], [697, 98]]},
+    {"label": "Edge Array (left, function not identified)", "labelZh": "边缘阵列（左，功能未确认）", "type": "other", "points": [[5, 14], [54, 14], [54, 408], [5, 408]]},
+    {"label": "Edge Array (right, function not identified)", "labelZh": "边缘阵列（右，功能未确认）", "type": "other", "points": [[1994, 14], [2043, 14], [2043, 408], [1994, 408]]}
+  ],
+  "contours": {
+    "ip:d2d_nvlink4": [
+      {"label": "NVLink 2.0 bank, left (8 ports, reference)", "labelZh": "NVLink 2.0 阵列，左（8 端口，参考）", "color": "#2dd4bf", "points": [[55, 6], [593, 6], [593, 416], [55, 416]]},
+      {"label": "NVLink 2.0 bank, right (8 ports, reference)", "labelZh": "NVLink 2.0 阵列，右（8 端口，参考）", "color": "#2dd4bf", "points": [[1456, 6], [1993, 6], [1993, 416], [1456, 416]]},
+      {"label": "NVLink 2.0 bank, bottom (2 ports, reference)", "labelZh": "NVLink 2.0 阵列，底部（2 端口，参考）", "color": "#2dd4bf", "points": [[771, 345], [1300, 345], [1300, 415], [771, 415]]}
+    ]
+  }
+}

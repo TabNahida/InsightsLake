@@ -1,0 +1,30 @@
+{
+  "slug": "kurnal_intel_hmc_dram",
+  "image": "kurnal_intel_hmc_dram.webp",
+  "imageSize": [1598, 2048],
+  "dieAreaMm2": 93.9,
+  "dieBox": [5, 8, 1591, 2040],
+  "dieSizeMm": [8.57, 10.96],
+  "regions": [
+    {"label": "DRAM Vaults 1 & 2", "labelZh": "DRAM 存储库 1 与 2", "type": "mem", "points": [[8, 10], [774, 10], [774, 516], [8, 516]]},
+    {"label": "TSV & Data Path Strip (1, 2)", "labelZh": "TSV 与数据通路条带（1、2）", "type": "io", "points": [[8, 226], [774, 226], [774, 299], [8, 299]]},
+    {"label": "DRAM Vaults 3 & 4", "labelZh": "DRAM 存储库 3 与 4", "type": "mem", "points": [[824, 10], [1589, 10], [1589, 516], [824, 516]]},
+    {"label": "TSV & Data Path Strip (3, 4)", "labelZh": "TSV 与数据通路条带（3、4）", "type": "io", "points": [[824, 226], [1589, 226], [1589, 299], [824, 299]]},
+    {"label": "DRAM Vaults 5 & 6", "labelZh": "DRAM 存储库 5 与 6", "type": "mem", "points": [[8, 516], [774, 516], [774, 1024], [8, 1024]]},
+    {"label": "TSV & Data Path Strip (5, 6)", "labelZh": "TSV 与数据通路条带（5、6）", "type": "io", "points": [[8, 733], [774, 733], [774, 807], [8, 807]]},
+    {"label": "DRAM Vaults 7 & 8", "labelZh": "DRAM 存储库 7 与 8", "type": "mem", "points": [[824, 516], [1589, 516], [1589, 1024], [824, 1024]]},
+    {"label": "TSV & Data Path Strip (7, 8)", "labelZh": "TSV 与数据通路条带（7、8）", "type": "io", "points": [[824, 733], [1589, 733], [1589, 807], [824, 807]]},
+    {"label": "DRAM Vaults 9 & 10", "labelZh": "DRAM 存储库 9 与 10", "type": "mem", "points": [[8, 1024], [774, 1024], [774, 1531], [8, 1531]]},
+    {"label": "TSV & Data Path Strip (9, 10)", "labelZh": "TSV 与数据通路条带（9、10）", "type": "io", "points": [[8, 1241], [774, 1241], [774, 1313], [8, 1313]]},
+    {"label": "DRAM Vaults 11 & 12", "labelZh": "DRAM 存储库 11 与 12", "type": "mem", "points": [[824, 1024], [1589, 1024], [1589, 1531], [824, 1531]]},
+    {"label": "TSV & Data Path Strip (11, 12)", "labelZh": "TSV 与数据通路条带（11、12）", "type": "io", "points": [[824, 1241], [1589, 1241], [1589, 1313], [824, 1313]]},
+    {"label": "DRAM Vaults 13 & 14", "labelZh": "DRAM 存储库 13 与 14", "type": "mem", "points": [[8, 1531], [774, 1531], [774, 2038], [8, 2038]]},
+    {"label": "TSV & Data Path Strip (13, 14)", "labelZh": "TSV 与数据通路条带（13、14）", "type": "io", "points": [[8, 1748], [774, 1748], [774, 1823], [8, 1823]]},
+    {"label": "DRAM Vaults 15 & 16", "labelZh": "DRAM 存储库 15 与 16", "type": "mem", "points": [[824, 1531], [1589, 1531], [1589, 2038], [824, 2038]]},
+    {"label": "TSV & Data Path Strip (15, 16)", "labelZh": "TSV 与数据通路条带（15、16）", "type": "io", "points": [[824, 1748], [1589, 1748], [1589, 1823], [824, 1823]]},
+    {"label": "Vault 1 Upper Cell Arrays", "labelZh": "存储库 1 上部单元阵列", "type": "mem", "points": [[8, 10], [391, 10], [391, 226], [8, 226]]},
+    {"label": "Vault 1 Lower Cell Arrays", "labelZh": "存储库 1 下部单元阵列", "type": "mem", "points": [[8, 299], [391, 299], [391, 516], [8, 516]]},
+    {"label": "Central Spine (Pads & Shared Logic)", "labelZh": "中央主干（焊盘与共享逻辑）", "type": "other", "points": [[774, 10], [824, 10], [824, 2038], [774, 2038]]}
+  ],
+  "contours": {}
+}

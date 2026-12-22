@@ -1,0 +1,61 @@
+{
+  "slug": "kurnal_apple_m4",
+  "image": "kurnal_apple_m4.webp",
+  "imageSize": [1987, 2048],
+  "dieAreaMm2": 169.4,
+  "dieBox": [0, 0, 1987, 2048],
+  "dieSizeMm": [12.82, 13.21],
+  "notes": {"cpu:apple_m4_p": {"en": "Upper-left P-core of the base Apple M4 die, used as the stand-in for the M4 Pro core. The second contour adds a quarter of the shared L2 block directly below it; the third marks only a one-tenth share of the 8MB system level cache, which sits elsewhere on the die.", "zh": "标注的是基础版 Apple M4 芯片左上角的 P 核，作为 M4 Pro 核心的参考。第二条轮廓加入其正下方共享 L2 的四分之一；第三条仅标出 8MB 系统级缓存的十分之一分摊块，它位于芯片其他位置。"}, "cpu:apple_m4_e": {"en": "One E-core of the six-core cluster on the base Apple M4 die, used as the stand-in for the M4 Pro core. The second contour adds one sixth of the cluster L2 directly above it; the third marks only a one-tenth share of the system level cache, which is not adjacent.", "zh": "标注的是基础版 Apple M4 芯片六核 E 核簇中的一个核心，作为 M4 Pro 核心的参考。第二条轮廓加入其上方簇共享 L2 的六分之一；第三条仅标出不相邻的系统级缓存十分之一分摊块。"}, "ip:gpu_m4_core": {"en": "The top-left GPU core of the 10-core GPU on the Apple M4 die.", "zh": "Apple M4 芯片 10 核 GPU 中左上角的一个 GPU 核心。"}, "ip:npu_m4_ane": {"en": "The Neural Engine on the lower left of the Apple M4 die: the repeated compute slices with their edge SRAM, plus the control logic and cache banks below. Identified by matching the layout of the labelled A19 Pro die.", "zh": "Apple M4 芯片左下方的神经网络引擎：重复排列的计算单元及其边缘 SRAM，以及下方的控制逻辑和缓存。依据带标注的 A19 Pro 版图比对识别。"}, "ip:mem_m4_lp5x": {"en": "All eight 16-bit LPDDR5X PHYs of the Apple M4: five along the top edge, one on the left edge and two on the right edge. Memory controllers are not included.", "zh": "Apple M4 的全部 8 组 16-bit LPDDR5X PHY：顶边 5 组、左边缘 1 组、右边缘 2 组。内存控制器未计入。"}},
+  "regions": [
+    {"label": "GPU Cores (8 of 10)", "labelZh": "GPU 核心（10 核中的 8 核）", "type": "gpu", "points": [[148, 142], [1937, 142], [1937, 367], [739, 367], [739, 597], [148, 597]]},
+    {"label": "GPU Cores (2 of 10)", "labelZh": "GPU 核心（10 核中的 2 核）", "type": "gpu", "points": [[1242, 388], [1835, 388], [1835, 613], [1242, 613]]},
+    {"label": "GPU Front-End and L2 Cache", "labelZh": "GPU 前端与 L2 缓存", "type": "gpu", "points": [[739, 367], [1242, 367], [1242, 596], [739, 596]]},
+    {"label": "P-Core 1", "labelZh": "P 核 1", "type": "cpu", "points": [[41, 618], [275, 618], [275, 937], [41, 937]]},
+    {"label": "P-Core 2", "labelZh": "P 核 2", "type": "cpu", "points": [[275, 618], [509, 618], [509, 937], [275, 937]]},
+    {"label": "P-Core 3", "labelZh": "P 核 3", "type": "cpu", "points": [[240, 1148], [472, 1148], [472, 1467], [240, 1467]]},
+    {"label": "P-Core 4", "labelZh": "P 核 4", "type": "cpu", "points": [[472, 1148], [705, 1148], [705, 1467], [472, 1467]]},
+    {"label": "P-Cluster L2 Cache (16MB)", "labelZh": "P 核簇共享 L2 缓存（16MB）", "type": "cache", "points": [[41, 937], [509, 937], [509, 971], [900, 971], [900, 1148], [41, 1148]]},
+    {"label": "P-Cluster SME / AMX", "labelZh": "P 核簇 SME / AMX 矩阵单元", "type": "cpu", "points": [[509, 632], [607, 632], [607, 677], [631, 677], [631, 723], [700, 723], [700, 971], [509, 971]]},
+    {"label": "E-Core 1", "labelZh": "E 核 1", "type": "ecore", "points": [[963, 1010], [1120, 1010], [1120, 1138], [963, 1138]]},
+    {"label": "E-Core 2", "labelZh": "E 核 2", "type": "ecore", "points": [[963, 1138], [1120, 1138], [1120, 1265], [963, 1265]]},
+    {"label": "E-Core 3", "labelZh": "E 核 3", "type": "ecore", "points": [[1010, 1266], [1165, 1266], [1165, 1393], [1010, 1393]]},
+    {"label": "E-Core 4", "labelZh": "E 核 4", "type": "ecore", "points": [[1200, 1266], [1356, 1266], [1356, 1393], [1200, 1393]]},
+    {"label": "E-Core 5", "labelZh": "E 核 5", "type": "ecore", "points": [[1024, 1394], [1182, 1394], [1182, 1522], [1024, 1522]]},
+    {"label": "E-Core 6", "labelZh": "E 核 6", "type": "ecore", "points": [[1182, 1394], [1340, 1394], [1340, 1522], [1182, 1522]]},
+    {"label": "E-Cluster L2 Cache (4MB) and Tags", "labelZh": "E 核簇共享 L2 缓存（4MB）与标签", "type": "cache", "points": [[1120, 1091], [1400, 1091], [1400, 1266], [1200, 1266], [1200, 1393], [1165, 1393], [1165, 1266], [1120, 1266]]},
+    {"label": "E-Cluster SME / AMX and Uncore", "labelZh": "E 核簇 SME / AMX 与簇内公共逻辑", "type": "ecore", "points": [[1152, 957], [1400, 957], [1400, 1091], [1120, 1091], [1120, 1010], [1152, 1010]]},
+    {"label": "SLC Arrays and Tags (Left Half)", "labelZh": "系统级缓存 SLC 阵列与标签（左半）", "type": "cache", "points": [[723, 606], [896, 606], [896, 910], [723, 910]]},
+    {"label": "SLC Arrays and Tags (Right Half)", "labelZh": "系统级缓存 SLC 阵列与标签（右半）", "type": "cache", "points": [[1081, 623], [1254, 623], [1254, 927], [1081, 927]]},
+    {"label": "SLC Controller and System Fabric", "labelZh": "SLC 控制器与系统互连", "type": "other", "points": [[896, 654], [989, 654], [989, 671], [1081, 671], [1081, 873], [1054, 873], [1054, 987], [1064, 987], [1064, 1010], [900, 1010], [900, 953], [921, 953], [921, 873], [896, 873]]},
+    {"label": "16-Core Neural Engine and SRAM", "labelZh": "16 核神经网络引擎与 SRAM", "type": "npu", "points": [[22, 1148], [238, 1148], [238, 1512], [243, 1512], [243, 1627], [263, 1627], [263, 1714], [105, 1714], [105, 1727], [35, 1727], [35, 1636], [22, 1636]]},
+    {"label": "Symmetric SRAM-Heavy Block (Function Unconfirmed)", "labelZh": "对称式高 SRAM 密度模块（功能未确认）", "type": "other", "points": [[1610, 1012], [1953, 1012], [1953, 1655], [1610, 1655]]},
+    {"label": "4x USB4 / Thunderbolt Controller + PHY", "labelZh": "4 组 USB4 / 雷电控制器与 PHY", "type": "io", "points": [[30, 1745], [798, 1745], [798, 2038], [30, 2038]]},
+    {"label": "High-Speed SerDes PHYs", "labelZh": "高速 SerDes PHY", "type": "io", "points": [[979, 1910], [1305, 1910], [1305, 1831], [1471, 1831], [1471, 2038], [979, 2038]]},
+    {"label": "LPDDR5X PHY (Top, 5x16b)", "labelZh": "LPDDR5X PHY（顶部，5x16 位）", "type": "mem", "points": [[148, 10], [1703, 10], [1703, 127], [148, 127]]},
+    {"label": "LPDDR5X PHY (Left, 1x16b)", "labelZh": "LPDDR5X PHY（左侧，1x16 位）", "type": "mem", "points": [[10, 57], [128, 57], [128, 363], [10, 363]]},
+    {"label": "LPDDR5X PHY (Right, 2x16b)", "labelZh": "LPDDR5X PHY（右侧，2x16 位）", "type": "mem", "points": [[1859, 385], [1978, 385], [1978, 1000], [1859, 1000]]}
+  ],
+  "contours": {
+    "cpu:apple_m4_p": [
+      {"label": "P-core with L1", "labelZh": "P 核（含 L1）", "color": "#14b8a6", "points": [[41, 618], [275, 618], [275, 937], [41, 937]]},
+      {"label": "+ 1/4 of 16MB cluster L2", "labelZh": "+ 1/4 簇共享 16MB L2", "color": "#38bdf8", "points": [[41, 618], [275, 618], [275, 937], [256, 937], [256, 1148], [41, 1148]]},
+      {"label": "SLC share only (1/10, not adjacent)", "labelZh": "仅 SLC 分摊块（1/10，不相邻）", "color": "#f59e0b", "points": [[723, 606], [896, 606], [896, 667], [723, 667]]}
+    ],
+    "cpu:apple_m4_e": [
+      {"label": "E-core with L1", "labelZh": "E 核（含 L1）", "color": "#14b8a6", "points": [[1200, 1266], [1356, 1266], [1356, 1393], [1200, 1393]]},
+      {"label": "+ 1/6 of 4MB cluster L2", "labelZh": "+ 1/6 簇共享 4MB L2", "color": "#38bdf8", "points": [[1200, 1266], [1243, 1266], [1243, 1214], [1400, 1214], [1400, 1266], [1356, 1266], [1356, 1393], [1200, 1393]]},
+      {"label": "SLC share only (1/10, not adjacent)", "labelZh": "仅 SLC 分摊块（1/10，不相邻）", "color": "#f59e0b", "points": [[1081, 866], [1254, 866], [1254, 927], [1081, 927]]}
+    ],
+    "ip:gpu_m4_core": [
+      {"label": "1x G16 GPU core", "labelZh": "单个 G16 GPU 核心", "color": "#38bdf8", "points": [[148, 142], [443, 142], [443, 367], [148, 367]]}
+    ],
+    "ip:npu_m4_ane": [
+      {"label": "16-core Neural Engine + SRAM", "labelZh": "16 核神经网络引擎与 SRAM", "color": "#a78bfa", "points": [[22, 1148], [238, 1148], [238, 1512], [243, 1512], [243, 1627], [263, 1627], [263, 1714], [105, 1714], [105, 1727], [35, 1727], [35, 1636], [22, 1636]]}
+    ],
+    "ip:mem_m4_lp5x": [
+      {"label": "LPDDR5X PHY, top edge (5 of 8 x16)", "labelZh": "LPDDR5X PHY，顶边（8 组 x16 中的 5 组）", "color": "#fbbf24", "points": [[148, 10], [1703, 10], [1703, 127], [148, 127]]},
+      {"label": "LPDDR5X PHY, left edge (1 of 8 x16)", "labelZh": "LPDDR5X PHY，左边缘（8 组 x16 中的 1 组）", "color": "#fbbf24", "points": [[10, 57], [128, 57], [128, 363], [10, 363]]},
+      {"label": "LPDDR5X PHY, right edge (2 of 8 x16)", "labelZh": "LPDDR5X PHY，右边缘（8 组 x16 中的 2 组）", "color": "#fbbf24", "points": [[1859, 385], [1978, 385], [1978, 1000], [1859, 1000]]}
+    ]
+  }
+}

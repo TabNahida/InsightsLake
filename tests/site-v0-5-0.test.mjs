@@ -166,7 +166,7 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   assert.ok(creators.size >= 10, `expected >= 10 distinct die-shot sources, got ${creators.size}`);
   const multiSourceChips = [...groups.values()].filter((n) => n >= 2).length;
   assert.ok(multiSourceChips >= 15, `expected >= 15 multi-source same-chip groups, got ${multiSourceChips}`);
-  // Validate ALL annotated gallery floorplan region contours (212/214 meaningful dies annotated!)
+  // Validate ALL annotated gallery floorplan region contours
   const withRegions = shots.filter((s) => Array.isArray(s.regions) && s.regions.length > 0);
   assert.ok(withRegions.length >= 210, `expected >= 210 annotated gallery die shots, got ${withRegions.length}`);
   for (const s of withRegions) {
@@ -183,23 +183,22 @@ test("all 214 visually audited multi-source die shots exist locally with mandato
   const lnlSkymont = lnl.regions.find((r) => /Skymont/i.test(r.label));
   assert.ok(lnlXe2 && Math.max(...lnlXe2.points.map((p) => p[0])) < 0.42, "Lunar Lake full package Xe2 GPU must be on left of compute tile (Nemez-verified)");
   assert.ok(lnlLion && Math.min(...lnlLion.points.map((p) => p[0])) > 0.60, "Lunar Lake full package Lion Cove must be on right of compute tile (Nemez-verified)");
-  assert.ok(lnlNpu && lnlNpu.points.length > 4, "Lunar Lake NPU 4 must be a stepped non-rectangular polygon");
+  assert.ok(lnlNpu && Math.min(...lnlNpu.points.map((p) => p[0])) > 0.375 && Math.max(...lnlNpu.points.map((p) => p[0])) < 0.5, "Lunar Lake NPU 4 must sit between the GPU and the Skymont cluster");
   assert.ok(lnlSkymont && Math.min(...lnlSkymont.points.map((p) => p[0])) > 0.50, "Lunar Lake Skymont LP-E must be center-right");
   // Regression guards from full 9-subagent audit: 13900K Gracemont/UHD770, Apple M1 ground truth, Skylake-SP XCC full die
   const rpl = shots.find((s) => s.slug === "intel_raptor_lake_13900k_labelled");
-  const rplE = rpl?.regions?.find((r) => /Top 8x Gracemont/i.test(r.label));
-  const rplGpu = rpl?.regions?.find((r) => /UHD 770/i.test(r.label));
-  assert.ok(rplE && Math.max(...rplE.points.map((p) => p[0])) >= 0.835, "13900K Top Gracemont must span all 4 columns (maxX >= 0.835)");
-  assert.ok(rplGpu && Math.min(...rplGpu.points.map((p) => p[0])) >= 0.840, "13900K UHD 770 must start cleanly at x >= 0.840 without clipping Gracemont");
+  const rplE = rpl.regions.filter((r) => /Gracemont/i.test(r.label));
+  const rplGpu = rpl.regions.find((r) => /UHD 770/i.test(r.label));
+  const maxX = (rs) => Math.max(...rs.flatMap((r) => r.points.map((p) => p[0])));
+  const minX = (rs) => Math.min(...rs.flatMap((r) => r.points.map((p) => p[0])));
+  assert.ok(rplE.length >= 4 && maxX(rplE) >= 0.835 && maxX(rplE) < minX([rplGpu]), "13900K Gracemont clusters must reach their right column and stay clear of UHD 770");
   const m1 = shots.find((s) => s.slug === "apple_m1_poly");
-  const m1Gpu = m1?.regions?.find((r) => /AGX G13 GPU/i.test(r.label));
-  const m1Ice = m1?.regions?.find((r) => /Icestorm/i.test(r.label));
-  const m1Ane = m1?.regions?.find((r) => /Neural Engine/i.test(r.label));
-  const m1Lp = m1?.regions?.find((r) => /LPDDR4X/i.test(r.label));
-  assert.ok(m1Gpu && m1Gpu.points.length === 6, "Apple M1 8-core GPU must be a 6-vertex inverted-L polygon");
-  assert.ok(m1Ice && Math.min(...m1Ice.points.map((p) => p[1])) > 0.75, "Apple M1 Icestorm E-cores must be at bottom-left (minY > 0.75)");
-  assert.ok(m1Ane && Math.max(...m1Ane.points.map((p) => p[0])) < 0.50, "Apple M1 16-Core ANE must sit in center (maxX < 0.50)");
-  assert.ok(m1Lp && Math.max(...m1Lp.points.map((p) => p[0])) < 0.55, "Apple M1 LPDDR4X must terminate cleanly before right-half Display/TB I/O");
+  const m1Of = (re) => m1.regions.filter((r) => re.test(r.label));
+  assert.equal(m1Of(/^GPU Core/i).length, 8, "Apple M1 must outline 8 individual GPU cores");
+  assert.equal(m1Of(/Firestorm P-Core/i).length, 4, "Apple M1 must outline 4 individual Firestorm cores");
+  assert.equal(m1Of(/Icestorm E-Core/i).length, 4, "Apple M1 must outline 4 individual Icestorm cores");
+  assert.ok(minX(m1Of(/Icestorm E-Core/i)) > 0.45, "Apple M1 Icestorm cores sit right of the ANE, not in the bottom-left I/O block");
+  assert.ok(m1Of(/LPDDR4X/i).some((r) => minX([r]) > 0.9), "Apple M1 LPDDR4X PHY must include the right die edge");
   const skx = shots.find((s) => s.slug === "intel_skylake_sp_xcc");
   assert.ok(skx && skx.dieWidthMm > skx.dieHeightMm && skx.dieAreaMm2 === 698, "Skylake-SP XCC must be full 28-core landscape die");
   assert.ok(Array.isArray(skx.regions) && skx.regions.length >= 7, "Skylake-SP XCC must have calibrated 28-core mesh floorplan regions");
@@ -299,7 +298,7 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
   // Verify Nemez horizontal-mirror placement on Kurnal Lunar Lake Compute Tile
   const lnlLionCpu = cores.find((c) => c.core_id === "intel_lion_258v");
   assert.ok(lnlLionCpu && Math.max(...lnlLionCpu.bboxes[0].points.map((p) => p[0])) < 0.20, "Kurnal LNL Compute Tile Lion Cove must be on LEFT (mirrored vs package)");
-  assert.ok(lnlLionCpu.bboxes[0].points.length === 8, "Lion Cove Only L1 must be an 8-vertex T-polygon around split L2");
+  assert.ok(lnlLionCpu.bboxes[0].points.length > 4 && polygonArea(lnlLionCpu.bboxes[0].points) < 0.85 * polygonArea(lnlLionCpu.bboxes[1].points), "Lion Cove Only L1 must step around both split L2 arrays");
   const lnlSkyCpu = cores.find((c) => c.core_id === "intel_skymont_258v_lpe");
   assert.ok(lnlSkyCpu && Math.min(...lnlSkyCpu.bboxes[0].points.map((p) => p[0])) > 0.28 && Math.max(...lnlSkyCpu.bboxes[0].points.map((p) => p[0])) < 0.48, "Kurnal LNL Compute Tile Skymont must be center-left");
   // Audit regression guards: GB10 A725 die link, XRING O3 C1-Prem orientation, 13900K Raptor Cove rectangular contours
@@ -311,13 +310,33 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
     "XRING O3 C1-Prem Only L1 sits above 1MiB L2 (not vertically inverted)",
   );
   const rplP = cores.find((c) => c.core_id === "intel_raptor_13900k");
-  assert.ok(rplP && rplP.bboxes.every((b) => b.points.length === 4), "13900K Raptor Cove contours must be clean 4-vertex rectangles");
+  assert.ok(rplP && rplP.bboxes[0].points.length > 4 && rplP.bboxes[1].points.length === 4, "13900K Raptor Cove: core outline steps around the inset L2, core + L2 is a rectangle");
   // M6 vs A20 Pro separation & clean A20 Pro ref contour (no overlap with E Core #4 / P-AMX above y=0.546)
   const m6s = cores.find((c) => c.core_id === "apple_m6_s");
   const m6p = cores.find((c) => c.core_id === "apple_m6_p");
   assert.equal(m6s?.is_exact_die, false, "Apple M6 S-Core must be flagged as Reference Sibling Die (differs from A20 Pro)");
   assert.equal(m6p?.is_exact_die, false, "Apple M6 Mid-P must be flagged as Reference Sibling Die (A20 Pro lacks Mid-P)");
+  // M6 areas come from outlines on SemiAnalysis' photo and must agree with the independent forum measurement
+  assert.equal(m6s.area_basis, "external");
+  assert.equal(m6p.area_basis, "external");
+  assert.ok(Math.abs(m6s.area_only_l1_mm2 - 2.8) < 0.15, "M6 S-core without private L2 is about 2.8 mm2");
+  assert.ok(Math.abs(m6p.area_only_l1_mm2 - 1.4) < 0.15, "M6 P-core is about 1.4 mm2");
+  assert.match(m6s.area_source, /SemiAnalysis.*https:/);
   assert.ok(Math.min(...m6s.bboxes[1].points.map((p) => p[1])) >= 0.544, "A20 Pro P-L2 ref must stay below E Core #4 / P-AMX (y >= 0.544)");
+});
+
+test("scores marked as traced match the benchview snapshot, and unmatched rows do not claim benchview", () => {
+  const snap = JSON.parse(readFileSync(new URL("../scripts/benchview_totals.json", import.meta.url), "utf8")).suites;
+  const field = { int2017: "specint2017_1t", int2026: "spec2026_int", fp2026: "spec2026_fp" };
+  for (const c of loadAppEnv().INSIGHTS_SILICON.cpuPpa) {
+    assert.ok(Array.isArray(c.scores_traced), `missing scores_traced for ${c.core_id}`);
+    for (const s of c.scores_traced) {
+      assert.ok(Object.values(snap[s]).some(([total]) => Math.abs(total - c[field[s]]) < 0.0062), `${c.core_id} ${s} is not on benchview`);
+    }
+    if (!c.scores_traced.includes("int2026") && /benchview/i.test(c.spec2026_source)) {
+      assert.match(c.spec2026_source, /^Not on benchview|386H/, `${c.core_id} claims a benchview score it does not have`);
+    }
+  }
 });
 
 test("Die Shots has compact multi-select sidebar + pan-default inspector with polygon trace, PPA & Silicon default to pan verifier (no default rect)", () => {
@@ -378,6 +397,43 @@ test("Die Shots has compact multi-select sidebar + pan-default inspector with po
   assert.match(appJs, /function drawLogicFoldingCompositeView/);
 });
 
+test("published contours match scripts/annotations and lie inside a calibrated die outline", () => {
+  const { dieshots, cpuPpa, siliconIp } = loadAppEnv().INSIGHTS_SILICON;
+  const annotationsRoot = new URL("../scripts/annotations/", import.meta.url);
+  const read = (name) => JSON.parse(readFileSync(new URL(name, annotationsRoot), "utf8"));
+  const near = (points, px, [w, h], label) => {
+    assert.equal(points.length, px.length, `vertex count drifted for ${label}`);
+    points.forEach(([x, y], i) => {
+      assert.ok(Math.abs(x * w - px[i][0]) < 0.1 && Math.abs(y * h - px[i][1]) < 0.1, `stale contour ${label}: run scripts/apply_annotations.py`);
+    });
+  };
+  for (const shot of dieshots) {
+    const ann = read(`${shot.slug}.json`);
+    const [x0, y0, x1, y1] = shot.dieBox;
+    assert.ok(x0 >= 0 && y0 >= 0 && x1 <= 1 && y1 <= 1 && x1 - x0 > 0.5 && y1 - y0 > 0.5, `bad dieBox for ${shot.slug}`);
+    assert.equal(shot.regions.length, ann.regions.length, `region count drifted for ${shot.slug}`);
+    assert.ok(shot.regions.length >= 3, `too few regions on ${shot.slug}`);
+    shot.regions.forEach((r, i) => {
+      near(r.points, ann.regions[i].points, shot.imageSize, `${shot.slug}:${r.label}`);
+      assert.ok(["cpu", "ecore", "gpu", "npu", "cache", "mem", "io", "other"].includes(r.type), `bad type on ${shot.slug}:${r.label}`);
+      if (Number.isFinite(shot.dieAreaMm2)) {
+        const expected = (polygonArea(r.points) / ((x1 - x0) * (y1 - y0))) * shot.dieAreaMm2;
+        assert.ok(Math.abs(expected - r.areaMm2) < 0.02 + expected * 0.002, `area not derived from contour on ${shot.slug}:${r.label}`);
+      }
+    });
+  }
+  const aliases = read("shared/contour_aliases.json");
+  for (const [kind, rows, id] of [["cpu", cpuPpa, "core_id"], ["ip", siliconIp, "id"]]) {
+    for (const row of rows) {
+      const key = `${kind}:${row[id]}`;
+      const ann = read(`${row.die_shot_slug}.json`);
+      const source = ann.contours[aliases[key] || key];
+      assert.equal(row.bboxes.length, source.length, `contour count drifted for ${key}`);
+      row.bboxes.forEach((b, i) => near(b.points, source[i].points, ann.imageSize, `${key}[${i}]`));
+    }
+  }
+});
+
 test("all 35 GPU and Silicon IP measurements have calibrated polygon/rect contours on existing local die shots", () => {
   const env = loadAppEnv();
   const ips = env.INSIGHTS_SILICON.siliconIp;
@@ -394,13 +450,15 @@ test("all 35 GPU and Silicon IP measurements have calibrated polygon/rect contou
       assertValidContour(b, ip.id);
     }
   }
-  for (const polyIpId of ["mem_ad102_g6x", "mem_gb202_g7", "mem_adl_ddr5", "npu_lnl_npu4", "pcie_raphael_gen5", "mem_raphael_ddr5", "mem_matisse_ddr4"]) {
+  for (const polyIpId of ["mem_adl_ddr5", "npu_lnl_npu4", "pcie_raphael_gen5", "mem_raphael_ddr5", "mem_matisse_ddr4"]) {
     const ip = ips.find((i) => i.id === polyIpId);
     assert.ok(
       ip && ip.bboxes.some((b) => Array.isArray(b.points) && b.points.length > 4),
       `${polyIpId} must use a true non-rectangular polygon contour (> 4 vertices)`,
     );
   }
+  // GDDR PHYs sit in four straight strips; no bridge is drawn across the gaps between them.
+  for (const id of ["mem_ad102_g6x", "mem_gb202_g7"]) assert.equal(ips.find((i) => i.id === id).bboxes.length, 4, id);
   const lnlNpuIp = ips.find((i) => i.id === "npu_lnl_npu4");
   assert.ok(lnlNpuIp && Math.min(...lnlNpuIp.bboxes[0].points.map((p) => p[0])) > 0.45, "Kurnal LNL Compute Tile NPU 4 must be center-right-bottom");
   const hbm3 = ips.find((i) => i.id === "mem_gh100_hbm3");
@@ -600,4 +658,31 @@ test("LogicFolding projection rotates around screen y axis and keeps stack separ
   const near = helpers.projectWaferPoint(layout.radius * 0.72, 60, layout);
   const far = helpers.projectWaferPoint(-layout.radius * 0.72, 60, layout);
   assert.ok(near.depthScale > far.depthScale);
+});
+
+test("CPU PPA and silicon IP areas are derived from the published contours", () => {
+  const { dieshots, cpuPpa, siliconIp } = loadAppEnv().INSIGHTS_SILICON;
+  const shots = new Map(dieshots.map((s) => [s.slug, s]));
+  const mm2 = (row, box) => {
+    const s = shots.get(row.die_shot_slug);
+    const [x0, y0, x1, y1] = s.dieBox;
+    return (polygonArea(box.points) / ((x1 - x0) * (y1 - y0))) * s.dieAreaMm2;
+  };
+  const near = (a, b, what) => assert.ok(Math.abs(a - b) <= 0.02 + b * 0.003, `${what}: table ${a} vs contour ${b.toFixed(2)}`);
+  let measured = 0;
+  for (const c of cpuPpa) {
+    assert.ok(["measured", "sibling", "external", "estimate"].includes(c.area_basis), `area_basis missing for ${c.core_id}`);
+    if (c.area_basis === "estimate" || c.area_basis === "external") continue;
+    near(c.area_only_l1_mm2, mm2(c, c.bboxes[0]), `${c.core_id} Only L1`);
+    if (c.area_basis === "measured") near(c.area_with_l2_mm2, mm2(c, c.bboxes[1]), `${c.core_id} With L2`);
+    measured += 1;
+  }
+  assert.ok(measured >= 55, `expected most CPU rows to be measured, got ${measured}`);
+  for (const r of siliconIp.filter((x) => x.contour_units)) {
+    near(r.area_mm2, r.bboxes.reduce((sum, b) => sum + mm2(r, b), 0) / r.contour_units, r.id);
+  }
+  // Die sizes published by the photographer; the earlier values were pre-launch rumours or guesses.
+  for (const [slug, area] of [["kurnal_mtk_d9400", 126.3], ["kurnal_nvidia_gb10", 381.5], ["kurnal_nvidia_thor", 402.2], ["kurnal_google_tensor_g4", 136.2]]) {
+    assert.equal(shots.get(slug).dieAreaMm2, area, slug);
+  }
 });

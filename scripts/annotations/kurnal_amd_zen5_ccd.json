@@ -1,0 +1,46 @@
+{
+  "slug": "kurnal_amd_zen5_ccd",
+  "image": "kurnal_amd_zen5_ccd.webp",
+  "imageSize": [2048, 1757],
+  "dieAreaMm2": 70.2,
+  "dieBox": [0, 0, 2048, 1757],
+  "dieSizeMm": [9.05, 7.76],
+  "notes": {"cpu:amd_zen5_9800x3d_oc": {"en": "Core #5 of the annotated Zen 5 CCD, with its L2 column and the adjacent eighth of the 32MB L3. The stacked V-Cache is a separate die under the CCD and is not visible here.", "zh": "标注版 Zen 5 CCD 的 5 号核心，外加其 L2 列与相邻的八分之一 32MB L3。堆叠的 V-Cache 是 CCD 下方的独立芯片，本图不可见。"}, "cpu:amd_zen5_9950x": {"en": "Core #5 of the annotated Zen 5 CCD, with its L2 column and the adjacent eighth of the 32MB L3.", "zh": "标注版 Zen 5 CCD 的 5 号核心，外加其 L2 列与相邻的八分之一 32MB L3。"}, "ip:d2d_amd_gmi3": {"en": "One of the two GMI3 / IFOP3 die-to-die PHYs on the Zen 5 CCD, traced on its white outline.", "zh": "Zen 5 CCD 上两组 GMI3 / IFOP3 片间互连物理层之一，沿图中白色边框描边。"}},
+  "regions": [
+    {"label": "GMI3 / IFOP3 PHY #1", "labelZh": "GMI3 / IFOP3 物理层 #1", "type": "io", "points": [[72, 34], [700, 34], [700, 216], [72, 216]]},
+    {"label": "GMI3 / IFOP3 PHY #2", "labelZh": "GMI3 / IFOP3 物理层 #2", "type": "io", "points": [[730, 34], [1352, 34], [1352, 216], [730, 216]]},
+    {"label": "SMU, Clock, Test & Debug", "labelZh": "SMU / 时钟 / 测试调试", "type": "io", "points": [[1352, 30], [2018, 30], [2018, 320], [1352, 320]]},
+    {"label": "Zen 5 Core #1", "labelZh": "Zen 5 核心 #1", "type": "cpu", "points": [[24, 320], [576, 320], [576, 666], [24, 666]]},
+    {"label": "Core #1 L2 (1MB) + CPL", "labelZh": "核心 #1 L2 (1MB) + CPL", "type": "cache", "points": [[576, 320], [730, 320], [730, 666], [576, 666]]},
+    {"label": "Zen 5 Core #2", "labelZh": "Zen 5 核心 #2", "type": "cpu", "points": [[24, 666], [573, 666], [573, 1016], [24, 1016]]},
+    {"label": "Core #2 L2 (1MB) + CPL", "labelZh": "核心 #2 L2 (1MB) + CPL", "type": "cache", "points": [[573, 666], [730, 666], [730, 1016], [573, 1016]]},
+    {"label": "Zen 5 Core #3", "labelZh": "Zen 5 核心 #3", "type": "cpu", "points": [[24, 1016], [573, 1016], [573, 1370], [24, 1370]]},
+    {"label": "Core #3 L2 (1MB) + CPL", "labelZh": "核心 #3 L2 (1MB) + CPL", "type": "cache", "points": [[573, 1016], [730, 1016], [730, 1370], [573, 1370]]},
+    {"label": "Zen 5 Core #4", "labelZh": "Zen 5 核心 #4", "type": "cpu", "points": [[24, 1370], [577, 1370], [577, 1726], [24, 1726]]},
+    {"label": "Core #4 L2 (1MB) + CPL", "labelZh": "核心 #4 L2 (1MB) + CPL", "type": "cache", "points": [[577, 1370], [730, 1370], [730, 1726], [577, 1726]]},
+    {"label": "Zen 5 Core #5", "labelZh": "Zen 5 核心 #5", "type": "cpu", "points": [[1473, 320], [2016, 320], [2016, 666], [1473, 666]]},
+    {"label": "Core #5 L2 (1MB) + CPL", "labelZh": "核心 #5 L2 (1MB) + CPL", "type": "cache", "points": [[1322, 320], [1473, 320], [1473, 666], [1322, 666]]},
+    {"label": "Zen 5 Core #6", "labelZh": "Zen 5 核心 #6", "type": "cpu", "points": [[1477, 666], [2016, 666], [2016, 1016], [1477, 1016]]},
+    {"label": "Core #6 L2 (1MB) + CPL", "labelZh": "核心 #6 L2 (1MB) + CPL", "type": "cache", "points": [[1322, 666], [1477, 666], [1477, 1016], [1322, 1016]]},
+    {"label": "Zen 5 Core #7", "labelZh": "Zen 5 核心 #7", "type": "cpu", "points": [[1476, 1016], [2016, 1016], [2016, 1368], [1476, 1368]]},
+    {"label": "Core #7 L2 (1MB) + CPL", "labelZh": "核心 #7 L2 (1MB) + CPL", "type": "cache", "points": [[1322, 1016], [1476, 1016], [1476, 1368], [1322, 1368]]},
+    {"label": "Zen 5 Core #8", "labelZh": "Zen 5 核心 #8", "type": "cpu", "points": [[1477, 1368], [2016, 1368], [2016, 1726], [1477, 1726]]},
+    {"label": "Core #8 L2 (1MB) + CPL", "labelZh": "核心 #8 L2 (1MB) + CPL", "type": "cache", "points": [[1322, 1368], [1477, 1368], [1477, 1726], [1322, 1726]]},
+    {"label": "L3 Cache (32MB)", "labelZh": "三级缓存 L3 (32MB)", "type": "cache", "points": [[730, 320], [1322, 320], [1322, 1726], [730, 1726]]}
+  ],
+  "contours": {
+    "cpu:amd_zen5_9800x3d_oc": [
+      {"label": "Zen 5 core #5 incl. L1", "labelZh": "Zen 5 核心 #5 (含 L1)", "color": "#14b8a6", "points": [[1474, 319], [2017, 319], [2017, 666], [1474, 666]]},
+      {"label": "+ private 1MB L2", "labelZh": "+ 私有 1MB L2", "color": "#38bdf8", "points": [[1322, 319], [2017, 319], [2017, 666], [1322, 666]]},
+      {"label": "+ 4MB L3 share (V-Cache die sits below)", "labelZh": "+ 4MB L3 分摊 (V-Cache 位于下方芯片)", "color": "#f59e0b", "points": [[1026, 319], [2017, 319], [2017, 666], [1026, 666]]}
+    ],
+    "cpu:amd_zen5_9950x": [
+      {"label": "Zen 5 core #5 incl. L1", "labelZh": "Zen 5 核心 #5 (含 L1)", "color": "#14b8a6", "points": [[1474, 319], [2017, 319], [2017, 666], [1474, 666]]},
+      {"label": "+ private 1MB L2", "labelZh": "+ 私有 1MB L2", "color": "#38bdf8", "points": [[1322, 319], [2017, 319], [2017, 666], [1322, 666]]},
+      {"label": "+ 4MB L3 share", "labelZh": "+ 4MB L3 分摊", "color": "#f59e0b", "points": [[1026, 319], [2017, 319], [2017, 666], [1026, 666]]}
+    ],
+    "ip:d2d_amd_gmi3": [
+      {"label": "GMI3 / IFOP3 PHY #1", "labelZh": "GMI3 / IFOP3 物理层 #1", "color": "#2dd4bf", "points": [[72, 34], [700, 34], [700, 216], [72, 216]]}
+    ]
+  }
+}

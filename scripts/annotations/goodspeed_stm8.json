@@ -1,0 +1,30 @@
+{
+  "slug": "goodspeed_stm8",
+  "image": "goodspeed_stm8.jpg",
+  "imageSize": [1280, 1831],
+  "dieAreaMm2": 6.2,
+  "dieBox": [122, 100, 1116, 1754],
+  "regions": [
+    {"label": "Bond Pads (Top)", "labelZh": "焊盘 (顶部)", "type": "io", "points": [[223, 137], [973, 137], [973, 208], [223, 208]]},
+    {"label": "Bond Pads (Left, Upper)", "labelZh": "焊盘 (左侧上段)", "type": "io", "points": [[158, 217], [229, 217], [229, 887], [158, 887]]},
+    {"label": "Bond Pads (Left, Lower)", "labelZh": "焊盘 (左侧下段)", "type": "io", "points": [[158, 1226], [229, 1226], [229, 1646], [158, 1646]]},
+    {"label": "Bond Pads (Right, Upper)", "labelZh": "焊盘 (右侧上段)", "type": "io", "points": [[1003, 239], [1072, 239], [1072, 757], [1003, 757]]},
+    {"label": "Bond Pads (Right, Lower)", "labelZh": "焊盘 (右侧下段)", "type": "io", "points": [[1006, 1152], [1077, 1152], [1077, 1654], [1006, 1654]]},
+    {"label": "Bond Pads (Bottom)", "labelZh": "焊盘 (底部)", "type": "io", "points": [[226, 1648], [1006, 1648], [1006, 1717], [226, 1717]]},
+    {"label": "Embedded Non-Volatile Memory Macro", "labelZh": "嵌入式非易失存储器宏单元", "type": "mem", "points": [[230, 210], [1000, 210], [1000, 740], [230, 740]]},
+    {"label": "Flash Memory Array (Main)", "labelZh": "闪存阵列 (主阵列)", "type": "mem", "points": [[508, 213], [793, 213], [793, 697], [508, 697]]},
+    {"label": "Memory Arrays & Row Circuits (Left)", "labelZh": "存储阵列与行电路 (左)", "type": "mem", "points": [[230, 213], [508, 213], [508, 697], [230, 697]]},
+    {"label": "Memory Control / HV Circuits (likely)", "labelZh": "存储控制与高压电路 (推测)", "type": "other", "points": [[793, 213], [1000, 213], [1000, 697], [793, 697]]},
+    {"label": "Digital Logic (STM8 Core & Peripherals)", "labelZh": "数字逻辑 (STM8 内核与外设)", "type": "cpu", "points": [[230, 740], [1000, 740], [1000, 1165], [787, 1165], [787, 1312], [703, 1312], [703, 1293], [591, 1293], [591, 1395], [570, 1395], [570, 1247], [417, 1247], [417, 1235], [265, 1235], [265, 1155], [230, 1155]]},
+    {"label": "Analog Block A (unidentified)", "labelZh": "模拟模块 A (未识别)", "type": "other", "points": [[266, 1236], [412, 1236], [412, 1404], [266, 1404]]},
+    {"label": "Analog Block B (unidentified)", "labelZh": "模拟模块 B (未识别)", "type": "other", "points": [[437, 1265], [561, 1265], [561, 1404], [437, 1404]]},
+    {"label": "Analog Block C (unidentified)", "labelZh": "模拟模块 C (未识别)", "type": "other", "points": [[602, 1316], [675, 1316], [675, 1404], [602, 1404]]},
+    {"label": "Analog Block D (unidentified)", "labelZh": "模拟模块 D (未识别)", "type": "other", "points": [[787, 1165], [986, 1165], [986, 1312], [787, 1312]]},
+    {"label": "Matched Array Block (likely ADC / DAC)", "labelZh": "匹配阵列模块 (推测为 ADC/DAC)", "type": "other", "points": [[231, 1437], [534, 1437], [534, 1615], [231, 1615]]},
+    {"label": "Analog Block E (unidentified)", "labelZh": "模拟模块 E (未识别)", "type": "other", "points": [[601, 1419], [695, 1419], [695, 1633], [601, 1633]]},
+    {"label": "Analog / Power Block (Lower Right)", "labelZh": "模拟与电源模块 (右下)", "type": "other", "points": [[721, 1344], [1004, 1344], [1004, 1646], [721, 1646]]},
+    {"label": "Wide Metal Power Bus (Left)", "labelZh": "宽金属电源总线 (左)", "type": "other", "points": [[152, 891], [212, 891], [212, 1224], [152, 1224]]},
+    {"label": "Wide Metal Power Bus (Right)", "labelZh": "宽金属电源总线 (右)", "type": "other", "points": [[1021, 769], [1086, 769], [1086, 1126], [1021, 1126]]}
+  ],
+  "contours": {}
+}

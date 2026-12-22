@@ -1,0 +1,26 @@
+{
+  "slug": "commons_amd_interlagos_core",
+  "image": "commons_amd_interlagos_core.jpg",
+  "imageSize": [2048, 1699],
+  "dieAreaMm2": 30.9,
+  "dieBox": [0, 0, 2048, 1699],
+  "regions": [
+    {"label": "Shared Front-End (Fetch, Branch Predict, Decode)", "labelZh": "共享前端 (取指/分支预测/解码)", "type": "cpu", "points": [[75, 247], [1250, 247], [1250, 623], [75, 623]]},
+    {"label": "Branch Prediction Arrays (Lower)", "labelZh": "分支预测阵列 (下)", "type": "cache", "points": [[142, 460], [520, 460], [520, 621], [142, 621]]},
+    {"label": "Front-End SRAM Array (Top Left)", "labelZh": "前端 SRAM 阵列 (左上)", "type": "cache", "points": [[191, 151], [435, 151], [435, 218], [191, 218]]},
+    {"label": "Front-End SRAM Array (Top Middle)", "labelZh": "前端 SRAM 阵列 (上中)", "type": "cache", "points": [[560, 126], [970, 126], [970, 226], [560, 226]]},
+    {"label": "64KB L1 Instruction Cache", "labelZh": "64KB L1 指令缓存", "type": "cache", "points": [[1250, 284], [1579, 284], [1579, 620], [1250, 620]]},
+    {"label": "Integer Core 0", "labelZh": "整数核心 0", "type": "cpu", "points": [[75, 643], [887, 643], [887, 1326], [75, 1326]]},
+    {"label": "Integer Core 0 L1D (16KB)", "labelZh": "整数核心 0 L1D (16KB)", "type": "cache", "points": [[75, 942], [245, 942], [245, 1184], [75, 1184]]},
+    {"label": "Integer Core 1", "labelZh": "整数核心 1", "type": "cpu", "points": [[887, 643], [1698, 643], [1698, 1326], [887, 1326]]},
+    {"label": "Integer Core 1 L1D (16KB)", "labelZh": "整数核心 1 L1D (16KB)", "type": "cache", "points": [[1526, 942], [1697, 942], [1697, 1184], [1526, 1184]]},
+    {"label": "Shared FlexFPU", "labelZh": "共享 FlexFPU 浮点单元", "type": "cpu", "points": [[75, 1346], [1577, 1346], [1577, 1634], [75, 1634]]},
+    {"label": "FP Datapath (Left)", "labelZh": "浮点数据通路 (左)", "type": "cpu", "points": [[82, 1376], [369, 1376], [369, 1628], [82, 1628]]},
+    {"label": "FP Datapath (Right)", "labelZh": "浮点数据通路 (右)", "type": "cpu", "points": [[1288, 1376], [1575, 1376], [1575, 1628], [1288, 1628]]},
+    {"label": "FP Register Array (Left)", "labelZh": "浮点寄存器阵列 (左)", "type": "cpu", "points": [[398, 1501], [639, 1501], [639, 1634], [398, 1634]]},
+    {"label": "FP Register Array (Right)", "labelZh": "浮点寄存器阵列 (右)", "type": "cpu", "points": [[1020, 1523], [1261, 1523], [1261, 1634], [1020, 1634]]},
+    {"label": "L2 Interface & Shared Control", "labelZh": "L2 接口与共享控制", "type": "other", "points": [[1579, 247], [1906, 247], [1906, 1634], [1577, 1634], [1577, 1346], [1698, 1346], [1698, 623], [1579, 623]]},
+    {"label": "L2 Cache (partial, cropped by photo)", "labelZh": "L2 缓存 (照片仅截取部分)", "type": "cache", "points": [[1955, 270], [2048, 270], [2048, 1651], [1955, 1651]]}
+  ],
+  "contours": {}
+}

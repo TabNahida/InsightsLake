@@ -1,0 +1,50 @@
+{
+  "slug": "kurnal_intel_lunar_compute",
+  "image": "kurnal_intel_lunar_compute.webp",
+  "imageSize": [2048, 1081],
+  "dieAreaMm2": 139.6,
+  "dieBox": [22, 5, 2026, 1072],
+  "dieSizeMm": [16.27, 8.58],
+  "notes": {"cpu:intel_lion_258v": {"en": "Top-left Lion Cove P-core on the Lunar Lake compute tile. The first contour excludes the two split L2 arrays with their tag strips, the second adds them, and the third adds the 3MB L3 slice directly below the core.", "zh": "Lunar Lake 计算模块左上角的 Lion Cove 性能核。第一条轮廓不含两块分开的 L2 阵列及其标签条，第二条加入这两块阵列，第三条再加入核心正下方的 3MB L3 切片。"}, "cpu:intel_skymont_258v_lpe": {"en": "Top-left Skymont LP-E core of the four-core cluster on the Lunar Lake compute tile. The second contour adds a quarter of the shared 4MB L2 from the array directly below the core; this cluster has no L3.", "zh": "Lunar Lake 计算模块四核集群中左上角的 Skymont 低功耗能效核。第二条轮廓加入核心正下方阵列中四分之一的共享 4MB L2；该集群没有 L3。"}, "ip:npu_lnl_npu4": {"en": "Complete NPU 4 on the Lunar Lake compute tile: two rows of three neural compute engines with their scratchpad SRAM, plus the control and shared cache block on the left. The display engine below that block is excluded.", "zh": "Lunar Lake 计算模块上的完整 NPU 4：两排各三个神经计算引擎及其暂存 SRAM，加上左侧的控制与共享缓存模块。该模块下方的显示引擎不包含在内。"}},
+  "regions": [
+    {"label": "Lion Cove P-Core 0 (incl. 2.5MB L2)", "labelZh": "Lion Cove 性能核 0（含 2.5MB L2）", "type": "cpu", "points": [[34, 84], [270, 84], [270, 369], [34, 369]]},
+    {"label": "Lion Cove P-Core 1 (incl. 2.5MB L2)", "labelZh": "Lion Cove 性能核 1（含 2.5MB L2）", "type": "cpu", "points": [[289, 84], [526, 84], [526, 369], [289, 369]]},
+    {"label": "Lion Cove P-Core 2 (incl. 2.5MB L2)", "labelZh": "Lion Cove 性能核 2（含 2.5MB L2）", "type": "cpu", "points": [[34, 602], [270, 602], [270, 886], [34, 886]]},
+    {"label": "Lion Cove P-Core 3 (incl. 2.5MB L2)", "labelZh": "Lion Cove 性能核 3（含 2.5MB L2）", "type": "cpu", "points": [[289, 602], [526, 602], [526, 886], [289, 886]]},
+    {"label": "12MB L3 Cache (4 Slices)", "labelZh": "12MB L3 缓存（4 切片）", "type": "cache", "points": [[37, 369], [526, 369], [526, 602], [37, 602]]},
+    {"label": "8MB Memory-Side Cache (SLC)", "labelZh": "8MB 内存侧缓存（SLC）", "type": "cache", "points": [[536, 79], [892, 79], [892, 376], [536, 376]]},
+    {"label": "Skymont LP-E Core 0", "labelZh": "Skymont 低功耗能效核 0", "type": "ecore", "points": [[628, 466], [769, 466], [769, 588], [628, 588]]},
+    {"label": "Skymont LP-E Core 1", "labelZh": "Skymont 低功耗能效核 1", "type": "ecore", "points": [[816, 466], [958, 466], [958, 588], [816, 588]]},
+    {"label": "Skymont LP-E Core 2", "labelZh": "Skymont 低功耗能效核 2", "type": "ecore", "points": [[628, 668], [769, 668], [769, 791], [628, 791]]},
+    {"label": "Skymont LP-E Core 3", "labelZh": "Skymont 低功耗能效核 3", "type": "ecore", "points": [[816, 668], [958, 668], [958, 791], [816, 791]]},
+    {"label": "Skymont Shared L2 Cache (4MB)", "labelZh": "Skymont 共享 L2 缓存（4MB）", "type": "cache", "points": [[628, 588], [958, 588], [958, 668], [816, 668], [816, 791], [769, 791], [769, 668], [628, 668]]},
+    {"label": "NPU 4 (6 NCEs, 48 TOPS)", "labelZh": "NPU 4（6 个 NCE，48 TOPS）", "type": "npu", "points": [[992, 438], [1441, 438], [1441, 1071], [1058, 1071], [1058, 793], [969, 793], [969, 516], [992, 516]]},
+    {"label": "NPU Compute Tiles 0-2 (Upper Row)", "labelZh": "NPU 计算单元 0-2（上排）", "type": "npu", "points": [[1058, 438], [1441, 438], [1441, 728], [1058, 728]]},
+    {"label": "NPU Compute Tiles 3-5 (Lower Row)", "labelZh": "NPU 计算单元 3-5（下排）", "type": "npu", "points": [[1058, 778], [1441, 778], [1441, 1071], [1058, 1071]]},
+    {"label": "Media Engine (AV1 / HEVC / VVC)", "labelZh": "媒体引擎（AV1 / HEVC / VVC）", "type": "other", "points": [[901, 81], [1434, 81], [1434, 288], [1384, 288], [1384, 374], [1013, 374], [1013, 297], [901, 297]]},
+    {"label": "Display Engine", "labelZh": "显示引擎", "type": "other", "points": [[628, 793], [1058, 793], [1058, 1038], [628, 1038]]},
+    {"label": "Imaging Unit (IPU)", "labelZh": "图像处理单元（IPU）", "type": "other", "points": [[100, 890], [527, 890], [527, 1071], [100, 1071]]},
+    {"label": "Xe2 GPU (8 Xe Cores)", "labelZh": "Xe2 GPU（8 个 Xe 核心）", "type": "gpu", "points": [[1442, 100], [2003, 100], [2003, 1071], [1442, 1071]]},
+    {"label": "GPU L2 Cache (Upper Bank)", "labelZh": "GPU L2 缓存（上部阵列）", "type": "cache", "points": [[1442, 102], [1578, 102], [1578, 366], [1442, 366]]},
+    {"label": "GPU L2 Cache (Lower Bank)", "labelZh": "GPU L2 缓存（下部阵列）", "type": "cache", "points": [[1442, 808], [1578, 808], [1578, 1070], [1442, 1070]]},
+    {"label": "Xe2 Cores 0-3 (Upper Half)", "labelZh": "Xe2 核心 0-3（上半区）", "type": "gpu", "points": [[1588, 102], [1988, 102], [1988, 464], [1588, 464]]},
+    {"label": "Representative Xe2 Core", "labelZh": "代表 Xe2 核心", "type": "gpu", "points": [[1588, 102], [1776, 102], [1776, 281], [1588, 281]]},
+    {"label": "Xe2 Cores 4-7 (Lower Half)", "labelZh": "Xe2 核心 4-7（下半区）", "type": "gpu", "points": [[1588, 708], [1988, 708], [1988, 1070], [1588, 1070]]},
+    {"label": "LPDDR5X PHY (128-bit)", "labelZh": "LPDDR5X PHY（128 位）", "type": "mem", "points": [[45, 12], [1682, 12], [1682, 60], [45, 60]]},
+    {"label": "Miscellaneous I/O & Clocking", "labelZh": "杂项 I/O 与时钟", "type": "io", "points": [[1682, 8], [1965, 8], [1965, 80], [1682, 80]]}
+  ],
+  "contours": {
+    "cpu:intel_lion_258v": [
+      {"label": "Lion Cove core (L1 only)", "labelZh": "Lion Cove 核心（仅 L1）", "color": "#14b8a6", "points": [[34, 84], [270, 84], [270, 282], [172, 282], [172, 369], [34, 369], [34, 328], [131, 328], [131, 229], [34, 229]]},
+      {"label": "+ 2.5MB private L2", "labelZh": "+ 2.5MB 私有 L2", "color": "#38bdf8", "points": [[34, 84], [270, 84], [270, 369], [34, 369]]},
+      {"label": "+ one 3MB L3 slice", "labelZh": "+ 一个 3MB L3 切片", "color": "#f59e0b", "points": [[34, 84], [270, 84], [270, 369], [158, 369], [158, 602], [34, 602]]}
+    ],
+    "cpu:intel_skymont_258v_lpe": [
+      {"label": "Skymont LP-E core (L1 only)", "labelZh": "Skymont 低功耗能效核（仅 L1）", "color": "#14b8a6", "points": [[628, 466], [769, 466], [769, 588], [628, 588]]},
+      {"label": "+ 1/4 of shared 4MB L2 (no L3)", "labelZh": "+ 1/4 共享 4MB L2（无 L3）", "color": "#38bdf8", "points": [[628, 466], [769, 466], [769, 588], [729, 588], [729, 668], [628, 668]]}
+    ],
+    "ip:npu_lnl_npu4": [
+      {"label": "NPU 4 (6 NCEs + control logic)", "labelZh": "NPU 4（6 个 NCE + 控制逻辑）", "color": "#a78bfa", "points": [[992, 438], [1441, 438], [1441, 1071], [1058, 1071], [1058, 793], [969, 793], [969, 516], [992, 516]]}
+    ]
+  }
+}

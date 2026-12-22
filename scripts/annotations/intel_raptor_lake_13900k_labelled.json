@@ -1,0 +1,71 @@
+{
+  "slug": "intel_raptor_lake_13900k_labelled",
+  "image": "intel_raptor_lake_13900k_labelled.jpg",
+  "imageSize": [2048, 943],
+  "dieAreaMm2": 252.3,
+  "dieBox": [10, 7, 2038, 938],
+  "dieSizeMm": [23.4, 10.78],
+  "notes": {"cpu:intel_raptor_13900k": {"en": "Top-left Raptor Cove P-core on the labelled Core i9-13900K die: the core without its L2, then with the 2MB L2, then with the 3MB L3 slice directly below it.", "zh": "在带标注的 Core i9-13900K 裸片上框出左上角的 Raptor Cove 大核: 先是不含 L2 的核心, 再加 2MB L2, 最后加正下方的 3MB L3 切片。"}, "cpu:intel_gracemont_13900k": {"en": "Top-left Gracemont E-core on the labelled Core i9-13900K die, then with a quarter of the 4MB cluster L2 above it. The third box shows only a quarter of the 3MB cluster L3 slice, because that slice does not touch this core.", "zh": "在带标注的 Core i9-13900K 裸片上框出左上角的 Gracemont 小核, 再加上方 4MB 簇 L2 的四分之一。第三个框只表示 3MB 簇 L3 切片的四分之一, 因为该切片与此核心不相邻。"}, "ip:pcie_adl_gen5": {"en": "Upper half (8 lanes) of the block labelled 16x PCIe 5.0 Lanes on the Core i9-13900K die. The split between the two halves is placed by eye between the lane groups.", "zh": "Core i9-13900K 裸片上标注为 16x PCIe 5.0 Lanes 的模块的上半部分(8 条通道)。两半之间的分界按通道分组目测确定。"}, "ip:pcie_adl_gen4": {"en": "The block labelled 8x DMI 4.0 Lanes on the Core i9-13900K die, used here for the PCIe 4.0 class x8 PHY.", "zh": "Core i9-13900K 裸片上标注为 8x DMI 4.0 Lanes 的模块, 此处用来代表 PCIe 4.0 级别的 x8 物理层。"}, "ip:mem_adl_ddr5": {"en": "The labelled DDR4/DDR5 physical layer along the top edge plus the two-channel memory controller below it on the Core i9-13900K die. The narrow wiring strip between them is included to keep one outline.", "zh": "Core i9-13900K 裸片上沿的 DDR4/DDR5 物理层, 加上其下方的双通道内存控制器。两者之间的窄布线带也包含在内, 以保持单一轮廓。"}},
+  "regions": [
+    {"label": "Raptor Cove P-Core 0 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 0(含 2MB L2)", "type": "cpu", "points": [[411, 64], [608, 64], [608, 348], [411, 348]]},
+    {"label": "Raptor Cove P-Core 1 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 1(含 2MB L2)", "type": "cpu", "points": [[609, 64], [806, 64], [806, 348], [609, 348]]},
+    {"label": "Raptor Cove P-Core 2 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 2(含 2MB L2)", "type": "cpu", "points": [[807, 64], [1004, 64], [1004, 348], [807, 348]]},
+    {"label": "Raptor Cove P-Core 3 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 3(含 2MB L2)", "type": "cpu", "points": [[1005, 64], [1203, 64], [1203, 348], [1005, 348]]},
+    {"label": "Raptor Cove P-Core 4 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 4(含 2MB L2)", "type": "cpu", "points": [[415, 652], [610, 652], [610, 936], [415, 936]]},
+    {"label": "Raptor Cove P-Core 5 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 5(含 2MB L2)", "type": "cpu", "points": [[611, 652], [808, 652], [808, 936], [611, 936]]},
+    {"label": "Raptor Cove P-Core 6 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 6(含 2MB L2)", "type": "cpu", "points": [[809, 652], [1006, 652], [1006, 936], [809, 936]]},
+    {"label": "Raptor Cove P-Core 7 (incl. 2MB L2)", "labelZh": "Raptor Cove 大核 7(含 2MB L2)", "type": "cpu", "points": [[1007, 652], [1205, 652], [1205, 936], [1007, 936]]},
+    {"label": "P-Core L3 Slice 0 (3MB)", "labelZh": "大核 L3 切片 0 (3MB)", "type": "cache", "points": [[411, 348], [607, 348], [607, 368], [601, 368], [601, 451], [411, 451]]},
+    {"label": "P-Core L3 Slice 1 (3MB)", "labelZh": "大核 L3 切片 1 (3MB)", "type": "cache", "points": [[609, 348], [805, 348], [805, 368], [800, 368], [800, 451], [609, 451]]},
+    {"label": "P-Core L3 Slice 2 (3MB)", "labelZh": "大核 L3 切片 2 (3MB)", "type": "cache", "points": [[807, 348], [1003, 348], [1003, 368], [998, 368], [998, 451], [807, 451]]},
+    {"label": "P-Core L3 Slice 3 (3MB)", "labelZh": "大核 L3 切片 3 (3MB)", "type": "cache", "points": [[1005, 348], [1201, 348], [1201, 368], [1196, 368], [1196, 451], [1005, 451]]},
+    {"label": "P-Core L3 Slice 4 (3MB)", "labelZh": "大核 L3 切片 4 (3MB)", "type": "cache", "points": [[421, 550], [610, 550], [610, 652], [416, 652], [416, 632], [421, 632]]},
+    {"label": "P-Core L3 Slice 5 (3MB)", "labelZh": "大核 L3 切片 5 (3MB)", "type": "cache", "points": [[619, 550], [808, 550], [808, 652], [613, 652], [613, 632], [619, 632]]},
+    {"label": "P-Core L3 Slice 6 (3MB)", "labelZh": "大核 L3 切片 6 (3MB)", "type": "cache", "points": [[818, 550], [1006, 550], [1006, 652], [812, 652], [812, 632], [818, 632]]},
+    {"label": "P-Core L3 Slice 7 (3MB)", "labelZh": "大核 L3 切片 7 (3MB)", "type": "cache", "points": [[1015, 550], [1205, 550], [1205, 652], [1009, 652], [1009, 632], [1015, 632]]},
+    {"label": "Gracemont E-Cluster 0 (4C incl. L2)", "labelZh": "Gracemont 小核簇 0(4 核含 L2)", "type": "ecore", "points": [[1203, 137], [1207, 137], [1207, 85], [1459, 85], [1459, 137], [1463, 137], [1463, 362], [1203, 362]]},
+    {"label": "Gracemont E-Cluster 1 (4C incl. L2)", "labelZh": "Gracemont 小核簇 1(4 核含 L2)", "type": "ecore", "points": [[1463, 137], [1466, 137], [1466, 85], [1719, 85], [1719, 137], [1725, 137], [1725, 362], [1463, 362]]},
+    {"label": "Gracemont E-Cluster 2 (4C incl. L2)", "labelZh": "Gracemont 小核簇 2(4 核含 L2)", "type": "ecore", "points": [[1206, 638], [1466, 638], [1466, 863], [1462, 863], [1462, 916], [1210, 916], [1210, 863], [1206, 863]]},
+    {"label": "Gracemont E-Cluster 3 (4C incl. L2)", "labelZh": "Gracemont 小核簇 3(4 核含 L2)", "type": "ecore", "points": [[1466, 638], [1725, 638], [1725, 863], [1722, 863], [1722, 916], [1469, 916], [1469, 863], [1466, 863]]},
+    {"label": "E-Core L2 Cache 0 (4MB)", "labelZh": "小核 L2 缓存 0 (4MB)", "type": "cache", "points": [[1207, 85], [1459, 85], [1459, 137], [1348, 137], [1348, 198], [1317, 198], [1317, 137], [1207, 137]]},
+    {"label": "E-Core L2 Cache 1 (4MB)", "labelZh": "小核 L2 缓存 1 (4MB)", "type": "cache", "points": [[1466, 85], [1719, 85], [1719, 137], [1608, 137], [1608, 198], [1577, 198], [1577, 137], [1466, 137]]},
+    {"label": "E-Core L2 Cache 2 (4MB)", "labelZh": "小核 L2 缓存 2 (4MB)", "type": "cache", "points": [[1210, 863], [1321, 863], [1321, 803], [1351, 803], [1351, 863], [1462, 863], [1462, 916], [1210, 916]]},
+    {"label": "E-Core L2 Cache 3 (4MB)", "labelZh": "小核 L2 缓存 3 (4MB)", "type": "cache", "points": [[1469, 863], [1580, 863], [1580, 803], [1611, 803], [1611, 863], [1722, 863], [1722, 916], [1469, 916]]},
+    {"label": "E-Core L3 Slice 0 (3MB)", "labelZh": "小核 L3 切片 0 (3MB)", "type": "cache", "points": [[1208, 381], [1359, 381], [1359, 395], [1396, 395], [1396, 450], [1208, 450]]},
+    {"label": "E-Core L3 Slice 1 (3MB)", "labelZh": "小核 L3 切片 1 (3MB)", "type": "cache", "points": [[1464, 381], [1615, 381], [1615, 395], [1652, 395], [1652, 450], [1464, 450]]},
+    {"label": "E-Core L3 Slice 2 (3MB)", "labelZh": "小核 L3 切片 2 (3MB)", "type": "cache", "points": [[1216, 550], [1404, 550], [1404, 619], [1253, 619], [1253, 605], [1216, 605]]},
+    {"label": "E-Core L3 Slice 3 (3MB)", "labelZh": "小核 L3 切片 3 (3MB)", "type": "cache", "points": [[1473, 550], [1661, 550], [1661, 619], [1510, 619], [1510, 605], [1473, 605]]},
+    {"label": "Compute Fabric", "labelZh": "计算互连 (Compute Fabric)", "type": "other", "points": [[423, 454], [1655, 454], [1655, 446], [1676, 446], [1676, 546], [423, 546]]},
+    {"label": "DDR4-3200 / DDR5-5600 PHY", "labelZh": "DDR4-3200 / DDR5-5600 物理层", "type": "mem", "points": [[20, 8], [1144, 8], [1144, 44], [20, 44]]},
+    {"label": "Memory Controller (Dual Channel)", "labelZh": "内存控制器(双通道)", "type": "mem", "points": [[197, 64], [411, 64], [411, 380], [222, 380], [222, 322], [204, 322], [204, 314], [197, 314]]},
+    {"label": "DMI & PCIe Control", "labelZh": "DMI 与 PCIe 控制器", "type": "io", "points": [[108, 64], [190, 64], [190, 254], [184, 254], [184, 300], [182, 300], [182, 418], [176, 418], [176, 563], [172, 563], [172, 621], [120, 621], [120, 627], [108, 627], [108, 610], [12, 610], [12, 584], [119, 584], [119, 237], [12, 237], [12, 205], [108, 205]]},
+    {"label": "DMI 4.0 x8 PHY", "labelZh": "DMI 4.0 x8 物理层", "type": "io", "points": [[12, 64], [108, 64], [108, 205], [12, 205]]},
+    {"label": "PCIe 5.0 x16 PHY", "labelZh": "PCIe 5.0 x16 物理层", "type": "io", "points": [[12, 237], [119, 237], [119, 584], [12, 584]]},
+    {"label": "PCIe 4.0 x4 PHY", "labelZh": "PCIe 4.0 x4 物理层", "type": "io", "points": [[12, 610], [108, 610], [108, 667], [12, 667]]},
+    {"label": "Display Control Logic (4 Pipes)", "labelZh": "显示控制逻辑(4 条管线)", "type": "other", "points": [[128, 657], [415, 657], [415, 865], [96, 865], [96, 705], [128, 705]]},
+    {"label": "Media Engine (Top)", "labelZh": "媒体引擎(上)", "type": "other", "points": [[1725, 102], [1885, 102], [1885, 372], [1806, 372], [1806, 434], [1743, 434], [1743, 425], [1725, 425]]},
+    {"label": "Media Engine (Bottom)", "labelZh": "媒体引擎(下)", "type": "other", "points": [[1743, 571], [1806, 571], [1806, 632], [1885, 632], [1885, 902], [1725, 902], [1725, 579], [1743, 579]]},
+    {"label": "UHD 770 iGPU (32 EUs + 16 TMUs)", "labelZh": "UHD 770 核显(32 EU + 16 TMU)", "type": "gpu", "points": [[1885, 102], [1925, 102], [1925, 54], [2037, 54], [2037, 902], [1925, 902], [1925, 873], [1885, 873], [1885, 632], [1806, 632], [1806, 372], [1885, 372]]}
+  ],
+  "contours": {
+    "cpu:intel_raptor_13900k": [
+      {"label": "Core + L1", "labelZh": "核心 + L1", "color": "#14b8a6", "points": [[411, 64], [608, 64], [608, 348], [561, 348], [561, 310], [551, 310], [551, 273], [501, 273], [501, 267], [474, 267], [474, 264], [425, 264], [425, 348], [411, 348]]},
+      {"label": "+ 2MB L2", "labelZh": "+ 2MB L2", "color": "#38bdf8", "points": [[411, 64], [608, 64], [608, 348], [411, 348]]},
+      {"label": "+ 3MB L3 slice", "labelZh": "+ 3MB L3 切片", "color": "#f59e0b", "points": [[411, 64], [608, 64], [608, 368], [601, 368], [601, 451], [411, 451]]}
+    ],
+    "cpu:intel_gracemont_13900k": [
+      {"label": "Core + L1", "labelZh": "核心 + L1", "color": "#14b8a6", "points": [[1203, 137], [1316, 137], [1316, 250], [1203, 250]]},
+      {"label": "+ 1/4 of cluster L2", "labelZh": "+ 1/4 簇 L2", "color": "#38bdf8", "points": [[1207, 85], [1279, 85], [1279, 137], [1316, 137], [1316, 250], [1203, 250], [1203, 137], [1207, 137]]},
+      {"label": "L3 share only (1/4 slice, not adjacent)", "labelZh": "仅 L3 份额(1/4 切片, 不相邻)", "color": "#f59e0b", "points": [[1208, 381], [1253, 381], [1253, 450], [1208, 450]]}
+    ],
+    "ip:pcie_adl_gen5": [
+      {"label": "PCIe 5.0 x8 (half of x16 PHY)", "labelZh": "PCIe 5.0 x8(x16 物理层的一半)", "color": "#fb7185", "points": [[12, 237], [119, 237], [119, 410], [12, 410]]}
+    ],
+    "ip:pcie_adl_gen4": [
+      {"label": "DMI 4.0 x8 PHY", "labelZh": "DMI 4.0 x8 物理层", "color": "#fb7185", "points": [[12, 64], [108, 64], [108, 205], [12, 205]]}
+    ],
+    "ip:mem_adl_ddr5": [
+      {"label": "DDR5 / DDR4 PHY + Memory Controller", "labelZh": "DDR5 / DDR4 物理层 + 内存控制器", "color": "#fbbf24", "points": [[20, 8], [1144, 8], [1144, 44], [411, 44], [411, 380], [222, 380], [222, 322], [204, 322], [204, 314], [197, 314], [197, 44], [20, 44]]}
+    ]
+  }
+}

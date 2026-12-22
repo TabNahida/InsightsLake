@@ -1,0 +1,30 @@
+{
+  "slug": "sony_ps5_ssd_controller",
+  "image": "sony_ps5_ssd_controller.jpg",
+  "imageSize": [1947, 2048],
+  "dieAreaMm2": 42.0,
+  "dieBox": [20, 38, 1929, 2009],
+  "regions": [
+    {"label": "Controller Core Logic (top metal only)", "labelZh": "主控核心逻辑（仅见顶层金属）", "type": "other", "points": [[372, 290], [1632, 290], [1632, 1650], [372, 1650]]},
+    {"label": "NAND Flash Channel PHY L1 (likely)", "labelZh": "NAND 闪存通道 PHY 左1（推测）", "type": "io", "points": [[22, 290], [368, 290], [368, 550], [22, 550]]},
+    {"label": "NAND Flash Channel PHY L2 (likely)", "labelZh": "NAND 闪存通道 PHY 左2（推测）", "type": "io", "points": [[22, 550], [368, 550], [368, 818], [22, 818]]},
+    {"label": "NAND Flash Channel PHY L3 (likely)", "labelZh": "NAND 闪存通道 PHY 左3（推测）", "type": "io", "points": [[22, 818], [368, 818], [368, 1085], [22, 1085]]},
+    {"label": "NAND Flash Channel PHY L4 (likely)", "labelZh": "NAND 闪存通道 PHY 左4（推测）", "type": "io", "points": [[22, 1085], [368, 1085], [368, 1340], [22, 1340]]},
+    {"label": "NAND Flash Channel PHY L5 (likely)", "labelZh": "NAND 闪存通道 PHY 左5（推测）", "type": "io", "points": [[22, 1410], [368, 1410], [368, 1660], [22, 1660]]},
+    {"label": "NAND Flash Channel PHY L6 (likely)", "labelZh": "NAND 闪存通道 PHY 左6（推测）", "type": "io", "points": [[22, 1660], [268, 1660], [268, 1905], [22, 1905]]},
+    {"label": "NAND Flash Channel PHY B1 (likely)", "labelZh": "NAND 闪存通道 PHY 下1（推测）", "type": "io", "points": [[268, 1660], [526, 1660], [526, 2006], [268, 2006]]},
+    {"label": "NAND Flash Channel PHY B2 (likely)", "labelZh": "NAND 闪存通道 PHY 下2（推测）", "type": "io", "points": [[526, 1655], [788, 1655], [788, 2006], [526, 2006]]},
+    {"label": "NAND Flash Channel PHY B3 (likely)", "labelZh": "NAND 闪存通道 PHY 下3（推测）", "type": "io", "points": [[788, 1655], [1056, 1655], [1056, 2006], [788, 2006]]},
+    {"label": "NAND Flash Channel PHY B4 (likely)", "labelZh": "NAND 闪存通道 PHY 下4（推测）", "type": "io", "points": [[1056, 1655], [1324, 1655], [1324, 2006], [1056, 2006]]},
+    {"label": "NAND Flash Channel PHY B5 (likely)", "labelZh": "NAND 闪存通道 PHY 下5（推测）", "type": "io", "points": [[1324, 1655], [1583, 1655], [1583, 2006], [1324, 2006]]},
+    {"label": "NAND Flash Channel PHY B6 (likely)", "labelZh": "NAND 闪存通道 PHY 下6（推测）", "type": "io", "points": [[1583, 1655], [1861, 1655], [1861, 2006], [1583, 2006]]},
+    {"label": "DRAM Interface (likely)", "labelZh": "DRAM 接口（推测）", "type": "mem", "points": [[118, 40], [1755, 40], [1755, 198], [1030, 198], [1030, 240], [118, 240]]},
+    {"label": "SerDes Common PLL Block (likely)", "labelZh": "SerDes 公共 PLL 模块（推测）", "type": "io", "points": [[1636, 421], [1926, 421], [1926, 586], [1636, 586]]},
+    {"label": "PCIe SerDes Lane 1 (likely)", "labelZh": "PCIe SerDes 通道 1（推测）", "type": "io", "points": [[1636, 618], [1926, 618], [1926, 852], [1636, 852]]},
+    {"label": "PCIe SerDes Lane 2 (likely)", "labelZh": "PCIe SerDes 通道 2（推测）", "type": "io", "points": [[1636, 852], [1926, 852], [1926, 1084], [1636, 1084]]},
+    {"label": "PCIe SerDes Lane 3 (likely)", "labelZh": "PCIe SerDes 通道 3（推测）", "type": "io", "points": [[1636, 1190], [1926, 1190], [1926, 1423], [1636, 1423]]},
+    {"label": "PCIe SerDes Lane 4 (likely)", "labelZh": "PCIe SerDes 通道 4（推测）", "type": "io", "points": [[1636, 1423], [1926, 1423], [1926, 1654], [1636, 1654]]},
+    {"label": "Misc I/O and Analog (top right)", "labelZh": "其他 I/O 与模拟电路（右上）", "type": "io", "points": [[1758, 40], [1926, 40], [1926, 416], [1758, 416]]}
+  ],
+  "contours": {}
+}

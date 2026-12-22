@@ -1,0 +1,38 @@
+{
+  "slug": "steamdeck_aerith",
+  "image": "steamdeck_aerith.jpg",
+  "imageSize": [1024, 937],
+  "dieAreaMm2": 162.0,
+  "dieBox": [10, 2, 1014, 934],
+  "notes": {"cpu:amd_zen2_steamdeck": {"en": "Top-left Zen 2 core on the Steam Deck Aerith (Van Gogh) die: the core, its 512KB L2, then the adjoining quarter of the 4MB L3.", "zh": "Steam Deck Aerith (Van Gogh) 芯片左上角的 Zen 2 核心: 核心本体, 其 512KB L2, 以及相邻的 4MB L3 四分之一。"}},
+  "regions": [
+    {"label": "Zen 2 Core 0", "labelZh": "Zen 2 核心 0", "type": "cpu", "points": [[12, 142], [130, 142], [130, 284], [12, 284]]},
+    {"label": "Zen 2 Core 1", "labelZh": "Zen 2 核心 1", "type": "cpu", "points": [[130, 142], [249, 142], [249, 284], [130, 284]]},
+    {"label": "L2 Cache, upper (2x 512KB)", "labelZh": "L2 缓存 上排 (2x 512KB)", "type": "cache", "points": [[12, 284], [249, 284], [249, 325], [12, 325]]},
+    {"label": "L3 Cache (4MB)", "labelZh": "L3 缓存 (4MB)", "type": "cache", "points": [[12, 325], [249, 325], [249, 462], [12, 462]]},
+    {"label": "L2 Cache, lower (2x 512KB)", "labelZh": "L2 缓存 下排 (2x 512KB)", "type": "cache", "points": [[12, 462], [249, 462], [249, 503], [12, 503]]},
+    {"label": "Zen 2 Core 2", "labelZh": "Zen 2 核心 2", "type": "cpu", "points": [[12, 503], [130, 503], [130, 645], [12, 645]]},
+    {"label": "Zen 2 Core 3", "labelZh": "Zen 2 核心 3", "type": "cpu", "points": [[130, 503], [249, 503], [249, 645], [130, 645]]},
+    {"label": "RDNA 2 Compute Units (8 CU)", "labelZh": "RDNA 2 计算单元 (8 CU)", "type": "gpu", "points": [[11, 645], [452, 645], [452, 884], [11, 884]]},
+    {"label": "GPU Render Back-Ends, Geometry & Shared Logic", "labelZh": "GPU 渲染后端, 几何与共享逻辑", "type": "gpu", "points": [[272, 323], [400, 323], [400, 355], [549, 355], [549, 903], [452, 903], [452, 645], [249, 645], [249, 376], [272, 376]]},
+    {"label": "Data Fabric & Memory Control (likely)", "labelZh": "数据互连与内存控制 (推测)", "type": "other", "points": [[249, 149], [394, 149], [394, 323], [272, 323], [272, 291], [249, 291]]},
+    {"label": "4-Slice Block (display or GPU L2, unconfirmed)", "labelZh": "4 切片模块 (显示或 GPU L2, 未确认)", "type": "other", "points": [[394, 142], [534, 142], [534, 265], [394, 265]]},
+    {"label": "Media, Fabric & System Logic", "labelZh": "媒体, 互连与系统逻辑", "type": "other", "points": [[616, 67], [811, 67], [811, 322], [862, 322], [862, 382], [645, 382], [645, 398], [551, 398], [551, 274], [608, 274], [608, 142], [616, 142]]},
+    {"label": "SRAM Block (function unconfirmed)", "labelZh": "SRAM 块 (功能未确认)", "type": "other", "points": [[811, 165], [889, 165], [889, 321], [811, 321]]},
+    {"label": "Computer Vision Block (dormant, likely)", "labelZh": "计算机视觉模块 (未启用, 推测)", "type": "npu", "points": [[555, 398], [645, 398], [645, 382], [862, 382], [862, 558], [838, 558], [838, 750], [820, 750], [820, 848], [555, 848]]},
+    {"label": "Vision DSP Tiles, left (3x)", "labelZh": "视觉 DSP 单元 左 (3x)", "type": "npu", "points": [[555, 558], [673, 558], [673, 750], [555, 750]]},
+    {"label": "Vision DSP Tiles, right (3x)", "labelZh": "视觉 DSP 单元 右 (3x)", "type": "npu", "points": [[721, 558], [838, 558], [838, 750], [721, 750]]},
+    {"label": "LPDDR5 PHY, outer row", "labelZh": "LPDDR5 PHY 外排", "type": "mem", "points": [[40, 4], [593, 4], [593, 67], [40, 67]]},
+    {"label": "LPDDR5 PHY, inner row", "labelZh": "LPDDR5 PHY 内排", "type": "mem", "points": [[18, 67], [615, 67], [615, 141], [18, 141]]},
+    {"label": "SerDes PHY A (PCIe / USB / display)", "labelZh": "SerDes PHY A (PCIe / USB / 显示)", "type": "io", "points": [[934, 253], [1013, 253], [1013, 558], [934, 558]]},
+    {"label": "SerDes PHY B (PCIe / USB / display)", "labelZh": "SerDes PHY B (PCIe / USB / 显示)", "type": "io", "points": [[933, 650], [1012, 650], [1012, 702], [933, 702]]},
+    {"label": "SerDes PHY C (PCIe / USB / display)", "labelZh": "SerDes PHY C (PCIe / USB / 显示)", "type": "io", "points": [[934, 811], [1013, 811], [1013, 917], [934, 917]]}
+  ],
+  "contours": {
+    "cpu:amd_zen2_steamdeck": [
+      {"label": "Zen 2 core (L1 only)", "labelZh": "Zen 2 核心 (仅 L1)", "color": "#14b8a6", "points": [[12, 142], [130, 142], [130, 284], [12, 284]]},
+      {"label": "+ 512KB L2", "labelZh": "+ 512KB L2", "color": "#38bdf8", "points": [[12, 142], [130, 142], [130, 325], [12, 325]]},
+      {"label": "+ 1MB L3 share", "labelZh": "+ 1MB L3 份额", "color": "#f59e0b", "points": [[12, 142], [130, 142], [130, 394], [12, 394]]}
+    ]
+  }
+}

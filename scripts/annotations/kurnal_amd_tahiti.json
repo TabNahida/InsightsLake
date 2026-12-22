@@ -1,0 +1,31 @@
+{
+  "slug": "kurnal_amd_tahiti",
+  "image": "kurnal_amd_tahiti.webp",
+  "imageSize": [2048, 1867],
+  "dieAreaMm2": 366.5,
+  "dieBox": [4, 28, 2043, 1838],
+  "dieSizeMm": [20.05, 18.28],
+  "regions": [
+    {"label": "GCN CU Group 1 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 1 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[280, 293], [617, 293], [617, 955], [280, 955]]},
+    {"label": "GCN CU Group 2 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 2 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[617, 293], [953, 293], [953, 955], [617, 955]]},
+    {"label": "GCN CU Group 3 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 3 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[1093, 293], [1429, 293], [1429, 955], [1093, 955]]},
+    {"label": "GCN CU Group 4 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 4 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[1429, 293], [1767, 293], [1767, 955], [1429, 955]]},
+    {"label": "GCN CU Group 5 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 5 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[280, 955], [617, 955], [617, 1616], [280, 1616]]},
+    {"label": "GCN CU Group 6 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 6 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[617, 955], [953, 955], [953, 1616], [617, 1616]]},
+    {"label": "GCN CU Group 7 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 7 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[1093, 955], [1429, 955], [1429, 1616], [1093, 1616]]},
+    {"label": "GCN CU Group 8 (4 CU, shared I$/K$)", "labelZh": "GCN CU 组 8 (4 CU, 共享 I$/K$)", "type": "gpu", "points": [[1429, 955], [1767, 955], [1767, 1616], [1429, 1616]]},
+    {"label": "Front-End & Shared Logic Spine", "labelZh": "前端与共享逻辑中轴", "type": "gpu", "points": [[953, 293], [1093, 293], [1093, 1616], [953, 1616]]},
+    {"label": "Top Graphics Logic Strip (raster / ROP, likely)", "labelZh": "顶部图形逻辑带 (光栅/ROP, 推测)", "type": "gpu", "points": [[266, 207], [543, 207], [543, 198], [1101, 198], [1101, 205], [1780, 205], [1780, 293], [266, 293]]},
+    {"label": "Left L2 / Memory Controller Column (likely)", "labelZh": "左侧 L2 / 内存控制器列 (推测)", "type": "cache", "points": [[187, 207], [266, 207], [266, 293], [280, 293], [280, 1616], [176, 1616], [176, 385], [187, 385]]},
+    {"label": "Right L2 / Memory Controller Column (likely)", "labelZh": "右侧 L2 / 内存控制器列 (推测)", "type": "cache", "points": [[1780, 205], [1860, 205], [1860, 385], [1870, 385], [1870, 1616], [1767, 1616], [1767, 293], [1780, 293]]},
+    {"label": "GDDR5 PHY, left (128-bit)", "labelZh": "GDDR5 PHY 左侧 (128-bit)", "type": "mem", "points": [[6, 90], [174, 90], [174, 1628], [6, 1628]]},
+    {"label": "GDDR5 PHY, top-left (64-bit)", "labelZh": "GDDR5 PHY 左上 (64-bit)", "type": "mem", "points": [[203, 30], [945, 30], [945, 197], [203, 197]]},
+    {"label": "GDDR5 PHY, top-right (64-bit)", "labelZh": "GDDR5 PHY 右上 (64-bit)", "type": "mem", "points": [[1101, 30], [1844, 30], [1844, 197], [1101, 197]]},
+    {"label": "GDDR5 PHY, right (128-bit)", "labelZh": "GDDR5 PHY 右侧 (128-bit)", "type": "mem", "points": [[1873, 87], [2041, 87], [2041, 1621], [1873, 1621]]},
+    {"label": "PCIe 3.0 x16 PHY", "labelZh": "PCIe 3.0 x16 PHY", "type": "io", "points": [[14, 1756], [557, 1756], [557, 1835], [14, 1835]]},
+    {"label": "Display Output PHYs", "labelZh": "显示输出 PHY", "type": "io", "points": [[1161, 1704], [1794, 1704], [1794, 1836], [1161, 1836]]},
+    {"label": "Analog & Low-Speed I/O", "labelZh": "模拟与低速 I/O", "type": "io", "points": [[826, 1771], [1079, 1771], [1079, 1743], [1160, 1743], [1160, 1835], [826, 1835]]},
+    {"label": "Display / Media / System Logic", "labelZh": "显示 / 媒体 / 系统逻辑", "type": "other", "points": [[357, 1616], [1868, 1616], [1868, 1702], [1160, 1702], [1160, 1743], [1079, 1743], [1079, 1724], [919, 1724], [919, 1771], [818, 1771], [818, 1806], [709, 1806], [709, 1782], [628, 1782], [628, 1769], [557, 1769], [557, 1746], [357, 1746]]}
+  ],
+  "contours": {}
+}

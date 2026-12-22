@@ -1,0 +1,31 @@
+{
+  "slug": "zeptobars_esp32",
+  "image": "zeptobars_esp32.jpg",
+  "imageSize": [2048, 1974],
+  "dieAreaMm2": 12.6,
+  "dieBox": [37, 36, 2010, 1938],
+  "regions": [
+    {"label": "2.4 GHz RF and Analog Front-End", "labelZh": "2.4 GHz 射频与模拟前端", "type": "io", "points": [[112, 108], [722, 108], [722, 912], [235, 912], [235, 945], [112, 945]]},
+    {"label": "On-Chip Inductor 0", "labelZh": "片上电感 0", "type": "io", "points": [[196, 331], [284, 331], [347, 394], [347, 482], [284, 545], [196, 545], [133, 482], [133, 394]]},
+    {"label": "On-Chip Inductor 1", "labelZh": "片上电感 1", "type": "io", "points": [[577, 339], [639, 339], [684, 384], [684, 446], [639, 491], [577, 491], [532, 446], [532, 384]]},
+    {"label": "On-Chip Inductor 2", "labelZh": "片上电感 2", "type": "io", "points": [[186, 160], [238, 160], [274, 196], [274, 248], [238, 284], [186, 284], [150, 248], [150, 196]]},
+    {"label": "On-Chip Inductor 3", "labelZh": "片上电感 3", "type": "io", "points": [[359, 165], [411, 165], [447, 201], [447, 253], [411, 289], [359, 289], [323, 253], [323, 201]]},
+    {"label": "On-Chip Inductor 4", "labelZh": "片上电感 4", "type": "io", "points": [[272, 660], [314, 660], [343, 689], [343, 731], [314, 760], [272, 760], [243, 731], [243, 689]]},
+    {"label": "On-Chip Inductor 5", "labelZh": "片上电感 5", "type": "io", "points": [[146, 689], [184, 689], [211, 716], [211, 754], [184, 781], [146, 781], [119, 754], [119, 716]]},
+    {"label": "On-Chip Inductor 6", "labelZh": "片上电感 6", "type": "io", "points": [[383, 806], [417, 806], [442, 831], [442, 865], [417, 890], [383, 890], [358, 865], [358, 831]]},
+    {"label": "On-Chip Inductor 7", "labelZh": "片上电感 7", "type": "io", "points": [[148, 845], [182, 845], [205, 868], [205, 902], [182, 925], [148, 925], [125, 902], [125, 868]]},
+    {"label": "Symmetric Analog Array", "labelZh": "对称模拟阵列", "type": "other", "points": [[420, 517], [630, 517], [630, 706], [420, 706]]},
+    {"label": "Decoupling Capacitor Bank (likely)", "labelZh": "去耦电容组 (推测)", "type": "other", "points": [[456, 808], [702, 808], [702, 904], [456, 904]]},
+    {"label": "Digital Logic, Memory and Dual LX6 Cores (under Metal Mesh)", "labelZh": "数字逻辑、存储与双 LX6 核心 (金属网下)", "type": "cpu", "points": [[722, 150], [892, 150], [892, 70], [1296, 70], [1296, 128], [1915, 128], [1915, 290], [1974, 290], [1974, 1058], [1915, 1058], [1915, 1850], [1022, 1850], [1022, 1815], [195, 1815], [195, 1574], [388, 1574], [388, 1222], [118, 1222], [118, 952], [235, 952], [235, 912], [722, 912]]},
+    {"label": "Isolated Power Domain (likely RTC)", "labelZh": "独立电源域 (推测为 RTC)", "type": "other", "points": [[143, 1230], [381, 1230], [381, 1569], [143, 1569]]},
+    {"label": "Analog Support Circuits (Left Edge)", "labelZh": "模拟辅助电路 (左边缘)", "type": "other", "points": [[68, 1238], [142, 1238], [142, 1462], [68, 1462]]},
+    {"label": "Bond Pads (Left Upper)", "labelZh": "焊盘 (左上)", "type": "io", "points": [[62, 110], [108, 110], [108, 940], [62, 940]]},
+    {"label": "Bond Pads (Left Lower)", "labelZh": "焊盘 (左下)", "type": "io", "points": [[62, 1486], [106, 1486], [106, 1844], [62, 1844]]},
+    {"label": "Bond Pads (Top Left)", "labelZh": "焊盘 (顶部左)", "type": "io", "points": [[108, 62], [855, 62], [855, 106], [108, 106]]},
+    {"label": "Bond Pads (Top Right)", "labelZh": "焊盘 (顶部右)", "type": "io", "points": [[1308, 62], [1908, 62], [1908, 106], [1308, 106]]},
+    {"label": "Bond Pads (Right Upper)", "labelZh": "焊盘 (右上)", "type": "io", "points": [[1939, 141], [1983, 141], [1983, 272], [1939, 272]]},
+    {"label": "Bond Pads (Right Lower)", "labelZh": "焊盘 (右下)", "type": "io", "points": [[1934, 1073], [1983, 1073], [1983, 1834], [1934, 1834]]},
+    {"label": "Bond Pads (Bottom)", "labelZh": "焊盘 (底部)", "type": "io", "points": [[149, 1866], [1183, 1866], [1183, 1911], [149, 1911]]}
+  ],
+  "contours": {}
+}

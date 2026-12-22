@@ -1,0 +1,19 @@
+{
+  "chip": "Apple M6",
+  "note": "Traced on a photo that is not redistributed here: no reuse licence is stated. Only pixel outlines are stored. Pixels refer to the original 3042 x 2662 posting.",
+  "credit": "SemiAnalysis STEEL team, posted by High Yield, 2026-10-05",
+  "sourceUrl": "https://x.com/highyieldYT/status/2107010017668862105",
+  "imageSize": [3042, 2662],
+  "dieBox": [0, 0, 3042, 2662],
+  "dieAreaMm2": 141.6,
+  "dieAreaSource": "12.8 x 11.06 mm as reported from the same photos (Notebookcheck lists 141.57 mm2). Apple has not published a die size.",
+  "crossCheck": "AnandTech Forums post 13216 (mvprod123, 2026-09-26): S-core 2.8 mm2 without and 3.3 mm2 with its private L2, P-core 1.4 mm2, S/P cluster 22.7 mm2, whole die about 139 mm2.",
+  "blocks": {
+    "s_core": {"label": "S-Core 1 without its private L2", "points": [[345, 1558], [703, 1558], [703, 2003], [345, 2003]]},
+    "s_private_l2": {"label": "S-Core 1 private 1.5MB L2 strip", "points": [[345, 1457], [703, 1457], [703, 1558], [345, 1558]]},
+    "p_core": {"label": "P-Core 1", "points": [[44, 811], [333, 811], [333, 1099], [44, 1099]]},
+    "shared_l2_a": {"label": "10MB of the shared S/P L2, left array", "points": [[44, 1099], [503, 1099], [503, 1429], [44, 1429]]},
+    "shared_l2_b": {"label": "10MB of the shared S/P L2, right array", "points": [[921, 1172], [1503, 1172], [1503, 1429], [921, 1429]]},
+    "slc_4mb": {"label": "One 4MB SLC slice with tags", "points": [[967, 762], [1407, 762], [1407, 949], [967, 949]]}
+  }
+}

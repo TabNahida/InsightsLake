@@ -1,0 +1,29 @@
+{
+  "slug": "kurnal_intel_ivy_bridge_2c",
+  "image": "kurnal_intel_ivy_bridge_2c.webp",
+  "imageSize": [2048, 1283],
+  "dieAreaMm2": 92.8,
+  "dieBox": [11, 13, 2036, 1268],
+  "dieSizeMm": [12.18, 7.62],
+  "regions": [
+    {"label": "Ivy Bridge Core 0 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 0（含 256KB L2）", "type": "cpu", "points": [[480, 505], [910, 505], [910, 1267], [480, 1267]]},
+    {"label": "Core 0 L2 Cache (256KB)", "labelZh": "核心 0 L2 缓存（256KB）", "type": "cache", "points": [[751, 506], [910, 506], [910, 702], [751, 702]]},
+    {"label": "Ivy Bridge Core 1 (incl. 256KB L2)", "labelZh": "Ivy Bridge 核心 1（含 256KB L2）", "type": "cpu", "points": [[910, 505], [1340, 505], [1340, 1267], [910, 1267]]},
+    {"label": "Core 1 L2 Cache (256KB)", "labelZh": "核心 1 L2 缓存（256KB）", "type": "cache", "points": [[1181, 506], [1340, 506], [1340, 702], [1181, 702]]},
+    {"label": "L3 Cache Slice 0", "labelZh": "L3 缓存切片 0", "type": "cache", "points": [[484, 182], [910, 182], [910, 482], [484, 482]]},
+    {"label": "L3 Cache Slice 1", "labelZh": "L3 缓存切片 1", "type": "cache", "points": [[918, 182], [1340, 182], [1340, 482], [918, 482]]},
+    {"label": "GPU Ring Stop", "labelZh": "GPU 环形总线站点", "type": "other", "points": [[1346, 182], [1424, 182], [1424, 482], [1346, 482]]},
+    {"label": "HD Graphics GT1 GPU", "labelZh": "HD Graphics GT1 GPU", "type": "gpu", "points": [[1424, 184], [1938, 184], [1938, 1267], [1340, 1267], [1340, 606], [1424, 606]]},
+    {"label": "GPU EU Array (6 EUs)", "labelZh": "GPU EU 阵列（6 EU）", "type": "gpu", "points": [[1639, 850], [1938, 850], [1938, 1267], [1639, 1267]]},
+    {"label": "GPU L3 / SRAM Array", "labelZh": "GPU L3 / SRAM 阵列", "type": "cache", "points": [[1742, 777], [1938, 777], [1938, 850], [1742, 850]]},
+    {"label": "Clock / PLL Block", "labelZh": "时钟 / PLL 模块", "type": "other", "points": [[1340, 505], [1424, 505], [1424, 606], [1340, 606]]},
+    {"label": "Dual-Channel DDR3 PHY", "labelZh": "双通道 DDR3 PHY", "type": "mem", "points": [[235, 15], [1948, 15], [1948, 168], [235, 168]]},
+    {"label": "System Agent & Memory Controller", "labelZh": "系统代理与内存控制器", "type": "other", "points": [[236, 172], [480, 172], [480, 830], [312, 830], [312, 1267], [157, 1267], [157, 327], [236, 327]]},
+    {"label": "Display Engine Logic", "labelZh": "显示引擎逻辑", "type": "other", "points": [[312, 830], [480, 830], [480, 1267], [312, 1267]]},
+    {"label": "FDI Display Link PHY & PLLs", "labelZh": "FDI 显示链路 PHY 与 PLL", "type": "io", "points": [[12, 52], [98, 52], [98, 38], [113, 38], [113, 15], [208, 15], [208, 327], [12, 327]]},
+    {"label": "PCIe 3.0, DMI & eDP PHY", "labelZh": "PCIe 3.0、DMI 与 eDP PHY", "type": "io", "points": [[12, 327], [157, 327], [157, 1250], [12, 1250]]},
+    {"label": "DDR PLL & Reference Block", "labelZh": "DDR PLL 与参考模块", "type": "mem", "points": [[1948, 15], [2034, 15], [2034, 160], [1948, 160]]},
+    {"label": "Miscellaneous I/O Strip (Right Edge)", "labelZh": "杂项 I/O 条带（右侧边缘）", "type": "io", "points": [[1966, 196], [2034, 196], [2034, 1250], [1966, 1250]]}
+  ],
+  "contours": {}
+}

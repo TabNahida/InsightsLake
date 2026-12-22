@@ -1,0 +1,22 @@
+{
+  "slug": "kurnal_intel_edram_64mb",
+  "image": "kurnal_intel_edram_64mb.webp",
+  "imageSize": [2048, 695],
+  "dieAreaMm2": 45.8,
+  "dieBox": [7, 5, 2040, 690],
+  "dieSizeMm": [11.59, 3.95],
+  "regions": [
+    {"label": "OPIO Data Lanes (Left)", "labelZh": "OPIO 数据通道（左）", "type": "io", "points": [[515, 14], [913, 14], [913, 136], [515, 136]]},
+    {"label": "OPIO Clock & Common Block", "labelZh": "OPIO 时钟与公共电路", "type": "io", "points": [[913, 14], [1113, 14], [1113, 136], [913, 136]]},
+    {"label": "OPIO Data Lanes (Right)", "labelZh": "OPIO 数据通道（右）", "type": "io", "points": [[1113, 14], [1512, 14], [1512, 136], [1113, 136]]},
+    {"label": "I/O Support Logic", "labelZh": "I/O 辅助逻辑", "type": "other", "points": [[1512, 14], [1712, 14], [1712, 120], [1512, 120]]},
+    {"label": "Misc Logic & Analog (Left)", "labelZh": "杂项逻辑与模拟电路（左）", "type": "other", "points": [[395, 10], [464, 10], [464, 69], [514, 69], [514, 135], [354, 135], [354, 47], [395, 47]]},
+    {"label": "Misc Logic & Small Arrays (Right)", "labelZh": "杂项逻辑与小型阵列（右）", "type": "other", "points": [[1753, 10], [1983, 10], [1983, 103], [1858, 103], [1858, 134], [1713, 134], [1713, 87], [1753, 87]]},
+    {"label": "eDRAM Controller & Data Path", "labelZh": "eDRAM 控制器与数据通路", "type": "other", "points": [[9, 140], [2038, 140], [2038, 195], [9, 195]]},
+    {"label": "Upper 32MB eDRAM Array", "labelZh": "上半 32MB eDRAM 阵列", "type": "mem", "points": [[9, 195], [2038, 195], [2038, 434], [9, 434]]},
+    {"label": "Representative 256KB Subarray", "labelZh": "代表 256KB 子阵列", "type": "mem", "points": [[73, 195], [137, 195], [137, 254], [73, 254]]},
+    {"label": "Central Data / Decoder Spine", "labelZh": "中央数据与译码通道", "type": "other", "points": [[9, 434], [2038, 434], [2038, 447], [9, 447]]},
+    {"label": "Lower 32MB eDRAM Array", "labelZh": "下半 32MB eDRAM 阵列", "type": "mem", "points": [[9, 447], [2038, 447], [2038, 686], [9, 686]]}
+  ],
+  "contours": {}
+}
