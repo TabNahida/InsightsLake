@@ -1,0 +1,12 @@
+{
+  "slug": "intel_deschutes_ff",
+  "image": "intel_deschutes_ff.jpg",
+  "imageSize": [1852, 2048],
+  "dieAreaMm2": 113.0,
+  "dieBox": [0, 0, 1852, 2048],
+  "dieSizeMm": [10.11, 11.18],
+  "regions": [
+
+  ],
+  "contours": {}
+}

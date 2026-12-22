@@ -1,0 +1,12 @@
+{
+  "slug": "via_cha_ff",
+  "image": "via_cha_ff.jpg",
+  "imageSize": [2048, 1920],
+  "dieAreaMm2": 194.0,
+  "dieBox": [0, 0, 2048, 1920],
+  "dieSizeMm": [14.39, 13.48],
+  "regions": [
+
+  ],
+  "contours": {}
+}

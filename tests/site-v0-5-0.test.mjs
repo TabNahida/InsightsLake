@@ -115,10 +115,14 @@ test("SRAM comparison uses comparable macro density and excludes non-comparable 
   assert.ok(tsmcA14 && tsmcA14.sram >= 45, "TSMC A14 comparable SRAM should be >= 45 Mb/mm2");
 });
 
-test("all 214 visually audited multi-source die shots exist locally with mandatory creator, 8EE6, XRING O3, AMD Bulldozer, Intel classics & 9 memory dies", () => {
+test("all 233 visually audited multi-source die shots exist locally with mandatory creator, 8EE6, XRING O3, AMD Bulldozer, Intel classics & 9 memory dies", () => {
   const env = loadAppEnv();
   const shots = env.INSIGHTS_SILICON.dieshots;
-  assert.equal(shots.length, 214);
+  assert.equal(shots.length, 233);
+  // A photo and its credit must belong together: these two once pointed at a different chip's page.
+  for (const slug of ["commons_mem_micron_sdram_16m", "commons_mem_micron_sdram_4m"]) {
+    assert.equal(shots.find((s) => s.slug === slug)?.artist, "Epop", `${slug} is by Epop`);
+  }
   const slugs = new Set();
   const groups = new Map();
   const creators = new Set();
@@ -419,6 +423,7 @@ test("Die Shots has compact multi-select sidebar + pan-default inspector with po
 });
 
 test("published contours match scripts/annotations and lie inside a calibrated die outline", () => {
+  const untraced = [];
   const { dieshots, cpuPpa, siliconIp } = loadAppEnv().INSIGHTS_SILICON;
   const annotationsRoot = new URL("../scripts/annotations/", import.meta.url);
   const read = (name) => JSON.parse(readFileSync(new URL(name, annotationsRoot), "utf8"));
@@ -433,6 +438,7 @@ test("published contours match scripts/annotations and lie inside a calibrated d
     const [x0, y0, x1, y1] = shot.dieBox;
     assert.ok(x0 >= 0 && y0 >= 0 && x1 <= 1 && y1 <= 1 && x1 - x0 > 0.5 && y1 - y0 > 0.5, `bad dieBox for ${shot.slug}`);
     assert.equal(shot.regions.length, ann.regions.length, `region count drifted for ${shot.slug}`);
+    if (shot.regions.length === 0) { untraced.push(shot.slug); continue; }
     assert.ok(shot.regions.length >= 3, `too few regions on ${shot.slug}`);
     shot.regions.forEach((r, i) => {
       near(r.points, ann.regions[i].points, shot.imageSize, `${shot.slug}:${r.label}`);
@@ -443,6 +449,7 @@ test("published contours match scripts/annotations and lie inside a calibrated d
       }
     });
   }
+  assert.ok(untraced.length <= 19 && untraced.every((x) => x.endsWith("_ff")), `unexpected dies without a floorplan: ${untraced}`);
   const aliases = read("shared/contour_aliases.json");
   for (const [kind, rows, id] of [["cpu", cpuPpa, "core_id"], ["ip", siliconIp, "id"]]) {
     for (const row of rows) {

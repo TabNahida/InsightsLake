@@ -1,0 +1,12 @@
+{
+  "slug": "intel_alder_lake_12400f_ff",
+  "image": "intel_alder_lake_12400f_ff.jpg",
+  "imageSize": [2048, 1350],
+  "dieAreaMm2": 157.6,
+  "dieBox": [13, 13, 2048, 1350],
+  "dieSizeMm": [15.47, 10.19],
+  "regions": [
+
+  ],
+  "contours": {}
+}

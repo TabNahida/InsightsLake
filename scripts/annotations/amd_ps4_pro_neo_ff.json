@@ -1,0 +1,12 @@
+{
+  "slug": "amd_ps4_pro_neo_ff",
+  "image": "amd_ps4_pro_neo_ff.jpg",
+  "imageSize": [2048, 1305],
+  "dieAreaMm2": 312.8,
+  "dieBox": [0, 0, 2048, 1305],
+  "dieSizeMm": [22.14, 14.13],
+  "regions": [
+
+  ],
+  "contours": {}
+}

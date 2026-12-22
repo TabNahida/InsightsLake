@@ -1,0 +1,12 @@
+{
+  "slug": "nvidia_gt200_ff",
+  "image": "nvidia_gt200_ff.jpg",
+  "imageSize": [2030, 2048],
+  "dieAreaMm2": 576.0,
+  "dieBox": [0, 0, 2030, 2048],
+  "dieSizeMm": [23.89, 24.11],
+  "regions": [
+
+  ],
+  "contours": {}
+}

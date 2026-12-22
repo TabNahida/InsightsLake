@@ -1,0 +1,11 @@
+{
+  "slug": "intel_kaby_lake_g3930_ff",
+  "image": "intel_kaby_lake_g3930_ff.jpg",
+  "imageSize": [2048, 1713],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 2048, 1713],
+  "regions": [
+
+  ],
+  "contours": {}
+}

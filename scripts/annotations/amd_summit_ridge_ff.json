@@ -1,0 +1,12 @@
+{
+  "slug": "amd_summit_ridge_ff",
+  "image": "amd_summit_ridge_ff.jpg",
+  "imageSize": [2048, 897],
+  "dieAreaMm2": 213.0,
+  "dieBox": [0, 0, 2048, 897],
+  "dieSizeMm": [22.05, 9.66],
+  "regions": [
+
+  ],
+  "contours": {}
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "nvidia_gp106_ff",
+  "image": "nvidia_gp106_ff.jpg",
+  "imageSize": [1335, 2048],
+  "dieAreaMm2": 200.0,
+  "dieBox": [0, 0, 1335, 2048],
+  "dieSizeMm": [11.42, 17.51],
+  "regions": [
+
+  ],
+  "contours": {}
+}

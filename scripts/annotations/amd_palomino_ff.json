@@ -1,0 +1,12 @@
+{
+  "slug": "amd_palomino_ff",
+  "image": "amd_palomino_ff.jpg",
+  "imageSize": [2048, 1936],
+  "dieAreaMm2": 129.0,
+  "dieBox": [0, 0, 2048, 1936],
+  "dieSizeMm": [11.68, 11.04],
+  "regions": [
+
+  ],
+  "contours": {}
+}

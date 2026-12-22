@@ -1,0 +1,12 @@
+{
+  "slug": "nvidia_gf100_ff",
+  "image": "nvidia_gf100_ff.jpg",
+  "imageSize": [2048, 2042],
+  "dieAreaMm2": 529.0,
+  "dieBox": [0, 0, 2048, 2042],
+  "dieSizeMm": [23.03, 22.97],
+  "regions": [
+
+  ],
+  "contours": {}
+}

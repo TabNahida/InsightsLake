@@ -1,0 +1,11 @@
+{
+  "slug": "amd_k6_2_ff",
+  "image": "amd_k6_2_ff.jpg",
+  "imageSize": [2048, 1158],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 2048, 1158],
+  "regions": [
+
+  ],
+  "contours": {}
+}

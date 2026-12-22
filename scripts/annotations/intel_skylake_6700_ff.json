@@ -1,0 +1,12 @@
+{
+  "slug": "intel_skylake_6700_ff",
+  "image": "intel_skylake_6700_ff.jpg",
+  "imageSize": [2048, 1393],
+  "dieAreaMm2": 122.4,
+  "dieBox": [6, 0, 2048, 1393],
+  "dieSizeMm": [13.52, 9.05],
+  "regions": [
+
+  ],
+  "contours": {}
+}

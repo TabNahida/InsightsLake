@@ -1,0 +1,11 @@
+{
+  "slug": "intel_cascades_ff",
+  "image": "intel_cascades_ff.jpg",
+  "imageSize": [2048, 1672],
+  "dieAreaMm2": null,
+  "dieBox": [0, 0, 2048, 1672],
+  "regions": [
+
+  ],
+  "contours": {}
+}

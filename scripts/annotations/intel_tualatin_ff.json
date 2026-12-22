@@ -1,0 +1,12 @@
+{
+  "slug": "intel_tualatin_ff",
+  "image": "intel_tualatin_ff.jpg",
+  "imageSize": [2048, 1313],
+  "dieAreaMm2": 80.0,
+  "dieBox": [0, 0, 2048, 1313],
+  "dieSizeMm": [11.17, 7.16],
+  "regions": [
+
+  ],
+  "contours": {}
+}

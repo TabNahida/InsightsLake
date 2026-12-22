@@ -1,0 +1,12 @@
+{
+  "slug": "intel_katmai_ff",
+  "image": "intel_katmai_ff.jpg",
+  "imageSize": [1723, 2048],
+  "dieAreaMm2": 128.0,
+  "dieBox": [0, 0, 1723, 2048],
+  "dieSizeMm": [10.38, 12.33],
+  "regions": [
+
+  ],
+  "contours": {}
+}

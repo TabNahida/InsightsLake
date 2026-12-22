@@ -1,0 +1,12 @@
+{
+  "slug": "nvidia_gm204_ff",
+  "image": "nvidia_gm204_ff.jpg",
+  "imageSize": [2048, 2048],
+  "dieAreaMm2": 398.0,
+  "dieBox": [0, 0, 2048, 2048],
+  "dieSizeMm": [19.95, 19.95],
+  "regions": [
+
+  ],
+  "contours": {}
+}

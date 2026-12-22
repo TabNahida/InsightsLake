@@ -1,0 +1,12 @@
+{
+  "slug": "intel_coffee_lake_8700k_ff",
+  "image": "intel_coffee_lake_8700k_ff.jpg",
+  "imageSize": [2048, 1122],
+  "dieAreaMm2": 149.0,
+  "dieBox": [0, 0, 2048, 1122],
+  "dieSizeMm": [16.49, 9.04],
+  "regions": [
+
+  ],
+  "contours": {}
+}

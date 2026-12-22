@@ -1,0 +1,12 @@
+{
+  "slug": "nvidia_gp104_ff",
+  "image": "nvidia_gp104_ff.jpg",
+  "imageSize": [2048, 1740],
+  "dieAreaMm2": 314.0,
+  "dieBox": [0, 0, 2048, 1740],
+  "dieSizeMm": [19.22, 16.34],
+  "regions": [
+
+  ],
+  "contours": {}
+}
