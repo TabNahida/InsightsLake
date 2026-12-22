@@ -14,6 +14,7 @@
     "p_core": {"label": "P-Core 1", "points": [[44, 811], [333, 811], [333, 1099], [44, 1099]]},
     "shared_l2_a": {"label": "10MB of the shared S/P L2, left array", "points": [[44, 1099], [503, 1099], [503, 1429], [44, 1429]]},
     "shared_l2_b": {"label": "10MB of the shared S/P L2, right array", "points": [[921, 1172], [1503, 1172], [1503, 1429], [921, 1429]]},
-    "slc_4mb": {"label": "One 4MB SLC slice with tags", "points": [[967, 762], [1407, 762], [1407, 949], [967, 949]]}
+    "shared_l2_tag": {"label": "Shared S/P L2 tags and control", "points": [[503, 1099], [921, 1099], [921, 1429], [503, 1429]]},
+    "sp_amx": {"label": "S/P-cluster AMX with clock and routing area", "points": [[622, 771], [929, 771], [929, 837], [955, 837], [955, 969], [1036, 969], [1036, 1099], [622, 1099]]}
   }
 }

@@ -339,6 +339,27 @@ test("scores marked as traced match the benchview snapshot, and unmatched rows d
   }
 });
 
+test("shared L2 includes tags, chips without a CPU L3 do not claim one, and matrix units stay outside the core", () => {
+  const { dieshots, cpuPpa } = loadAppEnv().INSIGHTS_SILICON;
+  const shots = new Map(dieshots.map((s) => [s.slug, s]));
+  const rows = cpuPpa.filter((c) => /^(apple|qc)_/.test(c.core_id));
+  assert.equal(rows.length, 15);
+  for (const c of rows) {
+    assert.equal(c.area_with_l3_mm2, c.area_with_l2_mm2, `${c.core_id} has no CPU L3`);
+    assert.match(c.cache_config, /no L3/);
+    assert.equal(c.bboxes.length, 2, `${c.core_id} must not draw an L3 share`);
+  }
+  for (const [id, re] of [["apple_m2_p", /^P-Cluster L2/], ["apple_m3_p", /^P-Cluster L2/], ["apple_m5_s", /^P-Cluster L2/]]) {
+    const c = cpuPpa.find((x) => x.core_id === id);
+    const parts = shots.get(c.die_shot_slug).regions.filter((r) => re.test(r.label));
+    assert.ok(parts.some((r) => /Tag/.test(r.label)), `${id} L2 tags must be traced`);
+    const share = parts.reduce((a, r) => a + r.areaMm2, 0) / 4;
+    assert.ok(Math.abs(c.area_with_l2_mm2 - c.area_only_l1_mm2 - share) < 0.02, `${id} L2 share must include tags`);
+  }
+  const m4 = cpuPpa.find((c) => c.core_id === "apple_m4_p");
+  assert.ok(m4.matrix_block_mm2 > 2 && /not counted/.test(m4.notes_en));
+});
+
 test("Die Shots has compact multi-select sidebar + pan-default inspector with polygon trace, PPA & Silicon default to pan verifier (no default rect)", () => {
   const dieshotsHtml = readDoc("dieshots.html");
   assert.match(dieshotsHtml, /id="dieVendorSidebar"/);
@@ -674,7 +695,10 @@ test("CPU PPA and silicon IP areas are derived from the published contours", () 
     assert.ok(["measured", "sibling", "external", "estimate"].includes(c.area_basis), `area_basis missing for ${c.core_id}`);
     if (c.area_basis === "estimate" || c.area_basis === "external") continue;
     near(c.area_only_l1_mm2, mm2(c, c.bboxes[0]), `${c.core_id} Only L1`);
-    if (c.area_basis === "measured") near(c.area_with_l2_mm2, mm2(c, c.bboxes[1]), `${c.core_id} With L2`);
+    if (c.core_id === "intel_gracemont_13900k") {
+      const cluster = shots.get(c.die_shot_slug).regions.find((r) => r.label.startsWith("Gracemont E-Cluster 0"));
+      near(c.area_with_l2_mm2, cluster.areaMm2 / 4, "Gracemont With L2 is a quarter of its cluster");
+    } else if (c.area_basis === "measured") near(c.area_with_l2_mm2, mm2(c, c.bboxes[1]), `${c.core_id} With L2`);
     measured += 1;
   }
   assert.ok(measured >= 55, `expected most CPU rows to be measured, got ${measured}`);

@@ -38,7 +38,7 @@ def rewrite_csv(name, rows, key):
         reader = csv.DictReader(f)
         fields, order = list(reader.fieldnames), [r[key] for r in reader]
     if name.startswith("cpu_ppa"):
-        fields += [c for c in ("area_basis", "l1_split_by_eye", "scores_traced") if c not in fields]
+        fields += [c for c in ("area_basis", "l1_split_by_eye", "scores_traced", "matrix_block_mm2", "matrix_block_cores") if c not in fields]
     by = {r[key]: r for r in rows}
     assert sorted(by) == sorted(order), name
     with open(path, "w", encoding="utf-8", newline="") as f:

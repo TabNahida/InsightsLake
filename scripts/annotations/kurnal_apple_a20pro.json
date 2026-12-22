@@ -5,7 +5,7 @@
   "dieAreaMm2": 98.8,
   "dieBox": [0, 0, 1324, 2048],
   "dieSizeMm": [8.0, 12.35],
-  "notes": {"cpu:apple_m6_s": {"en": "Reference only: this is the A20 Pro die, a sibling of M6 on the same N2 process, not M6 itself. The contours show P Core #1, then the core with its private 8MiB L2 block, then a separate 3MiB strip of SLC #1.", "zh": "仅供参考: 图中是同为 N2 工艺的 A20 Pro, 并非 M6 本身。轮廓依次为性能核 #1, 该核加其私有 8MiB L2, 以及 SLC #1 中单独的一块 3MiB 分摊区。"}, "cpu:apple_m6_p": {"en": "Reference only: the A20 Pro die has no M6 middle-tier P-core, so P Core #2 is shown as the nearest N2 equivalent. The contours show that core, the core with its private 8MiB L2 block, then a separate 3MiB strip of SLC #2.", "zh": "仅供参考: A20 Pro 上没有 M6 的中间档 P 核, 这里用性能核 #2 作为最接近的 N2 对照。轮廓依次为该核, 该核加其私有 8MiB L2, 以及 SLC #2 中单独的一块 3MiB 分摊区。"}},
+  "notes": {"cpu:apple_m6_s": {"en": "Reference only: this is the A20 Pro die, a sibling of M6 on the same N2 process, not M6 itself. The contours show P Core #1, then the core with its private 8MiB L2 block.", "zh": "仅供参考: 图中是同为 N2 工艺的 A20 Pro, 并非 M6 本身。轮廓依次为性能核 #1, 该核加其私有 8MiB L2。"}, "cpu:apple_m6_p": {"en": "Reference only: the A20 Pro die has no M6 middle-tier P-core, so P Core #2 is shown as the nearest N2 equivalent. The contours show that core, then the core with its private 8MiB L2 block.", "zh": "仅供参考: A20 Pro 上没有 M6 的中间档 P 核, 这里用性能核 #2 作为最接近的 N2 对照。轮廓依次为该核, 该核加其私有 8MiB L2。"}},
   "regions": [
     {"label": "GPU Core #1", "labelZh": "GPU 核心 #1", "type": "gpu", "points": [[19, 63], [47, 63], [47, 48], [322, 48], [322, 61], [344, 61], [344, 234], [330, 234], [330, 249], [318, 249], [318, 261], [19, 261]]},
     {"label": "GPU Core #2", "labelZh": "GPU 核心 #2", "type": "gpu", "points": [[344, 61], [369, 61], [369, 48], [641, 48], [641, 61], [666, 61], [666, 233], [653, 233], [653, 248], [639, 248], [639, 261], [344, 261]]},
@@ -45,13 +45,11 @@
   "contours": {
     "cpu:apple_m6_s": [
       {"label": "P Core #1 (A20 Pro reference)", "labelZh": "性能核 #1 (A20 Pro 参考)", "color": "#14b8a6", "points": [[334, 1294], [579, 1294], [579, 1577], [334, 1577]]},
-      {"label": "P Core #1 + private L2 #1", "labelZh": "性能核 #1 + 私有 L2 #1", "color": "#38bdf8", "points": [[155, 1119], [480, 1119], [480, 1294], [579, 1294], [579, 1577], [334, 1577], [334, 1294], [155, 1294]]},
-      {"label": "SLC share only: 3 of 12 rows of SLC #1", "labelZh": "仅 SLC 分摊: SLC #1 的 3/12 行", "color": "#f59e0b", "points": [[347, 621], [639, 621], [639, 686], [347, 686]]}
+      {"label": "P Core #1 + private L2 #1", "labelZh": "性能核 #1 + 私有 L2 #1", "color": "#38bdf8", "points": [[155, 1119], [480, 1119], [480, 1294], [579, 1294], [579, 1577], [334, 1577], [334, 1294], [155, 1294]]}
     ],
     "cpu:apple_m6_p": [
       {"label": "P Core #2 (A20 Pro reference)", "labelZh": "性能核 #2 (A20 Pro 参考)", "color": "#14b8a6", "points": [[579, 1294], [825, 1294], [825, 1577], [579, 1577]]},
-      {"label": "P Core #2 + private L2 #2", "labelZh": "性能核 #2 + 私有 L2 #2", "color": "#38bdf8", "points": [[680, 1119], [1003, 1119], [1003, 1294], [825, 1294], [825, 1577], [579, 1577], [579, 1294], [680, 1294]]},
-      {"label": "SLC share only: 3 of 12 rows of SLC #2", "labelZh": "仅 SLC 分摊: SLC #2 的 3/12 行", "color": "#f59e0b", "points": [[889, 672], [1178, 672], [1178, 735], [889, 735]]}
+      {"label": "P Core #2 + private L2 #2", "labelZh": "性能核 #2 + 私有 L2 #2", "color": "#38bdf8", "points": [[680, 1119], [1003, 1119], [1003, 1294], [825, 1294], [825, 1577], [579, 1577], [579, 1294], [680, 1294]]}
     ]
   }
 }

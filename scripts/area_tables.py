@@ -9,6 +9,13 @@ CPU rows, contours c0 / c1 / c2:
     With L3 = With L2 + share * l3 + stack
 `share` is c2 - c1 when the third contour extends the second, or c2 itself when the shared cache is
 drawn as a separate block. l2 / l3 rescale a drawn share to the per-core capacity in cache_config.
+
+Three rules keep vendors comparable:
+  * L2 always includes its tags and control logic. A private L2 does so by its outline. An L2 shared by a
+    cluster is summed from the gallery regions named in CLUSTER_L2 and divided by the cores sharing it.
+  * With L3 counts a CPU L3 only. Chips without one (NO_L3) get With L3 = With L2: a system level cache
+    also serves the GPU, NPU and the rest of the chip, so it is not charged to a core.
+  * A matrix unit (AMX / SME) shared by a cluster is not part of any core. MATRIX reports it separately.
 """
 
 import json
@@ -35,14 +42,14 @@ CPU = {
     "apple_m6_p": {"basis": EXTERNAL},
     # Same core design on a sibling die.
     "apple_m5_s": {"basis": SIBLING, "on": "A19 Pro"},
-    "apple_m5_e": {"basis": SIBLING, "on": "A19 Pro", "l2": 1 / 1.5},
-    "apple_m4_p": {"basis": SIBLING, "on": "base M4", "l3": 2.4 / 0.8},
-    "apple_m4_e": {"basis": SIBLING, "on": "base M4", "l3": 1 / 0.8},
+    "apple_m5_e": {"basis": SIBLING, "on": "A19 Pro"},
+    "apple_m4_p": {"basis": SIBLING, "on": "base M4"},
+    "apple_m4_e": {"basis": SIBLING, "on": "base M4"},
     "apple_m3_p": {"basis": SIBLING, "on": "base M3"},
     "apple_m2_p": {"basis": SIBLING, "on": "base M2"},
     "apple_m1_p_linux": {"basis": SIBLING, "on": "base M1"},
     "apple_m1_p_macos": {"basis": SIBLING, "on": "base M1"},
-    "qc_oryon3_x2_p": {"basis": SIBLING, "on": "Snapdragon 8 Elite Gen 5", "l2": 3 / 6, "l3": 2 / 1},
+    "qc_oryon3_x2_p": {"basis": SIBLING, "on": "Snapdragon 8 Elite Gen 5"},
     "qc_oryon3_x2_e": {"basis": SIBLING, "on": "Snapdragon 8 Elite Gen 5"},
     "amd_zen5_9800x3d_oc": {"basis": SIBLING, "on": "the standard Zen 5 CCD", "stack": V_CACHE},
     "amd_zen5_9800x3d_stock": {"basis": SIBLING, "on": "the standard Zen 5 CCD", "stack": V_CACHE},
@@ -62,13 +69,13 @@ CPU = {
 
 
 M6_CACHE = {
-    "apple_m6_s": "1.5MB private L2 + 3.3MB shared L2/c (20MB/6) + 1.3MB SLC",
-    "apple_m6_p": "3.3MB shared L2/c (20MB/6) + 1.3MB SLC",
+    "apple_m6_s": "1.5MB private L2 + 3.3MB shared L2/c (20MB/6), no L3",
+    "apple_m6_p": "3.3MB shared L2/c (20MB/6), no L3",
 }
 
 
 def m6_areas():
-    """M6 areas from the outlines in annotations/external. Returns {core_id: (l1, l2, l3)} and the record."""
+    """M6 areas from the outlines in annotations/external. Returns {core_id: (l1, l2, l3)}, the AMX block and the record."""
     path = Path(__file__).resolve().parent / "annotations" / "external" / "apple_m6_semianalysis.json"
     d = json.loads(path.read_text(encoding="utf-8"))
     x0, y0, x1, y1 = d["dieBox"]
@@ -78,11 +85,64 @@ def m6_areas():
         p = d["blocks"][name]["points"]
         return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))) / 2 * k
 
-    shared_l2 = (mm2("shared_l2_a") + mm2("shared_l2_b")) / 6  # 20MB arrays, 2 S-cores + 4 P-cores
-    slc = mm2("slc_4mb") * 4 / 12  # 16MB, 12 CPU cores
+    shared_l2 = (mm2("shared_l2_a") + mm2("shared_l2_b") + mm2("shared_l2_tag")) / 6  # 20MB, 2 S-cores + 4 P-cores
     s, p = mm2("s_core"), mm2("p_core")
     s2, p2 = s + mm2("s_private_l2") + shared_l2, p + shared_l2
-    return {"apple_m6_s": (s, s2, s2 + slc), "apple_m6_p": (p, p2, p2 + slc)}, d
+    return {"apple_m6_s": (s, s2, s2), "apple_m6_p": (p, p2, p2)}, mm2("sp_amx"), d
+
+
+# Shared L2: gallery regions holding data arrays, tags and control on the reference die, the number of
+# cores sharing them there, and a capacity factor when the listed chip has another L2 size per core.
+_M2 = ("P-Cluster L2 (Left Bank)", "P-Cluster L2 (Upper Right Bank)", "P-Cluster L2 (Lower Right Bank)", "P-Cluster L2 Tag & Control")
+_M3 = ("P-Cluster L2 (Left Bank)", "P-Cluster L2 (Right Bank)", "P-Cluster L2 Tag & Control")
+_A19P = ("P-Cluster L2 Cache Array 1 (8MB)", "P-Cluster L2 Cache Array 2 (8MB)", "P-Cluster L2 Tag & Control")
+CLUSTER_L2 = {
+    "apple_m5_s": (_A19P, 4, 1),  # 16MB on both chips, shared by four S-cores on M5
+    "apple_m5_e": (("E-Cluster L2 Cache Array (6MB)", "E-Cluster L2 Tag & Control"), 6, 1),  # 6MB, six cores on M5
+    "apple_m4_p": (("P-Cluster L2 Cache (16MB)",), 4, 1),
+    "apple_m4_e": (("E-Cluster L2 Cache (4MB) and Tags",), 4, 1),  # M4 Pro: 4MB for four E-cores
+    "apple_m3_p": (_M3, 4, 1),
+    "apple_m2_p": (_M2, 4, 1),
+    "apple_m1_p_linux": (("P-Cluster L2 Cache (12MB)",), 4, 1),
+    "apple_m1_p_macos": (("P-Cluster L2 Cache (12MB)",), 4, 1),
+    "qc_oryon3_x2_p": (("Oryon-L L2 Cache (12 MB)",), 2, 3 / 6),
+    "qc_oryon3_x2_e": (("Oryon-M L2 Cache (12 MB)",), 6, 1),
+    "qc_oryon2_8e_p": (("Oryon-L L2 Cache (12 MB)",), 2, 1),
+    "qc_oryon2_8e_e": (("Oryon-M L2 Cache (12 MB)",), 6, 1),
+}
+# On this die only the whole cluster outline (four cores, L2 and its control) is reliable.
+WHOLE_CLUSTER = {"intel_gracemont_13900k": ("Gracemont E-Cluster 0 (4C incl. L2)", 4)}
+
+NO_L3 = {
+    "apple_m6_s", "apple_m6_p", "apple_m5_s", "apple_m5pro_p_mid", "apple_m5_e", "apple_m4_p", "apple_m4_e", "apple_m3_p",
+    "apple_m2_p", "apple_m1_p_linux", "apple_m1_p_macos", "qc_oryon3_x2_p", "qc_oryon3_x2_e", "qc_oryon2_8e_p",
+    "qc_oryon2_8e_e", "arm_v3ae_thor",
+}
+CACHE_CONFIG = {
+    "apple_m5_s": "4MB L2/c (16MB/4), no L3",
+    "apple_m5pro_p_mid": "Cluster L2, no L3",
+    "apple_m5_e": "1MB L2/c (6MB/6), no L3",
+    "apple_m4_p": "4MB L2/c (16MB/4), no L3",
+    "apple_m4_e": "1MB L2/c (4MB/4), no L3",
+    "apple_m3_p": "4MB L2/c (16MB/4), no L3",
+    "apple_m2_p": "4MB L2/c (16MB/4), no L3",
+    "apple_m1_p_linux": "3MB L2/c (12MB/4), no L3",
+    "apple_m1_p_macos": "3MB L2/c (12MB/4), no L3",
+    "qc_oryon3_x2_p": "3MB L2/c, no L3",
+    "qc_oryon3_x2_e": "2MB L2/c (12MB/6), no L3",
+    "qc_oryon2_8e_p": "6MB L2/c (12MB/2), no L3",
+    "qc_oryon2_8e_e": "2MB L2/c (12MB/6), no L3",
+    "arm_v3ae_thor": "1MB private L2, no L3",
+}
+
+# Cluster matrix units drawn as their own block: (region, cores sharing it on that die).
+MATRIX = {
+    "apple_m5_s": ("P-Cluster AMX", 2), "apple_m5_e": ("E-Cluster AMX", 4),
+    "apple_m4_p": ("P-Cluster SME / AMX", 4), "apple_m4_e": ("E-Cluster SME / AMX and Uncore", 6),
+    "apple_m3_p": ("P-Cluster AMX & Cluster Logic", 4), "apple_m2_p": ("P-Cluster AMX & Cluster Logic", 4),
+    "apple_m1_p_linux": ("P-Cluster AMX", 4), "apple_m1_p_macos": ("P-Cluster AMX", 4),
+    "qc_oryon3_x2_p": ("SME Unit (L Cluster)", 2), "qc_oryon3_x2_e": ("SME Unit (M Cluster)", 6),
+}
 
 
 def cpu_areas(core_id, a):
@@ -115,8 +175,8 @@ CPU_NOTES = {
                    "2nm 中间档 P 核：SPECrate2026 INT 6.91，比 M5 Pro 的 P 核（5.98）高 15.6%，纯核 {l1} mm2。SPEC CPU 2017 成绩为估算值。"),
     "apple_m5_e": ("Huge E-core jump: 6.99 SPECint at 3.05 GHz (~6.08 SPECint/W and {eff} SPECint/mm2 Only-L1).",
                    "苹果小核大跃升：3.05 GHz 跑出 6.99 分，纯核面积效率达 {eff} SPECint/mm2、能效超 6.0/W。"),
-    "apple_m4_p": ("10-wide decode + SME on TSMC N3E; {l1} mm2 Only-L1 and {eff} SPECint/mm2.",
-                   "TSMC N3E 10 宽大核并集成 SME 矩阵加速，纯核 {l1} mm2，面积效率 {eff} SPECint/mm2。"),
+    "apple_m4_p": ("10-wide decode on TSMC N3E; {l1} mm2 Only-L1 and {eff} SPECint/mm2. The cluster's SME / AMX unit is a separate block and is not counted.",
+                   "TSMC N3E 10 宽译码大核，纯核 {l1} mm2，面积效率 {eff} SPECint/mm2。簇内共用的 SME / AMX 是独立模块，未计入。"),
     "apple_m3_p": ("N3B P-core at {l1} mm2 Only-L1, about the same size as the N5P M2 core ({apple_m2_p.l1} mm2) despite a denser node.",
                    "N3B 大核，纯核 {l1} mm2，工艺更密，面积却与 N5P 上的 M2 大核（{apple_m2_p.l1} mm2）相当。"),
     "arm_x925_gb10_8m": ("Controlled cache experiment on the same GB10 die: cutting L3 from 16 MB to 8 MB reduces the L3 share from {arm_x925_gb10_16m.dl3} to {dl3} mm2/core, and SPECint falls from 12.0 to 11.1 (-7.5% IPC).",
@@ -177,7 +237,13 @@ def pct(new, old):
 def publish_cpu(rows, contour_areas, shots):
     """Fill the three area columns, provenance and area-quoting notes of every CPU row."""
     vals = {}
-    m6, m6_doc = m6_areas()
+    m6, m6_amx, m6_doc = m6_areas()
+
+    def region(row, label):
+        hits = [g["areaMm2"] for g in shots[row["die_shot_slug"]]["regions"] if g["label"] == label]
+        assert len(hits) == 1, (row["core_id"], label, len(hits))
+        return hits[0]
+
     for row in rows:
         cid = row["core_id"]
         spec = CPU.get(cid, {})
@@ -187,6 +253,25 @@ def publish_cpu(rows, contour_areas, shots):
             row["area_source"] = f"Traced on the M6 die photo by {m6_doc['credit']} ({m6_doc['sourceUrl']}), {m6_doc['dieAreaMm2']} mm2 die"
             row["cache_config"] = M6_CACHE[cid]
         got = None if basis == EXTERNAL else cpu_areas(cid, contour_areas[cid])
+        if got and cid in CLUSTER_L2:
+            labels, cores, scale = CLUSTER_L2[cid]
+            l2 = got[0] + sum(region(row, x) for x in labels) / cores * scale
+            got = (got[0], l2, l2 + got[2] - got[1])
+        if got and cid in WHOLE_CLUSTER:
+            label, cores = WHOLE_CLUSTER[cid]
+            l2 = region(row, label) / cores
+            got = (got[0], l2, l2 + got[2] - got[1])
+        if got and cid in NO_L3:
+            got = (got[0], got[1], got[1])
+        if cid in NO_L3:
+            row["area_with_l3_mm2"] = row["area_with_l2_mm2"]
+        if cid in CACHE_CONFIG:
+            row["cache_config"] = CACHE_CONFIG[cid]
+        row["matrix_block_mm2"] = row["matrix_block_cores"] = None
+        if basis == EXTERNAL:
+            row["matrix_block_mm2"], row["matrix_block_cores"] = round(m6_amx, 2), 6
+        elif cid in MATRIX:
+            row["matrix_block_mm2"], row["matrix_block_cores"] = region(row, MATRIX[cid][0]), MATRIX[cid][1]
         if got:
             row["area_only_l1_mm2"], row["area_with_l2_mm2"], row["area_with_l3_mm2"] = (round(v, 2) for v in got)
             shot = shots[row["die_shot_slug"]]
@@ -227,6 +312,17 @@ def publish_cpu(rows, contour_areas, shots):
         if "l3" in spec:
             en.append(f"The table scales the L3 or SLC share by {spec['l3']:.2f} to match this chip's capacity per core.")
             zh.append(f"表中 L3 或 SLC 份额按 {spec['l3']:.2f} 倍折算，以匹配该芯片的每核容量。")
+        if cid in CLUSTER_L2:
+            cap = "" if CLUSTER_L2[cid][2] == 1 else f", then scaled by {CLUSTER_L2[cid][2]:.2f} to this chip's L2 per core"
+            zap = "" if CLUSTER_L2[cid][2] == 1 else f"，再按 {CLUSTER_L2[cid][2]:.2f} 倍折算到该芯片的每核容量"
+            en.append(f"The table adds 1/{CLUSTER_L2[cid][1]} of the whole shared L2, tags and control included{cap}; the drawn share is only illustrative.")
+            zh.append(f"表中计入整块共享 L2（含标签与控制逻辑）的 1/{CLUSTER_L2[cid][1]}{zap}；图中所画份额仅作示意。")
+        if cid in WHOLE_CLUSTER:
+            en.append("With L2 in the table is a quarter of the whole four-core cluster, L2 control included.")
+            zh.append("表中 With L2 取整个四核簇（含 L2 控制逻辑）的四分之一。")
+        if cid in NO_L3:
+            en.append("This chip has no CPU L3, so With L3 equals With L2. Its system level cache serves the whole chip and is not counted.")
+            zh.append("该芯片没有 CPU L3，因此 With L3 等于 With L2；系统级缓存由整颗芯片共用，不计入。")
         if "stack" in spec:
             en.append(f"The table also adds {spec['stack']} mm2 per core for the stacked V-Cache die.")
             zh.append(f"表中另计入每核 {spec['stack']} mm2 的堆叠 V-Cache 硅片。")

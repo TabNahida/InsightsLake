@@ -5,7 +5,7 @@
   "dieAreaMm2": 153.2,
   "dieBox": [4, 16, 2043, 1858],
   "dieSizeMm": [12.93, 11.85],
-  "notes": {"cpu:apple_m2_p": {"en": "M2 die. Outlined are the lower right Avalanche P-core, that core with the adjacent 4MB bank of the shared 16MB L2, and one separate 2MB SLC array as its SLC share.", "zh": "M2 裸片。依次为右下角的 Avalanche 性能核, 该核加相邻的 4MB L2 分区 (取自 16MB 共享 L2), 以及单独的一个 2MB SLC 阵列作为其 SLC 分摊。"}, "ip:mem_m2_lp5": {"en": "M2 die. The two outlines together are the whole 128-bit LPDDR5 interface: the PHY with its control strip along the top and upper left edges, and the strip on the right edge. The memory controllers further inside are not included.", "zh": "M2 裸片。两个轮廓合起来是完整的 128-bit LPDDR5 接口：顶边与左上边缘的 PHY 及控制条带，以及右侧边缘的条带。更靠内的内存控制器未计入。"}},
+  "notes": {"cpu:apple_m2_p": {"en": "M2 die. Outlined are the lower right Avalanche P-core and that core with the adjacent 4MB bank of the shared 16MB L2.", "zh": "M2 裸片。依次为右下角的 Avalanche 性能核, 该核加相邻的 4MB L2 分区 (取自 16MB 共享 L2)。"}, "ip:mem_m2_lp5": {"en": "M2 die. The two outlines together are the whole 128-bit LPDDR5 interface: the PHY with its control strip along the top and upper left edges, and the strip on the right edge. The memory controllers further inside are not included.", "zh": "M2 裸片。两个轮廓合起来是完整的 128-bit LPDDR5 接口：顶边与左上边缘的 PHY 及控制条带，以及右侧边缘的条带。更靠内的内存控制器未计入。"}},
   "regions": [
     {"label": "GPU Core 0", "labelZh": "GPU 核心 0", "type": "gpu", "points": [[140, 148], [427, 148], [427, 362], [140, 362]]},
     {"label": "GPU Core 1", "labelZh": "GPU 核心 1", "type": "gpu", "points": [[427, 148], [714, 148], [714, 362], [427, 362]]},
@@ -25,7 +25,8 @@
     {"label": "P-Cluster L2 (Left Bank)", "labelZh": "性能核 L2 (左区)", "type": "cache", "points": [[37, 847], [209, 847], [209, 1264], [37, 1264]]},
     {"label": "P-Cluster L2 (Upper Right Bank)", "labelZh": "性能核 L2 (右上区)", "type": "cache", "points": [[338, 847], [512, 847], [512, 931], [338, 931]]},
     {"label": "P-Cluster L2 (Lower Right Bank)", "labelZh": "性能核 L2 (右下区)", "type": "cache", "points": [[354, 1098], [527, 1098], [527, 1264], [354, 1264]]},
-    {"label": "P-Cluster L2 Control + AMX Logic", "labelZh": "性能核集群 L2 控制与 AMX 逻辑", "type": "cpu", "points": [[209, 847], [338, 847], [338, 931], [512, 931], [512, 960], [674, 960], [674, 1183], [527, 1183], [527, 1098], [354, 1098], [354, 1264], [209, 1264]]},
+    {"label": "P-Cluster L2 Tag & Control", "labelZh": "性能核 L2 标签与控制", "type": "cache", "points": [[209, 847], [338, 847], [338, 931], [354, 931], [354, 1264], [209, 1264]]},
+    {"label": "P-Cluster AMX & Cluster Logic", "labelZh": "性能核集群 AMX 与簇逻辑", "type": "cpu", "points": [[354, 931], [512, 931], [512, 960], [674, 960], [674, 1183], [527, 1183], [527, 1098], [354, 1098]]},
     {"label": "SLC Data Array 0", "labelZh": "系统缓存数据阵列 0", "type": "cache", "points": [[551, 583], [638, 583], [638, 752], [551, 752]]},
     {"label": "SLC Data Array 1", "labelZh": "系统缓存数据阵列 1", "type": "cache", "points": [[543, 765], [631, 765], [631, 936], [543, 936]]},
     {"label": "SLC Data Array 2", "labelZh": "系统缓存数据阵列 2", "type": "cache", "points": [[949, 505], [1037, 505], [1037, 676], [949, 676]]},
@@ -53,8 +54,7 @@
   "contours": {
     "cpu:apple_m2_p": [
       {"label": "P-Core 3 incl. L1", "labelZh": "性能核 3 (含 L1)", "color": "#14b8a6", "points": [[288, 1264], [535, 1264], [535, 1527], [288, 1527]]},
-      {"label": "P-Core 3 + 4MB L2 bank", "labelZh": "性能核 3 + 4MB L2 分区", "color": "#38bdf8", "points": [[354, 1098], [527, 1098], [527, 1264], [535, 1264], [535, 1527], [288, 1527], [288, 1264], [354, 1264]]},
-      {"label": "SLC share only: one 2MB SLC array", "labelZh": "仅 SLC 分摊: 单个 2MB SLC 阵列", "color": "#f59e0b", "points": [[543, 765], [631, 765], [631, 936], [543, 936]]}
+      {"label": "P-Core 3 + 4MB L2 bank", "labelZh": "性能核 3 + 4MB L2 分区", "color": "#38bdf8", "points": [[354, 1098], [527, 1098], [527, 1264], [535, 1264], [535, 1527], [288, 1527], [288, 1264], [354, 1264]]}
     ],
     "ip:mem_m2_lp5": [
       {"label": "LPDDR5 PHY + control (top + left strips)", "labelZh": "LPDDR5 物理层与控制 (顶部与左侧条带)", "color": "#fbbf24", "points": [[36, 17], [1846, 17], [1846, 148], [127, 148], [127, 467], [6, 467], [6, 108], [36, 108]]},

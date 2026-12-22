@@ -5,7 +5,7 @@
   "dieAreaMm2": 98.7,
   "dieBox": [0, 0, 1341, 2048],
   "dieSizeMm": [8.03, 12.29],
-  "notes": {"cpu:apple_m5_s": {"en": "This is the A19 Pro, a sibling die on the same architecture generation, used as a visual reference and not as the exact die. The L2 share is the half of L2 array 1 that touches the core, and the SLC share is drawn as its own block.", "zh": "此图为同代架构的 A19 Pro，仅作外形参考，并非该芯片本身。L2 分摊取与核心相邻的半个 L2 阵列 1，SLC 分摊单独绘制。"}, "cpu:apple_m5pro_p_mid": {"en": "The A19 Pro has no mid-size P-core, so its regular P-Core 2 stands in as a sibling-die reference. The core shape and cache shares do not show the actual M5 Pro block.", "zh": "A19 Pro 没有中型性能核，此处以其常规性能核 2 作同代参考。核心外形与缓存分摊不代表 M5 Pro 的实际模块。"}, "cpu:apple_m5_e": {"en": "This is the A19 Pro, a sibling die on the same architecture generation, used as a visual reference and not as the exact die. One quarter of the E-cluster L2 is 1.5MB on this die, larger than the 1MB per core of the M5.", "zh": "此图为同代架构的 A19 Pro，仅作外形参考，并非该芯片本身。此芯片四分之一的能效核簇 L2 为 1.5MB，大于 M5 的每核 1MB。"}},
+  "notes": {"cpu:apple_m5_s": {"en": "This is the A19 Pro, a sibling die on the same architecture generation, used as a visual reference and not as the exact die. The L2 share is the half of L2 array 1 that touches the core.", "zh": "此图为同代架构的 A19 Pro，仅作外形参考，并非该芯片本身。L2 分摊取与核心相邻的半个 L2 阵列 1。"}, "cpu:apple_m5pro_p_mid": {"en": "The A19 Pro has no mid-size P-core, so its regular P-Core 2 stands in as a sibling-die reference. The core shape and cache shares do not show the actual M5 Pro block.", "zh": "A19 Pro 没有中型性能核，此处以其常规性能核 2 作同代参考。核心外形与缓存分摊不代表 M5 Pro 的实际模块。"}, "cpu:apple_m5_e": {"en": "This is the A19 Pro, a sibling die on the same architecture generation, used as a visual reference and not as the exact die. One quarter of the E-cluster L2 is 1.5MB on this die, larger than the 1MB per core of the M5.", "zh": "此图为同代架构的 A19 Pro，仅作外形参考，并非该芯片本身。此芯片四分之一的能效核簇 L2 为 1.5MB，大于 M5 的每核 1MB。"}},
   "regions": [
     {"label": "P-Core 1", "labelZh": "性能核 1", "type": "cpu", "points": [[202, 1502], [453, 1502], [453, 1831], [202, 1831]]},
     {"label": "P-Core 2", "labelZh": "性能核 2", "type": "cpu", "points": [[453, 1502], [706, 1502], [706, 1831], [453, 1831]]},
@@ -77,18 +77,15 @@
   "contours": {
     "cpu:apple_m5_s": [
       {"label": "P-Core 1 incl. L1 (A19 Pro reference)", "labelZh": "性能核 1，含 L1 (A19 Pro 参考)", "color": "#14b8a6", "points": [[202, 1502], [453, 1502], [453, 1831], [202, 1831]]},
-      {"label": "+ 4MB share of P-Cluster L2", "labelZh": "+ 4MB 性能核簇 L2 分摊", "color": "#38bdf8", "points": [[182, 1329], [353, 1329], [353, 1502], [453, 1502], [453, 1831], [202, 1831], [202, 1502], [182, 1502]]},
-      {"label": "SLC share only (3MB of SLC Slice 2)", "labelZh": "仅 SLC 分摊块 (SLC 分片 2 中的 3MB)", "color": "#f59e0b", "points": [[109, 817], [428, 817], [428, 880], [109, 880]]}
+      {"label": "+ 4MB share of P-Cluster L2", "labelZh": "+ 4MB 性能核簇 L2 分摊", "color": "#38bdf8", "points": [[182, 1329], [353, 1329], [353, 1502], [453, 1502], [453, 1831], [202, 1831], [202, 1502], [182, 1502]]}
     ],
     "cpu:apple_m5pro_p_mid": [
       {"label": "P-Core 2 incl. L1 (A19 Pro reference)", "labelZh": "性能核 2，含 L1 (A19 Pro 参考)", "color": "#14b8a6", "points": [[453, 1502], [706, 1502], [706, 1831], [453, 1831]]},
-      {"label": "+ share of P-Cluster L2 (reference)", "labelZh": "+ 性能核簇 L2 分摊 (参考)", "color": "#38bdf8", "points": [[554, 1329], [724, 1329], [724, 1502], [706, 1502], [706, 1831], [453, 1831], [453, 1502], [554, 1502]]},
-      {"label": "SLC share only (reference block in SLC Slice 3)", "labelZh": "仅 SLC 分摊块 (SLC 分片 3 参考区域)", "color": "#f59e0b", "points": [[660, 656], [981, 656], [981, 720], [660, 720]]}
+      {"label": "+ share of P-Cluster L2 (reference)", "labelZh": "+ 性能核簇 L2 分摊 (参考)", "color": "#38bdf8", "points": [[554, 1329], [724, 1329], [724, 1502], [706, 1502], [706, 1831], [453, 1831], [453, 1502], [554, 1502]]}
     ],
     "cpu:apple_m5_e": [
       {"label": "E-Core 4 incl. L1 (A19 Pro reference)", "labelZh": "能效核 4，含 L1 (A19 Pro 参考)", "color": "#14b8a6", "points": [[720, 1212], [745, 1212], [745, 1194], [885, 1194], [885, 1328], [720, 1328]]},
-      {"label": "+ one quarter of E-Cluster L2", "labelZh": "+ 四分之一能效核簇 L2", "color": "#38bdf8", "points": [[745, 1151], [988, 1151], [988, 1194], [885, 1194], [885, 1328], [720, 1328], [720, 1212], [745, 1212]]},
-      {"label": "SLC share only (1MB of SLC Slice 4)", "labelZh": "仅 SLC 分摊块 (SLC 分片 4 中的 1MB)", "color": "#f59e0b", "points": [[683, 868], [1001, 868], [1001, 889], [683, 889]]}
+      {"label": "+ one quarter of E-Cluster L2", "labelZh": "+ 四分之一能效核簇 L2", "color": "#38bdf8", "points": [[745, 1151], [988, 1151], [988, 1194], [885, 1194], [885, 1328], [720, 1328], [720, 1212], [745, 1212]]}
     ]
   }
 }

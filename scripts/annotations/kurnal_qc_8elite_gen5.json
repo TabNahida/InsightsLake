@@ -5,7 +5,7 @@
   "dieAreaMm2": 126.2,
   "dieBox": [0, 0, 2048, 1814],
   "dieSizeMm": [11.94, 10.57],
-  "notes": {"cpu:qc_oryon3_x2_p": {"en": "Reference on the sibling Snapdragon 8 Elite Gen 5 die, not the X2 Elite laptop die: the upper Oryon 3rd gen L-core, then the core plus half of the 12 MB L cluster L2 below it. The third outline is the SLC share alone: half of slice #1 (1 MB of 8 MB), which does not touch the core.", "zh": "参考图: 同代手机芯片骁龙 8 Elite Gen 5, 并非 X2 Elite 笔记本芯片。轮廓为上方的第三代 Oryon-L 核心, 以及核心加上其下方 12 MB L 簇 L2 的一半。第三个轮廓仅为 SLC 分摊块: 切片 #1 的一半 (8 MB 中的 1 MB), 与核心不相邻。"}, "cpu:qc_oryon3_x2_e": {"en": "Reference on the sibling Snapdragon 8 Elite Gen 5 die, not the X2 Elite laptop die: the top left Oryon 3rd gen M-core, then the core plus one sixth of the 12 MB M cluster L2 taken from the array next to it. The third outline is the SLC share alone: half of slice #3 (1 MB of 8 MB), which does not touch the core.", "zh": "参考图: 同代手机芯片骁龙 8 Elite Gen 5, 并非 X2 Elite 笔记本芯片。轮廓为左上方的第三代 Oryon-M 核心, 以及核心加上相邻 12 MB M 簇 L2 的六分之一。第三个轮廓仅为 SLC 分摊块: 切片 #3 的一半 (8 MB 中的 1 MB), 与核心不相邻。"}},
+  "notes": {"cpu:qc_oryon3_x2_p": {"en": "Reference on the sibling Snapdragon 8 Elite Gen 5 die, not the X2 Elite laptop die: the upper Oryon 3rd gen L-core, then the core plus half of the 12 MB L cluster L2 below it.", "zh": "参考图: 同代手机芯片骁龙 8 Elite Gen 5, 并非 X2 Elite 笔记本芯片。轮廓为上方的第三代 Oryon-L 核心, 以及核心加上其下方 12 MB L 簇 L2 的一半。"}, "cpu:qc_oryon3_x2_e": {"en": "Reference on the sibling Snapdragon 8 Elite Gen 5 die, not the X2 Elite laptop die: the top left Oryon 3rd gen M-core, then the core plus one sixth of the 12 MB M cluster L2 taken from the array next to it.", "zh": "参考图: 同代手机芯片骁龙 8 Elite Gen 5, 并非 X2 Elite 笔记本芯片。轮廓为左上方的第三代 Oryon-M 核心, 以及核心加上相邻 12 MB M 簇 L2 的六分之一。"}},
   "regions": [
     {"label": "Qualcomm Spectra ISP", "labelZh": "高通 Spectra ISP", "type": "io", "points": [[12, 35], [96, 35], [96, 107], [558, 107], [558, 66], [692, 66], [692, 378], [627, 378], [627, 546], [98, 546], [98, 226], [12, 226]]},
     {"label": "MIPI CSI PHYs (6x)", "labelZh": "MIPI CSI 物理层 (6x)", "type": "io", "points": [[96, 27], [542, 27], [542, 88], [96, 88]]},
@@ -46,13 +46,11 @@
   "contours": {
     "cpu:qc_oryon3_x2_p": [
       {"label": "Oryon 3rd gen L-core (incl. L1), reference", "labelZh": "第三代 Oryon-L 核心 (含 L1), 参考", "color": "#14b8a6", "points": [[1045, 63], [1184, 63], [1184, 81], [1278, 81], [1278, 352], [1045, 352]]},
-      {"label": "+ 1/2 of 12 MB L-cluster L2", "labelZh": "+ 1/2 L 簇 12 MB L2", "color": "#38bdf8", "points": [[1045, 63], [1184, 63], [1184, 81], [1278, 81], [1278, 651], [1028, 651], [1028, 352], [1045, 352]]},
-      {"label": "SLC share (half of 2 MB slice #1)", "labelZh": "SLC 分摊 (2 MB 切片 #1 的一半)", "color": "#f59e0b", "points": [[973, 806], [1222, 806], [1222, 873], [973, 873]]}
+      {"label": "+ 1/2 of 12 MB L-cluster L2", "labelZh": "+ 1/2 L 簇 12 MB L2", "color": "#38bdf8", "points": [[1045, 63], [1184, 63], [1184, 81], [1278, 81], [1278, 651], [1028, 651], [1028, 352], [1045, 352]]}
     ],
     "cpu:qc_oryon3_x2_e": [
       {"label": "Oryon 3rd gen M-core (incl. L1), reference", "labelZh": "第三代 Oryon-M 核心 (含 L1), 参考", "color": "#14b8a6", "points": [[1278, 60], [1438, 60], [1438, 242], [1278, 242]]},
-      {"label": "+ 1/6 of 12 MB M-cluster L2", "labelZh": "+ 1/6 M 簇 12 MB L2", "color": "#38bdf8", "points": [[1278, 60], [1582, 60], [1582, 242], [1278, 242]]},
-      {"label": "SLC share (half of 2 MB slice #3)", "labelZh": "SLC 分摊 (2 MB 切片 #3 的一半)", "color": "#f59e0b", "points": [[1400, 723], [1702, 723], [1702, 778], [1400, 778]]}
+      {"label": "+ 1/6 of 12 MB M-cluster L2", "labelZh": "+ 1/6 M 簇 12 MB L2", "color": "#38bdf8", "points": [[1278, 60], [1582, 60], [1582, 242], [1278, 242]]}
     ]
   }
 }

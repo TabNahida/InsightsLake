@@ -35,13 +35,13 @@ window.INSIGHTS_ARTICLES = [
           headersZh: ["统计口径", "包含的硅片结构", "典型占比", "最适合评估的问题"],
           rowsEn: [
             ["Only L1", "Front-end, branch predictor, OOO schedulers, ALUs/FPUs, L1I + L1D (+ L1.5 on Lion Cove)", "45% - 62%", "Pure microarchitecture logic compactness and IPC-per-mm2"],
-            ["With L2", "Only L1 + Private L2 (or Cluster L2 divided by cluster core count)", "68% - 82%", "Comparing Apple/ARM large shared L2 vs x86 private L2 designs"],
-            ["With L3", "With L2 + Per-core L3 slice / System-Level Cache (SLC) share + local ring stop", "100%", "True die cost per core when scaling to 8, 16, or 128 cores"]
+            ["With L2", "Only L1 + private L2, or a cluster-shared L2 divided by its core count; tags and control logic included", "68% - 82%", "Comparing Apple/ARM large shared L2 vs x86 private L2 designs"],
+            ["With L3", "With L2 + per-core L3 share. Chips without a CPU L3 (Apple, Qualcomm) stay at With L2; a system level cache is not counted", "100%", "True die cost per core when scaling to 8, 16, or 128 cores"]
           ],
           rowsZh: [
             ["Only L1 (纯核+L1)", "前端译码、分支预测、乱序调度、整数/浮点执行单元及 L1I/L1D（Lion Cove 含 L1.5）", "45% - 62%", "衡量纯微架构逻辑紧凑度与每平方毫米 IPC 效率"],
-            ["With L2 (含 L2)", "Only L1 + 私有 L2（若为簇共享 L2 则按簇内核心数均摊）", "68% - 82%", "公平对比苹果/ARM 超大簇共享 L2 与 x86 私有 L2 策略"],
-            ["With L3 (含 L3)", "With L2 + 每核分摊的 L3 切片 / SLC 份额及本地环网节点", "100%", "衡量扩展至 8 核、16 核乃至 128 核时的真实硅片成本"]
+            ["With L2 (含 L2)", "Only L1 + 私有 L2（簇共享 L2 按簇内核心数均摊），均含标签与控制逻辑", "68% - 82%", "公平对比苹果/ARM 超大簇共享 L2 与 x86 私有 L2 策略"],
+            ["With L3 (含 L3)", "With L2 + 每核分摊的 L3。没有 CPU L3 的芯片（苹果、高通）等于 With L2，系统级缓存不计入", "100%", "衡量扩展至 8 核、16 核乃至 128 核时的真实硅片成本"]
           ]
         }
       },
@@ -51,12 +51,12 @@ window.INSIGHTS_ARTICLES = [
         paragraphsEn: [
           "Pairing our three-boundary area measurements with David Huang's public-domain GCC 12 SPEC CPU 2017 single-thread database reveals striking reversals depending on which ring you inspect.",
           "First, Intel's Skymont E-core (TSMC N3B, Arrow Lake) is one of the raw area-efficiency leaders. Scoring 8.95 in SPECint2017 1T inside just 1.10 mm2 Only-L1, Skymont hits 8.14 SPECint/mm2, eclipsing Apple M4 P-core (4.41), Qualcomm Oryon-L (5.29), and its own sibling Lion Cove P-core (3.43). Even including its 1 MB share of cluster L2 (1.71 mm2), Skymont outperforms desktop Zen 3 and Raptor Cove P-cores on performance per square millimeter by more than 2x.",
-          "Second, cache allocation reshapes the Apple vs x86 debate. On Only-L1, Apple M4 P-core (3.11 mm2, 13.7 SPECint) is 15% smaller than AMD Zen 5 (3.68 mm2, 12.6 SPECint). Once you step out to With-L2, Apple's 4 MB/core cluster L2 share adds 1.89 mm2 (total 5.00 mm2), whereas Zen 5's 1 MB private L2 adds only 1.02 mm2 (total 4.70 mm2), and the order flips. Step further to With-L3, and AMD's 4 MB/core L3 slice pushes Zen 5 back out to 6.71 mm2 against 6.31 mm2 for M4."
+          "Second, cache allocation reshapes the Apple vs x86 debate. On Only-L1, Apple M4 P-core (3.11 mm2, 13.7 SPECint) is 15% smaller than AMD Zen 5 (3.68 mm2, 12.6 SPECint). Once you step out to With-L2, Apple's 4 MB/core share of the cluster L2, tags included, adds 1.75 mm2 (total 4.85 mm2), whereas Zen 5's 1 MB private L2 adds only 1.02 mm2 (total 4.70 mm2), and the order flips. Step further to With-L3, and AMD's 4 MB/core L3 slice pushes Zen 5 back out to 6.71 mm2, while M4 has no L3 and stays at 4.85 mm2. The AMX / SME unit an Apple cluster shares is a separate block (2.39 mm2 on M4) and is not charged to any core."
         ],
         paragraphsZh: [
           "将三口径面积与 David Huang 公开的 GCC 12 SPEC CPU 2017 单核数据库结合后，不同统计口径下的排名会出现戏剧性反转。",
           "第一，Intel Skymont 小核（TSMC N3B，Arrow Lake）的原始面积效率位居前列。它在仅 1.10 mm2 的 Only-L1 面积内跑出 8.95 分 SPECint2017，单位面积性能高达 8.14 SPECint/mm2，超越 Apple M4 大核（4.41）、Qualcomm Oryon-L（5.29），约为同芯片 Lion Cove 大核（3.43）的 2.4 倍。即使计入 1 MB 共享 L2（1.71 mm2），它的面积效率仍是桌面 Zen 3 与 Raptor Cove 大核的 2 倍以上。",
-          "第二，L2 与 L3 口径彻底改变了苹果与 x86 的面积差距观感。在 Only-L1 口径下，Apple M4 大核（3.11 mm2，13.7 分）比 AMD Zen 5（3.68 mm2，12.6 分）小 15%；但计入 L2 后，苹果每核分摊 4 MB 共享 L2 增加了 1.89 mm2（合计 5.00 mm2），而 Zen 5 的 1 MB 私有 L2 仅增加 1.02 mm2（合计 4.70 mm2），大小关系反转。再进一步计入 L3，AMD 每核 4 MB 的 L3 切片又将 Zen 5 推升至 6.71 mm2，超过 M4 的 6.31 mm2。"
+          "第二，L2 与 L3 口径彻底改变了苹果与 x86 的面积差距观感。在 Only-L1 口径下，Apple M4 大核（3.11 mm2，13.7 分）比 AMD Zen 5（3.68 mm2，12.6 分）小 15%；但计入 L2 后，苹果每核分摊 4 MB 共享 L2（含标签）增加了 1.75 mm2（合计 4.85 mm2），而 Zen 5 的 1 MB 私有 L2 仅增加 1.02 mm2（合计 4.70 mm2），大小关系反转。再进一步计入 L3，AMD 每核 4 MB 的 L3 切片又将 Zen 5 推升至 6.71 mm2，而 M4 没有 L3，仍为 4.85 mm2。苹果簇内共用的 AMX / SME 是独立模块（M4 上为 2.39 mm2），不计入任何核心。"
         ],
         figure: {
           image: "assets/img/dieshots/apple_m1_poly.jpg",
@@ -743,31 +743,31 @@ window.INSIGHTS_ARTICLES = [
         headingEn: "1. P-Core Logic Grew From 2.3 to 3.1 mm2, Slower Than Performance",
         headingZh: "1. 大核纯核从 2.3 增至 3.1 mm2，慢于性能增长",
         paragraphsEn: [
-          "Line up our audited Apple die shots chronologically from M1 (TSMC N5, 2020) through M2 (N5P), M3 (N3B), M4 (N3E), A19 Pro (N3P), and A20 Pro (TSMC N2, 2026). The traced contours show a steady trade: Apple spends each denser node on wider decode, deeper reorder buffers and matrix units (SME) rather than on a smaller core. The Only-L1 footprint therefore stays between about 2.3 and 3.1 mm2 on every die we could measure.",
-          "Look at the numbers: M1 Firestorm started at 2.27 mm2 Only-L1 (9.20 SPECint17 on macOS 16K). M3 Everest measures 2.65 mm2 on TSMC N3B with 11.80 SPECint17. Then M4 spent the N3E budget on a 10-wide front end and dedicated SME matrix units, landing at 3.11 mm2 Only-L1 and 13.70 SPECint17 (4.41 SPECint/mm2). M5's core, measured on the sibling A19 Pro (N3P), is 2.97 mm2 for 15.40 SPECint17: 67% more performance than M1 in 31% more silicon. M6 (N2) measures 2.79 mm2 on the annotated die photo SemiAnalysis published in October 2026, 6% less than M5, while SPECrate2026 INT rises from 8.93 to 9.81."
+          "Line up our audited Apple die shots chronologically from M1 (TSMC N5, 2020) through M2 (N5P), M3 (N3B), M4 (N3E), A19 Pro (N3P), and A20 Pro (TSMC N2, 2026). The traced contours show a steady trade: Apple spends each denser node on wider decode and deeper reorder buffers rather than on a smaller core. The AMX / SME matrix unit sits outside the cores, one block per cluster, so it is not part of these figures. The Only-L1 footprint therefore stays between about 2.3 and 3.1 mm2 on every die we could measure.",
+          "Look at the numbers: M1 Firestorm started at 2.27 mm2 Only-L1 (9.20 SPECint17 on macOS 16K). M3 Everest measures 2.65 mm2 on TSMC N3B with 11.80 SPECint17. Then M4 spent the N3E budget on a 10-wide front end, landing at 3.11 mm2 Only-L1 and 13.70 SPECint17 (4.41 SPECint/mm2). M5's core, measured on the sibling A19 Pro (N3P), is 2.97 mm2 for 15.40 SPECint17: 67% more performance than M1 in 31% more silicon. M6 (N2) measures 2.79 mm2 on the annotated die photo SemiAnalysis published in October 2026, 6% less than M5, while SPECrate2026 INT rises from 8.93 to 9.81."
         ],
         paragraphsZh: [
-          "将本站收录的 Apple 芯片实拍按时间排开：M1（N5）-> M2（N5P）-> M3（N3B）-> M4（N3E）-> A19 Pro（N3P）-> A20 Pro（TSMC N2）。轮廓实测显示出稳定的取舍：苹果把每一代工艺微缩赚来的晶体管预算用在更宽的译码、更深的乱序窗口和矩阵加速（SME）上，而不是把核心做小。因此在能实测的每颗芯片上，纯核面积都落在约 2.3 至 3.1 mm2 之间。",
-          "具体数字如下：M1 Firestorm 纯核 2.27 mm2（macOS 16K 跑分 9.20）；M3 Everest 在 N3B 上为 2.65 mm2，得分 11.80；M4 在 N3E 上加入 10 宽前端与 SME 矩阵引擎，纯核增至 3.11 mm2，得分 13.70（纯核面积效率 4.41 SPECint/mm2）；M5 核心在同代的 A19 Pro（N3P）上实测为 2.97 mm2，得分 15.40：比 M1 性能高 67%，面积大 31%。M6（N2）按 SemiAnalysis 于 2026 年 10 月公布的标注裸片照片实测为 2.79 mm2，比 M5 小 6%，SPECrate2026 INT 则从 8.93 升至 9.81。"
+          "将本站收录的 Apple 芯片实拍按时间排开：M1（N5）-> M2（N5P）-> M3（N3B）-> M4（N3E）-> A19 Pro（N3P）-> A20 Pro（TSMC N2）。轮廓实测显示出稳定的取舍：苹果把每一代工艺微缩赚来的晶体管预算用在更宽的译码和更深的乱序窗口上，而不是把核心做小。AMX / SME 矩阵单元在核心之外，每簇一块，不包含在这些数字里。因此在能实测的每颗芯片上，纯核面积都落在约 2.3 至 3.1 mm2 之间。",
+          "具体数字如下：M1 Firestorm 纯核 2.27 mm2（macOS 16K 跑分 9.20）；M3 Everest 在 N3B 上为 2.65 mm2，得分 11.80；M4 在 N3E 上改用 10 宽前端，纯核增至 3.11 mm2，得分 13.70（纯核面积效率 4.41 SPECint/mm2）；M5 核心在同代的 A19 Pro（N3P）上实测为 2.97 mm2，得分 15.40：比 M1 性能高 67%，面积大 31%。M6（N2）按 SemiAnalysis 于 2026 年 10 月公布的标注裸片照片实测为 2.79 mm2，比 M5 小 6%，SPECrate2026 INT 则从 8.93 升至 9.81。"
         ],
         table: {
           headersEn: ["Apple Core & Die", "Node", "Only L1", "With L2", "SPECint17 (1T)", "SPEC26 Int", "Notable Silicon Shift"],
           headersZh: ["苹果核心与芯片", "制程", "Only L1", "With L2", "SPECint17", "SPEC26 Int", "关键硅片变化"],
           rowsEn: [
-            ["M1 Firestorm (123.0 mm2)", "TSMC N5", "2.27 mm2", "3.42 mm2", "9.20 (8.40 Linux)", "5.06", "8-wide decode + 12MB shared L2"],
-            ["M2 Avalanche (153.2 mm2)", "TSMC N5P", "2.65 mm2", "3.82 mm2", "9.95", "5.86", "16MB L2, LPDDR5 PHY +43%"],
-            ["M3 Everest (152.5 mm2)", "TSMC N3B", "2.65 mm2", "3.76 mm2", "11.80", "--", "First N3B core, tighter SRAM bitcell"],
-            ["M4 P-Core (169.4 mm2)", "TSMC N3E", "3.11 mm2", "5.00 mm2", "13.70", "7.95", "10-wide decode + SME matrix unit"],
-            ["M5 S-Core (A19 Pro ref)", "TSMC N3P", "2.97 mm2", "4.03 mm2", "15.40", "8.93", "4.61 GHz closure + 3.34 SPECint/GHz"],
-            ["M6 S-Core (141.6 mm2)", "TSMC N2", "2.79 mm2", "4.30 mm2", "~16.95 (est.)", "9.81", "1.5MB private L2 per S-core + 20MB L2 shared with four P-cores"]
+            ["M1 Firestorm (123.0 mm2)", "TSMC N5", "2.27 mm2", "3.50 mm2", "9.20 (8.40 Linux)", "5.06", "8-wide decode + 12MB shared L2"],
+            ["M2 Avalanche (153.2 mm2)", "TSMC N5P", "2.65 mm2", "4.43 mm2", "9.95", "5.86", "16MB L2, LPDDR5 PHY +43%"],
+            ["M3 Everest (152.5 mm2)", "TSMC N3B", "2.65 mm2", "4.41 mm2", "11.80", "--", "First N3B core, tighter SRAM bitcell"],
+            ["M4 P-Core (169.4 mm2)", "TSMC N3E", "3.11 mm2", "4.85 mm2", "13.70", "7.95", "10-wide decode; the shared SME unit is a separate 2.39 mm2 block"],
+            ["M5 S-Core (A19 Pro ref)", "TSMC N3P", "2.97 mm2", "4.34 mm2", "15.40", "8.93", "4.61 GHz closure + 3.34 SPECint/GHz"],
+            ["M6 S-Core (141.6 mm2)", "TSMC N2", "2.79 mm2", "4.70 mm2", "~16.95 (est.)", "9.81", "1.5MB private L2 per S-core + 20MB L2 shared with four P-cores"]
           ],
           rowsZh: [
-            ["M1 Firestorm (123.0 mm2)", "TSMC N5", "2.27 mm2", "3.42 mm2", "9.20 (Linux 8.40)", "5.06", "8 宽解码 + 12MB 簇共享 L2"],
-            ["M2 Avalanche (153.2 mm2)", "TSMC N5P", "2.65 mm2", "3.82 mm2", "9.95", "5.86", "16MB L2，LPDDR5 PHY 增大 43%"],
-            ["M3 Everest (152.5 mm2)", "TSMC N3B", "2.65 mm2", "3.76 mm2", "11.80", "--", "首个 N3B 核心，SRAM 单元更密"],
-            ["M4 P-Core (169.4 mm2)", "TSMC N3E", "3.11 mm2", "5.00 mm2", "13.70", "7.95", "10 宽解码 + 集成 SME 矩阵单元"],
-            ["M5 S-Core (A19 Pro 参考)", "TSMC N3P", "2.97 mm2", "4.03 mm2", "15.40", "8.93", "4.61 GHz 高频收敛，IPC 达 3.34/GHz"],
-            ["M6 S-Core (141.6 mm2)", "TSMC N2", "2.79 mm2", "4.30 mm2", "~16.95（估算）", "9.81", "每颗 S 核 1.5MB 私有 L2 + 与 4 颗 P 核共享的 20MB L2"]
+            ["M1 Firestorm (123.0 mm2)", "TSMC N5", "2.27 mm2", "3.50 mm2", "9.20 (Linux 8.40)", "5.06", "8 宽解码 + 12MB 簇共享 L2"],
+            ["M2 Avalanche (153.2 mm2)", "TSMC N5P", "2.65 mm2", "4.43 mm2", "9.95", "5.86", "16MB L2，LPDDR5 PHY 增大 43%"],
+            ["M3 Everest (152.5 mm2)", "TSMC N3B", "2.65 mm2", "4.41 mm2", "11.80", "--", "首个 N3B 核心，SRAM 单元更密"],
+            ["M4 P-Core (169.4 mm2)", "TSMC N3E", "3.11 mm2", "4.85 mm2", "13.70", "7.95", "10 宽解码；共用的 SME 是独立的 2.39 mm2 模块"],
+            ["M5 S-Core (A19 Pro 参考)", "TSMC N3P", "2.97 mm2", "4.34 mm2", "15.40", "8.93", "4.61 GHz 高频收敛，IPC 达 3.34/GHz"],
+            ["M6 S-Core (141.6 mm2)", "TSMC N2", "2.79 mm2", "4.70 mm2", "~16.95（估算）", "9.81", "每颗 S 核 1.5MB 私有 L2 + 与 4 颗 P 核共享的 20MB L2"]
           ]
         }
       },
@@ -776,11 +776,11 @@ window.INSIGHTS_ARTICLES = [
         headingZh: "2. 为何苹果的共享 L2 簇在芯片上呈现典型的 L 形与 T 形轮廓？",
         paragraphsEn: [
           "Open our Polygon Verifier in CPU PPA on Apple M5 (A19 Pro) or M6 (A20 Pro). Unlike x86 desktop cores that bolt a dedicated private L2 box behind every core, Apple pairs two (on iPhone) or four (on Mac) P-cores tightly around a giant shared 16 MB P-Cluster L2 cache with zero L3 layer between L2 and the System-Level Cache (SLC).",
-          "On A19 Pro (98.7 mm2), that 16 MB P-Cluster L2 overhangs both sides of the two 4.26 GHz P-cores in a classic T-shape, while on M4 (169.4 mm2) the 16 MB L2 runs as a vertical spine sandwiched between left and right P-core pairs. Tracing these real L/T contours with our Shoelace polygon ruler avoids double-counting adjacent E-cores or media blocks."
+          "On A19 Pro (98.7 mm2), that 16 MB P-Cluster L2 overhangs both sides of the two 4.26 GHz P-cores in a classic T-shape, while on M4 (169.4 mm2) the 16 MB L2 runs as a horizontal band between the upper and lower P-core pairs. Tracing these real L/T contours with our Shoelace polygon ruler avoids double-counting adjacent E-cores or media blocks."
         ],
         paragraphsZh: [
           "在 CPU PPA 实验室点开 Apple M5（A19 Pro 底图）或 M6（A20 Pro 底图）的多边形核验弹窗，一眼就能看出苹果与 x86 截然不同的缓存拓扑：苹果砍掉了传统 L3，转而把 2 颗（手机端）或 4 颗（Mac 端）大核紧紧贴在一整块巨型 16 MB 共享 L2 周围。",
-          "在 98.7 mm2 的 A19 Pro 上，16 MB 共享 L2 向两颗 4.26 GHz 大核左右上方伸出，形成标志性的 T 形/L 形包络；而在 169.4 mm2 的 M4 上，L2 则化作一条竖直脊柱夹在左右大核之间。只有采用多边形鞋带公式面积测绘，才能准确界定单核含 L2/SLC 的真实物理占比。"
+          "在 98.7 mm2 的 A19 Pro 上，16 MB 共享 L2 向两颗 4.26 GHz 大核左右上方伸出，形成标志性的 T 形/L 形包络；而在 169.4 mm2 的 M4 上，L2 则是一条横带，夹在上下两对大核之间。只有采用多边形鞋带公式面积测绘，才能准确界定单核含 L2 的真实物理占比。"
         ],
         figure: {
           image: "assets/img/dieshots/kurnal_apple_m4.webp",

@@ -1850,6 +1850,8 @@
       isBestForVendor: rawCore.is_best_for_vendor !== undefined ? Boolean(rawCore.is_best_for_vendor) : true,
       specSource: rawCore.spec_source || "",
       spec2026Source: rawCore.spec2026_source || rawCore.spec_source || "",
+      matrixBlockMm2: Number(rawCore.matrix_block_mm2) || 0,
+      matrixBlockCores: Number(rawCore.matrix_block_cores) || 0,
       scoresTraced: Array.isArray(rawCore.scores_traced) ? rawCore.scores_traced : [],
       notesEn: rawCore.notes_en || rawCore.notesEn || "",
       notesZh: rawCore.notes_zh || rawCore.notesZh || "",
@@ -2308,7 +2310,7 @@
   }
 
   function boundaryLabel(zh) {
-    if (ppaState.boundary === "withL3") return zh ? "With L3 (含 L3)" : "With L3";
+    if (ppaState.boundary === "withL3") return zh ? "With L3 (含 L3，无 L3 则同 L2)" : "With L3 (= With L2 if no L3)";
     if (ppaState.boundary === "withL2") return zh ? "With L2 (含 L2)" : "With L2";
     return zh ? "Only L1 (纯核+L1)" : "Only L1";
   }
@@ -2341,6 +2343,15 @@
     return zh
       ? { tag: "分数未核实", title: "在 benchview 上找不到这项成绩，可能是折算值或来自其他来源" }
       : { tag: "Unverified score", title: "Not found on benchview: may be scaled or from another source" };
+  }
+
+  /* AMX / SME blocks shared by a cluster are shown for reference and never added to a core. */
+  function matrixText(row, zh) {
+    if (!row.matrixBlockMm2) return "";
+    const mm2 = fmt(row.matrixBlockMm2, 2);
+    return zh
+      ? `<br>AMX / SME: 簇内共用模块 ${mm2} mm2（参考芯片上由 ${row.matrixBlockCores} 核共用），未计入核心面积`
+      : `<br>AMX / SME: shared cluster block, ${mm2} mm2 (${row.matrixBlockCores} cores on the reference die), not counted in the core`;
   }
 
   function caveatBadges(row, zh) {
@@ -2795,7 +2806,7 @@
           </td>
           <td style="font-size:12px;color:var(--text-secondary);min-width:220px">
             ${esc(zh ? r.notesZh : r.notesEn)}
-            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${zh ? "面积" : "Area"}: ${esc(r.areaSource)}<br>${zh ? "跑分" : "Score"}: ${esc(r.activeSource)}</div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${zh ? "面积" : "Area"}: ${esc(r.areaSource)}${matrixText(r, zh)}<br>${zh ? "跑分" : "Score"}: ${esc(r.activeSource)}</div>
           </td>
         </tr>
       `;

@@ -4,7 +4,7 @@
   "imageSize": [2048, 1252],
   "dieAreaMm2": 402.2,
   "dieBox": [0, 0, 2048, 1252],
-  "notes": {"cpu:arm_v3ae_thor": {"en": "One Neoverse V3AE core of the upper cluster on the NVIDIA Thor die: core with L1, then the core with its private L2. The third box is half of one SLC slice, a separate block below the cluster, close to one core's share of the shared SLC.", "zh": "NVIDIA Thor 裸片上方集群中的一个 Neoverse V3AE 核心：先是含 L1 的核心，再是加上私有 L2 的核心。第三个框是集群下方独立的半个 SLC 切片，接近每核应分得的共享 SLC。"}},
+  "notes": {"cpu:arm_v3ae_thor": {"en": "One Neoverse V3AE core of the upper cluster on the NVIDIA Thor die: core with L1, then the core with its private L2.", "zh": "NVIDIA Thor 裸片上方集群中的一个 Neoverse V3AE 核心：先是含 L1 的核心，再是加上私有 L2 的核心。"}},
   "dieSizeMm": [25.6, 15.71],
   "regions": [
     {"label": "Neoverse V3AE Core 0 + L2", "labelZh": "Neoverse V3AE 核心 0 + L2", "type": "cpu", "points": [[1353, 192], [1467, 192], [1467, 159], [1484, 159], [1484, 49], [1353, 49]]},
@@ -37,8 +37,7 @@
   "contours": {
     "cpu:arm_v3ae_thor": [
       {"label": "Core incl. L1", "labelZh": "核心含 L1", "color": "#14b8a6", "points": [[1632, 240], [1557, 240], [1557, 245], [1538, 245], [1538, 273], [1502, 273], [1502, 335], [1632, 335]]},
-      {"label": "+ L2 (private)", "labelZh": "+ 私有 L2", "color": "#38bdf8", "points": [[1518, 192], [1632, 192], [1632, 335], [1502, 335], [1502, 225], [1518, 225]]},
-      {"label": "SLC half slice (separate block)", "labelZh": "SLC 半切片 (独立模块)", "color": "#f59e0b", "points": [[1443, 363], [1517, 363], [1517, 480], [1443, 480]]}
+      {"label": "+ L2 (private)", "labelZh": "+ 私有 L2", "color": "#38bdf8", "points": [[1518, 192], [1632, 192], [1632, 335], [1502, 335], [1502, 225], [1518, 225]]}
     ]
   }
 }

@@ -5,7 +5,7 @@
   "dieAreaMm2": 123.0,
   "dieBox": [0, 0, 1024, 980],
   "dieSizeMm": [11.34, 10.85],
-  "notes": {"cpu:apple_m1_p_linux": {"en": "One Firestorm P-core on the Apple M1 die (lower right of the P-cluster), then the same core with the 3MB L2 bank and control logic directly above it. The third outline is one 2MB SLC slice with its tag logic, which sits apart from the core.", "zh": "Apple M1 裸片上性能核簇右下角的一个 Firestorm 核心; 第二框加上其正上方的 3MB L2 阵列与控制逻辑。第三框是一个 2MB SLC 分片 (含标签逻辑), 与核心不相邻, 因此单独框出。"}, "ip:gpu_m1_core": {"en": "The top-left GPU core of the eight on the Apple M1 die. Shared GPU front-end and cache logic is not included.", "zh": "Apple M1 裸片 8 个 GPU 核心中左上角的一个, 不含 GPU 共享前端与缓存逻辑。"}, "ip:mem_m1_lp4x": {"en": "All eight 16-bit LPDDR4X PHYs of the Apple M1: one on the left edge, four along the top and three on the right. The memory controller logic is not included.", "zh": "Apple M1 的全部 8 组 16-bit LPDDR4X PHY：左边缘 1 组、顶边 4 组、右边缘 3 组。内存控制器逻辑未计入。"}},
+  "notes": {"cpu:apple_m1_p_linux": {"en": "One Firestorm P-core on the Apple M1 die (lower right of the P-cluster), then the same core with the 3MB L2 bank and control logic directly above it.", "zh": "Apple M1 裸片上性能核簇右下角的一个 Firestorm 核心; 第二框加上其正上方的 3MB L2 阵列与控制逻辑。"}, "ip:gpu_m1_core": {"en": "The top-left GPU core of the eight on the Apple M1 die. Shared GPU front-end and cache logic is not included.", "zh": "Apple M1 裸片 8 个 GPU 核心中左上角的一个, 不含 GPU 共享前端与缓存逻辑。"}, "ip:mem_m1_lp4x": {"en": "All eight 16-bit LPDDR4X PHYs of the Apple M1: one on the left edge, four along the top and three on the right. The memory controller logic is not included.", "zh": "Apple M1 的全部 8 组 16-bit LPDDR4X PHY：左边缘 1 组、顶边 4 组、右边缘 3 组。内存控制器逻辑未计入。"}},
   "regions": [
     {"label": "Firestorm P-Core 1", "labelZh": "Firestorm 性能核 1", "type": "cpu", "points": [[24, 286], [151, 286], [151, 431], [24, 431]]},
     {"label": "Firestorm P-Core 2", "labelZh": "Firestorm 性能核 2", "type": "cpu", "points": [[151, 286], [279, 286], [279, 431], [151, 431]]},
@@ -44,8 +44,7 @@
   "contours": {
     "cpu:apple_m1_p_linux": [
       {"label": "P-core incl. L1", "labelZh": "P 核 (含 L1)", "color": "#14b8a6", "points": [[151, 630], [279, 630], [279, 775], [151, 775]]},
-      {"label": "+ 3MB L2 share", "labelZh": "+ 3MB L2 份额", "color": "#38bdf8", "points": [[151, 557], [279, 557], [279, 775], [151, 775]]},
-      {"label": "2MB SLC slice (separate block)", "labelZh": "2MB SLC 分片 (不相邻, 单独框出)", "color": "#f59e0b", "points": [[290, 399], [466, 399], [466, 451], [290, 451]]}
+      {"label": "+ 3MB L2 share", "labelZh": "+ 3MB L2 份额", "color": "#38bdf8", "points": [[151, 557], [279, 557], [279, 775], [151, 775]]}
     ],
     "ip:gpu_m1_core": [
       {"label": "1x G13 GPU core", "labelZh": "1 个 G13 GPU 核心", "color": "#38bdf8", "points": [[59, 61], [243, 61], [243, 172], [59, 172]]}

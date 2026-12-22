@@ -5,7 +5,7 @@
   "dieAreaMm2": 124.1,
   "dieBox": [0, 0, 800, 707],
   "dieSizeMm": [11.85, 10.47],
-  "notes": {"cpu:qc_oryon2_8e_p": {"en": "Snapdragon 8 Elite die: Oryon-L core #1 (left of the two), then the core plus the left half of the 12 MB L cluster L2 directly below it. The third outline is the SLC share alone: half of slice #1 (1 MB of 8 MB), which does not touch the core.", "zh": "骁龙 8 Elite 实物: 两颗 Oryon-L 中左侧的 #1 核心, 以及核心加上正下方 12 MB L 簇 L2 的左半部分。第三个轮廓仅为 SLC 分摊块: 切片 #1 的一半 (8 MB 中的 1 MB), 与核心不相邻。"}, "cpu:qc_oryon2_8e_e": {"en": "Snapdragon 8 Elite die: the lower left Oryon-M core, then the core plus one sixth of the 12 MB M cluster L2 taken from the array directly above it. The third outline is the SLC share alone: half of slice #3 (1 MB of 8 MB), which does not touch the core.", "zh": "骁龙 8 Elite 实物: 左下方的 Oryon-M 核心, 以及核心加上正上方 12 MB M 簇 L2 的六分之一。第三个轮廓仅为 SLC 分摊块: 切片 #3 的一半 (8 MB 中的 1 MB), 与核心不相邻。"}},
+  "notes": {"cpu:qc_oryon2_8e_p": {"en": "Snapdragon 8 Elite die: Oryon-L core #1 (left of the two), then the core plus the left half of the 12 MB L cluster L2 directly below it.", "zh": "骁龙 8 Elite 实物: 两颗 Oryon-L 中左侧的 #1 核心, 以及核心加上正下方 12 MB L 簇 L2 的左半部分。"}, "cpu:qc_oryon2_8e_e": {"en": "Snapdragon 8 Elite die: the lower left Oryon-M core, then the core plus one sixth of the 12 MB M cluster L2 taken from the array directly above it.", "zh": "骁龙 8 Elite 实物: 左下方的 Oryon-M 核心, 以及核心加上正上方 12 MB M 簇 L2 的六分之一。"}},
   "regions": [
     {"label": "Qualcomm Spectra ISP", "labelZh": "高通 Spectra ISP", "type": "io", "points": [[4, 17], [10, 17], [10, 10], [38, 10], [38, 38], [226, 38], [226, 50], [251, 50], [251, 235], [131, 235], [131, 208], [42, 208], [42, 137], [39, 137], [39, 93], [4, 93]]},
     {"label": "MIPI CSI PHYs (6x)", "labelZh": "MIPI CSI 物理层 (6x)", "type": "io", "points": [[38, 12], [219, 12], [219, 38], [38, 38]]},
@@ -44,13 +44,11 @@
   "contours": {
     "cpu:qc_oryon2_8e_p": [
       {"label": "Oryon-L core #1 (incl. L1)", "labelZh": "Oryon-L 核心 #1 (含 L1)", "color": "#14b8a6", "points": [[381, 76], [464, 76], [464, 180], [371, 180], [371, 87], [381, 87]]},
-      {"label": "+ 1/2 of 12 MB L-cluster L2", "labelZh": "+ 1/2 L 簇 12 MB L2", "color": "#38bdf8", "points": [[381, 76], [464, 76], [464, 316], [366, 316], [366, 180], [371, 180], [371, 87], [381, 87]]},
-      {"label": "SLC share (half of 2 MB slice #1)", "labelZh": "SLC 分摊 (2 MB 切片 #1 的一半)", "color": "#f59e0b", "points": [[358, 319], [468, 319], [468, 340], [358, 340]]}
+      {"label": "+ 1/2 of 12 MB L-cluster L2", "labelZh": "+ 1/2 L 簇 12 MB L2", "color": "#38bdf8", "points": [[381, 76], [464, 76], [464, 316], [366, 316], [366, 180], [371, 180], [371, 87], [381, 87]]}
     ],
     "cpu:qc_oryon2_8e_e": [
       {"label": "Oryon-M core (incl. L1)", "labelZh": "Oryon-M 核心 (含 L1)", "color": "#14b8a6", "points": [[600, 224], [664, 224], [664, 286], [600, 286]]},
-      {"label": "+ 1/6 of 12 MB M-cluster L2", "labelZh": "+ 1/6 M 簇 12 MB L2", "color": "#38bdf8", "points": [[600, 154], [664, 154], [664, 286], [600, 286]]},
-      {"label": "SLC share (half of 2 MB slice #3)", "labelZh": "SLC 分摊 (2 MB 切片 #3 的一半)", "color": "#f59e0b", "points": [[674, 293], [784, 293], [784, 315], [674, 315]]}
+      {"label": "+ 1/6 of 12 MB M-cluster L2", "labelZh": "+ 1/6 M 簇 12 MB L2", "color": "#38bdf8", "points": [[600, 154], [664, 154], [664, 286], [600, 286]]}
     ]
   }
 }

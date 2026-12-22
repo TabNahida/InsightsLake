@@ -5,7 +5,7 @@
   "dieAreaMm2": 169.4,
   "dieBox": [0, 0, 1987, 2048],
   "dieSizeMm": [12.82, 13.21],
-  "notes": {"cpu:apple_m4_p": {"en": "Upper-left P-core of the base Apple M4 die, used as the stand-in for the M4 Pro core. The second contour adds a quarter of the shared L2 block directly below it; the third marks only a one-tenth share of the 8MB system level cache, which sits elsewhere on the die.", "zh": "标注的是基础版 Apple M4 芯片左上角的 P 核，作为 M4 Pro 核心的参考。第二条轮廓加入其正下方共享 L2 的四分之一；第三条仅标出 8MB 系统级缓存的十分之一分摊块，它位于芯片其他位置。"}, "cpu:apple_m4_e": {"en": "One E-core of the six-core cluster on the base Apple M4 die, used as the stand-in for the M4 Pro core. The second contour adds one sixth of the cluster L2 directly above it; the third marks only a one-tenth share of the system level cache, which is not adjacent.", "zh": "标注的是基础版 Apple M4 芯片六核 E 核簇中的一个核心，作为 M4 Pro 核心的参考。第二条轮廓加入其上方簇共享 L2 的六分之一；第三条仅标出不相邻的系统级缓存十分之一分摊块。"}, "ip:gpu_m4_core": {"en": "The top-left GPU core of the 10-core GPU on the Apple M4 die.", "zh": "Apple M4 芯片 10 核 GPU 中左上角的一个 GPU 核心。"}, "ip:npu_m4_ane": {"en": "The Neural Engine on the lower left of the Apple M4 die: the repeated compute slices with their edge SRAM, plus the control logic and cache banks below. Identified by matching the layout of the labelled A19 Pro die.", "zh": "Apple M4 芯片左下方的神经网络引擎：重复排列的计算单元及其边缘 SRAM，以及下方的控制逻辑和缓存。依据带标注的 A19 Pro 版图比对识别。"}, "ip:mem_m4_lp5x": {"en": "All eight 16-bit LPDDR5X PHYs of the Apple M4: five along the top edge, one on the left edge and two on the right edge. Memory controllers are not included.", "zh": "Apple M4 的全部 8 组 16-bit LPDDR5X PHY：顶边 5 组、左边缘 1 组、右边缘 2 组。内存控制器未计入。"}},
+  "notes": {"cpu:apple_m4_p": {"en": "Upper-left P-core of the base Apple M4 die, used as the stand-in for the M4 Pro core. The second contour adds a quarter of the shared L2 block directly below it.", "zh": "标注的是基础版 Apple M4 芯片左上角的 P 核，作为 M4 Pro 核心的参考。第二条轮廓加入其正下方共享 L2 的四分之一。"}, "cpu:apple_m4_e": {"en": "One E-core of the six-core cluster on the base Apple M4 die, used as the stand-in for the M4 Pro core. The second contour adds one sixth of the cluster L2 directly above it.", "zh": "标注的是基础版 Apple M4 芯片六核 E 核簇中的一个核心，作为 M4 Pro 核心的参考。第二条轮廓加入其上方簇共享 L2 的六分之一。"}, "ip:gpu_m4_core": {"en": "The top-left GPU core of the 10-core GPU on the Apple M4 die.", "zh": "Apple M4 芯片 10 核 GPU 中左上角的一个 GPU 核心。"}, "ip:npu_m4_ane": {"en": "The Neural Engine on the lower left of the Apple M4 die: the repeated compute slices with their edge SRAM, plus the control logic and cache banks below. Identified by matching the layout of the labelled A19 Pro die.", "zh": "Apple M4 芯片左下方的神经网络引擎：重复排列的计算单元及其边缘 SRAM，以及下方的控制逻辑和缓存。依据带标注的 A19 Pro 版图比对识别。"}, "ip:mem_m4_lp5x": {"en": "All eight 16-bit LPDDR5X PHYs of the Apple M4: five along the top edge, one on the left edge and two on the right edge. Memory controllers are not included.", "zh": "Apple M4 的全部 8 组 16-bit LPDDR5X PHY：顶边 5 组、左边缘 1 组、右边缘 2 组。内存控制器未计入。"}},
   "regions": [
     {"label": "GPU Cores (8 of 10)", "labelZh": "GPU 核心（10 核中的 8 核）", "type": "gpu", "points": [[148, 142], [1937, 142], [1937, 367], [739, 367], [739, 597], [148, 597]]},
     {"label": "GPU Cores (2 of 10)", "labelZh": "GPU 核心（10 核中的 2 核）", "type": "gpu", "points": [[1242, 388], [1835, 388], [1835, 613], [1242, 613]]},
@@ -38,13 +38,11 @@
   "contours": {
     "cpu:apple_m4_p": [
       {"label": "P-core with L1", "labelZh": "P 核（含 L1）", "color": "#14b8a6", "points": [[41, 618], [275, 618], [275, 937], [41, 937]]},
-      {"label": "+ 1/4 of 16MB cluster L2", "labelZh": "+ 1/4 簇共享 16MB L2", "color": "#38bdf8", "points": [[41, 618], [275, 618], [275, 937], [256, 937], [256, 1148], [41, 1148]]},
-      {"label": "SLC share only (1/10, not adjacent)", "labelZh": "仅 SLC 分摊块（1/10，不相邻）", "color": "#f59e0b", "points": [[723, 606], [896, 606], [896, 667], [723, 667]]}
+      {"label": "+ 1/4 of 16MB cluster L2", "labelZh": "+ 1/4 簇共享 16MB L2", "color": "#38bdf8", "points": [[41, 618], [275, 618], [275, 937], [256, 937], [256, 1148], [41, 1148]]}
     ],
     "cpu:apple_m4_e": [
       {"label": "E-core with L1", "labelZh": "E 核（含 L1）", "color": "#14b8a6", "points": [[1200, 1266], [1356, 1266], [1356, 1393], [1200, 1393]]},
-      {"label": "+ 1/6 of 4MB cluster L2", "labelZh": "+ 1/6 簇共享 4MB L2", "color": "#38bdf8", "points": [[1200, 1266], [1243, 1266], [1243, 1214], [1400, 1214], [1400, 1266], [1356, 1266], [1356, 1393], [1200, 1393]]},
-      {"label": "SLC share only (1/10, not adjacent)", "labelZh": "仅 SLC 分摊块（1/10，不相邻）", "color": "#f59e0b", "points": [[1081, 866], [1254, 866], [1254, 927], [1081, 927]]}
+      {"label": "+ 1/6 of 4MB cluster L2", "labelZh": "+ 1/6 簇共享 4MB L2", "color": "#38bdf8", "points": [[1200, 1266], [1243, 1266], [1243, 1214], [1400, 1214], [1400, 1266], [1356, 1266], [1356, 1393], [1200, 1393]]}
     ],
     "ip:gpu_m4_core": [
       {"label": "1x G16 GPU core", "labelZh": "单个 G16 GPU 核心", "color": "#38bdf8", "points": [[148, 142], [443, 142], [443, 367], [148, 367]]}
