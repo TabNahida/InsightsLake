@@ -241,7 +241,7 @@
     zoom: 1,
     panX: 0,
     panY: 0,
-    mode: "polygon",
+    mode: "pan",
     showOverlay: false,
     activeRegionIdx: -1,
     dragging: false,
@@ -746,6 +746,8 @@
     dieState.zoom = 1;
     dieState.panX = 0;
     dieState.panY = 0;
+    dieState.mode = "pan";
+    document.querySelectorAll("[data-die-mode]").forEach((b) => b.classList.toggle("active", b.dataset.dieMode === "pan"));
     dieState.measureRect = null;
     dieState.measurePoly = [];
     dieState.measurePolyClosed = false;
@@ -917,6 +919,12 @@
     }
 
     if (!dieState.measureRect) {
+      if (dieState.mode === "pan") {
+        out.textContent = zh
+          ? "拖动视图已就绪：滚轮缩放、左键拖动画布；切换到「多边形描边」可点击顶点按鞋带公式实测任意不规则 mm2 面积。"
+          : "Pan View ready: scroll to zoom, drag to pan; switch to Polygon mm2 to trace irregular boundaries and compute Shoelace area.";
+        return;
+      }
       if (dieState.mode === "polygon") {
         out.textContent = zh
           ? "多边形标尺已就绪：沿任意非矩形核心/IP 轮廓依次左键点选顶点，自动按鞋带公式计算 mm2 面积（右键撤销，双击闭合）。"
@@ -1092,7 +1100,7 @@
     zoom: 1,
     panX: 0,
     panY: 0,
-    mode: "polygon",
+    mode: "pan",
     showBoxes: true,
     dragging: false,
     dragStart: null,
@@ -1307,6 +1315,8 @@
     bboxState.zoom = 1;
     bboxState.panX = 0;
     bboxState.panY = 0;
+    bboxState.mode = "pan";
+    document.querySelectorAll("[data-bbox-mode]").forEach((b) => b.classList.toggle("active", b.dataset.bboxMode === "pan"));
     bboxState.measureRect = null;
     bboxState.measurePoly = [];
     bboxState.measurePolyClosed = false;

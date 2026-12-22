@@ -799,9 +799,24 @@ def _attach_regions(slug_map, overwrite=False):
             shot["regions"] = norm_regs
 
 _attach_regions(FLAGSHIP_REGIONS_18, overwrite=True)
+HAND_AUDITED_GOLD_SLUGS = {
+    "intel_arrow_lake",
+    "intel_skylake_sp_xcc",
+    "intel_coffee_lake_9900k",
+    "intel_rocket_lake_cypress",
+    "kurnal_intel_arrow_compute",
+    "kurnal_apple_a20pro",
+    "intel_lunar_lake_poly",
+    "intel_raptor_lake_13900k_labelled",
+    "kurnal_intel_lunar_compute",
+}
 ALL_DIE_REGIONS_JSON = Path(__file__).resolve().parent / "all_die_regions.json"
 if ALL_DIE_REGIONS_JSON.exists():
-    _attach_regions(json.loads(ALL_DIE_REGIONS_JSON.read_text(encoding="utf-8")), overwrite=False)
+    _all_regions_payload = {
+        k: v for k, v in json.loads(ALL_DIE_REGIONS_JSON.read_text(encoding="utf-8")).items()
+        if k not in HAND_AUDITED_GOLD_SLUGS
+    }
+    _attach_regions(_all_regions_payload, overwrite=True)
 
 # ==============================================================================
 # 2. EXPANDED 49-VARIANT CPU SINGLE-CORE PPA DATASET (ALL REAL BACKEND & CACHE CONFIGS)

@@ -320,15 +320,18 @@ test("all 65 CPU variants have 3-boundary areas, SPEC 2006/2017/2026, E-Core Zen
   assert.ok(Math.min(...m6s.bboxes[1].points.map((p) => p[1])) >= 0.544, "A20 Pro P-L2 ref must stay below E Core #4 / P-AMX (y >= 0.544)");
 });
 
-test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & Silicon default to polygon verifier (no default rect)", () => {
+test("Die Shots has compact multi-select sidebar + pan-default inspector with polygon trace, PPA & Silicon default to pan verifier (no default rect)", () => {
   const dieshotsHtml = readDoc("dieshots.html");
   assert.match(dieshotsHtml, /id="dieVendorSidebar"/);
   assert.match(dieshotsHtml, /id="dieNmTierChips"/);
   assert.match(dieshotsHtml, /class="vendor-sidebar"/);
-  assert.match(dieshotsHtml, /class="active"\s+data-die-mode="polygon"/);
+  assert.match(dieshotsHtml, /class="active"\s+data-die-mode="pan"/);
+  assert.match(dieshotsHtml, /data-die-mode="polygon"/);
   assert.doesNotMatch(dieshotsHtml, /data-die-mode="measure"/);
   assert.match(dieshotsHtml, /id="dieOverlayToggle"\s+type="checkbox"\s*\/>/, "Die Shot Inspector Floorplan Overlay must be OFF by default");
   assert.match(siliconPagesJs, /dieState\.showOverlay\s*=\s*false;/);
+  assert.match(siliconPagesJs, /dieState\.mode\s*=\s*"pan";/);
+  assert.match(siliconPagesJs, /bboxState\.mode\s*=\s*"pan";/);
   assert.match(siliconPagesJs, /VENDOR_LOGOS/);
   assert.match(siliconPagesJs, /dieMoreVendorsBtn/);
   assert.match(siliconPagesJs, /function polygonAreaNorm/);
@@ -342,7 +345,8 @@ test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & 
   assert.match(ppaHtml, /id="ppaVendorPills"/);
   assert.match(ppaHtml, /id="ppaHoverBar"/);
   assert.match(ppaHtml, /id="bboxVerifierModal"/);
-  assert.match(ppaHtml, /class="active"\s+data-bbox-mode="polygon"/);
+  assert.match(ppaHtml, /class="active"\s+data-bbox-mode="pan"/);
+  assert.match(ppaHtml, /data-bbox-mode="polygon"/);
   assert.doesNotMatch(ppaHtml, /data-bbox-mode="measure"/);
   assert.doesNotMatch(ppaHtml, /id="ppaTooltip"/);
   assert.match(ppaHtml, /data-ppa-suite="spec2006"/);
@@ -352,8 +356,20 @@ test("Die Shots has compact multi-select sidebar + polygon-default ruler, PPA & 
   const siliconHtml = readDoc("silicon.html");
   assert.match(siliconHtml, /id="bboxVerifierModal"/);
   assert.match(siliconHtml, /id="bboxVerifierCanvas"/);
-  assert.match(siliconHtml, /class="active"\s+data-bbox-mode="polygon"/);
+  assert.match(siliconHtml, /class="active"\s+data-bbox-mode="pan"/);
+  assert.match(siliconHtml, /data-bbox-mode="polygon"/);
   assert.doesNotMatch(siliconHtml, /data-bbox-mode="measure"/);
+  // Verify Pass-2 edge alignment & separated cache coverage
+  const siliconData = loadAppEnv().INSIGHTS_SILICON;
+  const arrow = siliconData.dieshots.find((d) => d.slug === "intel_arrow_lake");
+  const arrowCompute = arrow?.regions?.find((r) => /Compute Tile/i.test(r.label));
+  assert.ok(arrowCompute && Math.min(...arrowCompute.points.map((p) => p[0])) <= 0.196, "Arrow Lake Compute Tile left edge must sit flush on silicon border (x <= 0.196)");
+  const skx = siliconData.dieshots.find((d) => d.slug === "intel_skylake_sp_xcc");
+  assert.ok(skx?.regions?.some((r) => r.type === "cache"), "Skylake-SP XCC must separate representative L3/CHA cache");
+  const arlComp = siliconData.dieshots.find((d) => d.slug === "kurnal_intel_arrow_compute");
+  assert.ok((arlComp?.regions?.filter((r) => r.type === "cache")?.length || 0) >= 3, "Arrow Lake Compute Tile must separate Lion Cove split L2, Skymont L2, and 36MB L3");
+  const cacheSplitDies = siliconData.dieshots.filter((d) => (d.regions || []).some((r) => r.type === "cache")).length;
+  assert.ok(cacheSplitDies >= 150, `Expected >= 150 dies with separated cache regions, got ${cacheSplitDies}`);
   assert.match(appJs, /function applyNodeQueryToDensity/);
   assert.match(appJs, /function applyNodeQueryToRanking/);
   assert.match(logicFoldingHtml, /data-lf-view="stack3d"/);
